@@ -1,7 +1,7 @@
 # 「余白の書庫」次の記事テーマ
 
 **文書名** : `future-article-themes.md`
-**基準日** : 2026 年 11 月 21 日（前回の基準日は 11 月 19 日で、記事は 100 本だった。その後に、 02 知識と信頼へ `humanities-standards-of-validity.html` を 1 本足して 101 本になり、 11 月 21 日に、学術論文の体裁になじまない記事 9 本を `reading` リポジトリへ移して 92 本になった。 92 本に合わせて、本数、平均字数、語の出現数、空白、順位、置き場所を書き直した。同じ日に、 `four-thousand-dollars-a-month.html` を、題（月 60 万円）との食い違いを直すため、 `lifetime-cash-thought-experiment.html` へ改名してもいる） 2026 年 11 月 28 日に、 14 本を `reading` へ移し、 `reading` から 6 本（過去に `reading` へ移した `strawman-fallacy.html` ・ `logic-argumentation.html` ・ `falsifiability-introduction.html` を含む）を移して、テーマを組み直した（本数と集計は書き換えていない）。
+**基準日** : 2026 年 11 月 21 日（前回の基準日は 11 月 19 日で、記事は 100 本だった。その後に、 02 知識と信頼へ `humanities-standards-of-validity.html` を 1 本足して 101 本になり、 11 月 21 日に、学術論文の体裁になじまない記事 9 本を `reading` リポジトリへ移して 92 本になった。 92 本に合わせて、本数、平均字数、語の出現数、空白、順位、置き場所を書き直した。同じ日に、 `four-thousand-dollars-a-month.html` を、題（月 60 万円）との食い違いを直すため、 `lifetime-cash-thought-experiment.html` へ改名してもいる） 2026 年 11 月 28 日に、 14 本を `reading` へ移し、 `reading` から 6 本（過去に `reading` へ移した `strawman-fallacy.html` ・ `logic-argumentation.html` ・ `falsifiability-introduction.html` を含む）を移して、テーマを組み直した（本数と集計は書き換えていない）。 2026 年 12 月 1 日に、 `moral-social-intuitionism.html` ・ `moral-foundations-theory.html` ・ `authoritarian-personality-moral-development.html` の 3 本を、 `moral-judgment-reason-and-intuition.html` と `moral-differences-and-their-measurement.html` の 2 本に組み直した（本数と集計は書き換えていない）。
 **対象** : 『余白の書庫――読むためのインデックス』の記事 92 本（ `index.html` を除く）・ 11 テーマ（基準日以降の 11 月 22 日に、 07 体制と権力へ `auckland-mayor-democracy-remarks-coverage-and-arguments.html` を 1 本足して 93 本になった。さらに 11 月 23 日に、同じ 07 へ `crink-china-russia-iran-north-korea-alignment.html` を 1 本足して 94 本になった。 11 月 24 日には、同じ 07 の 3 本（ `china-overseas-footholds-colonial-comparison.html` ・ `laos-china-dependence.html` ・ `cambodia-china-dependence.html` ）を `china-mainland-southeast-asia-dependence.html` 1 本に統合して、 92 本になった。同じ 11 月 24 日に、 07 の 8 本（ `regime-01` 〜 `regime-04` 、 `democratic-backsliding-and-autocratization.html` 、 `auckland-mayor-democracy-remarks-coverage-and-arguments.html` 、 `axis-of-evil-and-democracy-index.html` 、 `crink-china-russia-iran-north-korea-alignment.html` ）を解体し、 `authoritarianism-democracy-and-political-error.html` と `regime-type-and-international-conduct.html` の 2 本に組み直して、 86 本になった。この文書の本数と測定値は、基準日の 92 本のままである）
 **注記** : 11 月 21 日に `reading` リポジトリへ移した 9 本（ `modern-contemporary-periods.html` ・ `elder-housing.html` ・ `japan-industrial-products-strength.html` ・ `if-adopted-at-one.html` ・ `review-jibun-toka-nai-kara.html` ・ `strawman-fallacy.html` ・ `logic-argumentation.html` ・ `writing-techniques.html` ・ `falsifiability-introduction.html` ）は、この文書の対象に含めない。これらの記事への言及は、書庫の記事としては数えず、該当の箇所に、移した旨を書いた。
 **役割** : 書庫の現状を診断し、次に書く記事を優先順に提案する。候補ごとに、執筆の前に決めておくこと（置き場所、入口、論点の分担、確度の見通し、接続先）を示す。
@@ -127,7 +127,7 @@
 | `japanese-buddhist-sects.html` の 10 章 | 「十三宗五十六派」は、明治政府の宗教行政の積み重ねのなかで定着した慣用的な分類である | 6.2 節 |
 | `comparative-religion-christianity-islam.html` の 1 章 | 「仏教一本では足りない」として一神教を足した。東アジアの側は、まだ足されていない | 6.2 節 |
 | `social-comparison-theory.html` の 8.3 節 | SNS の利用制限で孤独感が下がったが、「 SNS が孤独や抑うつの主犯である」とは言えない | 6.5 節 |
-| `moral-foundations-theory.html` の 3 章、 6.2 節 | 道徳の基盤を「進化的に備わった」とする説明と、その「生得性」への異論 | 6.6 節 |
+| `moral-differences-and-their-measurement.html` の 4.1 節、 4.4 節 | 道徳の基盤を「生まれつきの素地」とする説明と、その「生得性」への異論 | 6.6 節 |
 
 ---
 
@@ -331,7 +331,7 @@
 - **置き場所** : 10 自然科学の「地球・物質・宇宙」。生命の記事が二本になった時点で、小見出しの名前を「地球・生命・物質・宇宙」のように改めるか、新しい小見出しを立てる。
 - **入口** : 「人間が噂話を好むのは、進化の過程で有利だったからだ」のような説明。この書庫でも、道徳の基盤、協力、推論の能力が、進化を根拠に説明されている。その説明は、どこまで確かめられたものなのか。
 - **問いと骨格** : 自然選択の基本（変異、遺伝、選択）を確かめたうえで、ある形質の説明を、仕組みの説明（どう働くか）と進化の説明（なぜ残ったか）に分ける。適応による説明を確かめる方法と、確かめられないまま語られる「なぜなに物語」への批判を検討する。
-- **論点の分担** : 道徳基盤理論そのものの評価は `moral-foundations-theory.html` に任せる。本稿は、進化的な説明という型の確からしさに絞る。
+- **論点の分担** : 道徳基盤理論そのものの評価は `moral-differences-and-their-measurement.html` に任せる。本稿は、進化的な説明という型の確からしさに絞る。
 - **確度の見通し**（事前調査が要る） :
 
 | 主張 | 確度 |
@@ -342,8 +342,7 @@
 | 進化心理学の説明を、どこまで検証できるか | 論争 |
 
 - **接続（本文で確認済み）** :
-  - `moral-foundations-theory.html`（ 3 章「六つの基盤とその進化的根拠」、 6.2 節「基盤の『生得性』への異論」）
-  - `moral-social-intuitionism.html`（ 6 章。進化的に備わったとされる道徳的直観の基盤）
+  - `moral-differences-and-their-measurement.html`（ 4.1 節「三つの倫理から六つの基盤へ」、 4.4 節「対抗する理論」）
   - `review-give-and-take.html`（ 2 章。トリヴァースの互恵的利他主義）
   - `theory-of-popular-will.html`（ 5.4 節。推論の能力は、真理に到達するためではなく説得のために進化したという仮説）
   - `free-will-and-determinism.html`（ 3.3 節。デネットの、進化の過程で得た自己制御能力）
@@ -460,7 +459,7 @@
 | テーマ | 置き場所の案 | 保留の理由 | 再開の条件 |
 | :--- | :--- | :--- | :--- |
 | 罰は何のためにあるのか（応報、抑止、更生、修復） | 06 制度と公正 | `punishment-populism.html` が、応報と抑止を厳罰化の論拠として検討済み。応報は `free-will-and-determinism.html` と `meritocracy-and-effort-justice.html` にも現れる。 06 はすでに厚い | 修復的司法や被害者の回復など、既存記事にない論点で一本の記事が立つことを確かめる |
-| ジェンダーをめぐる「差」の読み方 | 05 心理と道徳、または 06 制度と公正 | 主題とする記事はないが、性差別の心理（ `victim-blaming-psychology.html` ）、無償のケア労働（ `independence-norm-and-invisibility.html` ）、ギリガンの批判（ `authoritarian-personality-moral-development.html` ）で扱いが分散している。範囲が広すぎる | 6.1 節の記事を書いた後、賃金や家事時間など、一つの差に範囲を絞る |
+| ジェンダーをめぐる「差」の読み方 | 05 心理と道徳、または 06 制度と公正 | 主題とする記事はないが、性差別の心理（ `victim-blaming-psychology.html` ）、無償のケア労働（ `independence-norm-and-invisibility.html` ）、ギリガンの批判（ `moral-differences-and-their-measurement.html` ）で扱いが分散している。範囲が広すぎる | 6.1 節の記事を書いた後、賃金や家事時間など、一つの差に範囲を絞る |
 | 人口が減ると、何が困るのか | 06 制度と公正 | 出生率（ `france-japan-fertility-policy.html` ）、人口移動（ `australia-nz-economic-divergence.html` ）と近い。 06 はすでに厚い | 総数の減少と、一人あたりの指標の問題を分け、既存記事との分担を書けるようにする |
 | わかりあえなさと熟議 | 01 論理と言葉、または 06 制度と公正 | 熟議民主主義は `theory-of-popular-will.html`（ 5.4 節）が扱い済み。他の記事に、熟議を主題とする節はない | 同記事にない論点（たとえば一対一の対話）で、新しさを示せるか確かめる |
 | 休む技術 | 11 からだとケア | 「睡眠」は 3 本に現れるが、いずれも副次的。休養に関する研究には、再現性に問題のあるものが多い | 6.7 節の記事の方法で、確度の区別を先に作る |

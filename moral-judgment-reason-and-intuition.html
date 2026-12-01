@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>道徳判断は理由から生まれるか――推論と直観をめぐる実証研究の検討</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">道徳心理学</p>
+<h1>道徳判断は理由から生まれるか<br>――推論と直観をめぐる実証研究の検討</h1>
+<p class="subtitle">Reason and Intuition in Moral Judgment: A Review of the Empirical Evidence</p>
+<div class="lede">
+<p>ある行為を「間違っている」と判断するとき、挙げられる理由は判断の原因なのか、それとも後から添えられる説明なのか。二十世紀後半の道徳心理学は推論を中心に据え、 2001 年に提示された社会的直観主義モデルはその順序を逆転させた。本稿は、両者の理論的な主張を確認したうえで、それを支えるとされた実験が追試と再分析にどこまで耐えたかを検討する。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong> 2026 年 12 月時点で確認できた文献にもとづく解説であり、網羅的な文献調査ではない。取り上げる研究は筆者が選んだ。多くは要旨と書誌情報で内容を確認し、本文まで読んだのは一部の論文の一部にとどまる。数値を引く場合は、出典の記載範囲を超える解釈を加えないようにした。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">説明できないのに揺るがない判断</a></li>
+<li><a href="#sec2">推論を原因とみなす理論</a></li>
+<li><a href="#sec3">直観を先に置く理論</a>
+<ol>
+<li><a href="#sec3-1">社会的直観主義モデルの六つの経路</a></li>
+<li><a href="#sec3-2">提示直後の反論</a></li>
+</ol>
+</li>
+<li><a href="#sec4">証拠はどこまで持ちこたえたか</a>
+<ol>
+<li><a href="#sec4-1">道徳的当惑――起きるが、解釈は割れる</a></li>
+<li><a href="#sec4-2">嫌悪の注入――効果は小さい</a></li>
+<li><a href="#sec4-3">理由を示すと判断は動くか――条件による</a></li>
+<li><a href="#sec4-4">脳とトロッコ――修正を重ねた二重過程理論</a></li>
+</ol>
+</li>
+<li><a href="#sec5">「理由か直観か」は三つの問いに分かれる</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 説明できないのに揺るがない判断</h2>
+<p>次のような物語がある。大学の夏休みに旅行中の兄妹が、ある夜、一度だけ性的な関係を持つことにする。妹は避妊薬を飲んでおり、兄も避妊具を使う。二人はその体験をよいものと感じるが、二度は繰り返さないと決め、誰にも話さない秘密として抱える。そのことで、かえって互いを近しく感じるようになる。ハイトが 2001 年の論文の冒頭に置いた、ジュリーとマークの物語である <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>この話を聞いた人の多くは、すぐに「間違っている」と答える。理由を問われると、妊娠の危険や心の傷を挙げる。しかし、そのどちらも起きないことは物語のなかで決められている。反論を重ねられた人は言葉に詰まり、それでも判断は変えない。「うまく説明できないが、やはり間違っている」という状態である。理由が尽きても判断が残るこの現象は、道徳的当惑（ moral dumbfounding ）と呼ばれる。</p>
+<p>最初の本格的な報告は、ハイト、ビョルクルンド、マーフィーが 2000 年にまとめた研究である。 30 人の参加者に、利害の衝突を考えさせる古典的な課題と、直観と理由が食い違うように作った課題を与え、面接者が回答に反論した。後者では、理由がないと認める発言や笑いが多くなったという。ただし、この研究は一人の卒業論文にもとづく暫定的な報告であり、査読誌には発表されていない <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。</p>
+<p>この場面には、二通りの読み方がある。一つは、理由は初めから判断を支えておらず、後から探されたにすぎないという読みである。もう一つは、本人には理由があるのに、面接者がそれを認めなかったという読みである。どちらが正しいかは、道徳判断の仕組みをどう考えるかに直結する。以下ではまず、理由こそが判断を生むと考えた理論を確認する。</p>
+
+<h2 id="sec2">2. 推論を原因とみなす理論</h2>
+<p>二十世紀後半の道徳心理学を長く主導したのは、ローレンス・コールバーグの認知発達理論である。コールバーグはピアジェの発達研究を引き継ぎ、架空のジレンマに対する回答を面接で聞き取った。よく知られるのは、重い病の妻を救う薬を買えない夫ハインツが、薬を盗むべきかを問う課題である。関心の中心は、盗むべきか否かという結論ではなく、そう考える理由の組み立て方にあった <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。理由の組み立ては、罰の回避から、周囲の期待や社会の秩序を経て、より普遍的な原理へと、段階を追って高度になるとされた。</p>
+<p>この主張には長期の追跡データがある。コルビーとコールバーグらは、開始時に 10 歳、 13 歳、 16 歳だった少年 58 人を、 3 〜 4 年おきに 20 年にわたって面接した。段階を飛び越えた参加者はおらず、隣り合う調査のあいだで段階が下がった例は 4% にとどまった <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。理由の述べ方が、年齢とともに一定の順序で変わることを示す結果である。</p>
+<p>エリオット・テュリエルは、同じ合理主義の系譜で別の区別を加えた。子どもは、他者への危害や権利の侵害に関わる道徳の領域と、服装や挨拶のように社会が取り決めた慣習の領域とを、分けて考えられるという <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。道徳と慣習を分ける理解が、子どもの段階から働いているとする立場である。</p>
+<p>両者に共通するのは、判断の背後に推論の筋道があり、判断の違いはその筋道の違いとして説明できるという前提である。ただし、追跡調査が直接に示したのは、面接で述べられる理由が順に発達するということである。その理由が個々の判断をその場で生み出しているかどうかは、別に確かめる必要があると考えられる。この隙間に切り込んだのが、直観を先に置く理論である。</p>
+
+<h2 id="sec3">3. 直観を先に置く理論</h2>
+<h3 id="sec3-1">3.1 社会的直観主義モデルの六つの経路</h3>
+<p>ジョナサン・ハイトは 2001 年、道徳判断は道徳的推論が引き起こすという仮定を疑う論文を発表した。多くの場合、判断は速く自動的な評価、すなわち直観から生じ、推論は判断が出た後で組み立てられるという主張である。これを社会的直観主義モデル（ social intuitionist model ）という <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。論文の表題にある「感情の犬とその理性の尻尾」は、尻尾が犬を振るのではなく、犬が尻尾を振るという関係を表している。</p>
+<figure>
+<svg viewBox="0 0 480 390" role="img" aria-label="社会的直観主義モデルの六つの経路。A の直観が判断を生み、判断の後に理由づけが続き、理由と判断は他者の直観に働きかける。">
+<defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="f-accent" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+<rect class="f-bg s-rule" x="110" y="8" width="170" height="52" rx="3"/>
+<text class="t" x="195" y="43" text-anchor="middle">出来事</text>
+<rect class="f-gray s-accent" x="110" y="100" width="170" height="56" rx="3"/>
+<text class="t" x="195" y="137" text-anchor="middle">A の直観</text>
+<rect class="f-gray s-accent" x="110" y="210" width="170" height="56" rx="3"/>
+<text class="t" x="195" y="247" text-anchor="middle">A の判断</text>
+<rect class="f-gray s-accent" x="110" y="320" width="170" height="56" rx="3"/>
+<text class="t" x="195" y="357" text-anchor="middle">A の理由づけ</text>
+<rect class="f-bg s-accent" x="344" y="150" width="130" height="70" rx="3"/>
+<text class="t" x="409" y="194" text-anchor="middle">B の直観</text>
+<path class="nf s-accent" d="M195 60 L195 97" marker-end="url(#ar1)"/>
+<path class="nf s-accent s-thick" d="M195 156 L195 207" marker-end="url(#ar1)"/>
+<path class="nf s-accent s-thick" d="M195 266 L195 317" marker-end="url(#ar1)"/>
+<path class="nf s-accent" d="M280 232 L343 205" marker-end="url(#ar1)"/>
+<path class="nf s-accent" d="M280 336 L394 224" marker-end="url(#ar1)"/>
+<path class="nf s-rule" stroke-dasharray="7 5" d="M110 336 C 70 330, 70 258, 107 252" marker-end="url(#ar1)"/>
+<path class="nf s-rule" stroke-dasharray="7 5" d="M110 364 C 8 356, 8 130, 107 120" marker-end="url(#ar1)"/>
+<circle class="f-accent" cx="222" cy="179" r="16"/>
+<text class="t white" x="222" y="187" text-anchor="middle">1</text>
+<circle class="f-accent" cx="222" cy="289" r="16"/>
+<text class="t white" x="222" y="297" text-anchor="middle">2</text>
+<circle class="f-accent" cx="340" cy="277" r="16"/>
+<text class="t white" x="340" y="285" text-anchor="middle">3</text>
+<circle class="f-accent" cx="308" cy="193" r="16"/>
+<text class="t white" x="308" y="201" text-anchor="middle">4</text>
+<circle class="f-gray s-accent" cx="81" cy="294" r="16"/>
+<text class="t" x="81" y="302" text-anchor="middle">5</text>
+<circle class="f-gray s-accent" cx="33" cy="243" r="16"/>
+<text class="t" x="33" y="251" text-anchor="middle">6</text>
+</svg>
+<figcaption><span class="cap">図 1 : 社会的直観主義モデルの経路</span> A の側だけに番号を振った。 1 は直観にもとづく判断、 2 は事後の理由づけ、 3 は理由による他者の説得、 4 は判断そのものが他者に及ぼす社会的な影響である。破線の 5 （推論による判断の形成）と 6 （一人での熟慮が新しい直観を呼ぶ経路）は、起こる頻度が低いと想定されている。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> をもとに作成。</figcaption>
+</figure>
+<p>モデルの要点は二つある。第一に、推論の出番は主に判断の後であり、自分の判断を説明し、他者に納得させることに使われる。第二に、判断を変える力は、一人の推論よりも他者との関わりにある。理由を聞かされた相手は、論理を検算するというより、新しい直観を呼び起こされて考えを変える。「社会的」という形容は、この後者を指している。</p>
+<p>推論が無力だとされたわけではない点は、見落とされやすい。経路 5 と 6 のように、推論が判断を作り直す道筋はモデルに含まれている。争点は、その道がどれほど使われるかである。</p>
+<h3 id="sec3-2">3.2 提示直後の反論</h3>
+<p>ピサロとブルームは 2003 年の論評で、速い直観はそれ以前の推論によって形づくられ、情報を与えられていると指摘した。また、実験室の外では、人は現実の道徳的な難問を実際に考え抜いているという <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。瞬時の反応が過去の熟慮の蓄積であるなら、直観の速さは理性の不在を意味しないことになる。</p>
+<p>ハイトは同年の応答で、直観主義のモデルは判断の可塑性や道徳的な熟慮を許容すると反論した。一方で、人は自分がそう考える理由をしばしば知らず、説明できないという点では、批判者と認識を共有していると述べた <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。争いは「推論があるかないか」ではなく、「いつ、どれほど効くか」に絞られた。頻度と強さの問題は、議論だけでは決まらない。実験の出番である。</p>
+
+<h2 id="sec4">4. 証拠はどこまで持ちこたえたか</h2>
+<p>社会的直観主義と二重過程理論をめぐる主な実験は、大きく四つの群に分けられる。理由が尽きた後の反応、外から加えた感情の効果、理由を示した場合の変化、そして脳の働きと反応の違いである。順に、その後の検証を見る。</p>
+<h3 id="sec4-1">4.1 道徳的当惑――起きるが、解釈は割れる</h3>
+<p>ロイズマン、キム、リーマンは 2015 年、兄妹の物語を三つの研究で検討し直した。参加者の多くは、兄妹に害がないという設定を信じていなかった。そこで、害の可能性を信じる人と、規範に反すること自体を理由と認める人を除いて調べると、理由なしに「悪い」と答える人はほとんど残らなかった。著者らは、判断は合理主義のモデルと矛盾しないと結論した <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。</p>
+<figure>
+<svg viewBox="0 0 480 232" role="img" aria-label="参加者 53 人のうち、害の可能性や規範を理由と認めた人を除くと 4 人が残り、追加の面接の後には 1 人になった。">
+<text class="t" x="10" y="28">対象の参加者 53 人</text>
+<rect class="f-gray s-accent" x="10" y="38" width="424" height="30" rx="2"/>
+<text class="t" x="10" y="104">理由を認めた人を除く 4 人</text>
+<rect class="f-accent s-accent" x="10" y="116" width="32" height="30" rx="2"/>
+<text class="t" x="10" y="182">追加の面接の後 1 人</text>
+<rect class="f-accent s-accent" x="10" y="194" width="8" height="30" rx="2"/>
+</svg>
+<figcaption><span class="cap">図 2 : 当惑していると判定された人の絞り込み</span>害の可能性、または規範そのものを理由として認めた参加者を除くと、理由なしに「悪い」と評定した人は 53 人中 4 人だった。追加の面接で 2 人が判断を変え、 1 人が規範についての回答を変えたため、残ったのは 1 人である <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 。この内訳は、追試を行った別の研究者の要約による <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。</figcaption>
+</figure>
+<p>スタンリーらも 2019 年、害のない禁忌の侵犯を材料に、害が起きていたかもしれないという見積もりが、道徳的な悪さの評定を一貫して予測することを示した。起こりえた害に注意を向けさせると、非難はさらに強くなった <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。参加者は、少なくとも「起こりえた害」という理由には反応していたことになる。</p>
+<p>他方、マクヒューらは、査読を経ていなかった原研究を改めて追試した。 31 人への面接では、兄妹の物語で 18 人（ 58% ）が、理由がないと認めるか、「とにかく悪い」と繰り返すだけの反応を示した。薬を盗む夫の課題では、そうした反応は一人も出なかった。画面上の課題に置き換えた研究では、回答の選ばせ方によって割合が大きく上下したが、当惑はいずれでも観察された <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。 2023 年の研究では、中国、インド、および主に中東と北アフリカからなる三つの標本でも確認されている <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。マクヒューらは、研究者が示した理由に参加者が同意しても、その理由が判断を生んだとは限らないとも指摘する <sup id="fnref-9-3"><a href="#ref-9">[9]</a></sup> 。</p>
+<p>したがって、言葉に詰まる反応は繰り返し起きるといえる。ただし、その割合は測り方に大きく左右され、「理由がない」のか「理由を認めてもらえない」のかは決着していない。当惑だけでは、直観が原因だと証明できない。では、感情を外から加えて判断が動くなら、どうか。</p>
+<h3 id="sec4-2">4.2 嫌悪の注入――効果は小さい</h3>
+<p>ウィートリーとハイトは 2005 年、催眠にかかりやすい参加者に、特定の平凡な単語を読むと一瞬の嫌悪を覚えるという暗示を与えた。単語は英語の take か often で、参加者はその後、暗示の記憶がないまま、収賄や万引きなどを描いた短文の道徳的な悪さを 0 〜 100 で評定した <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。行為が同じでも、暗示の語が含まれる短文のほうが厳しく評定されれば、感情が理由を経ずに判断を動かしたことになる。</p>
+<figure>
+<svg viewBox="0 0 480 372" role="img" aria-label="道徳的な悪さの平均評定。実験 1 は暗示の語ありが 73.9、なしが 64.7。実験 2 は 73.4 と 69.6。違反のない生徒会の話は 14.0 と 2.7。">
+<rect class="f-accent s-accent" x="10" y="8" width="22" height="22"/>
+<text class="t" x="40" y="29">暗示の語あり</text>
+<rect class="f-gray s-accent" x="250" y="8" width="22" height="22"/>
+<text class="t" x="280" y="29">語なし</text>
+<text class="t" x="10" y="72">実験 1 の平均</text>
+<rect class="f-accent s-accent" x="10" y="82" width="281" height="28"/>
+<text class="t" x="299" y="104">73.9</text>
+<rect class="f-gray s-accent" x="10" y="114" width="246" height="28"/>
+<text class="t" x="264" y="136">64.7</text>
+<text class="t" x="10" y="184">実験 2 の平均</text>
+<rect class="f-accent s-accent" x="10" y="194" width="279" height="28"/>
+<text class="t" x="297" y="216">73.4</text>
+<rect class="f-gray s-accent" x="10" y="226" width="264" height="28"/>
+<text class="t" x="282" y="248">69.6</text>
+<text class="t" x="10" y="296">違反のない話（実験 2 ）</text>
+<rect class="f-accent s-accent" x="10" y="306" width="53" height="28"/>
+<text class="t" x="71" y="328">14.0</text>
+<rect class="f-gray s-accent" x="10" y="338" width="10" height="28"/>
+<text class="t" x="28" y="360">2.7</text>
+</svg>
+<figcaption><span class="cap">図 3 : 暗示の語の有無と道徳的な悪さの評定（ 0 〜 100 ）</span>分析の対象は実験 1 が 45 人、実験 2 が 63 人である。実験 1 の差は 5% 水準で有意だった。実験 2 の平均の差は、対応のある t 検定では p = .09 にとどまり、順位にもとづく別の検定では p &lt; .05 だった。 <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> をもとに作成。</figcaption>
+</figure>
+<p>印象的なのは、実験 2 に加えられた生徒会の代表ダンの話である。ダンは、教員と学生の双方が関心を持つ議題を選ぼうとしただけで、何も違反していない。それでも暗示の語があると評定は上がり、一部の参加者は「人気取りを狙っている」といった理由を作ってダンを咎めた <sup id="fnref-12-3"><a href="#ref-12">[12]</a></sup> 。ただし、図 3 が示すとおり、上がった後の平均も 100 点中の 14 にすぎない。</p>
+<p>その後の研究は、嫌悪の効果の大きさに強い留保を付けた。ランディとグッドウィンは 2015 年、判断と無関係な嫌悪を加えた 50 件の研究を統合し、厳しさを増す効果は小さい（ d = 0.11 ）こと、出版バイアスを考慮すると消える（ d = −0.01 ）ことを示した <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。苦い飲み物が判断を厳しくするという別の有名な実験も、 1,137 人を対象とする多施設の追試では、ほとんど支持されなかった <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。</p>
+<p>これらは嫌悪の操作全般についての知見であり、催眠の実験を直接に否定するものではない。筆者が確認した範囲では、同じ手続きの大規模な追試は見当たらなかった。それでも、一瞬の嫌悪が道徳判断を大きく左右するという一般的な主張は、維持しにくい。直観を外から動かすのが難しいなら、理由で動かすのはどうか。</p>
+<h3 id="sec4-3">4.3 理由を示すと判断は動くか――条件による</h3>
+<p>パクストン、アンガー、グリーンは 2012 年、二つの実験を報告した。実験 1 では、直感的な誤答を誘う推理問題を先に解かせると、「多くを救うために一人を犠牲にしてよい」とする功利主義的な回答が増えた。実験 2 では、合意のうえの兄妹の性行為を擁護する論証を読ませた。強い論証が弱い論証より判断を動かしたのは、考える時間を与えた場合に限られた <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。推論が働いたことを示す組み合わせである。</p>
+<p>実験 2 は、 2022 年に二つの事前登録追試を受けた。事前登録とは、分析の計画をあらかじめ公開してから実験する方法である。 347 人の追試では、論証の強さも時間も効果がなかった。 717 人の追試では論証の強さにごく小さな効果が出たが、時間の長短による違いはなかった <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。なお、この追試は実験 1 を対象にしていない。</p>
+<p>理由の効き方をより広く調べたのが、スタンリーらの 2018 年の研究である。二者択一のジレンマで一度決めさせた後、その選択を支持する理由や反対する理由を読ませた。反対の理由を読むと決定を変える人は増えたが、差は小さく、多くは最初の決定を保った。参加者は、自分の選択を支える理由のほうを高く評価していた <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。これに対してガオらは 2024 年、理由の説得力と最初の決定への確信の強さによって変化の起きやすさが変わり、弱い支持理由がかえって決定を変えさせる場合もあると報告した <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。</p>
+<p>理由以外の道もある。ファインバーグらは、嫌悪を呼ぶ場面を別の角度から捉え直す「再評価」を指示すると、感情の反応が弱まり、直観に沿った非難が減ることを示した <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。また、クッシュマンらによれば、人は判断に使う原則のすべてを同じようには言葉にできない。行為による害は不作為による害より悪い、身体の接触を伴う害はより悪い、という二つの原則は理由として語られた。これに対し、手段として意図した害は副作用として予見した害より悪い、という原則は、判断には現れても理由には挙がりにくかった <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。</p>
+<p>理由は判断を動かすことがある。しかし、いつでも動かすわけではなく、条件と量はまだ定まっていない。この「速い反応」と「遅い考慮」の関係を、脳の働きから描こうとしたのがグリーンである。</p>
+<h3 id="sec4-4">4.4 脳とトロッコ――修正を重ねた二重過程理論</h3>
+<p>グリーンらは 2001 年、暴走する車両の進路を切り替えて五人を救い一人を犠牲にする場面と、一人を橋から突き落として五人を救う場面のような、ジレンマの違いに注目した。多数の課題を、自分の手で直接に害を加える「個人的」なものと、それ以外の「非個人的」なものに分け、 fMRI （脳活動を血流の変化から測る装置）で比べると、前者は感情に関わる脳の働きをより強く引き出していた <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。</p>
+<p>2004 年の研究では、判断の難しい個人的ジレンマで、抽象的な推論と認知の制御に関わる背外側前頭前野などが動員され、前頭葉と頭頂葉のいくつかの領域の活動は、功利主義的な判断のときに大きいことが報告された <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。 2008 年には、別の課題を同時に課して認知の余力を奪うと、功利主義的な判断だけが反応時間の面で妨げられた <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。感情に関わる前頭前野の腹内側部を両側に損傷した六人の患者が、感情を強く揺さぶる課題で功利主義的な回答に偏るという結果もある <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 。これらを束ねたのが、直接の加害を拒む判断は速い感情の過程から、功利主義的な判断は遅い統制の過程から生じるという二重過程理論である。二重過程という発想自体は、認知心理学で広く使われている <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。</p>
+<p>この理論も無傷ではない。 2001 年の研究は、個人的な害を認める回答に時間がかかることを根拠の一つにしていた。マクガイアらは再分析で、その効果が少数の課題から生じていたことを示した <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。グリーンは反応時間の解釈が崩れたことを認めたうえで、理論はほかの証拠に支えられていると応じた <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。カハネらは、この種の課題での「功利主義的」な回答が、遠くの他者への寄付や公平な配慮とは結びつかないことを示し、全体の幸福への関心を測っているのかを問うた <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。</p>
+<p>順序の仮定にも疑いが向けられた。バゴとド・ネイスは、時間の制限と認知の負荷をかけた状態でまず直感的に答えさせ、その後で自由に考えて答え直させた。熟慮の後に功利主義的な回答を選んだ例の 7 割超は、最初の回答ですでに同じ選択をしていた <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 。熟慮が義務の直観を打ち消して功利の結論に至る、という「修正」の筋書きは、少なくとも標準の経路ではないことになる。</p>
+<figure>
+<svg viewBox="0 0 480 412" role="img" aria-label="三つのモデルの比較。社会的直観主義は直観、判断、理由づけの順。グリーンの二重過程理論は感情と統制の二つの過程が競合して判断に至る。修正版は二つの直観の強さの差で判断し、熟慮はその後に来る。">
+<defs><marker id="ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="f-accent" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+<text class="t" x="10" y="28">社会的直観主義</text>
+<rect class="f-gray s-accent" x="10" y="42" width="170" height="46" rx="3"/>
+<text class="t" x="95" y="74" text-anchor="middle">直観</text>
+<rect class="f-accent s-accent" x="225" y="42" width="80" height="46" rx="3"/>
+<text class="t white" x="265" y="74" text-anchor="middle">判断</text>
+<rect class="f-bg s-accent" x="345" y="42" width="125" height="46" rx="3"/>
+<text class="t" x="407" y="74" text-anchor="middle">理由づけ</text>
+<path class="nf s-accent" d="M180 65 L222 65" marker-end="url(#ar4)"/>
+<path class="nf s-accent" d="M305 65 L342 65" marker-end="url(#ar4)"/>
+<text class="t" x="10" y="134">グリーンの二重過程</text>
+<rect class="f-gray s-accent" x="10" y="148" width="170" height="46" rx="3"/>
+<text class="t" x="95" y="180" text-anchor="middle">速い感情</text>
+<rect class="f-gray s-accent" x="10" y="202" width="170" height="46" rx="3"/>
+<text class="t" x="95" y="234" text-anchor="middle">遅い統制</text>
+<rect class="f-accent s-accent" x="225" y="175" width="80" height="46" rx="3"/>
+<text class="t white" x="265" y="207" text-anchor="middle">判断</text>
+<path class="nf s-accent" d="M180 171 L222 189" marker-end="url(#ar4)"/>
+<path class="nf s-accent" d="M180 225 L222 207" marker-end="url(#ar4)"/>
+<text class="t" x="10" y="294">修正された二重過程</text>
+<rect class="f-gray s-accent" x="10" y="308" width="170" height="46" rx="3"/>
+<text class="t" x="95" y="340" text-anchor="middle">義務の直観</text>
+<rect class="f-gray s-accent" x="10" y="362" width="170" height="46" rx="3"/>
+<text class="t" x="95" y="394" text-anchor="middle">功利の直観</text>
+<rect class="f-accent s-accent" x="225" y="335" width="80" height="46" rx="3"/>
+<text class="t white" x="265" y="367" text-anchor="middle">判断</text>
+<rect class="f-bg s-accent" x="370" y="335" width="100" height="46" rx="3"/>
+<text class="t" x="420" y="367" text-anchor="middle">熟慮</text>
+<path class="nf s-accent" d="M180 331 L222 349" marker-end="url(#ar4)"/>
+<path class="nf s-accent" d="M180 385 L222 367" marker-end="url(#ar4)"/>
+<path class="nf s-rule" stroke-dasharray="7 5" d="M305 358 L367 358" marker-end="url(#ar4)"/>
+</svg>
+<figcaption><span class="cap">図 4 : 三つのモデルの骨格</span>社会的直観主義では理由づけが判断の後に来る。グリーンの理論では二つの過程が競い合う。バゴとド・ネイスの修正案では、二種類の直観の強さの差が判断を左右し、熟慮はその後に続く（破線）。違いを見やすくするための筆者による単純化である。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup>  <sup id="fnref-23-2"><a href="#ref-23">[23]</a></sup>  <sup id="fnref-29-2"><a href="#ref-29">[29]</a></sup> をもとに作成。</figcaption>
+</figure>
+<p>一方で、広く再現された知見もある。バゴらは 2022 年、 45 か国で追試し、身体の力を直接に加えて害する場面では犠牲を認める回答が少なくなる効果が、調べたすべての文化圏で現れることを示した。その効果が加害の意図とどう組み合わさるかは、東洋と南方の文化圏では結論が出なかった <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。どのような状況が人をためらわせるかは安定している。そのためらいを脳内のどの過程として説明するかが、なお動いている。</p>
+
+<h2 id="sec5">5. 「理由か直観か」は三つの問いに分かれる</h2>
+<p>ここまでの検証を並べると、次のようになる。</p>
+<table class="cards">
+<thead><tr><th>研究群</th><th>当初の主張</th><th>その後の検証</th><th>現時点の評価</th></tr></thead>
+<tbody>
+<tr><td data-label="研究群">道徳的当惑</td><td data-label="当初の主張">理由が尽きても判断は残る</td><td data-label="その後の検証">害の想定などを除くと激減。別の測り方では国をまたいで観察</td><td data-label="現時点の評価">反応は起きるが、解釈は未決着</td></tr>
+<tr><td data-label="研究群">嫌悪の注入</td><td data-label="当初の主張">無関係な嫌悪が判断を厳しくする</td><td data-label="その後の検証">統合分析で効果は小さく、偏りの補正で消失</td><td data-label="現時点の評価">一般的な主張は支持が弱い</td></tr>
+<tr><td data-label="研究群">理由と熟慮</td><td data-label="当初の主張">時間があれば強い論証が判断を動かす</td><td data-label="その後の検証">事前登録追試で時間の効果は再現せず</td><td data-label="現時点の評価">理由が効く条件は未確定</td></tr>
+<tr><td data-label="研究群">脳と反応</td><td data-label="当初の主張">感情は義務論、統制は功利主義に対応</td><td data-label="その後の検証">反応時間の解釈は崩れた。功利の回答も直感的に出る</td><td data-label="現時点の評価">対応関係は修正中</td></tr>
+<tr><td data-label="研究群">身体の力</td><td data-label="当初の主張">直接の力を伴う害は認められにくい</td><td data-label="その後の検証">45 か国で再現</td><td data-label="現時点の評価">頑健</td></tr>
+</tbody>
+</table>
+<p>この表から読み取れるのは、「理由が先か、直観が先か」が一つの問いではないということである。筆者の整理では、少なくとも三つに分かれる。</p>
+<dl class="spec">
+<div><dt>速さ</dt><dd>判断は、考え抜く前に出ているか。直観が先に出る場面があることは、モデルを批判した側も否定していない。功利主義的な回答さえ、速く出ることがある。</dd></div>
+<div><dt>原因</dt><dd>本人が述べる理由は、その判断を生んだものか。判断に効いた原則が語られないこともあり、述べられた理由を原因とそのまま見なすことはできない。語れないことは、理由がないことの証明でもない。</dd></div>
+<div><dt>変化</dt><dd>理由は、判断を後から変えられるか。変えることはある。ただし効果は小さい場合が多く、理由の強さ、確信の度合い、状況の捉え直しに左右される。</dd></div>
+</dl>
+<p>三つを区別すると、冒頭の兄妹の物語にも答えられる。聞き手がすぐに非難し、反論されて言葉に詰まることは、繰り返し観察されてきた。それは判断が理由より先に出うることを示し、述べられた理由が判断の全体ではないことをうかがわせる。しかし、理由が一つもないことも、どんな理由を示しても考えが変わらないことも、この場面からは導けない。</p>
+<p>この整理は、日常の対立にも当てはまると考えられる。相手が「とにかく間違っている」と言うとき、理由がないと切り捨てることも、最初に挙げた理由を論破して終わったと見なすことも、早すぎる。口にされていない害の見積もりや、言葉になりにくい原則が残っている可能性がある。速く出た判断と、述べられた理由と、変わる余地とは、別々に確かめるものである。</p>
+<p>残る問いがある。直観が判断の出発点だとすれば、その直観が人によって違うのはなぜか。発達の段階か、性格の傾向か、それとも重んじる価値の配分か。この問いは、判断の過程とは別に、違いをどう測るかという問題になる。その検討は、<a href="moral-differences-and-their-measurement.html">道徳の違いは何で測れるか</a>に譲る。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> Haidt, J. (2001). The emotional dog and its rational tail: A social intuitionist approach to moral judgment. <em>Psychological Review, 108</em>(4), 814–834. <a href="https://doi.org/10.1037/0033-295X.108.4.814" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Haidt, J., Björklund, F., &amp; Murphy, S. (2000). <em>Moral dumbfounding: When intuition finds no reason</em>. Unpublished manuscript, University of Virginia （査読誌には発表されていない研究報告）。 <a href="https://www.polpsy.ca/wp-content/uploads/2019/05/haidt.bjorklund.pdf" target="_blank" rel="noopener">草稿（ PDF ）</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Crain, W. C. (1985). Kohlberg's stages of moral development. In <em>Theories of development</em> (pp. 118–136). Prentice-Hall. <a href="https://www.appstate.edu/~steelekm/classes/psy3100/kohlberg.htm" target="_blank" rel="noopener">該当章の転載</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Colby, A., Kohlberg, L., Gibbs, J., Lieberman, M., Fischer, K., &amp; Saltzstein, H. D. (1983). A longitudinal study of moral judgment. <em>Monographs of the Society for Research in Child Development, 48</em>(1–2). <a href="https://doi.org/10.2307/1165935" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Turiel, E. (1983). <em>The development of social knowledge: Morality and convention</em>. Cambridge University Press. <a href="https://assets.cambridge.org/97805212/73053/frontmatter/9780521273053_frontmatter.pdf" target="_blank" rel="noopener">出版社の前付（ PDF ）</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Pizarro, D. A., &amp; Bloom, P. (2003). The intelligence of the moral intuitions: Comment on Haidt (2001). <em>Psychological Review, 110</em>(1), 193–196. <a href="https://doi.org/10.1037/0033-295X.110.1.193" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Haidt, J. (2003). The emotional dog does learn new tricks: A reply to Pizarro and Bloom (2003). <em>Psychological Review, 110</em>(1), 197–198. <a href="https://doi.org/10.1037/0033-295X.110.1.197" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> Royzman, E. B., Kim, K., &amp; Leeman, R. F. (2015). The curious tale of Julie and Mark: Unraveling the moral dumbfounding effect. <em>Judgment and Decision Making, 10</em>(4), 296–313. <a href="https://doi.org/10.1017/S193029750000512X" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> <sup><a href="#fnref-9-3">c</a></sup> McHugh, C., McGann, M., Igou, E. R., &amp; Kinsella, E. L. (2017). Searching for moral dumbfounding: Identifying measurable indicators of moral dumbfounding. <em>Collabra: Psychology, 3</em>(1). <a href="https://doi.org/10.1525/collabra.79" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> Stanley, M. L., Yin, S., &amp; Sinnott-Armstrong, W. (2019). A reason-based explanation for moral dumbfounding. <em>Judgment and Decision Making, 14</em>(2), 120–129. <a href="https://doi.org/10.1017/S1930297500003351" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> McHugh, C., Zhang, R., Karnatak, T., Lamba, N., &amp; Khokhlova, O. (2023). Just wrong? Or just WEIRD? Investigating the prevalence of moral dumbfounding in non-Western samples. <em>Memory &amp; Cognition, 51</em>(5), 1043–1060. <a href="https://doi.org/10.3758/s13421-022-01386-z" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <sup><a href="#fnref-12-3">c</a></sup> Wheatley, T., &amp; Haidt, J. (2005). Hypnotic disgust makes moral judgments more severe. <em>Psychological Science, 16</em>(10), 780–784. <a href="https://doi.org/10.1111/j.1467-9280.2005.01614.x" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Landy, J. F., &amp; Goodwin, G. P. (2015). Does incidental disgust amplify moral judgment? A meta-analytic review of experimental evidence. <em>Perspectives on Psychological Science, 10</em>(4), 518–536. <a href="https://doi.org/10.1177/1745691615583128" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Ghelfi, E., Christopherson, C. D., Urry, H. L., et al. (2020). Reexamining the effect of gustatory disgust on moral judgment: A multilab direct replication of Eskine, Kacinik, and Prinz (2011). <em>Advances in Methods and Practices in Psychological Science, 3</em>(1), 3–23. <a href="https://doi.org/10.1177/2515245919881152" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Paxton, J. M., Ungar, L., &amp; Greene, J. D. (2012). Reflection and reasoning in moral judgment. <em>Cognitive Science, 36</em>(1), 163–177. <a href="https://doi.org/10.1111/j.1551-6709.2011.01210.x" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> Herec, J., Sykora, J., Brahmi, K., Vondracek, D., Dobesova, O., Smelik, M., Vaculik, M., &amp; Prochazka, J. (2022). Reflection and reasoning in moral judgment: Two preregistered replications of Paxton, Ungar, and Greene (2012). <em>Cognitive Science, 46</em>(7), e13168. <a href="https://doi.org/10.1111/cogs.13168" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Stanley, M. L., Dougherty, A. M., Yang, B. W., Henne, P., &amp; De Brigard, F. (2018). Reasons probably won't change your mind: The role of reasons in revising moral decisions. <em>Journal of Experimental Psychology: General, 147</em>(7), 962–987. <a href="https://doi.org/10.1037/xge0000368" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Gao, R., Xiao, Q., Huang, S., Li, Z., &amp; Mo, L. (2024). Why cannot reasons change your moral decisions? Because they are not persuasive enough: A comment on Stanley et al. (2018). <em>European Journal of Social Psychology, 54</em>(3), 785–795. <a href="https://doi.org/10.1002/ejsp.3053" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> Feinberg, M., Willer, R., Antonenko, O., &amp; John, O. P. (2012). Liberating reason from the passions: Overriding intuitionist moral judgments through emotion reappraisal. <em>Psychological Science, 23</em>(7), 788–795. <a href="https://doi.org/10.1177/0956797611434747" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> Cushman, F., Young, L., &amp; Hauser, M. (2006). The role of conscious reasoning and intuition in moral judgment: Testing three principles of harm. <em>Psychological Science, 17</em>(12), 1082–1089. <a href="https://doi.org/10.1111/j.1467-9280.2006.01834.x" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> Greene, J. D., Sommerville, R. B., Nystrom, L. E., Darley, J. M., &amp; Cohen, J. D. (2001). An fMRI investigation of emotional engagement in moral judgment. <em>Science, 293</em>(5537), 2105–2108. <a href="https://doi.org/10.1126/science.1062872" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> Greene, J. D., Nystrom, L. E., Engell, A. D., Darley, J. M., &amp; Cohen, J. D. (2004). The neural bases of cognitive conflict and control in moral judgment. <em>Neuron, 44</em>(2), 389–400. <a href="https://doi.org/10.1016/j.neuron.2004.09.027" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-23">^ <sup><a href="#fnref-23-1">a</a></sup> <sup><a href="#fnref-23-2">b</a></sup> Greene, J. D., Morelli, S. A., Lowenberg, K., Nystrom, L. E., &amp; Cohen, J. D. (2008). Cognitive load selectively interferes with utilitarian moral judgment. <em>Cognition, 107</em>(3), 1144–1154. <a href="https://doi.org/10.1016/j.cognition.2007.11.004" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-24"><a href="#fnref-24-1">^</a> Koenigs, M., Young, L., Adolphs, R., Tranel, D., Cushman, F., Hauser, M., &amp; Damasio, A. (2007). Damage to the prefrontal cortex increases utilitarian moral judgements. <em>Nature, 446</em>(7138), 908–911. <a href="https://doi.org/10.1038/nature05631" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-25"><a href="#fnref-25-1">^</a> 二重過程という発想一般と、独学の文脈での使われ方については、本サイトの記事「『システム 1 』『システム 2 』を読み解く」を参照。 <a href="dual-process-theory.html" target="_blank" rel="noopener">記事</a></li>
+<li id="ref-26"><a href="#fnref-26-1">^</a> McGuire, J., Langdon, R., Coltheart, M., &amp; Mackenzie, C. (2009). A reanalysis of the personal/impersonal distinction in moral psychology research. <em>Journal of Experimental Social Psychology, 45</em>(3), 577–580. <a href="https://doi.org/10.1016/j.jesp.2009.01.002" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-27"><a href="#fnref-27-1">^</a> Greene, J. D. (2009). Dual-process morality and the personal/impersonal distinction: A reply to McGuire, Langdon, Coltheart, and Mackenzie. <em>Journal of Experimental Social Psychology, 45</em>(3), 581–584. <a href="https://doi.org/10.1016/j.jesp.2009.01.003" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-28"><a href="#fnref-28-1">^</a> Kahane, G., Everett, J. A. C., Earp, B. D., Farias, M., &amp; Savulescu, J. (2015). 'Utilitarian' judgments in sacrificial moral dilemmas do not reflect impartial concern for the greater good. <em>Cognition, 134</em>, 193–209. <a href="https://doi.org/10.1016/j.cognition.2014.10.005" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-29">^ <sup><a href="#fnref-29-1">a</a></sup> <sup><a href="#fnref-29-2">b</a></sup> Bago, B., &amp; De Neys, W. (2019). The intuitive greater good: Testing the corrective dual process model of moral cognition. <em>Journal of Experimental Psychology: General, 148</em>(10), 1782–1801. <a href="https://doi.org/10.1037/xge0000533" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-30"><a href="#fnref-30-1">^</a> Bago, B., Kovacs, M., Protzko, J., et al. (2022). Situational factors shape moral judgements in the trolley dilemma in Eastern, Southern and Western countries in a culturally diverse sample. <em>Nature Human Behaviour, 6</em>(6), 880–895. <a href="https://doi.org/10.1038/s41562-022-01319-5" target="_blank" rel="noopener">DOI</a></li>
+</ol>
+<p class="endnote">本稿は学術論文ではなく、公開されている研究にもとづく解説記事である。取り上げた研究の位置づけは 2026 年 12 月時点で確認できた文献にもとづく暫定的なものであり、新しい追試によって変わりうる。</p>
+</div>
+</main>
+</body>
+</html>

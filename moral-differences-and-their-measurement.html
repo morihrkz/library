@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>道徳の違いは何で測れるか――発達段階・権威主義・道徳基盤の比較検討</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">道徳心理学・政治心理学</p>
+<h1>道徳の違いは何で測れるか<br>――発達段階・権威主義・道徳基盤の比較検討</h1>
+<p class="subtitle">Measuring Moral Differences: A Comparison of Developmental Stages, Authoritarianism, and Moral Foundations</p>
+<div class="lede">
+<p>同じ出来事を前にして、道徳の判断はなぜ人によって違うのか。心理学は、発達の高低、性格や構えの傾向、重んじる価値の配分という三つの型の説明を作り、それぞれに尺度を用意してきた。本稿は、三つの尺度が何を測り、どこで重なり、何を測れていないかを検討する。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong> 2026 年 12 月時点で確認できた文献にもとづく解説であり、網羅的な文献調査ではない。取り上げる研究は筆者が選んだ。多くは要旨と書誌情報で内容を確認し、本文まで読んだのは一部の資料の一部にとどまる。紹介する知見の大半は集団の平均や相関であり、特定の個人を判定する根拠にはならない。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">同じ答え、違う理由</a></li>
+<li><a href="#sec2">発達の高低で説明する</a>
+<ol>
+<li><a href="#sec2-1">三つの水準と六つの段階</a></li>
+<li><a href="#sec2-2">段階は文化を超えるか</a></li>
+<li><a href="#sec2-3">ケアの倫理という異論</a></li>
+</ol>
+</li>
+<li><a href="#sec3">性格の傾向で説明する</a>
+<ol>
+<li><a href="#sec3-1">F 尺度――出発点とその欠陥</a></li>
+<li><a href="#sec3-2">右翼権威主義への作り直し</a></li>
+<li><a href="#sec3-3">傾向はどこから来るか</a></li>
+<li><a href="#sec3-4">左の権威主義という争点</a></li>
+</ol>
+</li>
+<li><a href="#sec4">重みの配分で説明する</a>
+<ol>
+<li><a href="#sec4-1">三つの倫理から六つの基盤へ</a></li>
+<li><a href="#sec4-2">政治的立場との対応</a></li>
+<li><a href="#sec4-3">尺度は国を越えるか</a></li>
+<li><a href="#sec4-4">対抗する理論</a></li>
+</ol>
+</li>
+<li><a href="#sec5">三つの尺度は同じものを測っているか</a></li>
+<li><a href="#sec6">測定で人を裁けない理由</a>
+<ol>
+<li><a href="#sec6-1">因果の向きは定まらない</a></li>
+<li><a href="#sec6-2">配分の違いを使った説得は割れる</a></li>
+<li><a href="#sec6-3">尺度を読むときの三つの問い</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 同じ答え、違う理由</h2>
+<p>重い病の妻を救う薬を買えない夫は、薬を盗むべきか。この架空の問いに、二人がともに「盗むべきではない」と答えたとする。一人の理由は「盗めば罰を受けるから」であり、もう一人の理由は「誰もが事情しだいで法を破れば、社会が成り立たないから」である。発達心理学者のコールバーグは、この二つを別の段階の推論と見なした <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。結論が同じでも、道徳は同じではないという見方である。</p>
+<p>違いは、状況だけからも生まれる。タジフェルらは、ほとんど意味のない基準で二つの組に分けられただけの人が、自分の組を優遇することを示した <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup>  <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。しかし同じ状況に置かれても、身内を強くひいきする人と、そうでない人がいる。この個人の差を、どう説明するか。</p>
+<p>代表的な答えは、三つの型に整理できる。これは本稿のための筆者による区分である。</p>
+<dl class="spec">
+<div><dt>高低</dt><dd>推論の発達の度合いが違う。尺度は道徳発達の段階である。</dd></div>
+<div><dt>傾向</dt><dd>権威や同調に対する構えが違う。尺度は権威主義の質問紙である。</dd></div>
+<div><dt>配分</dt><dd>重んじる価値の重みが違う。尺度は道徳基盤の質問紙である。</dd></div>
+</dl>
+<p>判断がその場でどのように下されるかは、別の問題である <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。ここで問うのは、人と人の差を、どの尺度がどこまで捉えているかである。最初に、差を「高低」と見る型から検討する。</p>
+
+<h2 id="sec2">2. 発達の高低で説明する</h2>
+<h3 id="sec2-1">2.1 三つの水準と六つの段階</h3>
+<p>コールバーグは、ジレンマへの回答の理由を面接で聞き取り、道徳的推論を三つの水準と六つの段階に整理した。水準は、自分の利害から判断する前慣習的水準、集団や社会の期待から判断する慣習的水準、社会の現状を超えた原理から判断する後慣習的水準である <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。</p>
+<figure>
+<svg viewBox="0 0 480 362" role="img" aria-label="道徳発達の六段階。下から、罰を避ける、自分の損得、よい人でいる、法と秩序を守る、社会契約と権利、普遍的な原理。第 6 段階は理論上の段階。">
+<rect class="f-bg s-rule" x="10" y="8" width="410" height="44" rx="2" stroke-dasharray="7 5"/>
+<text class="t" x="22" y="39">6 普遍的な原理</text>
+<rect class="f-bg s-accent" x="10" y="60" width="370" height="44" rx="2"/>
+<text class="t" x="22" y="91">5 社会契約と権利</text>
+<rect class="f-accent s-accent" x="10" y="112" width="330" height="44" rx="2"/>
+<text class="t white" x="22" y="143">4 法と秩序を守る</text>
+<rect class="f-accent s-accent" x="10" y="164" width="290" height="44" rx="2"/>
+<text class="t white" x="22" y="195">3 よい人でいる</text>
+<rect class="f-gray s-accent" x="10" y="216" width="250" height="44" rx="2"/>
+<text class="t" x="22" y="247">2 自分の損得</text>
+<rect class="f-gray s-accent" x="10" y="268" width="210" height="44" rx="2"/>
+<text class="t" x="22" y="299">1 罰を避ける</text>
+<rect class="f-gray s-accent" x="10" y="328" width="22" height="22"/>
+<text class="t" x="40" y="347">前慣習</text>
+<rect class="f-accent s-accent" x="170" y="328" width="22" height="22"/>
+<text class="t" x="200" y="347">慣習</text>
+<rect class="f-bg s-accent" x="310" y="328" width="22" height="22"/>
+<text class="t" x="340" y="347">後慣習</text>
+</svg>
+<figcaption><span class="cap">図 1 : コールバーグの三水準六段階</span>下の段階ほど早く現れるとされる。第 3 ・第 4 段階が慣習的水準である。破線の第 6 段階は、安定してこの水準で推論する人が見つからないことなどから、採点の手引きから一時的に外され、理論上の段階とされた <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。</figcaption>
+</figure>
+<p>集団との関係で重要なのは、中間の慣習的水準である。第 3 段階では身近な人の期待に応えること、第 4 段階では社会の法と秩序を保つことが、正しさの基準になる。自分の属する場の内側にある期待が、そのまま善悪の物差しになるわけである。</p>
+<p>この順序には追跡調査の裏づけがある。 58 人を 20 年追った調査で、段階の飛び越しはなかった <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。ただし対象は少年だけだった。また、都市に住む米国の中産階級の成人の多くは第 4 段階に到達し、第 5 段階の推論が現れるのは少数で、 20 代半ば以降とされる <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 。上の段階ほど、実際のデータは薄い。</p>
+<h3 id="sec2-2">2.2 段階は文化を超えるか</h3>
+<p>スネアリーは 1985 年、 27 か国で行われた 45 の研究を検討した。段階の順序などの基本的な仮定は、おおむね支持された。一方で、複雑な都市社会と中産階級に有利な偏りも明らかになった。スネアリーは、社会や文化によって主に使われる段階は異なって当然であり、それらは対等なものとして理解すべきだと論じた <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。孤立した村落では、第 3 段階を超える成人がまれだという知見もある。コールバーグ側は、顔の見える関係では第 3 段階の道徳で足り、それ以上を促す経験が少ないためと説明した <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>同じ事実が、二通りに読める。村の人々の発達が途中で止まっているのか、尺度が都市の暮らしに合わせて作られているのか。追試の到達段階を数えるだけでは、どちらとも決まらない。物差しそのものへの異論は、別の方向からも現れた。</p>
+<h3 id="sec2-3">2.3 ケアの倫理という異論</h3>
+<p>キャロル・ギリガンは 1982 年、女性の道徳は、コールバーグが一本と見た道とは別に発達すると主張した <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。権利と公正を軸にする正義の倫理に対し、具体的な関係での配慮と責任を軸にするケアの倫理があり、後者は前者から導けないという主張である。道徳基盤理論の研究者の解説によれば、コールバーグも後にこの指摘を正しいと認めた <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。</p>
+<p>ただし、二つの倫理があることと、それが性別で分かれることは、別の主張である。ウォーカーが 1984 年に行った検討では、推論の段階に一貫した性差は見つからず、成人男性が高いという結果は学歴や職業の差と混ざっていた <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。ジャフィーとハイドの 2000 年のメタ分析（複数の研究の結果を統合する方法）では、ケア志向は女性に（効果量 d = 0.28 ）、正義志向は男性に（ d = 0.19 ）わずかに多かった。一方の性がもっぱら一方の倫理を使うという見方は、強くは支持されなかった <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。</p>
+<p>尺度を替えると、見え方も変わる。後で述べる道徳基盤の質問紙を 67 か国で分析した研究では、女性はケア、公正、純潔の得点が一貫して高く、忠誠と権威の差は小さく国によってまちまちだった <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。性差の大きさは、何をどう測るかに左右される。段階の高低という一本の軸には、収まらない差がある。そこで、差を上下ではなく、構えの種類として捉える型を見る。</p>
+
+<h2 id="sec3">3. 性格の傾向で説明する</h2>
+<p>権威と同調への構えをめぐる研究は、次のように展開してきた。</p>
+<ul class="tl">
+<li><span class="yr">1950 年</span> <strong>F 尺度</strong><br>ファシズムを受け入れやすい性格を測る。</li>
+<li><span class="yr">1954 年</span><strong>方法の批判</strong><br>調査と解釈を点検する論集が出る。</li>
+<li><span class="yr">1981 年</span><strong>右翼権威主義</strong><br>互いにまとまる三つの傾向に絞る。</li>
+<li><span class="yr">1994 年</span><strong>社会的支配志向性</strong><br>集団間の不平等を好む度合いを別に測る。</li>
+<li><span class="yr">2002 年</span><strong>二重過程モデルの検証</strong><br>二つの構えが別の経路から生じることを調べる。</li>
+<li><span class="yr">2022 年</span><strong>左翼権威主義の尺度</strong><br>左の側の権威主義を測る試みが進む。</li>
+</ul>
+<h3 id="sec3-1">3.1 F 尺度――出発点とその欠陥</h3>
+<p>1950 年、アドルノ、フレンケル＝ブルンスウィック、レビンソン、サンフォードの四人は『権威主義的パーソナリティ』を刊行した <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。カリフォルニア大学バークレー校を舞台に、米国ユダヤ人委員会の支援を受けた研究で、なぜ人が反ユダヤ主義やファシズムを受け入れるのかを問うた。中心の尺度が F 尺度である。因習への固執、権威への服従、逸脱者への攻撃、内省の軽視、迷信と固定的な思考、力への関心、冷笑と破壊性、投影、性への過度の関心という九つの傾向を束として測り、その根を厳格で懲罰的なしつけに求める精神分析的な説明を与えた <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。</p>
+<p>反響は大きかったが、欠陥も指摘された。項目がすべて、賛成するほど高得点になる向きで書かれていたため、内容にかかわらず同意しやすい回答の癖が、得点に混じりえた <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。参加者は団体を通じて集められ、主に白人の中産階級で、一般の代表とはいえなかった。面接者が質問紙の回答を知っていた点も問題とされた <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 。 1954 年の批判的な論集は方法を詳しく点検し、権威主義を右の側の現象として扱う前提も俎上に載せた <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。後年の概説には、欠陥を認めたうえで、反ユダヤ主義、自民族中心主義、権威主義的な態度が連動するという中心の知見は残りうるとする評価もある <sup id="fnref-13-3"><a href="#ref-13">[13]</a></sup> 。着想は残り、尺度の作り直しが課題になった。</p>
+<h3 id="sec3-2">3.2 右翼権威主義への作り直し</h3>
+<p>アルテマイヤーは 1981 年、九つの傾向のうち、統計上まとまるのは三つだけだとして、右翼権威主義（ right-wing authoritarianism ）を定義した <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。正統と見なす権威への服従、その権威が認める相手への攻撃、権威が支持する慣習の遵守である。「右翼」は特定の政党ではなく、確立した権威の側に立つことを指す。尺度には賛成と反対の向きの項目を混ぜ、同意の癖が得点を押し上げないようにした <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。</p>
+<p>作り直した尺度にも論点が残る。フンケは 2005 年、三つの傾向は別々の次元として扱うほうがデータに合うと示した <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。ダケットらは三つを、権威主義、保守主義、伝統主義という別の態度の次元に組み替えた <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。また、項目には宗教や性的少数者への態度を問うものがある。尺度でそうした態度を予測すると、尺度に含まれる内容を言い直しているだけになる恐れがある <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> 。日本語版は 2021 年に作成され、二つの因子と回答方法に由来する因子からなる構造が、十分な信頼性と妥当性を示した <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。尺度が精密になるほど、次に問われるのは、その傾向がどこから来るかである。</p>
+<h3 id="sec3-3">3.3 傾向はどこから来るか</h3>
+<p>フェルドマンは 2003 年、権威主義の根を、社会に合わせることと個人の自律のどちらを重んじるかの衝突に置いた。同調を重んじる人が、社会のまとまりが脅かされていると感じるとき、偏見と不寛容が現れるという理論である <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。固定した性格というより、価値と脅威の組み合わせとして捉え直す見方である。</p>
+<p>ダケットの二重過程モデルは、権威主義を、社会的支配志向性と組にして考える。社会的支配志向性とは、集団のあいだの不平等をどれほど好むかを表す指標である <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。米国と南アフリカの学生を対象にした分析では、同調を重んじる性向と「世界は危険だ」という見方が権威主義的な態度に、非情さと「世界は弱肉強食だ」という見方が支配志向に、それぞれつながるというモデルが支持された。著者らは、この二つを性格というより、思想的な態度と呼ぶほうが適切だと述べている <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。偏見に至る道は一つではないことになる。</p>
+<h3 id="sec3-4">3.4 左の権威主義という争点</h3>
+<p>コステロらは 2022 年、六つの標本、計 7,258 人の調査で左翼権威主義の尺度を作った。左右の権威主義と支配志向は性格や信念の特徴を広く共有する一方、左の権威主義者は右に比べて教条性と認知の硬さが低く、否定的な感情が強かった。左翼権威主義は、攻撃的な行動や政治的暴力への関与とも関連した <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 。</p>
+<p>これに対しニルソンは 2024 年、近年の左翼権威主義の概念化には混同があると批判した。右の反民主的な傾向は既存の規範への固執と逸脱への抑圧を、左のそれは確立した権威を倒そうとする動機を含むことが多く、同じ名で呼ぶと違いが見えなくなるという <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。左右に鏡像のような一つの性格があるかは、決着していない。傾向の尺度は、差を権威との関係に絞って捉える。道徳の中身そのものの多様さは、別の型が扱う。</p>
+
+<h2 id="sec4">4. 重みの配分で説明する</h2>
+<h3 id="sec4-1">4.1 三つの倫理から六つの基盤へ</h3>
+<p>人類学者のシュウェーダーらは、インドのブバネーシュワルでの研究から、道徳を語る言葉に三つの系統があると論じた。危害や権利を語る自律の倫理、義務や敬意や忠誠を語る共同体の倫理、清浄や神聖を語る神性の倫理である <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup>  <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 。ハイトらがブラジルと米国で 360 人に尋ねた研究では、国旗でトイレを掃除するといった被害者のいない行為を、名門大学の学生は慣習や好みの問題と見た。他の多くの参加者、とくにブラジルの参加者は道徳の問題と見なし、その判断は害の評価より感情の反応からよく予測された <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。</p>
+<p>道徳基盤理論は、この多様さを生まれつきの素地と文化の学習から説明する。 2004 年の論文でハイトとジョセフは、苦しみ、階層、互恵、純潔の四つを挙げ、文化はこの素地の上に内容を書き込むと論じた <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。その後、階層は忠誠と権威に分かれて五つになり <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 、 2012 年には自由と抑圧の基盤が六つ目の候補として提案された <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup> 。 2023 年の改訂では、公正が平等と比例（働きや貢献に応じた分配）に分けられ、ケア、平等、比例、忠誠、権威、純潔の六つを測る新しい質問紙が、 25 の集団のデータをもとに作られた <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。</p>
+<figure>
+<svg viewBox="0 0 480 356" role="img" aria-label="基盤の区分の変遷。2004 年は苦しみ、互恵、階層、純潔の四つ。2011 年はケア、公正、忠誠、権威、神聖の五つ。2023 年はケア、平等、比例、忠誠、権威、純潔の六つ。">
+<text class="t" x="74" y="29" text-anchor="middle">2004 年</text>
+<text class="t" x="240" y="29" text-anchor="middle">2011 年</text>
+<text class="t" x="406" y="29" text-anchor="middle">2023 年</text>
+<rect class="f-gray s-accent" x="4" y="40" width="140" height="44" rx="2"/>
+<text class="t" x="74" y="71" text-anchor="middle">苦しみ</text>
+<rect class="f-gray s-accent" x="4" y="92" width="140" height="96" rx="2"/>
+<text class="t" x="74" y="149" text-anchor="middle">互恵</text>
+<rect class="f-gray s-accent" x="4" y="196" width="140" height="96" rx="2"/>
+<text class="t" x="74" y="253" text-anchor="middle">階層</text>
+<rect class="f-gray s-accent" x="4" y="300" width="140" height="44" rx="2"/>
+<text class="t" x="74" y="331" text-anchor="middle">純潔</text>
+<rect class="f-bg s-accent" x="170" y="40" width="140" height="44" rx="2"/>
+<text class="t" x="240" y="71" text-anchor="middle">ケア</text>
+<rect class="f-bg s-accent" x="170" y="92" width="140" height="96" rx="2"/>
+<text class="t" x="240" y="149" text-anchor="middle">公正</text>
+<rect class="f-bg s-accent" x="170" y="196" width="140" height="44" rx="2"/>
+<text class="t" x="240" y="227" text-anchor="middle">忠誠</text>
+<rect class="f-bg s-accent" x="170" y="248" width="140" height="44" rx="2"/>
+<text class="t" x="240" y="279" text-anchor="middle">権威</text>
+<rect class="f-bg s-accent" x="170" y="300" width="140" height="44" rx="2"/>
+<text class="t" x="240" y="331" text-anchor="middle">神聖</text>
+<rect class="f-gray s-accent" x="336" y="40" width="140" height="44" rx="2"/>
+<text class="t" x="406" y="71" text-anchor="middle">ケア</text>
+<rect class="f-accent s-accent" x="336" y="92" width="140" height="44" rx="2"/>
+<text class="t white" x="406" y="123" text-anchor="middle">平等</text>
+<rect class="f-accent s-accent" x="336" y="144" width="140" height="44" rx="2"/>
+<text class="t white" x="406" y="175" text-anchor="middle">比例</text>
+<rect class="f-gray s-accent" x="336" y="196" width="140" height="44" rx="2"/>
+<text class="t" x="406" y="227" text-anchor="middle">忠誠</text>
+<rect class="f-gray s-accent" x="336" y="248" width="140" height="44" rx="2"/>
+<text class="t" x="406" y="279" text-anchor="middle">権威</text>
+<rect class="f-gray s-accent" x="336" y="300" width="140" height="44" rx="2"/>
+<text class="t" x="406" y="331" text-anchor="middle">純潔</text>
+</svg>
+<figcaption><span class="cap">図 2 : 基盤の区分の変遷</span>横の位置が対応関係を表す。階層は忠誠と権威に分かれ、公正は 2023 年に平等と比例（緑）に分かれた。 2012 年に候補とされた自由の基盤は、図に含めていない。 <sup id="fnref-28-2"><a href="#ref-28">[28]</a></sup>  <sup id="fnref-30-2"><a href="#ref-30">[30]</a></sup>  <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> をもとに作成。</figcaption>
+</figure>
+<p>五つの基盤は、祖先が繰り返し直面した適応上の課題と結びつけて説明される <sup id="fnref-8-4"><a href="#ref-8">[8]</a></sup> 。</p>
+<table class="cards">
+<thead><tr><th>基盤</th><th>適応上の課題</th><th>本来の引き金</th><th>特徴的な感情</th><th>関連する徳</th></tr></thead>
+<tbody>
+<tr><td data-label="基盤">ケア／危害</td><td data-label="適応上の課題">子を守り、世話する</td><td data-label="本来の引き金">自分の子の苦しみや困窮</td><td data-label="特徴的な感情">同情、加害者への怒り</td><td data-label="関連する徳">思いやり、親切</td></tr>
+<tr><td data-label="基盤">公正／欺瞞</td><td data-label="適応上の課題">互いに利益のある協力</td><td data-label="本来の引き金">協力、裏切り、欺き</td><td data-label="特徴的な感情">怒り、感謝、罪悪感</td><td data-label="関連する徳">公正さ、信頼性</td></tr>
+<tr><td data-label="基盤">忠誠／裏切り</td><td data-label="適応上の課題">結束した連合をつくる</td><td data-label="本来の引き金">集団への脅威や挑戦</td><td data-label="特徴的な感情">集団の誇り、裏切り者への怒り</td><td data-label="関連する徳">忠誠、愛国心、自己犠牲</td></tr>
+<tr><td data-label="基盤">権威／転覆</td><td data-label="適応上の課題">上下関係の中で有益な関係を築く</td><td data-label="本来の引き金">地位の高低を示す合図</td><td data-label="特徴的な感情">敬意、恐れ</td><td data-label="関連する徳">服従、恭順</td></tr>
+<tr><td data-label="基盤">神聖／堕落</td><td data-label="適応上の課題">感染症を避ける</td><td data-label="本来の引き金">排泄物、病人</td><td data-label="特徴的な感情">嫌悪</td><td data-label="関連する徳">節制、貞潔、敬虔、清潔</td></tr>
+</tbody>
+</table>
+<p>この理論では、道徳の違いは段階の上下ではない。同じ素地を持つ人々が、どの基盤にどれだけの重みを置くかの違いである。とくに注目されたのが、政治的立場との対応だった。</p>
+<h3 id="sec4-2">4.2 政治的立場との対応</h3>
+<p>グラハムらは 2009 年、基盤の考慮度の評定、文や場面への判断、金銭などと引き換えに禁忌を犯すかの問い、教会の説教の語彙という四つの研究を行った。米国のリベラル派はケアと公正をほかの三つより重んじ、保守派は五つをより均等に重んじた <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 。ケアと公正は個人化の基盤、忠誠・権威・神聖は拘束の基盤と呼ばれる。また、自らをリバタリアン（自由至上主義者）とする 11,994 人を含む調査では、この人々は個人の自由を最も重んじ、他の道徳原理への支持はいずれも弱かった <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> 。</p>
+<p>キヴィカンガスらは 2021 年、 89 の標本の 605 の効果量、独立した参加者 33,804 人に、研究用サイトの 192,870 人を加えて分析した。保守とリベラルの基本的な違いは支持された。ただし結果のばらつきは中程度あり、国や集団を超えて一般化できる度合いは考えられていたより低く、研究用サイトの参加者では差が大きめに出ていた <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> 。説教の語彙の分析は、より厳しい結果になった。フリマーの追試の成功率は 30% で、効果は原研究の 38 分の 1 だった。標本の大きさが計 303,680 となる統合分析では、保守側は権威と清浄の語がやや多く、忠誠の語はやや少なく、危害と公正の語には差がなかった <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup> 。</p>
+<p>日本の調査も、対応が米国ほど明快でないことを示す。日本語版の質問紙を 855 人に実施した研究では、五因子の構造が最もよく当てはまり、内集団、権威、純潔の高さは保守的な自己認識と、弱いながら関連した。一方、 470 人の調査では再検査の信頼性が低めで、純潔の高さがリベラル寄りの意見と結びつくといった食い違いもあった <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup> 。差はあるが、大きさと形は場所と測り方で変わる。ならば、尺度そのものはどこまで安定しているのか。</p>
+<h3 id="sec4-3">4.3 尺度は国を越えるか</h3>
+<p>最初の道徳基盤質問紙は、五因子の構造を支持する分析とともに公表された <sup id="fnref-31-2"><a href="#ref-31">[31]</a></sup> 。国を越えた検証の結論は割れている。ドールヨルらは 30 の社会を短縮版で調べ、項目ごとの負荷量は欧米型の社会とそれ以外で異なるものの、少なくとも五つの道徳があるという構造は安定していたと結論した <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 。ユリノとソーシエは、同じく短縮版を 27 か国で調べ、幅広い集団で問題なく成り立つ五因子の数量モデルを定めるのは難しいと報告した <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> 。</p>
+<p>理論の側は、前述の改訂版の質問紙でこの問題に応じた。改訂版は信頼性と妥当性が文化を越えて良好だったとされると同時に、どの基盤が中心的な位置を占めるかは文化によって異なった <sup id="fnref-30-3"><a href="#ref-30">[30]</a></sup> 。質問文ではなく場面を評定させる別の測定法には日本語版があり、 443 人の分析では、理論が想定した九因子のモデルが最もよく当てはまった <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup> 。安定性の評価は、版と方法ごとに分けて読む必要がある。</p>
+<h3 id="sec4-4">4.4 対抗する理論</h3>
+<p>区分の仕方そのものも争われている。スーラーとチャーチランドは 2011 年、生得性とモジュール（領域ごとの専用の仕組み）という概念があいまいで、基盤の数と分類は恣意的に見え、神経科学の知見とも整合しないと批判した <sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> 。ハイトとジョセフは同じ誌上で反論した <sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup> 。</p>
+<p>代わりの地図も提案されている。カリーらは、道徳は協力の問題を解く仕組みだと考え、親族を助ける、集団を助ける、返礼する、勇敢である、目上に従う、分け合う、先の所有を尊重するという七つの行為が、 60 の社会の民族誌で一様に善とされることを示した <sup id="fnref-42-1"><a href="#ref-42">[42]</a></sup> 。この理論にもとづく質問紙の研究は、七因子のモデルを支持し、従来の道徳基盤質問紙の五因子モデルは支持しなかった <sup id="fnref-43-1"><a href="#ref-43">[43]</a></sup> 。シャインとグレイは別の方向から、非難の強さは規範の違反や否定的な感情に加え、とりわけ、意図を持つ者が傷つきやすい者に害を与えるという知覚に応じると論じた。価値の多様性は認めつつ、独立した専用の基盤という考えには異を唱えている <sup id="fnref-44-1"><a href="#ref-44">[44]</a></sup> 。グレイとプラットの 2025 年の総説も、文化や政治による違いの底に、害の知覚という共通の主題があると論じる <sup id="fnref-45-1"><a href="#ref-45">[45]</a></sup> 。いくつに分けるかは、まだ理論が選ぶ事柄である。そうであれば、別々の名で呼ばれる尺度が、同じものを測っている可能性もある。</p>
+
+<h2 id="sec5">5. 三つの尺度は同じものを測っているか</h2>
+<p>配分の尺度と傾向の尺度は、大きく重なる。フェデリコらは、個人化の基盤が平等か不平等かをめぐる態度（社会的支配志向性など）と、拘束の基盤が開放か同調かをめぐる態度（右翼権威主義など）と、それぞれ結びつくことを示した <sup id="fnref-46-1"><a href="#ref-46">[46]</a></sup> 。クーグラーらの分析では、基盤の重みの保守とリベラルの差は、この二つの尺度で統計的に媒介された。保守派が内集団、権威、純潔を重んじる分は権威主義の高さに、リベラル派が公正と危害の回避を重んじる分は支配志向の低さに帰せられる。内集団、権威、純潔への関心は、外の集団への敵意や差別の支持とも正の関連を示した <sup id="fnref-47-1"><a href="#ref-47">[47]</a></sup> 。</p>
+<figure>
+<svg viewBox="0 0 480 290" role="img" aria-label="個人化基盤の重視は社会的支配志向性の低さと、拘束基盤の重視は右翼権威主義の高さと結びつく。">
+<rect class="f-gray s-accent" x="6" y="10" width="228" height="84" rx="3"/>
+<text class="t" x="120" y="46" text-anchor="middle">個人化基盤</text>
+<text class="t" x="120" y="80" text-anchor="middle">ケア・公正</text>
+<rect class="f-gray s-accent" x="246" y="10" width="228" height="84" rx="3"/>
+<text class="t" x="360" y="46" text-anchor="middle">拘束基盤</text>
+<text class="t" x="360" y="80" text-anchor="middle">忠誠・権威・神聖</text>
+<path class="nf s-accent s-thick" d="M60 94 L60 208"/>
+<path class="nf s-accent s-thick" d="M300 94 L300 208"/>
+<text class="t" x="74" y="160">低いほど重視</text>
+<text class="t" x="314" y="160">高いほど重視</text>
+<rect class="f-bg s-accent" x="6" y="208" width="228" height="74" rx="3"/>
+<text class="t" x="120" y="254" text-anchor="middle">社会的支配志向性</text>
+<rect class="f-bg s-accent" x="246" y="208" width="228" height="74" rx="3"/>
+<text class="t" x="360" y="254" text-anchor="middle">右翼権威主義</text>
+</svg>
+<figcaption><span class="cap">図 3 : 基盤の重視と二つの構えの対応</span>線は統計上の結びつきを表し、因果の向きは示さない。上の基盤をどれほど重んじるかが、下の尺度の低さ、または高さと結びつく。 <sup id="fnref-46-2"><a href="#ref-46">[46]</a></sup>  <sup id="fnref-47-2"><a href="#ref-47">[47]</a></sup> をもとに作成。</figcaption>
+</figure>
+<p>シンとヘイズはさらに踏み込み、因子分析で拘束の側は権威主義に、個人化の側は普遍主義（より広い対象への配慮を重んじる価値）に還元できると論じた <sup id="fnref-48-1"><a href="#ref-48">[48]</a></sup> 。この解釈が正しければ、基盤の言葉は、以前から測られてきた構えの言い換えという面を持つ。ただし、重なりがあることは、どちらがより基本的かを決めない。</p>
+<p>高低の尺度も、傾向の尺度と無関係ではない。ファン・アイゼンドールンは、オランダの大学生 126 人と高校生 88 人で、道徳判断の水準が高いほど権威主義が低く、より弱い関係ながら自民族中心主義も低いことを示した <sup id="fnref-49-1"><a href="#ref-49">[49]</a></sup> 。では、段階の得点は推論の成熟を測っているのか、政治的な立場を映しているのか。エムラーらは、原理にもとづく推論の得点は左派が高いが、右派や中道の参加者も急進派になりきって答えると得点が上がると報告した <sup id="fnref-50-1"><a href="#ref-50">[50]</a></sup> 。得点が思想の内容を表すという解釈である。これに対しバーネットらは、反体制的な内容の項目を加えて同様に答えさせると、参加者はその項目を支持し、原理的推論の得点はむしろ下がったと報告し、エムラーらの結論に反論した <sup id="fnref-51-1"><a href="#ref-51">[51]</a></sup> 。これらの研究は、面接法ではなく質問紙で道徳判断を測ったものを含み、段階論の面接得点にそのまま当てはまるとは限らない。</p>
+<p>三つの尺度は、名前ほどには独立していない。重なる尺度どうしで一方が他方を「説明する」と言うとき、同じものを二度測っていないかを確かめる必要がある。重なりの先に、さらに難しい問いがある。どちらが原因なのか。</p>
+
+<h2 id="sec6">6. 測定で人を裁けない理由</h2>
+<h3 id="sec6-1">6.1 因果の向きは定まらない</h3>
+<p>道徳の素地や性格が先にあり、そこから政治的な態度が生まれるという筋書きは分かりやすい。しかし相関は、少なくとも三つの仮説と両立する。</p>
+<figure>
+<svg viewBox="0 0 480 384" role="img" aria-label="因果の三つの仮説。構えが政治の態度を生む。政治の態度が構えを変える。共通の背景が両方を生む。">
+<defs><marker id="ar9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="f-accent" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+<text class="t" x="10" y="28">1 構えが態度を生む</text>
+<rect class="f-gray s-accent" x="10" y="42" width="170" height="46" rx="3"/>
+<text class="t" x="95" y="74" text-anchor="middle">道徳の構え</text>
+<rect class="f-bg s-accent" x="300" y="42" width="170" height="46" rx="3"/>
+<text class="t" x="385" y="74" text-anchor="middle">政治の態度</text>
+<path class="nf s-accent s-thick" d="M182 65 L296 65" marker-end="url(#ar9)"/>
+<text class="t" x="10" y="128">2 態度が構えを変える</text>
+<rect class="f-gray s-accent" x="10" y="142" width="170" height="46" rx="3"/>
+<text class="t" x="95" y="174" text-anchor="middle">道徳の構え</text>
+<rect class="f-bg s-accent" x="300" y="142" width="170" height="46" rx="3"/>
+<text class="t" x="385" y="174" text-anchor="middle">政治の態度</text>
+<path class="nf s-accent s-thick" d="M298 165 L184 165" marker-end="url(#ar9)"/>
+<text class="t" x="10" y="228">3 背景が両方を生む</text>
+<rect class="f-accent s-accent" x="155" y="242" width="170" height="46" rx="3"/>
+<text class="t white" x="240" y="274" text-anchor="middle">共通の背景</text>
+<rect class="f-gray s-accent" x="10" y="330" width="170" height="46" rx="3"/>
+<text class="t" x="95" y="362" text-anchor="middle">道徳の構え</text>
+<rect class="f-bg s-accent" x="300" y="330" width="170" height="46" rx="3"/>
+<text class="t" x="385" y="362" text-anchor="middle">政治の態度</text>
+<path class="nf s-accent s-thick" d="M195 288 L120 327" marker-end="url(#ar9)"/>
+<path class="nf s-accent s-thick" d="M285 288 L360 327" marker-end="url(#ar9)"/>
+</svg>
+<figcaption><span class="cap">図 4 : 相関を生みうる三つの関係</span>一時点の質問紙調査で両者が関連しても、三つのどれであるかは区別できない。複数の関係が同時に働く場合もある。</figcaption>
+</figure>
+<p>スミスらは 2017 年、同じ人を時間をおいて測り、基盤の得点が個人の中でかなり変動すること、その変化は政治的な態度の変化をほとんど説明しないこと、基盤が遺伝する証拠も乏しいことを報告した <sup id="fnref-52-1"><a href="#ref-52">[52]</a></sup> 。安定した素地が態度を生むという仮定に対し、厳しい結果である。</p>
+<p>権威主義についても、 2025 年の英国のパネル調査（同じ人々を繰り返し調べる方法）が同様の注意を促す。子どもに望む性質を尋ねる方式で測った権威主義は、反移民、反欧州連合、再分配への反対と関連した。ところが個人ごとの固定した違いを取り除くと、残ったのは反移民との関連だけだった。しかも時間の順を見ると、移民への態度の変化が権威主義の変化に先行していた <sup id="fnref-53-1"><a href="#ref-53">[53]</a></sup> 。 2 年間の 1 か国の調査ではあるが、傾向を原因と決めてかかれないことを示している。</p>
+<h3 id="sec6-2">6.2 配分の違いを使った説得は割れる</h3>
+<p>配分の違いが分かれば、相手の重んじる基盤に合わせた論じ方で、対立を縮められるかもしれない。ヤンソンとストリムリングは 2025 年、 375 人に九つの争点の論拠を示し、保守派は拘束の基盤に訴える論拠に動かされ、個人化の基盤に訴える論拠は立場を問わず影響するという仮説を支持する結果を得た <sup id="fnref-54-1"><a href="#ref-54">[54]</a></sup> 。他方、ホーキンスらは 2026 年、二つの研究チームが五つの争点で基盤に合わせた言い換えを試し、一貫して効果がなかったと報告した <sup id="fnref-55-1"><a href="#ref-55">[55]</a></sup> 。相手の道徳を尺度で分類しても、言葉が届くとは限らない。</p>
+<h3 id="sec6-3">6.3 尺度を読むときの三つの問い</h3>
+<p>三つの型を並べると、次のようになる。</p>
+<table class="cards">
+<thead><tr><th>型</th><th>代表的な尺度</th><th>分かったこと</th><th>主な限界</th></tr></thead>
+<tbody>
+<tr><td data-label="型">高低</td><td data-label="代表的な尺度">道徳発達の段階</td><td data-label="分かったこと">理由の述べ方は順に発達する</td><td data-label="主な限界">上位の段階はデータが薄く、都市中産階級に有利</td></tr>
+<tr><td data-label="型">傾向</td><td data-label="代表的な尺度">F 尺度、右翼権威主義など</td><td data-label="分かったこと">服従、慣習、逸脱への攻撃は結びつく</td><td data-label="主な限界">項目の内容と予測対象が重なる。左右の対称性は未決着</td></tr>
+<tr><td data-label="型">配分</td><td data-label="代表的な尺度">道徳基盤の質問紙</td><td data-label="分かったこと">政治的立場と重みの対応がある</td><td data-label="主な限界">区分の数と国を越えた安定性に争いがあり、因果は未確定</td></tr>
+</tbody>
+</table>
+<p>冒頭の二人に戻る。「罰を受けるから」と「社会が成り立たないから」の違いは、段階の尺度では高低になる。権威の尺度では秩序への構えに、基盤の尺度では重みの配分に読み替えられうる。どの読みを選ぶかで、相手の姿は変わる。一つの得点が、その人の道徳の全体を表すことはない。</p>
+<p>したがって、「ある立場の人は発達段階が低い」「権威主義的だ」「道徳の基盤が欠けている」といった言明に出会ったら、少なくとも三つを問うべきである。何を尺度にしたのか。誰を対象に確かめたのか。因果の向きはどう調べたのか。三つの尺度が与えるのは、違いを語るための検証可能な仮説であって、人の優劣の判定ではない。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> Crain, W. C. (1985). Kohlberg's stages of moral development. In <em>Theories of development</em> (pp. 118–136). Prentice-Hall. <a href="https://www.appstate.edu/~steelekm/classes/psy3100/kohlberg.htm" target="_blank" rel="noopener">該当章の転載</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Tajfel, H., Billig, M. G., Bundy, R. P., &amp; Flament, C. (1971). Social categorization and intergroup behaviour. <em>European Journal of Social Psychology, 1</em>(2), 149–178. <a href="https://doi.org/10.1002/ejsp.2420010202" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> 内集団びいきが生じる条件については、本サイトの記事「集団同一性と内集団バイアス」を参照。 <a href="group-identity-bias.html" target="_blank" rel="noopener">記事</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> 道徳判断の過程（推論と直観の役割）については、本サイトの記事「道徳判断は理由から生まれるか――推論と直観をめぐる実証研究の検討」を参照。 <a href="moral-judgment-reason-and-intuition.html" target="_blank" rel="noopener">記事</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Colby, A., Kohlberg, L., Gibbs, J., Lieberman, M., Fischer, K., &amp; Saltzstein, H. D. (1983). A longitudinal study of moral judgment. <em>Monographs of the Society for Research in Child Development, 48</em>(1–2). <a href="https://doi.org/10.2307/1165935" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Snarey, J. R. (1985). Cross-cultural universality of social-moral development: A critical review of Kohlbergian research. <em>Psychological Bulletin, 97</em>(2), 202–232. <a href="https://doi.org/10.1037/0033-2909.97.2.202" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Gilligan, C. (1982). <em>In a different voice: Psychological theory and women's development</em>. Harvard University Press. <a href="https://www.hup.harvard.edu/books/9780674970960" target="_blank" rel="noopener">出版社</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> <sup><a href="#fnref-8-4">d</a></sup> Graham, J., Haidt, J., Koleva, S., Motyl, M., Iyer, R., Wojcik, S. P., &amp; Ditto, P. H. (2013). Moral foundations theory: The pragmatic validity of moral pluralism. <em>Advances in Experimental Social Psychology, 47</em>, 55–130. <a href="https://doi.org/10.1016/B978-0-12-407236-7.00002-4" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Walker, L. J. (1984). Sex differences in the development of moral reasoning: A critical review. <em>Child Development, 55</em>(3), 677–691. <a href="https://doi.org/10.1111/j.1467-8624.1984.tb03807.x" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> Jaffee, S., &amp; Hyde, J. S. (2000). Gender differences in moral orientation: A meta-analysis. <em>Psychological Bulletin, 126</em>(5), 703–726. <a href="https://doi.org/10.1037/0033-2909.126.5.703" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> Atari, M., Lai, M. H. C., &amp; Dehghani, M. (2020). Sex differences in moral judgements across 67 countries. <em>Proceedings of the Royal Society B, 287</em>(1937), 20201201. <a href="https://doi.org/10.1098/rspb.2020.1201" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Adorno, T. W., Frenkel-Brunswik, E., Levinson, D. J., &amp; Sanford, R. N. (1950). <em>The authoritarian personality</em>. Harper &amp; Brothers. <a href="https://ajcarchives.org/Portal/Default/en-US/RecordView/Index/383" target="_blank" rel="noopener">所蔵情報</a></li>
+<li id="ref-13">^ <sup><a href="#fnref-13-1">a</a></sup> <sup><a href="#fnref-13-2">b</a></sup> <sup><a href="#fnref-13-3">c</a></sup> 同書の調査の経緯・方法・批判の概説として、 Wikipedia 英語版「 The Authoritarian Personality 」（ 2026 年 12 月閲覧）。 <a href="https://en.wikipedia.org/wiki/The_Authoritarian_Personality" target="_blank" rel="noopener">概説</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Couch, A., &amp; Keniston, K. (1960). Yeasayers and naysayers: Agreeing response set as a personality variable. <em>Journal of Abnormal and Social Psychology, 60</em>(2), 151–174. <a href="https://doi.org/10.1037/h0040372" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Christie, R., &amp; Jahoda, M. (Eds.). (1954). <em>Studies in the scope and method of "The authoritarian personality"</em>. Free Press. <a href="https://doi.org/10.2307/2573155" target="_blank" rel="noopener">書評</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> Altemeyer, B. (1981). <em>Right-wing authoritarianism</em>. University of Manitoba Press. <a href="https://uofmpress.ca/books/right-wing-authoritarianism" target="_blank" rel="noopener">出版社</a></li>
+<li id="ref-17">^ <sup><a href="#fnref-17-1">a</a></sup> <sup><a href="#fnref-17-2">b</a></sup> 右翼権威主義の定義・尺度・批判の概説として、 Wikipedia 英語版「 Right-wing authoritarianism 」（ 2026 年 12 月閲覧）。 <a href="https://en.wikipedia.org/wiki/Right-wing_authoritarianism" target="_blank" rel="noopener">概説</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Funke, F. (2005). The dimensionality of right-wing authoritarianism: Lessons from the dilemma between theory and measurement. <em>Political Psychology, 26</em>(2), 195–218. <a href="https://doi.org/10.1111/j.1467-9221.2005.00415.x" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> Duckitt, J., Bizumic, B., Krauss, S. W., &amp; Heled, E. (2010). A tripartite approach to right-wing authoritarianism: The authoritarianism-conservatism-traditionalism model. <em>Political Psychology, 31</em>(5), 685–715. <a href="https://doi.org/10.1111/j.1467-9221.2010.00781.x" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> 高野了太・高史明・野村理朗（ 2021 ）「日本語版右翼権威主義尺度の作成」『心理学研究』 91 巻 6 号、 398–408 頁。 <a href="https://doi.org/10.4992/jjpsy.91.19225" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> Feldman, S. (2003). Enforcing social conformity: A theory of authoritarianism. <em>Political Psychology, 24</em>(1), 41–74. <a href="https://doi.org/10.1111/0162-895X.00316" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> Pratto, F., Sidanius, J., Stallworth, L. M., &amp; Malle, B. F. (1994). Social dominance orientation: A personality variable predicting social and political attitudes. <em>Journal of Personality and Social Psychology, 67</em>(4), 741–763. <a href="https://doi.org/10.1037/0022-3514.67.4.741" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-23"><a href="#fnref-23-1">^</a> Duckitt, J., Wagner, C., du Plessis, I., &amp; Birum, I. (2002). The psychological bases of ideology and prejudice: Testing a dual process model. <em>Journal of Personality and Social Psychology, 83</em>(1), 75–93. <a href="https://doi.org/10.1037/0022-3514.83.1.75" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-24"><a href="#fnref-24-1">^</a> Costello, T. H., Bowes, S. M., Stevens, S. T., Waldman, I. D., Tasimi, A., &amp; Lilienfeld, S. O. (2022). Clarifying the structure and nature of left-wing authoritarianism. <em>Journal of Personality and Social Psychology, 122</em>(1), 135–170. <a href="https://doi.org/10.1037/pspp0000341" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-25"><a href="#fnref-25-1">^</a> Nilsson, A. (2024). Antidemocratic tendencies on the left, the right, and beyond: A critical review of the theory and measurement of left-wing authoritarianism. <em>Political Psychology, 45</em>(4), 693–708. <a href="https://doi.org/10.1111/pops.12951" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-26"><a href="#fnref-26-1">^</a> Shweder, R. A., Much, N. C., Mahapatra, M., &amp; Park, L. (1997). The "big three" of morality (autonomy, community, divinity) and the "big three" explanations of suffering. In A. Brandt &amp; P. Rozin (Eds.), <em>Morality and health</em> (pp. 119–169). Routledge. <a href="https://doi.org/10.4324/9780203707463-9" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-27"><a href="#fnref-27-1">^</a> Haidt, J., Koller, S. H., &amp; Dias, M. G. (1993). Affect, culture, and morality, or is it wrong to eat your dog? <em>Journal of Personality and Social Psychology, 65</em>(4), 613–628. <a href="https://doi.org/10.1037/0022-3514.65.4.613" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-28">^ <sup><a href="#fnref-28-1">a</a></sup> <sup><a href="#fnref-28-2">b</a></sup> Haidt, J., &amp; Joseph, C. (2004). Intuitive ethics: How innately prepared intuitions generate culturally variable virtues. <em>Daedalus, 133</em>(4), 55–66. <a href="https://doi.org/10.1162/0011526042365555" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-29"><a href="#fnref-29-1">^</a> 道徳基盤理論の成立の経緯の概説として、 Wikipedia 英語版「 Moral foundations theory 」（ 2026 年 12 月閲覧）。 <a href="https://en.wikipedia.org/wiki/Moral_foundations_theory" target="_blank" rel="noopener">概説</a></li>
+<li id="ref-30">^ <sup><a href="#fnref-30-1">a</a></sup> <sup><a href="#fnref-30-2">b</a></sup> <sup><a href="#fnref-30-3">c</a></sup> Atari, M., Haidt, J., Graham, J., Koleva, S., Stevens, S. T., &amp; Dehghani, M. (2023). Morality beyond the WEIRD: How the nomological network of morality varies across cultures. <em>Journal of Personality and Social Psychology, 125</em>(5), 1157–1188. <a href="https://doi.org/10.1037/pspp0000470" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-31">^ <sup><a href="#fnref-31-1">a</a></sup> <sup><a href="#fnref-31-2">b</a></sup> Graham, J., Nosek, B. A., Haidt, J., Iyer, R., Koleva, S., &amp; Ditto, P. H. (2011). Mapping the moral domain. <em>Journal of Personality and Social Psychology, 101</em>(2), 366–385. <a href="https://doi.org/10.1037/a0021847" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-32"><a href="#fnref-32-1">^</a> Graham, J., Haidt, J., &amp; Nosek, B. A. (2009). Liberals and conservatives rely on different sets of moral foundations. <em>Journal of Personality and Social Psychology, 96</em>(5), 1029–1046. <a href="https://doi.org/10.1037/a0015141" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-33"><a href="#fnref-33-1">^</a> Iyer, R., Koleva, S., Graham, J., Ditto, P., &amp; Haidt, J. (2012). Understanding libertarian morality: The psychological dispositions of self-identified libertarians. <em>PLOS ONE, 7</em>(8), e42366. <a href="https://doi.org/10.1371/journal.pone.0042366" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-34"><a href="#fnref-34-1">^</a> Kivikangas, J. M., Fernández-Castilla, B., Järvelä, S., Ravaja, N., &amp; Lönnqvist, J.-E. (2021). Moral foundations and political orientation: Systematic review and meta-analysis. <em>Psychological Bulletin, 147</em>(1), 55–94. <a href="https://doi.org/10.1037/bul0000308" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-35"><a href="#fnref-35-1">^</a> Frimer, J. A. (2020). Do liberals and conservatives use different moral languages? Two replications and six extensions of Graham, Haidt, and Nosek's (2009) moral text analysis. <em>Journal of Research in Personality, 84</em>, 103906. <a href="https://doi.org/10.1016/j.jrp.2019.103906" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-36"><a href="#fnref-36-1">^</a> 村山綾・三浦麻子（ 2019 ）「日本語版道徳基盤尺度の妥当性の検証――イデオロギーとの関係を通して」『心理学研究』 90 巻 2 号、 156–166 頁。 <a href="https://doi.org/10.4992/jjpsy.90.17234" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-37"><a href="#fnref-37-1">^</a> Doğruyol, B., Alper, S., &amp; Yilmaz, O. (2019). The five-factor model of the moral foundations theory is stable across WEIRD and non-WEIRD cultures. <em>Personality and Individual Differences, 151</em>, 109547. <a href="https://doi.org/10.1016/j.paid.2019.109547" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-38"><a href="#fnref-38-1">^</a> Iurino, K., &amp; Saucier, G. (2020). Testing measurement invariance of the Moral Foundations Questionnaire across 27 countries. <em>Assessment, 27</em>(2), 365–372. <a href="https://doi.org/10.1177/1073191118817916" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-39"><a href="#fnref-39-1">^</a> 山田順子・中分遥・須山巨基（ 2026 ）「日本語版 Moral Foundations Vignettes （ MFV-J ）の作成」『心理学研究』 97 巻 1 号、 22–29 頁。 <a href="https://doi.org/10.4992/jjpsy.97.24228" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-40"><a href="#fnref-40-1">^</a> Suhler, C. L., &amp; Churchland, P. (2011). Can innate, modular "foundations" explain morality? Challenges for Haidt's moral foundations theory. <em>Journal of Cognitive Neuroscience, 23</em>(9), 2103–2116. <a href="https://doi.org/10.1162/jocn.2011.21637" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-41"><a href="#fnref-41-1">^</a> Haidt, J., &amp; Joseph, C. (2011). How moral foundations theory succeeded in building on sand: A response to Suhler and Churchland. <em>Journal of Cognitive Neuroscience, 23</em>(9), 2117–2122. <a href="https://doi.org/10.1162/jocn.2011.21638" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-42"><a href="#fnref-42-1">^</a> Curry, O. S., Mullins, D. A., &amp; Whitehouse, H. (2019). Is it good to cooperate? Testing the theory of morality-as-cooperation in 60 societies. <em>Current Anthropology, 60</em>(1), 47–69. <a href="https://doi.org/10.1086/701478" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-43"><a href="#fnref-43-1">^</a> Curry, O. S., Jones Chesters, M., &amp; Van Lissa, C. J. (2019). Mapping morality with a compass: Testing the theory of 'morality-as-cooperation' with a new questionnaire. <em>Journal of Research in Personality, 78</em>, 106–124. <a href="https://doi.org/10.1016/j.jrp.2018.10.008" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-44"><a href="#fnref-44-1">^</a> Schein, C., &amp; Gray, K. (2018). The theory of dyadic morality: Reinventing moral judgment by redefining harm. <em>Personality and Social Psychology Review, 22</em>(1), 32–70. <a href="https://doi.org/10.1177/1088868317698288" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-45"><a href="#fnref-45-1">^</a> Gray, K., &amp; Pratt, S. (2025). Morality in our mind and across cultures and politics. <em>Annual Review of Psychology, 76</em>, 663–691. <a href="https://doi.org/10.1146/annurev-psych-020924-124236" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-46">^ <sup><a href="#fnref-46-1">a</a></sup> <sup><a href="#fnref-46-2">b</a></sup> Federico, C. M., Weber, C. R., Ergun, D., &amp; Hunt, C. (2013). Mapping the connections between politics and morality: The multiple sociopolitical orientations involved in moral intuition. <em>Political Psychology, 34</em>(4), 589–610. <a href="https://doi.org/10.1111/pops.12006" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-47">^ <sup><a href="#fnref-47-1">a</a></sup> <sup><a href="#fnref-47-2">b</a></sup> Kugler, M., Jost, J. T., &amp; Noorbaloochi, S. (2014). Another look at moral foundations theory: Do authoritarianism and social dominance orientation explain liberal-conservative differences in "moral" intuitions? <em>Social Justice Research, 27</em>(4), 413–431. <a href="https://doi.org/10.1007/s11211-014-0223-5" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-48"><a href="#fnref-48-1">^</a> Sinn, J. S., &amp; Hayes, M. W. (2017). Replacing the moral foundations: An evolutionary-coalitional theory of liberal-conservative differences. <em>Political Psychology, 38</em>(6), 1043–1064. <a href="https://doi.org/10.1111/pops.12361" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-49"><a href="#fnref-49-1">^</a> Van IJzendoorn, M. H. (1989). Moral judgment, authoritarianism, and ethnocentrism. <em>The Journal of Social Psychology, 129</em>(1), 37–45. <a href="https://doi.org/10.1080/00224545.1989.9711697" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-50"><a href="#fnref-50-1">^</a> Emler, N., Renwick, S., &amp; Malone, B. (1983). The relationship between moral reasoning and political orientation. <em>Journal of Personality and Social Psychology, 45</em>(5), 1073–1080. <a href="https://doi.org/10.1037/0022-3514.45.5.1073" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-51"><a href="#fnref-51-1">^</a> Barnett, R., Evens, J., &amp; Rest, J. (1995). Faking moral judgement on the Defining Issues Test. <em>British Journal of Social Psychology, 34</em>(3), 267–278. <a href="https://doi.org/10.1111/j.2044-8309.1995.tb01063.x" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-52"><a href="#fnref-52-1">^</a> Smith, K. B., Alford, J. R., Hibbing, J. R., Martin, N. G., &amp; Hatemi, P. K. (2017). Intuitive ethics and political orientations: Testing moral foundations as a theory of political ideology. <em>American Journal of Political Science, 61</em>(2), 424–437. <a href="https://doi.org/10.1111/ajps.12255" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-53"><a href="#fnref-53-1">^</a> Vasilopoulos, P., &amp; Robinson, J. (2025). Authoritarianism, political attitudes, and vote choice: A longitudinal analysis of the British electorate. <em>Political Behavior, 47</em>(2), 503–527. <a href="https://doi.org/10.1007/s11109-024-09961-7" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-54"><a href="#fnref-54-1">^</a> Jansson, F., &amp; Strimling, P. (2025). Susceptibility to moral arguments among liberals and conservatives. <em>Public Opinion Quarterly, 89</em>(3), 735–757. <a href="https://doi.org/10.1093/poq/nfaf045" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-55"><a href="#fnref-55-1">^</a> Hawkins, D., Karpowitz, C. F., Greene, S., Goodliffe, J., Graham, L., &amp; Bodily, A. (2026). The poverty of moral foundation messaging. <em>Political Communication, 43</em>(5), 784–806. <a href="https://doi.org/10.1080/10584609.2026.2612739" target="_blank" rel="noopener">DOI</a></li>
+</ol>
+<p class="endnote">本稿は学術論文ではなく、公開されている研究にもとづく解説記事である。取り上げた研究の位置づけは 2026 年 12 月時点で確認できた文献にもとづく暫定的なものであり、新しい研究によって変わりうる。本稿で扱う尺度は、特定の個人・政治的立場・文化の優劣を判定するためのものではない。</p>
+</div>
+</main>
+</body>
+</html>
