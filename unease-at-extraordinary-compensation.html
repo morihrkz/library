@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>巨額の報酬に抱く違和感の学際的検討―― 40 年の労働と 10 年の競技を並べたときの「もやもや」</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">心理学・経済学・哲学・人文科学</p>
+<h1>巨額の報酬に抱く違和感の学際的検討<br>―― 40 年の労働と 10 年の競技を並べたときの「もやもや」</h1>
+<p class="subtitle">Interdisciplinary Perspectives on Unease at Extraordinary Athlete Compensation: Psychological, Economic, Philosophical, and Sociohistorical Analyses</p>
+<div class="lede">
+<p>ある人は、 40 年近く朝から夜まで働き、生涯におよそ 2 億円から 3 億円を得る。別のある人は、 30 代の 10 年間、野球をすることの対価として、契約書の上で約 1,000 億円を得る。二つを並べても、導かれる結論はない。理性はそう告げるが、胸には何かが残る。本稿は、この「もやもや」を、心理学・経済学・哲学・社会学・歴史・宗教・言語の知見を重ねて分解し、どの部分が何で説明でき、どの部分が正当な違和感として残るかを検討する。</p>
+</div>
+<div class="meta">
+<strong>【方法と限界】</strong>本稿は文献にもとづく概念的な検討であり、調査や実験は行っていない。事例は、大谷翔平選手とロサンゼルス・ドジャースの契約（ 2023 年 12 月）である。契約の条件は公刊の記録で確かめた。生涯賃金は統計で確かめず、筆者の想定（ 2 億〜 3 億円）をそのまま仮定として用いた。為替（ 1 ドル 143 円）と割引率（年 4% ）も、筆者の仮定による試算である。理論の当てはめのうち、筆者の仮説にとどまるものは、本文で「仮説」と明示する。選手個人の評価や、報酬額の是非の判定は行わない。
+</div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">序論――二つの人生を並べたときの「もやもや」</a>
+<ol>
+<li><a href="#sec1-1">事例と数字</a></li>
+<li><a href="#sec1-2">問いを三つに分ける</a></li>
+</ol>
+</li>
+<li><a href="#sec2">心理学――比べてしまう心の仕組み</a>
+<ol>
+<li><a href="#sec2-1">金額という共通の物差し</a></li>
+<li><a href="#sec2-2">自己評価維持モデル――誇りと脅威が同時に生じる</a></li>
+<li><a href="#sec2-3">相対的剥奪と、比較の相手の選ばれ方</a></li>
+<li><a href="#sec2-4">公平理論と、投入の見えにくさ</a></li>
+<li><a href="#sec2-5">公正世界信念と、努力の物語</a></li>
+<li><a href="#sec2-6">桁の感覚と、金額が幸福に変わる割合</a></li>
+</ol>
+</li>
+<li><a href="#sec3">経済学――報酬は何に支払われるのか</a>
+<ol>
+<li><a href="#sec3-1">限界収入生産物と、取り分をめぐる交渉</a></li>
+<li><a href="#sec3-2">スーパースターの経済学</a></li>
+<li><a href="#sec3-3">「取り分は決まっている」という直観</a></li>
+</ol>
+</li>
+<li><a href="#sec4">哲学――感じてよいのか</a>
+<ol>
+<li><a href="#sec4-1">「値する」とは何か――応報的正義</a></li>
+<li><a href="#sec4-2">才能は自分のものか――ロールズの運と権原</a></li>
+<li><a href="#sec4-3">自発的な取引はすべてを正当化するか――ノージックの議論</a></li>
+<li><a href="#sec4-4">平等そのものは悪か――十分性・水準低下・関係の平等</a></li>
+<li><a href="#sec4-5">運という論点――構成的運と努力</a></li>
+</ol>
+</li>
+<li><a href="#sec5">人文・社会諸科学――感じ方を形づくる枠組み</a>
+<ol>
+<li><a href="#sec5-1">承認と貨幣の意味</a></li>
+<li><a href="#sec5-2">勤労倫理と報酬観の歴史</a></li>
+<li><a href="#sec5-3">出る杭と中流意識――文化による説明は慎重に</a></li>
+<li><a href="#sec5-4">ぶどう園のたとえと『論語』――古い問い</a></li>
+</ol>
+</li>
+<li><a href="#sec6">統合――「もやもや」を部品に分ける</a>
+<ol>
+<li><a href="#sec6-1">六つの構成要素</a></li>
+<li><a href="#sec6-2">「比べるべきでない」と「比べてしまう」は両立する</a></li>
+<li><a href="#sec6-3">感情の宛先が違っているかもしれない</a></li>
+<li><a href="#sec6-4">反対説の検討</a></li>
+<li><a href="#sec6-5">検証可能な予測</a></li>
+</ol>
+</li>
+<li><a href="#sec7">結論</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 序論――二つの人生を並べたときの「もやもや」</h2>
+
+<h3 id="sec1-1">1.1 事例と数字</h3>
+
+<p>2023 年 12 月 11 日、大谷翔平選手はロサンゼルス・ドジャースと、 10 年 7 億ドルの契約を結んだ。報酬は、 2024 年から 2033 年まで毎年 200 万ドルを受け取り、残りの年 6,800 万ドルを 2034 年から 2043 年に後払いする構成である。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 契約時の為替水準（ 1 ドル 143 円）で換算すると、名目の総額は約 1,000 億円になる。ただし、後払いを含むので、価値は名目より小さい。年 4% で割り引くと、約 3.9 億ドル、約 560 億円になる（筆者の試算）。ここに、広告出演などの契約外の収入は含めていない。</p>
+
+<p>比べる相手は、筆者の想定による標準的な会社員である。 40 年働いて、生涯賃金が 2 億円から 3 億円とすると、 1 年あたりでは 500 万円から 750 万円にあたる。契約の受取は 2024 年から 2043 年までの 20 年にわたるので、「 10 年のみ」の稼ぎという印象は、事実の半分でしかない。それでも、競技をする期間は 10 年である。</p>
+
+<table class="cards">
+<caption>表 1 : 比べ方による倍率の変化（筆者の試算）</caption>
+<thead><tr><th>比べ方</th><th>生涯賃金 2 億円の人との倍率</th><th>生涯賃金 3 億円の人との倍率</th></tr></thead>
+<tbody>
+<tr><td data-label="比べ方">総額どうし（名目 1,000 億円）</td><td data-label="生涯賃金 2 億円の人との倍率">約 500 倍</td><td data-label="生涯賃金 3 億円の人との倍率">約 330 倍</td></tr>
+<tr><td data-label="比べ方">総額どうし（割り引いた約 560 億円）</td><td data-label="生涯賃金 2 億円の人との倍率">約 280 倍</td><td data-label="生涯賃金 3 億円の人との倍率">約 190 倍</td></tr>
+<tr><td data-label="比べ方">1 年あたり（名目 100 億円）</td><td data-label="生涯賃金 2 億円の人との倍率">約 2,000 倍</td><td data-label="生涯賃金 3 億円の人との倍率">約 1,300 倍</td></tr>
+<tr><td data-label="比べ方">1 年あたり（割り引いた約 56 億円、概算）</td><td data-label="生涯賃金 2 億円の人との倍率">約 1,100 倍</td><td data-label="生涯賃金 3 億円の人との倍率">約 750 倍</td></tr>
+</tbody>
+</table>
+
+<p>表 1 のとおり、倍率は約 190 倍から 2,000 倍まで、およそ 10 倍の幅で動く。「 500 倍から 1,000 倍」という感覚は、この範囲の内側にある。ただし、感覚が指す倍率は、総額か年あたりか、名目か割引後かで別のものになる。「もやもや」の大きさは、比べ方の選択にすでに左右されている。</p>
+
+<h3 id="sec1-2">1.2 問いを三つに分ける</h3>
+
+<p>理性は「比較すべきことではない」と判断し、感情は残る。この食い違いは、二つの層の違いとして整理できる。理性の判断は、どう評価すべきかを述べる規範の層にあり、残る感情は、実際にどう感じるかを述べる記述の層にある。両者は別の問いに答えているので、一方が他方を直ちに消すとは限らない。</p>
+
+<p>そこで、問いを三つに分ける。第一は、なぜそう感じるのかという、感情の発生の問いである。第二は、そう感じることは正当かという、評価の問いである。第三は、その感じ方は何によって形づくられているのかという、条件の問いである。第一は心理学と神経科学、経済学が、第二は哲学が、第三は歴史・宗教・社会学・言語が受け持つ。図 1 に、本稿の構成を示す。</p>
+
+<figure>
+<svg viewBox="0 0 480 430" role="img" aria-label="「もやもや」から、心理学・経済学・哲学・人文社会諸科学の四つの観点へ順にたどる構成図">
+<defs><marker id="ar1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="f-accent" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-yellow s-accent" x="100" y="10" width="280" height="52" rx="3"/>
+<text class="t" x="240" y="45" text-anchor="middle">「もやもや」</text>
+<path class="nf s-accent" d="M240 64 L240 88" marker-end="url(#ar1)"/>
+<rect class="f-gray s-accent" x="20" y="90" width="440" height="64" rx="3"/>
+<text class="t" x="240" y="118" text-anchor="middle">2. 心理学・神経科学</text>
+<text class="t" x="240" y="144" text-anchor="middle">なぜ感じるのか</text>
+<path class="nf s-accent" d="M240 156 L240 176" marker-end="url(#ar1)"/>
+<rect class="f-gray s-accent" x="20" y="178" width="440" height="64" rx="3"/>
+<text class="t" x="240" y="206" text-anchor="middle">3. 経済学</text>
+<text class="t" x="240" y="232" text-anchor="middle">報酬は何に払われるのか</text>
+<path class="nf s-accent" d="M240 244 L240 264" marker-end="url(#ar1)"/>
+<rect class="f-gray s-accent" x="20" y="266" width="440" height="64" rx="3"/>
+<text class="t" x="240" y="294" text-anchor="middle">4. 哲学</text>
+<text class="t" x="240" y="320" text-anchor="middle">感じてよいのか</text>
+<path class="nf s-accent" d="M240 332 L240 352" marker-end="url(#ar1)"/>
+<rect class="f-gray s-accent" x="20" y="354" width="440" height="64" rx="3"/>
+<text class="t" x="240" y="382" text-anchor="middle">5. 歴史・宗教・社会学・言語</text>
+<text class="t" x="240" y="408" text-anchor="middle">感じ方はどう形づくられたか</text>
+</svg>
+<figcaption><span class="cap">図 1 : 本稿の構成</span>感情の発生（心理学）、報酬の原理（経済学）、評価の根拠（哲学）、感じ方の枠組み（人文社会諸科学）の順に検討し、 6 章で部品に分けて統合する。</figcaption>
+</figure>
+
+<h2 id="sec2">2. 心理学――比べてしまう心の仕組み</h2>
+
+<h3 id="sec2-1">2.1 金額という共通の物差し</h3>
+
+<p>社会的比較の理論は、人が自分の能力や意見を評価するとき、似た他者と比べると説く。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 似ていない相手とは比べにくい。野球選手としての腕前は、ほとんどの人にとって比べようのない領域である。それなのに比較が起きるのは、金額が、異質な二人を同じ数直線に載せてしまうからだと考えられる。社会学者のエスペランドとスティーブンスは、質の異なるものを共通の数量に置き換える営みを、通約（ commensuration ）と呼び、その社会的な働きを論じた。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 賃金は、通約の代表例である。仕事の内容も、人生の形も違う二人が、「いくら得たか」という一本の軸の上では隣り合う。</p>
+
+<p>比較の基礎は、本書庫の<a href="social-comparison-theory.html">社会的比較の理論と構造</a>で詳しく扱った。ここでは、金額が比較の条件（似ていること）を迂回する点だけを押さえる。</p>
+
+<h3 id="sec2-2">2.2 自己評価維持モデル――誇りと脅威が同時に生じる</h3>
+
+<p>テッサーの自己評価維持モデルによれば、他者の優れた成果は、その領域が自分にとって重要かどうかで、正反対の反応を生む。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 領域が自分に重要でなければ、近い他者の成功は、自分の誇りになる（反映）。領域が自分に重要であれば、同じ成功は、自分の評価を脅かす（比較）。前者の古典的な例が、所属する大学のチームが勝った翌日に、その大学の名の入った服を着る行動である。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
+
+<p>この枠組みを事例に当てはめると、次の仮説が立つ。多くの人にとって、野球の腕前は自己にかかわりの浅い領域であり、同じ国の出身という近さも手伝って、大谷選手の活躍は誇りとして受け取られる。一方、収入は、ほとんどの人が働く理由であり、関係の深い領域である。同じ人物が、一方では誇りを、他方では脅威を呼び起こす。二つの過程が同時に働くことが、「もやもや」という割り切れなさの一因になっているのではないか（図 2 ）。これは筆者の仮説であり、確かめられた事実ではない。</p>
+
+<figure>
+<svg viewBox="0 0 480 330" role="img" aria-label="同じ相手に対して、関係の浅い領域では反映が、関係の深い領域では比較が働き、二つが同時に働くと割り切れなさになるという仮説の図">
+<defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="f-accent" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text class="t" x="240" y="30" text-anchor="middle">同じ相手に、二つの過程</text>
+<rect class="f-gray s-accent" x="20" y="50" width="210" height="72" rx="3"/>
+<text class="t" x="125" y="80" text-anchor="middle">野球の腕前</text>
+<text class="t" x="125" y="108" text-anchor="middle">関係が浅い領域</text>
+<path class="nf s-accent" d="M232 86 L286 86" marker-end="url(#ar2)"/>
+<rect class="f-gray s-accent" x="290" y="50" width="170" height="72" rx="3"/>
+<text class="t" x="375" y="80" text-anchor="middle">反映</text>
+<text class="t" x="375" y="108" text-anchor="middle">誇り</text>
+<rect class="f-gray s-accent" x="20" y="146" width="210" height="72" rx="3"/>
+<text class="t" x="125" y="176" text-anchor="middle">収入・報酬</text>
+<text class="t" x="125" y="204" text-anchor="middle">関係が深い領域</text>
+<path class="nf s-accent" d="M232 182 L286 182" marker-end="url(#ar2)"/>
+<rect class="f-gray s-accent" x="290" y="146" width="170" height="72" rx="3"/>
+<text class="t" x="375" y="176" text-anchor="middle">比較</text>
+<text class="t" x="375" y="204" text-anchor="middle">脅威・羨望</text>
+<path class="nf s-accent" d="M240 222 L240 246" marker-end="url(#ar2)"/>
+<rect class="f-yellow s-accent" x="20" y="248" width="440" height="66" rx="3"/>
+<text class="t" x="240" y="277" text-anchor="middle">二つが同時に働く</text>
+<text class="t" x="240" y="304" text-anchor="middle">→「もやもや」（仮説）</text>
+</svg>
+<figcaption><span class="cap">図 2 : 自己評価維持モデルによる仮説</span>大谷選手を「近い人」と感じる人では、自己にかかわりの浅い野球の領域で誇りが、かかわりの深い収入の領域で脅威が、同時に生じうる。</figcaption>
+</figure>
+
+<h3 id="sec2-3">2.3 相対的剥奪と、比較の相手の選ばれ方</h3>
+
+<p>ランシマンの相対的剥奪の理論は、人が不満を抱くのは、絶対的な貧しさよりも、自分が比べる集団と比べて劣っていると感じるときだと説く。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 2012 年のメタ分析は、相対的剥奪が、健康の悪化や、集団間の否定的な態度などと関連することを示した。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> ただし、剥奪の感覚には、比べる相手の選択と、自分が不利だという認知、さらに、その不利は不当だという認知が重なって初めて生じる。</p>
+
+<p>比べる相手の選択については、近所の人の所得が高いほど、自分の幸福度が下がるという実証がある。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 相手が身近であるほど、比較の効果は強い。遠くの著名人は、比較の相手に選ばれにくい。大谷選手の報酬が、遠い相手のものでありながら「もやもや」を呼ぶのは、報道が数字を繰り返し目の前に置くため、遠さが保たれにくいからではないか。これも仮説である。さらに、自分の取り分が減ったわけではない以上、「不利」の認知は成り立ちにくい。相対的剥奪が典型的な形で成立する条件は、ここでは整っていない。</p>
+
+<p>神経科学の研究も、比較の脳内の表れを示している。同じ金額の報酬でも、他者がより多くを得ていると、腹側線条体の活動が小さくなる。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 別の研究も、報酬への脳の反応が、他者との相対的な位置に敏感であることを示した。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> また、自分より優れた他者への羨望は、前部帯状回の活動に関連づけられた。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> ただし、これらは少人数の被験者に、少額の報酬を用いた実験室の結果であり、数百億円の報酬への感情に、そのまま広げることはできない。</p>
+
+<h3 id="sec2-4">2.4 公平理論と、投入の見えにくさ</h3>
+
+<p>アダムスの公平理論は、人が公平かどうかを、自分の投入と成果の比を、他者の比と比べて判断すると説く。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 会社員の側から見ると、投入は、朝から夜までの時間、通勤、我慢、責任であり、成果は賃金である。この比は、自分の体験として具体的に分かる。</p>
+
+<p>他方、相手の投入は見えにくい。ロスとシコリーは、人が共同の作業での自分の貢献を、相手の貢献よりも多く思い出すことを示した。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 自分の投入は鮮明で、他人の投入は想像するしかない。競技者の準備は、公開される試合の何倍もの時間が、外から見えないところで費やされると考えられる。見えにくい投入を過小に見積もれば、成果との比は、実際より不釣り合いに見える。これも、「もやもや」を増幅する要因の候補である。</p>
+
+<h3 id="sec2-5">2.5 公正世界信念と、努力の物語</h3>
+
+<p>ラーナーの公正世界信念は、人が、世界では努力した者が報われ、悪いことをした者が罰を受けると信じたがる傾向をいう。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> この信念は、報酬と努力が釣り合うことを前提にする。大谷選手の成功が、勤勉さや節制の物語として語られやすいのは、巨額の報酬を「努力の報い」として公正世界の枠に収めやすいからだと推測できる（仮説）。</p>
+
+<p>ところが、この物語は、 40 年働いた人にも同じように当てはまる。二人とも努力しているのに、報酬は数百倍も違う。努力が報酬に比例するという前提が破れるとき、公正世界の枠は軋む。「もやもや」の一部は、努力と報酬を結びつける自分の信念が試されることから来ているのかもしれない。</p>
+
+<h3 id="sec2-6">2.6 桁の感覚と、金額が幸福に変わる割合</h3>
+
+<p>人は、大きな数を、線形ではなく対数に近い感覚で捉える傾向がある。ドゥアンヌらは、数の教育をほとんど受けない人々が、数直線上の位置を対数的に配置することを報告した。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 億と百億と千億は、感覚の上では、どれも「桁違いに大きい」という一つの領域に収まる。表 1 で見た約 190 倍から 2,000 倍の幅が、「もやもや」の中でほとんど区別されないのは、このためだと考えられる（図 3 ）。</p>
+
+<figure>
+<svg viewBox="0 0 480 410" role="img" aria-label="契約総額と生涯賃金を、同じ縮尺の棒と、桁ごとの物差しの二通りで描いた図">
+<text class="t" x="20" y="28">同じ縮尺で描く</text>
+<text class="t" x="20" y="68">契約総額 1,000 億円（名目）</text>
+<rect class="f-accent" x="20" y="78" width="440" height="18"/>
+<text class="t" x="20" y="130">生涯賃金 2.5 億円</text>
+<rect class="f-accent" x="20" y="140" width="1.1" height="18"/>
+<text class="t" x="40" y="156">← 幅 約 1 px</text>
+<text class="t" x="20" y="210">桁（対数）で描く</text>
+<text class="t" x="460" y="252" text-anchor="end">契約 560 〜 1,000 億円</text>
+<path class="nf s-rule" d="M437.8 360 L437.8 258"/>
+<path class="nf s-rule" d="M460 360 L460 258"/>
+<text class="t" x="231" y="292">生涯賃金 2.5 億円</text>
+<path class="nf s-rule" d="M231 360 L231 298"/>
+<text class="t" x="20" y="332">年収 500 万円</text>
+<path class="nf s-rule" d="M81.5 360 L81.5 338"/>
+<path class="nf s-rule" d="M20 366 L460 366"/>
+<path class="nf s-ink" d="M20 360 L20 372"/>
+<path class="nf s-ink" d="M196 360 L196 372"/>
+<path class="nf s-ink" d="M372 360 L372 372"/>
+<circle class="f-accent" cx="81.5" cy="366" r="6"/>
+<circle class="f-accent" cx="231" cy="366" r="6"/>
+<circle class="f-yellow s-ink" cx="437.8" cy="366" r="6"/>
+<circle class="f-yellow s-ink" cx="460" cy="366" r="6"/>
+<text class="t" x="20" y="402">100 万</text>
+<text class="t" x="196" y="402" text-anchor="middle">1 億</text>
+<text class="t" x="372" y="402" text-anchor="middle">100 億</text>
+</svg>
+<figcaption><span class="cap">図 3 : 同じ数を、二通りの尺度で描く</span>上は、契約総額と生涯賃金を同じ縮尺の棒にした図で、後者は幅 1 px ほどの線にしかならない。下は、 1 目盛りを 10 倍とする物差しの上に、年収・生涯賃金・契約額を置いた図である。この物差しでは、生涯賃金から契約額までが、 2 目盛りほどの距離に収まる。</figcaption>
+</figure>
+
+<p>もう一つ、金額と幸福の関係も、「 500 倍」の直観を支えない。カーネマンとディートンは、年収が一定の水準を超えると、日々の感情の幸福度が頭打ちになることを示した。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> のちの研究は、この結論を修正し、大多数の人では幸福度が収入とともに上がり続け、頭打ちは最も不幸な少数の層にだけ見られるとした。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> いずれにせよ、金額が 500 倍になれば幸福も 500 倍になると考える根拠は、知られているかぎり、ない。「もやもや」が、金額の差を幸福の差と無意識に読み替えているなら、その読み替えは検証に耐えない。</p>
+
+<h2 id="sec3">3. 経済学――報酬は何に支払われるのか</h2>
+
+<h3 id="sec3-1">3.1 限界収入生産物と、取り分をめぐる交渉</h3>
+
+<p>経済学では、雇い主が労働者に払える上限は、その労働者がもたらす追加の収入（限界収入生産物）である、と考える。スカリーは、メジャーリーグの選手について、成績が球団の収入にどれだけ貢献するかを推計し、選手を特定の球団に縛る制度の下では、報酬が貢献を大きく下回っていたと論じた。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 1970 年代に選手が球団を選べる制度ができたことで、報酬が貢献に近づく方向に動いたと理解されている。この見方に立てば、大谷選手の報酬は、球団・放映権者・広告主が見込む収入のうち、選手の側に渡る取り分の大きさの問題である。</p>
+
+<table class="cards">
+<caption>表 2 : 報酬の源泉の比較（一般的な整理）</caption>
+<thead><tr><th>項目</th><th>一般的な会社員</th><th>契約を結ぶ一流の選手</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">収入の源</td><td data-label="一般的な会社員">商品やサービスを買う顧客</td><td data-label="契約を結ぶ一流の選手">観客、放映権の購入者、広告主</td></tr>
+<tr><td data-label="項目">代わりの利く度合い</td><td data-label="一般的な会社員">職種により大きく異なる</td><td data-label="契約を結ぶ一流の選手">同水準の代わりがきわめて少ない</td></tr>
+<tr><td data-label="項目">報酬を決める主な量</td><td data-label="一般的な会社員">労働市場での需給</td><td data-label="契約を結ぶ一流の選手">貢献への見込みと、競合球団の入札</td></tr>
+<tr><td data-label="項目">報酬が測らないもの</td><td data-label="一般的な会社員">労働時間の長さ・つらさ</td><td data-label="契約を結ぶ一流の選手">準備の量・つらさ</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec3-2">3.2 スーパースターの経済学</h3>
+
+<p>ローゼンは、少数の人に巨額の報酬が集中する市場を、二つの条件で説明した。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 一つは、才能が代わりの利かない財であること（二流の演奏を 100 回聴いても、一流の演奏 1 回の代わりにならない）。もう一つは、一人の供給が、放送などの技術で、多数の需要者に同時に届くことである。この二つが重なると、才能のわずかな差が、報酬の大きな差に拡大する。アドラーは、人気そのものが、観客が同じ演者を選ぶことで自己強化していく点を加えた。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup></p>
+
+<p>実験でも、この拡大が確かめられている。サルガニクらは、人工の音楽市場で、他の参加者の選択が見える条件ほど、成功の格差が大きく、結果が予測しにくくなることを示した。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 経営者の報酬についても、企業の規模が大きいほど、わずかな能力差が大きな報酬差を生むと論じられている。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 野球で、 2024 年に本塁打と盗塁がともに 50 に達した最初の選手になったことは、代わりの利かなさを示す一例である。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> この市場は、労働時間やつらさには払わず、希少な能力と、それが届く範囲に払う。会社員の「 40 年の努力」と選手の報酬の差は、努力の量の差ではなく、報酬を決める原理の違いとして現れる。</p>
+
+<h3 id="sec3-3">3.3 「取り分は決まっている」という直観</h3>
+
+<p>「自分の取り分が少ないのは、誰かが多く取るからだ」という直観は、取り分の総量が一定だという前提に立つ。心理学では、この前提を固定パイの発想と呼ぶ。 37 か国の調査は、この信念を共通の尺度で測り、国や個人によって強さが異なることを示した。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 球団の収入は、観客や放映権の購入者の支払いから成り、会社員の賃金の原資を奪って生まれるものではない。報酬の総量が固定でない以上、大谷選手の取り分が、会社員の取り分を直接に削るという構図は成り立たない。固定パイの発想が働くと、この点が見えにくくなる。</p>
+
+<h2 id="sec4">4. 哲学――感じてよいのか</h2>
+
+<h3 id="sec4-1">4.1 「値する」とは何か――応報的正義</h3>
+
+<p>「 40 年働いた人のほうが多くを得て当然だ」という感覚は、応報的正義、すなわち、人は自分の行いや性質に値するものを得るべきだという考えに属する。ファインバーグは、「値する」と言うには、その根拠となる事実（成果・努力・性質など）が要ると整理した。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 肝心なのは、根拠として何を採るかである。アリストテレスは、配分的正義を、各人の価値に比例する配分と定義したうえで、価値の基準については、民主派は自由、寡頭派は富、貴族派は徳を挙げ、立場によって異なると記した。 <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup></p>
+
+<p>この事例では、基準が二つに割れる。労働時間とつらさを基準にすれば、会社員の側が多く得るべきだという結論になる。貢献や卓越を基準にすれば、選手の報酬の大きさが説明される。どちらの基準が正しいかを、「値する」という概念そのものは決めない。「もやもや」が「値するのは自分たちだ」という形をとるとき、その主張は、基準の選択という、別の論証を必要とする。</p>
+
+<h3 id="sec4-2">4.2 才能は自分のものか――ロールズの運と権原</h3>
+
+<p>ロールズは、生まれつきの才能や、才能を伸ばす家庭環境が、道徳的には恣意的、つまり本人の功績とは言えないと論じた。 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> この見方は、「選手の才能が報酬に値する」という主張も、「会社員の勤勉が報酬に値する」という主張も、同時に弱める。ロールズは、「値する」ことと、公正な制度の下で正当な期待として得られること（権原）とを区別した。公正な制度の下で結ばれた契約による取り分は、権原として認められる。争点になるのは、個人の契約ではなく、課税、教育、労働市場といった社会の基本構造が、最も恵まれない人々に有利に働いているかどうかである。</p>
+
+<p>サンデルは、成功を自分の手柄とみなす能力主義が、成功者に傲慢を、そうでない人に屈辱を与えると批判した。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 努力と報酬の関係は、本書庫の<a href="meritocracy-and-effort-justice.html">努力は誰の手柄か</a>でも扱っている。</p>
+
+<h3 id="sec4-3">4.3 自発的な取引はすべてを正当化するか――ノージックの議論</h3>
+
+<p>ノージックは、バスケットボール選手のウィルト・チェンバレンを使った思考実験で、分配の議論に挑んだ。 <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 最初に、望ましいとされる分配が実現していたとする。そこで、多数の観客が、チェンバレンの試合を見るために、自発的に少額を余計に払う。結果として、チェンバレンは巨額を得て、分配は最初の形から外れる。もしこの結果を不当とするなら、人々が自発的に取引することを、継続して禁じなければならない。ノージックはこうして、結果の形で正しさを測る立場を批判した。</p>
+
+<p>この議論は、大谷選手の報酬の構図とよく重なる。報酬の原資は、観客・放映権者・広告主の自発的な支払いである。他方、コーエンは、取引が自発的であることと、取引の前提となる持ち分が正当であることは別の問題だと批判した。 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> したがって、ノージックの議論は、個人の契約の不当性を退ける力はあるが、取引の背景の公正さまでは保証しない。</p>
+
+<h3 id="sec4-4">4.4 平等そのものは悪か――十分性・水準低下・関係の平等</h3>
+
+<p>理性の判断「比較すべきことではない」には、哲学の側から支えがある。フランクファートは、道徳的に重要なのは、全員が平等であることではなく、全員が十分に持っていることだと論じた。 <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 他人との差を気にすることは、自分の暮らしに何が必要かという問いから、目をそらさせる。パーフィットは、平等だけを目的にすると、全員を引き下げても改善とみなさざるをえない、という水準低下の反論を示した。 <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 大谷選手の報酬が下がっても、誰の暮らしも良くならない。</p>
+
+<p>では、不平等が問題になるのはいつか。アンダーソンは、不平等が悪いのは、人を従属や屈辱の関係に置くときだと論じた（関係の平等）。 <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> スキャンロンは、不平等への異議の理由を、地位の貶め、不当な支配力、政治的影響力の偏り、機会の不平等、手続きの不公正といった形に整理した。 <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> ウォルツァーは、金銭がその領域を越えて、政治や医療など、別の領域の財を買う力を持つときに、支配が生まれると論じた。 <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> これらの基準から見て、大谷選手の報酬が、他の人々を従属させている、あるいは別の領域を侵食している、という徴候は、筆者の見るかぎり見当たらない。</p>
+
+<p>功利主義の立場からは、別の問いが出る。シンガーは、余裕のある人は、さほど犠牲を払わずに救える苦しみを救う道徳的な義務を負うと論じた。 <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup> この義務は、大谷選手に限らず、余裕のあるすべての人に向く。問いは、「彼がいくら得るか」から、「余裕の使い方」に移る。</p>
+
+<h3 id="sec4-5">4.5 運という論点――構成的運と努力</h3>
+
+<p>ネーゲルとウィリアムズは、自分がどういう人間であるかという構成的運（体格、才能、気質の巡り合わせ）が、道徳的評価にまで及ぶことを論じた。 <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup><sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 努力する性向でさえ、育った環境に左右される。この見方に立てば、「努力した者が報われるべき」という直観の足場が揺らぐ。それは選手側にも、会社員側にも当てはまる。「我々のほうが値する」という「もやもや」の道徳的な根拠は、相手の功績を疑うのと同じ論理で、自分たちのものも疑われる。</p>
+
+<table class="cards">
+<caption>表 3 : 哲学的な立場とこの事例への含意</caption>
+<thead><tr><th>問い</th><th>主な論者</th><th>この事例への含意</th></tr></thead>
+<tbody>
+<tr><td data-label="問い">値するか（応報）</td><td data-label="主な論者">アリストテレス、ファインバーグ</td><td data-label="この事例への含意">価値の基準を労働時間に置くか貢献に置くかで、結論が分かれる</td></tr>
+<tr><td data-label="問い">権利があるか（権原）</td><td data-label="主な論者">ロールズ、ノージック</td><td data-label="この事例への含意">公正な制度の下の契約は権原になる。争点は基本構造と、取引の背景である</td></tr>
+<tr><td data-label="問い">不平等自体が悪いか</td><td data-label="主な論者">フランクファート、パーフィット、アンダーソン、スキャンロン、ウォルツァー</td><td data-label="この事例への含意">差そのものは悪とは言えない。従属・支配・領域の侵食があれば異議が立つ</td></tr>
+<tr><td data-label="問い">運は評価に入るか</td><td data-label="主な論者">ネーゲル、ウィリアムズ、ロールズ</td><td data-label="この事例への含意">才能も努力の性向も運に左右され、「値する」の根拠は双方で弱まる</td></tr>
+</tbody>
+</table>
+
+<h2 id="sec5">5. 人文・社会諸科学――感じ方を形づくる枠組み</h2>
+
+<h3 id="sec5-1">5.1 承認と貨幣の意味</h3>
+
+<p>ホネットは、人が社会に承認を求める形を、愛、権利、そして業績に対する社会的な評価の三つに分けた。 <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> 報酬は、三つめの、業績への評価を示す代表的な尺度である。 40 年働いた人の労働が、十分な評価を受けていないという感覚があれば、それは、極端な比較の場面で表に出やすい（仮説）。承認の問題は、<a href="recognition-and-hobbies.html">承認欲求を満たす趣味の規範的評価</a>で別の角度から扱った。</p>
+
+<p>貨幣の意味についても、人文社会科学の見方がある。ゼライザーは、貨幣が無色の価値尺度ではなく、使い道や稼ぎ方ごとに異なる社会的意味を帯びることを示した。 <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup> 汗をかいて稼いだ 1 円と、興行の収入としての 1 円は、同じ金額でも意味が異なる。ジンメルは、貨幣が質の違いを量の違いに還元する力を持つと論じた。 <sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> 比較の場面では、この還元が働き、異なる意味を持つ二つの収入が、一つの数字として並ぶ。</p>
+
+<h3 id="sec5-2">5.2 勤労倫理と報酬観の歴史</h3>
+
+<p>「長く働いた者が多く得る」という直観には、歴史的な出自がある。ウェーバーは、勤勉と世俗での成功を結びつける倫理が、近代の資本主義の精神を支えたと論じた。 <sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup> ベラーは、江戸時代の日本にも、勤勉・倹約・職分への献身を支える宗教的・倫理的な価値があり、近代化の下地になったと論じた。 <sup id="fnref-42-1"><a href="#ref-42">[42]</a></sup> また、経済学の古典派には、商品の価値を、それに投下された労働量で説明する労働価値説があった。限界収入生産物による説明（ 3 章）は、これとは別の原理に立つ。「 40 年の労働に応じて」という直観は、労働価値説の通俗的な形であり、現代の市場の報酬原理とは噛み合わない。</p>
+
+<p>アダム・スミスは『国富論』で、職業ごとの賃金の違いを生む事情を挙げ、俳優・歌手・舞踊家の高い報酬を、才能のまれさと、公衆の前で演じる職業への世間の評価によって説明した。 <sup id="fnref-43-1"><a href="#ref-43">[43]</a></sup> 才能への高い報酬と、それをめぐる世間の複雑な感情は、 250 年前の経済学者がすでに記述していた主題である。</p>
+
+<h3 id="sec5-3">5.3 出る杭と中流意識――文化による説明は慎重に</h3>
+
+<p>日本には、「出る杭は打たれる」という諺があり、高度成長期以降の中流意識も語られてきた。そこから、日本人は突出した成功に違和感を抱きやすい、という説明を引き出したくなる。しかし、筆者は、日本人が他国の人より強く違和感を抱くという比較研究を、確認できていない。文化による説明は、仮説にとどめる。</p>
+
+<p>他方、突出した成功者への反応が、成功が「値する」と見なされるかどうかで変わることは、研究で確かめられている。フェザーは、オーストラリアで、成功者が引き下ろされる現象（ tall poppy ）を調べた。 <sup id="fnref-44-1"><a href="#ref-44">[44]</a></sup> フェザーとシャーマンは、成功が値するか否かによって、羨望・憤り・他人の不幸を喜ぶ感情・同情が異なって生じることを示した。 <sup id="fnref-45-1"><a href="#ref-45">[45]</a></sup> 「値する」かどうかの判断が、感情の質を決めるのである。</p>
+
+<h3 id="sec5-4">5.4 ぶどう園のたとえと『論語』――古い問い</h3>
+
+<p>『新約聖書』の「ぶどう園の労働者のたとえ」では、夜明けから働いた者と、夕方に雇われた者とが、同じ額の賃金を受け取る。 <sup id="fnref-46-1"><a href="#ref-46">[46]</a></sup> 長く働いた者は、不公平だと不平を言う。主人は、約束どおりの額を払ったこと、自分のものを自分の思うように使ってよいこと、そして、「わたしの気前のよさをねたむのか」と答える。このたとえは、神学では恩寵の教えとして読まれてきた。ここでは、道徳心理の構図としてのみ引く。構図は、本稿の事例と向きが逆である（長く働いた者の取り分が、短く働いた者と同じ）。それでも、労働量に比例すべきだという直観と、約束および取り分を決める自由、そして不平を羨望と呼ぶ指摘が、一つの話に収まっている。</p>
+
+<p>東アジアにも、同種の洞察がある。『論語』季氏篇には、「寡きを患えずして均しからざるを患う」という句がある。 <sup id="fnref-47-1"><a href="#ref-47">[47]</a></sup> 少ないことよりも、不均等なことが人を不安にするという認識である。字句には異同が伝わるが、分配の不均等が人心を乱すという関心は、古くから共有されていた。「もやもや」は新しい感情ではなく、分配をめぐる議論の、古くからの初期条件である。</p>
+
+<h2 id="sec6">6. 統合――「もやもや」を部品に分ける</h2>
+
+<h3 id="sec6-1">6.1 六つの構成要素</h3>
+
+<p>ここまでの検討を、「もやもや」の構成要素の候補として整理する（表 4 ）。それぞれに、「何を確かめれば、その要素が自分に当てはまるか」という診断の問いを付けた。</p>
+
+<table class="cards">
+<caption>表 4 : 「もやもや」の構成要素の候補</caption>
+<thead><tr><th>構成要素</th><th>診断の問い</th><th>主な理論</th><th>検討後の位置づけ</th></tr></thead>
+<tbody>
+<tr><td data-label="構成要素">羨望</td><td data-label="診断の問い">同じ領域で成功したかったか</td><td data-label="主な理論">自己評価維持モデル、羨望の神経基盤</td><td data-label="検討後の位置づけ">野球にかかわりが深い人ほど強い。浅い人では誇りが勝つ</td></tr>
+<tr><td data-label="構成要素">相対的剥奪</td><td data-label="診断の問い">彼の存在で自分の取り分が減ったと感じるか</td><td data-label="主な理論">相対的剥奪、比較の相手の選択</td><td data-label="検討後の位置づけ">取り分を減らす因果が薄く、典型的には成立しない</td></tr>
+<tr><td data-label="構成要素">努力と報酬の不比例</td><td data-label="診断の問い">報酬は努力に比例するはずだと考えていたか</td><td data-label="主な理論">公平理論、公正世界信念、労働価値説</td><td data-label="検討後の位置づけ">市場が努力に払わない事実の発見である。不当とは直ちに言えない</td></tr>
+<tr><td data-label="構成要素">数の圧倒</td><td data-label="診断の問い">倍率を言えるか、「桁違い」という印象だけか</td><td data-label="主な理論">対数的な数の感覚、通約</td><td data-label="検討後の位置づけ">驚きであり、倫理の判断ではない</td></tr>
+<tr><td data-label="構成要素">承認の不足感</td><td data-label="診断の問い">自分の労働が評価されていないと感じるか</td><td data-label="主な理論">承認論、貨幣の社会的意味</td><td data-label="検討後の位置づけ">比べる相手を取り違えている可能性がある</td></tr>
+<tr><td data-label="構成要素">関係の不平等への懸念</td><td data-label="診断の問い">支配や地位の階層を生んでいないか</td><td data-label="主な理論">関係の平等、領域の独立</td><td data-label="検討後の位置づけ">成り立てば正当な異議。この事例では、筆者は徴候を見いだせなかった</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec6-2">6.2 「比べるべきでない」と「比べてしまう」は両立する</h3>
+
+<p>ギルバートらは、比較が、意図せず自動的に起きること、止めるには意識的な努力が要ることを示した。 <sup id="fnref-48-1"><a href="#ref-48">[48]</a></sup> 「比較すべきでない」は規範の判断であり、「比べてしまう」は、自動的な過程の記述である。二つは矛盾しない。ハイトは、道徳判断の多くで、直観が先に生じ、理由はあとから付くと論じた。 <sup id="fnref-49-1"><a href="#ref-49">[49]</a></sup> この見方では、理性が「比較すべきでない」と告げても、直観は別の速さで動き続ける。直観を理由で退けるだけでなく、直観が何を検知しているかを問うほうが、生産的である。二つの処理の関係は、<a href="dual-process-theory.html">二重過程理論</a>と<a href="moral-judgment-reason-and-intuition.html">道徳判断の記事</a>で扱った。</p>
+
+<h3 id="sec6-3">6.3 感情の宛先が違っているかもしれない</h3>
+
+<p>表 4 のうち、努力と報酬の不比例、承認の不足感、関係の不平等への懸念の三つは、大谷選手の契約そのものよりも、自分の属する労働や社会の仕組みについての問いを含んでいる。筆者は、次の仮説を立てる。「もやもや」の実質は、自分の労働の価値が、市場や社会で十分に評価されているかという関心であり、それが、比較のしようがない極端な事例に向かっている。この仮説が当たっているなら、検討すべき対象は、選手の契約ではなく、自分が属する労働市場での賃金と評価の決まり方になる。</p>
+
+<h3 id="sec6-4">6.4 反対説の検討</h3>
+
+<p>最も強い反対説は、「やはり不当だ」というものである。球団や放映をめぐる産業の構造に、独占的な要素や、収益を不当に偏らせる仕組みがあるなら、巨額の報酬は、その構造の産物かもしれない。その場合、不当さは個人の契約ではなく、産業の構造に問われる。本稿はこの論点を検討していない。構造に問題があるかどうかは、独立した調査を要する。</p>
+
+<p>もう一つの反対説は、「感情は気にしなくてよい」というものである。しかし、感情は、先に見たとおり、評価の対象となりうる情報を含む。感情を抑えることと、感情の中身を点検することは、別の作業である。</p>
+
+<h3 id="sec6-5">6.5 検証可能な予測</h3>
+
+<p>本稿の仮説は、調査や実験で検証できる形にできる。四つの予測を挙げる。</p>
+
+<ul>
+<li><span class="tag">予測 1</span> 野球の経験者やファンは、そうでない人より、収入への羨望も、活躍への誇りも強く報告する。</li>
+<li><span class="tag">予測 2</span> 同じ契約を、総額で示した場合と、 1 年あたりで示した場合とで、不公正感の強さが異なる（枠づけの効果）。</li>
+<li><span class="tag">予測 3</span> 報酬の原資が、観客の自発的な支払いであることを示すと、不公正感が下がる。</li>
+<li><span class="tag">予測 4</span> 「もやもや」を、羨望、不公正感、承認の不足など、具体的な感情の語に言い換えさせると、感情の強さが下がる。リーバーマンらは、感情を言葉にすると、扁桃体の反応が弱まることを報告している。 <sup id="fnref-50-1"><a href="#ref-50">[50]</a></sup></li>
+</ul>
+
+<h2 id="sec7">7. 結論</h2>
+
+<p>「もやもや」は、一つの感情ではない。羨望、取り分への不満、努力と報酬の不比例の発見、数の圧倒、承認の不足、関係の不平等への懸念という、少なくとも六つの部品の合成である。心理学は部品の発生を、経済学は報酬の決まり方を、哲学は評価の根拠を、人文社会諸科学は感じ方を形づくる枠組みを、それぞれ説明する。</p>
+
+<p>分解の結果をまとめると、次のとおりである。差そのものは、哲学的に不正の根拠になりにくい。市場は、努力や時間ではなく、希少な能力が届く範囲に払う。「値する」という感覚の根拠は、選手側にも会社員側にも、運という足場の上にある。それでも、比べる心は止まらず、止まらないことは異常ではない。</p>
+
+<p>分解のあとに残る正当な部分は、二つある。一つは、報酬が支配や地位の階層を生んでいないかという、関係の平等への警戒である。もう一つは、自分の労働が、どう評価され、どう報われているのかという、自分自身への問いである。前者は、構造の調査を要する。後者は、選手と比べず、自分の属する場で問うべきことである。本稿の限界は、次の点にある。本稿は、調査を伴わない概念的な検討であり、生涯賃金も契約外の収入も統計で確かめておらず、文化差や産業構造の論点も扱っていない。検証には、前章の四つの予測が出発点になる。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Wikipedia contributors. “Shohei Ohtani.” <em>Wikipedia, The Free Encyclopedia</em>. 2026 年 12 月 2 日閲覧。契約の期間・総額・後払いの条件の確認に用いた。 <a href="https://en.wikipedia.org/wiki/Shohei_Ohtani">Wikipedia</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Festinger, L. (1954). A theory of social comparison processes. <em>Human Relations</em>, 7 (2), 117–140. <a href="https://doi.org/10.1177/001872675400700202">DOI</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Espeland, W. N., &amp; Stevens, M. L. (1998). Commensuration as a social process. <em>Annual Review of Sociology</em>, 24, 313–343. <a href="https://doi.org/10.1146/annurev.soc.24.1.313">DOI</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Tesser, A. (1988). Toward a self-evaluation maintenance model of social behavior. <em>Advances in Experimental Social Psychology</em>, 21, 181–227.</li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Cialdini, R. B., Borden, R. J., Thorne, A., Walker, M. R., Freeman, S., &amp; Sloan, L. R. (1976). Basking in reflected glory: Three (football) field studies. <em>Journal of Personality and Social Psychology</em>, 34 (3), 366–375. <a href="https://doi.org/10.1037/0022-3514.34.3.366">DOI</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Runciman, W. G. (1966). <em>Relative Deprivation and Social Justice: A Study of Attitudes to Social Inequality in Twentieth-Century England</em>. Routledge &amp; Kegan Paul.</li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Smith, H. J., Pettigrew, T. F., Pippin, G. M., &amp; Bialosiewicz, S. (2012). Relative deprivation: A theoretical and meta-analytic review. <em>Personality and Social Psychology Review</em>, 16 (3), 203–232. <a href="https://doi.org/10.1177/1088868311430825">DOI</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> Luttmer, E. F. P. (2005). Neighbors as negatives: Relative earnings and well-being. <em>Quarterly Journal of Economics</em>, 120 (3), 963–1002. <a href="https://doi.org/10.1162/003355305774268255">DOI</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Fliessbach, K., Weber, B., Trautner, P., Dohmen, T., Sunde, U., Elger, C. E., &amp; Falk, A. (2007). Social comparison affects reward-related brain activity in the human ventral striatum. <em>Science</em>, 318 (5854), 1305–1308. <a href="https://doi.org/10.1126/science.1145876">DOI</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> Tricomi, E., Rangel, A., Camerer, C. F., &amp; O’Doherty, J. P. (2010). Neural evidence for inequality-averse social preferences. <em>Nature</em>, 463 (7284), 1089–1091. <a href="https://doi.org/10.1038/nature08785">DOI</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> Takahashi, H., Kato, M., Matsuura, M., Mobbs, D., Suhara, T., &amp; Okubo, Y. (2009). When your gain is my pain and your pain is my gain: Neural correlates of envy and schadenfreude. <em>Science</em>, 323 (5916), 937–939. <a href="https://doi.org/10.1126/science.1165604">DOI</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Adams, J. S. (1965). Inequity in social exchange. <em>Advances in Experimental Social Psychology</em>, 2, 267–299.</li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Ross, M., &amp; Sicoly, F. (1979). Egocentric biases in availability and attribution. <em>Journal of Personality and Social Psychology</em>, 37 (3), 322–336. <a href="https://doi.org/10.1037/0022-3514.37.3.322">DOI</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Lerner, M. J. (1980). <em>The Belief in a Just World: A Fundamental Delusion</em>. Plenum Press.</li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Dehaene, S., Izard, V., Spelke, E., &amp; Pica, P. (2008). Log or linear? Distinct intuitions of the number scale in Western and Amazonian indigene cultures. <em>Science</em>, 320 (5880), 1217–1220. <a href="https://doi.org/10.1126/science.1156540">DOI</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> Kahneman, D., &amp; Deaton, A. (2010). High income improves evaluation of life but not emotional well-being. <em>Proceedings of the National Academy of Sciences</em>, 107 (38), 16489–16493. <a href="https://doi.org/10.1073/pnas.1011492107">DOI</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Killingsworth, M. A., Kahneman, D., &amp; Mellers, B. (2023). Income and emotional well-being: A conflict resolved. <em>Proceedings of the National Academy of Sciences</em>, 120 (10), e2208661120. <a href="https://doi.org/10.1073/pnas.2208661120">DOI</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Scully, G. W. (1974). Pay and performance in Major League Baseball. <em>American Economic Review</em>, 64 (6), 915–930.</li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> Rosen, S. (1981). The economics of superstars. <em>American Economic Review</em>, 71 (5), 845–858.</li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> Adler, M. (1985). Stardom and talent. <em>American Economic Review</em>, 75 (1), 208–212.</li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> Salganik, M. J., Dodds, P. S., &amp; Watts, D. J. (2006). Experimental study of inequality and unpredictability in an artificial cultural market. <em>Science</em>, 311 (5762), 854–856. <a href="https://doi.org/10.1126/science.1121066">DOI</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> Gabaix, X., &amp; Landier, A. (2008). Why has CEO pay increased so much? <em>Quarterly Journal of Economics</em>, 123 (1), 49–100. <a href="https://doi.org/10.1162/qjec.2008.123.1.49">DOI</a></li>
+<li id="ref-23"><a href="#fnref-23-1">^</a> Różycka-Tran, J., Boski, P., &amp; Wojciszke, B. (2015). Belief in a zero-sum game as a social axiom: A 37-nation study. <em>Journal of Cross-Cultural Psychology</em>, 46 (4), 525–548. <a href="https://doi.org/10.1177/0022022115572226">DOI</a></li>
+<li id="ref-24"><a href="#fnref-24-1">^</a> Feinberg, J. (1970). Justice and personal desert. In <em>Doing and Deserving: Essays in the Theory of Responsibility</em> (pp. 55–94). Princeton University Press.</li>
+<li id="ref-25"><a href="#fnref-25-1">^</a> Aristotle. <em>Nicomachean Ethics</em>, Book V (1129a–1138b). 配分的正義と価値に応じた比例の議論は 1131a 付近。</li>
+<li id="ref-26"><a href="#fnref-26-1">^</a> Rawls, J. (1971). <em>A Theory of Justice</em>. Harvard University Press.</li>
+<li id="ref-27"><a href="#fnref-27-1">^</a> Sandel, M. J. (2020). <em>The Tyranny of Merit: What’s Become of the Common Good?</em> Farrar, Straus and Giroux.</li>
+<li id="ref-28"><a href="#fnref-28-1">^</a> Nozick, R. (1974). <em>Anarchy, State, and Utopia</em>. Basic Books.</li>
+<li id="ref-29"><a href="#fnref-29-1">^</a> Cohen, G. A. (1995). <em>Self-Ownership, Freedom, and Equality</em>. Cambridge University Press.</li>
+<li id="ref-30"><a href="#fnref-30-1">^</a> Frankfurt, H. (1987). Equality as a moral ideal. <em>Ethics</em>, 98 (1), 21–43.</li>
+<li id="ref-31"><a href="#fnref-31-1">^</a> Parfit, D. (1997). Equality and priority. <em>Ratio</em>, 10 (3), 202–221.</li>
+<li id="ref-32"><a href="#fnref-32-1">^</a> Anderson, E. S. (1999). What is the point of equality? <em>Ethics</em>, 109 (2), 287–337.</li>
+<li id="ref-33"><a href="#fnref-33-1">^</a> Scanlon, T. M. (2018). <em>Why Does Inequality Matter?</em> Oxford University Press.</li>
+<li id="ref-34"><a href="#fnref-34-1">^</a> Walzer, M. (1983). <em>Spheres of Justice: A Defense of Pluralism and Equality</em>. Basic Books.</li>
+<li id="ref-35"><a href="#fnref-35-1">^</a> Singer, P. (1972). Famine, affluence, and morality. <em>Philosophy &amp; Public Affairs</em>, 1 (3), 229–243.</li>
+<li id="ref-36"><a href="#fnref-36-1">^</a> Nagel, T. (1979). Moral luck. In <em>Mortal Questions</em> (pp. 24–38). Cambridge University Press.</li>
+<li id="ref-37"><a href="#fnref-37-1">^</a> Williams, B. (1981). <em>Moral Luck: Philosophical Papers 1973–1980</em>. Cambridge University Press.</li>
+<li id="ref-38"><a href="#fnref-38-1">^</a> Honneth, A. (1995). <em>The Struggle for Recognition: The Moral Grammar of Social Conflicts</em> (J. Anderson, Trans.). Polity Press. （原著 1992 年）</li>
+<li id="ref-39"><a href="#fnref-39-1">^</a> Zelizer, V. A. (1994). <em>The Social Meaning of Money</em>. Basic Books.</li>
+<li id="ref-40"><a href="#fnref-40-1">^</a> Simmel, G. (1900). <em>Philosophie des Geldes</em>. Duncker &amp; Humblot.</li>
+<li id="ref-41"><a href="#fnref-41-1">^</a> Weber, M. (1904–1905). Die protestantische Ethik und der Geist des Kapitalismus. <em>Archiv für Sozialwissenschaft und Sozialpolitik</em>, 20, 1–54; 21, 1–110.</li>
+<li id="ref-42"><a href="#fnref-42-1">^</a> Bellah, R. N. (1957). <em>Tokugawa Religion: The Values of Pre-Industrial Japan</em>. Free Press.</li>
+<li id="ref-43"><a href="#fnref-43-1">^</a> Smith, A. (1776). <em>An Inquiry into the Nature and Causes of the Wealth of Nations</em>, Book I, Chapter 10.</li>
+<li id="ref-44"><a href="#fnref-44-1">^</a> Feather, N. T. (1989). Attitudes towards the high achiever: The fall of the tall poppy. <em>Australian Journal of Psychology</em>, 41 (2), 239–267.</li>
+<li id="ref-45"><a href="#fnref-45-1">^</a> Feather, N. T., &amp; Sherman, R. (2002). Envy, resentment, schadenfreude, and sympathy: Reactions to deserved and undeserved achievement and subsequent failure. <em>Personality and Social Psychology Bulletin</em>, 28 (7), 953–961.</li>
+<li id="ref-46"><a href="#fnref-46-1">^</a> 『聖書　新共同訳』マタイによる福音書 20 章 1–16 節（ぶどう園の労働者のたとえ）。</li>
+<li id="ref-47"><a href="#fnref-47-1">^</a> 『論語』季氏篇。「寡きを患えずして均しからざるを患う」の句を含む章。本文には、字句の異同が伝わる。</li>
+<li id="ref-48"><a href="#fnref-48-1">^</a> Gilbert, D. T., Giesler, R. B., &amp; Morris, K. A. (1995). When comparisons arise. <em>Journal of Personality and Social Psychology</em>, 69 (2), 227–236. <a href="https://doi.org/10.1037/0022-3514.69.2.227">DOI</a></li>
+<li id="ref-49"><a href="#fnref-49-1">^</a> Haidt, J. (2001). The emotional dog and its rational tail: A social intuitionist approach to moral judgment. <em>Psychological Review</em>, 108 (4), 814–834. <a href="https://doi.org/10.1037/0033-295X.108.4.814">DOI</a></li>
+<li id="ref-50"><a href="#fnref-50-1">^</a> Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., &amp; Way, B. M. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. <em>Psychological Science</em>, 18 (5), 421–428. <a href="https://doi.org/10.1111/j.1467-9280.2007.01916.x">DOI</a></li>
+</ol>
+<p class="endnote">本稿は、文献と公刊記録にもとづく概念的な検討であり、選手個人の評価や、特定の報酬額の是非を判定するものではない。数値の試算は、本文に示した筆者の仮定による。</p>
+</div>
+</main>
+</body>
+</html>
