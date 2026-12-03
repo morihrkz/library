@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>民主化は処方箋になるか――「首を取る」ことと「体制を替える」ことのあいだ</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">比較政治学・国際政治（対論）</p>
+<h1>民主化は処方箋になるか<br>――「首を取る」ことと「体制を替える」ことのあいだ</h1>
+<p class="subtitle">Democratization as a Remedy Reconsidered: Transition Risk, Nuclear Custody, and the Limits of External Influence</p>
+<div class="lede">
+<p>独裁国家が民主化すれば、世界は安全になる。この命題に、対になる記事「 <a href="crink-democratization-and-global-welfare.html">CRINK と親和国の民主化は世界を益するか</a>」は、「条件つきの『はい』」と答えた。本稿は、その答えを退ける。</p>
+<p>民主主義を貶める意図はない。問うのは、民主化が望ましいかではなく、世界を安全にする処方箋として働くかである。命題が約束する益は、安定した民主主義という終着点にある。そこへ至る道の安全も、道の途中で核を誰が握るかも、外から道を整える手段も、命題は約束していない。この三つの欠落を、順に確かめる。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong> 本稿は、対になる記事の事実と数値を、確認済みのものとして再利用した。論点の補強に必要な原典と資料（回復の研究、民主化支援と制裁の研究、ブダペスト覚書、 1993 年のロシアの憲法危機、ベネズエラとイランの現状）は、 2026 年 12 月 3 日に、要旨または概説で確かめた。確認できた事実は「である」、筆者の解釈は「と考えられる」で書き分けた。論文は、要旨で確かめた範囲の要約であり、本文を通読していないものがある。ウィキペディアに拠る箇所は、その旨を参考文献に記した。反対説は、各節で認めたうえで、射程を検討した。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">首を取っても、体制は立っている</a></li>
+<li><a href="#sec2">益は、到達してからの話である</a></li>
+<li><a href="#sec3">原因が体制でないなら、処方も体制ではない</a></li>
+<li><a href="#sec4">引き金と束</a>
+<ol>
+<li><a href="#sec4-1">引き金は、誰の手にあるのか</a></li>
+<li><a href="#sec4-2">束と呼ぶことの代価</a></li>
+</ol>
+</li>
+<li><a href="#sec5">配達できないもの</a>
+<ol>
+<li><a href="#sec5-1">武力と支援と制裁</a></li>
+<li><a href="#sec5-2">後押しする側の足場</a></li>
+<li><a href="#sec5-3">冒頭の問いへの答え</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 首を取っても、体制は立っている</h2>
+<p>2026 年 1 月 3 日、米軍はベネズエラを攻撃し、マドゥロ大統領を拘束した。 5 日には、副大統領だったロドリゲスが暫定大統領に就いた <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。独裁者の首は取られた。しかし、体制は残った。 12 月になっても、約束された選挙の日程は決まっていない。ロドリゲス政権は 12 月 1 日に、抗議に参加して投獄された人々の恩赦を発表した <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。ブルッキングス研究所は、持続的な体制転換の見込みは極めて低いと評し、米国の目的が民主化にあったのかにも疑問を呈している <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>イランでも、同じ形が現れた。 2 月 28 日に始まった戦争で、最高指導者ハメネイ師は殺害され、 3 月 8 日には、息子のモジタバ師が後を継いだ。米国は開戦の理由に体制転換を含めていたと記述されている <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。それでも、 12 月になって体制は立ったままであり、米国との合意もできていない <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。</p>
+<p>首を取る。体制を替える。民主主義を作る。三つの動詞は、順に難しくなる。ところが、命題の語り口は、第一の動詞から第三の動詞まで、一息に飛び越える。核兵器を持つ国の指導者を選挙で取り替えられるなら、誤算の代価を国民が払う前に、誰かが止められるはずだ。この直観は強い。そして、直観が強いほど、飛び越えた距離は見えにくくなる。</p>
+<p>本稿が確かめたいのは、その距離である。民主化が約束する益は、どれだけの確率で手に入るのか。そこへ至る道は、安全なのか。誰が、その道を整えられるのか。</p>
+
+<h2 id="sec2">2. 益は、到達してからの話である</h2>
+<p>民主化の益を支える最も強い根拠は、民主的平和である。カントの構想を、ドイルが 1983 年に経験的な命題へ変えた。立憲的に安定したリベラルな国家どうしは、互いに戦争をしたことがない <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。今井耕介とジェームズ・ローは 2021 年、見落とされた第三の要因が、民主主義どうしの組に、それ以外の組の 47 倍も多くなければ、この関連は消えないと示した <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。この経験則は頑健であり、筆者は疑わない。</p>
+<p>ただし、経験則の主語は「安定した民主主義」である。今井とローの分析の対象は 1990 年代初めまでで、 21 世紀の事例は含まない。命題が語るのは、対象の国々が安定した民主主義になった先の世界であり、そこへ至る道ではない。益は、到達してからの話である。</p>
+<p>では、道は安全か。研究は割れている。マンスフィールドとスナイダーは 1995 年、独裁から大衆民主主義へ一気に移った国は、その後の 10 年に戦争をする確率が約 2 倍になると論じた <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。ナラングとネルソンは 2009 年、その関係はオスマン帝国の解体という一つの事例に全面的に依存していると反論した <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。危険が確定しているわけではなく、安全が確定しているわけでもない。残る教訓は、地味なものだと考えられる。負けた側が次の選挙を信じられる制度があるかどうかが、移行が暴力に傾くかを分ける。</p>
+<p>道の先にも、不確かさがある。ノードらは、 1900 年から 2023 年までの専制化の局面の 52% が、のちに民主化へ反転した「 U ターン」になったと報告した。直近の 30 年では 73% にのぼり、反転の 90% は、民主主義の水準を回復または改善した <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。回復の力は、確かにある。ところが、ビアンキらは、 1994 年以後に民主主義から権威主義へ傾き、また民主主義へ戻った国を調べ、ほとんどが回復を維持できなかったと報告した。原因は、権威主義の時期が残す持続的な影響と、新しい政府が前任者の権力を手放したがらない誘因に求められる <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。二つの研究は、矛盾しないと考えられる。前者は反転の局面が終わった時点の水準を見ており、後者は、そのあとの持続を見ている。</p>
+<p>この二つの研究が扱うのは、もとは民主主義だった国である。対象の国々は、事情が違う。中国は 1949 年以来、競争を制度の外に置いてきた。北朝鮮の正統性は、金一族の神話と世襲にある。そこでの民主化は、「回復」ではなく、前例の乏しい「創設」に近い。回復でさえ維持が難しいなら、創設の維持は、さらに難しいと考えられる。これは筆者の推論である。</p>
+<p>ロシアは、その創設を一度試みた。 1991 年のソ連解体のあと、民主化の旗手とされたエリツィン大統領は、 1993 年 9 月に議会を、憲法の手続きによらず解散した。議会は大統領を弾劾して立てこもり、 10 月 4 日、軍は大統領の命令で、戦車で議会の建物を砲撃した。ロシア政府の公式の集計で、 147 人が亡くなった <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。その後に採択された 1993 年の憲法は、強い大統領権限を備えていた。マクフォールは、エリートの選択が後退を決めたと論じ、この憲法の強い大統領権限を例に挙げる <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。点数が上がることと、負けを受け入れる手続きが根づくことは、別のことなのである。</p>
+<p>ここまでを一つの式に畳むと、見通しがよい。民主化の価値は、到達したときの益に、到達する確率を掛け、道の途中の害を引いたものである。命題は、第一の項だけを大きく見積もっている。第二の項は小さく、第三の項は、研究が割れている。これは筆者の整理であり、数値を入れた計算ではない。</p>
+<p>では、到達の確率を決めるのは何か。そもそも、体制の型は、世界の危険の原因なのか。</p>
+
+<h2 id="sec3">3. 原因が体制でないなら、処方も体制ではない</h2>
+<p>民主化が世界を安全にするという推論は、体制の型が対外行動の原因だという前提に立っている。民主主義国の指導者は、いったん表明した威嚇から退けば、国内の観客に罰せられる。だから威嚇は本気と受け取られ、戦争の前に決着しやすい。フィアロンが 1994 年に、この「観客の費用」を論じた <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。</p>
+<p>ウィークスは 2008 年、この推論に待ったをかけた。独裁者にも観客がいる。軍や党の有力者が指導者を罰せられる体制では、独裁者も約束に縛られる。例外は、誰も罰せられない個人支配や、結果を見分けにくい体制である <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。独裁か民主主義かという大きな箱ではなく、失敗した指導者を罰する者が体制のどこかにいるかどうかが、決め手になる。</p>
+<p>逆の事例も、 2026 年に現れた。ベネズエラとイランを攻撃したのは、選挙で選ばれた政府である。フリーダム・ハウスは米国を 81 点の「自由」に分類しながら、 2005 年以後の下落を 12 点とし、 V-Dem は、 2025 年の米国で最も損なわれたのは議会による抑制だと指摘した <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。観客はいた。しかし、舞台に上がる前に止める仕組みは、働かなかった。 11 月 3 日、有権者は中間選挙で両院の多数派を入れ替えた <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。止める仕組みは、遅れて動いた。丸山眞男が 1930 年代の日本に見た「無責任の体系」は、独裁者がいなくても、止める者がいなくなることを示している <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。</p>
+<p>敵意の動員も、体制の型だけでは決まらない。ベトナムは一党支配の国だが、千年にわたる中国支配と 1979 年の中越戦争の記憶を持ちながら、四つの「ノー」を掲げる全方位外交を選び、米国、中国、ロシアのすべてと最上位の関係を保つ。歴史を対内的には使うが、対外的な敵意の動員には使わない <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。反対に、中国の「抗日神劇」は、視聴率と興行収入を求める市場が量産した戦争の見世物であり、国営メディアでさえ批判した <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。この種の敵意は、政権の正統性を経由しないので、体制が変わっても消えにくいと考えられる。</p>
+<p>以上から、二つのことが言える。第一に、誤算を止める仕組みは、民主化なしにも存在しうる。第二に、民主主義の側にも、止める仕組みが働かないことがある。だとすれば、民主化は、世界の危険を減らすための必要条件でも十分条件でもないと考えられる。選挙が止める仕組みを作る有力な方法であることは、否定しない。問題は、その方法を、核を持つ国々に、外から、安全に勧められるかどうかである。</p>
+
+<h2 id="sec4">4. 引き金と束</h2>
+<h3 id="sec4-1">4.1 引き金は、誰の手にあるのか</h3>
+<p>核兵器を持つ国の民主化は、益が最も大きく見える場所であり、失敗の代価が最も重い場所でもある。弾頭は、米国とロシアが各 5,000 発超、中国が 600 発強、北朝鮮が韓国の推計で 80 〜 120 発とされる <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。米ロの戦略核を縛ってきた新 START は、 2026 年 2 月に失効した <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。民主化の有無にかかわらず、核の管理は、すでに綻びている。</p>
+<p>楽観の論拠は、南アフリカである。同国は体制転換の過程で核兵器を解体し、 1991 年 7 月に核不拡散条約へ加わった。しかし、解体を決めたのは、 1994 年の全人種選挙よりも前の、アパルトヘイト政権自身である <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。民主化の結果というより、先立つ自己改革だった。しかも、持っていたのは少数の核であり、核を持つ 14 億人の国や、核を体制の存続の保証と位置づける国とは、規模も賭け金も違う。</p>
+<p>もう一つの先例は、ウクライナである。同国は 1993 年から 1996 年にかけて、ベラルーシ、カザフスタンとともに核兵器を手放した。 1994 年のブダペスト覚書で、ロシア、米国、英国は、三か国に対する武力の威嚇と行使を控えると約束した。ロシアは 2014 年にクリミアを併合し、 2022 年に侵攻して、この約束を破った <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。もっとも、ウクライナは覚書の前年に、老朽化した弾頭を維持できず、信頼できる核戦力にはなれないと判断していた。ロシアとの合意で核兵器への権利を放棄する見返りに、約 25 億ドルのガスと石油の債務の帳消しも得ている <sup id="fnref-23-2"><a href="#ref-23">[23]</a></sup> 。教訓は、一つに定まらない。それでも、約束の履行を保証する者がいない取引で核を手放す危険を、この経緯は示していると考えられる。</p>
+<p>北朝鮮にとって、核は存続の保証である。金正恩は 11 月 25 日、核物質の生産施設を視察して戦術核の配備拡大を指示し、核保有の否定は「宣戦布告」にあたると述べた <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 。イラン戦争から学んだのは、仲間を助けることではなく、核を手放さないことの正しさだと報じられた <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。この国では、体制の変化を求める圧力と、核の放棄を求める圧力が、同じ方向を向いていない。崩壊の場合は、人道危機と内戦に加えて、核の管理という問題が伴う <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。移行の瞬間に、引き金を誰が握っているのか。この問いに、命題は答えない。</p>
+<p>核を持つ国の民主化では、益の源と害の源が、同じ核兵器である。この点で、ふつうの民主化論とは性質が異なる。</p>
+
+<h3 id="sec4-2">4.2 束と呼ぶことの代価</h3>
+<p>命題は、もう一つの前提を置いている。 4 か国を、同じ処方で扱えるという前提である。しかし、 4 か国は一つの陣営ではない。結びつきは六本の糸で、うち太いのは二本にすぎない。 4 か国が同時に参加した演習は、一度もない <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。 2026 年 6 月、習近平は 7 年ぶりに平壌を訪れたが、 2019 年の訪問で使われた「非核化」の語は、どちらの発表にも現れなかった <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。</p>
+<p>名づけは、現実を作る。 CRINK という語は、研究から生まれたのではなく、 2023 年 11 月の国際安全保障フォーラムの開会の挨拶から生まれた標語である <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 。四か国を一つの敵と呼べば、四か国には、一つになる理由が生まれる。カーネギー国際平和財団の報告書は、予測の自己成就を避けるよう警告し、中国を他の三国から離しておく政策を勧めた <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。「 4 か国と親和国をすべて民主化する」という構想は、この束を前提にしている。筆者は、民主化という大義で 4 か国を括ること自体が、束を太くする恐れがあると考える。</p>
+<p>命題が一つの処方で扱おうとしたのは、四つの別々の問題である。ロシアには、 1990 年代の試みの挫折という履歴がある。中国には、核を持つ 14 億人の国という規模がある。北朝鮮には、存続の保証としての核がある。イランには、戦争のなかで立ち続ける体制がある。同じ処方は、効かない。</p>
+
+<h2 id="sec5">5. 配達できないもの</h2>
+<h3 id="sec5-1">5.1 武力と支援と制裁</h3>
+<p>仮に益が大きく、道が通れるとしても、問いが残る。外の国は、その道を整えられるのか。</p>
+<p>最も強い手段は、武力である。しかし、ダウンズとモンテンは 2013 年、外国が強制した体制転換は、めったに民主化をもたらさず、成功例は、もともと所得や民族構成などの条件に恵まれた国に偏ると論じた <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 。ダウンズの 2021 年の著作は、強制された体制転換が、内戦と指導者の暴力的な失脚を増やすことを示している <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 。イラクでは旧軍の解体が反乱の人員を生み、リビアでは権力の空白が内戦になり、アフガニスタンでは 20 年の国家建設の末に、倒したはずの勢力が首都に戻った。 2026 年のベネズエラとイランは、この研究に、二つの事例を加えつつある。</p>
+<p>武力でない手段は、どうか。フィンケルらは、 1990 年から 2003 年の 165 か国を調べ、米国の民主化支援が、民主化に有意な効果を持つと報告した <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> 。この結果は、本稿の主張に不利である。筆者は、これを認める。ただし、支援は、受け入れる政府があって初めて届く。 4 か国は、まさにそれを受け入れない体制であると考えられる。</p>
+<p>制裁は、どうか。エスクリバ＝フォルクとライトは、 1946 年から 2000 年を対象に、制裁が独裁者の在任に与える影響が、体制の型で異なることを示した。個人支配と君主制の指導者は、制裁に弱く、その退場は、クーデターのような非正規の交代に偏る。一党支配と軍事政権には、制裁は、ほとんど効かない <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> 。ここでも、首は取れても、体制は替わらない。 4 か国に当てはめれば、中国は一党支配で、北朝鮮は個人支配である。制裁が効く場合にも、起きやすいのは民主化ではなく、非正規の交代である。</p>
+
+<h3 id="sec5-2">5.2 後押しする側の足場</h3>
+<p>民主化が根づいた例は、外から配達されたものではなかった。台湾は、 1986 年の民進党の結成から、 1987 年の戒厳令の解除を経て、 1996 年の総統直接選挙まで、 10 年をかけて、内側から歩いた <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup> 。前に見たとおり、南アフリカの核解体も、先立つ自己改革だった。</p>
+<p>そのうえ、後押しする側の足場も揺れている。 V-Dem の 2026 年版は、新たに後退が確認された国に、英国、イタリア、米国を挙げた <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup> 。 11 月 19 日、深センの円卓に、米国、中国、ロシアの首脳が、史上初めてそろった。会談の宣言は、核戦争に勝者はなく、戦ってはならないと述べたが、検証や強制の仕組みを示さなかった <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 。民主主義国は、価値で線を引く外交から、大国どうしが直接取引する外交へ、軸足を動かしつつあると考えられる。西側の政策が一貫していないことは、民主主義が間違っている証明にはならない。しかし、後押しの声への信頼を、確実に下げる。</p>
+
+<h3 id="sec5-3">5.3 冒頭の問いへの答え</h3>
+<p>第 1 節の問いに戻る。民主化は、世界を安全にする処方箋になるのか。答えは、否である。民主化は、目的地として望ましい。しかし、処方箋として働くには、四つの条件が要る。終着点に至る確率が高いこと。道の途中が安全であること。核の引き金を誰が握るかが定まっていること。そして、外から道を整える手段があること。 4 か国と親和国について、この四つが満たされているとは言えない。</p>
+<p>では、何ができるのか。体制を替える前に、できることがある。止める者の居場所を探す。結びつきを一本ずつ数える。そして、自国の回路を保つ。独立系の新聞は、廃刊を告げたあとも、ラトビアで発行を続けている。欧州議会の議員 3 人は、亡命した記者への資金、査証、保護を求めた <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> 。ラオスとカンボジアの協定は、ほとんど公表されておらず、公開は、依存の条件を現地の人々が問える形にすると考えられる <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup> 。どれも地味であり、効果は検証されていない。それでも、首を取る前に引き金の在りかを確かめ、体制を替える前に止める者の居場所を探し、指数を語る前に自国の回路を点検することは、今日から始められる。</p>
+<div class="box">
+<strong>本稿の限界</strong><br>
+<ul>
+<li>本稿は、民主化が無益だと論じていない。民主的平和の経験則は頑健であり、民主化支援に効果を認める研究もある。</li>
+<li>ノードらとビアンキらの研究は、扱う国も測り方も違う。どちらも、もとは民主主義だった国の研究であり、権威主義から民主主義への創設の研究ではない。「創設は回復より難しい」は、筆者の推論である。</li>
+<li>制裁の研究の結論は、同題のワーキングペーパーの要旨で確かめた。最終版と細部が異なる可能性がある。</li>
+<li>ベネズエラ、イラン、 1993 年のロシアの記述は、ウィキペディアで確かめた。 1993 年の項目には、生成 AI による文章の混入を疑う警告が付いている。日付と死傷者数は、ほかの資料でも確かめる必要がある。</li>
+<li>ベネズエラとイランの情勢は進行中であり、結論が動く可能性がある。</li>
+<li>各国の内側からの見方は、資料に乏しく、本稿は十分に汲み取れていない。</li>
+</ul>
+</div>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> 「 Delcy Rodríguez 」『 Wikipedia 』英語版。 2026 年 12 月 3 日閲覧。ニューヨーク・タイムズとブルッキングス研究所の評価は、同項目の要約による。 <a href="https://en.wikipedia.org/wiki/Delcy_Rodr%C3%ADguez">Wikipedia</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> "Elections pose next test for Venezuela," Semafor, 2026 年 11 月 2 日、 "Venezuela's Promised Elections Face Long Delays, Sources Say," Reuters 配信、 2026 年 9 月 25 日。 12 月 1 日の恩赦の発表は、 Al Jazeera, "Venezuela's interim president announces pardons" の見出しと要約で確かめた（ 2026 年 12 月 2 日）。 <a href="https://www.semafor.com/article/11/02/2026/elections-pose-next-test-for-venezuela">Semafor</a> <a href="https://www.usnews.com/news/world/articles/2026-09-25/venezuelas-promised-elections-face-long-delays-sources-say">U.S. News 掲載</a> <a href="https://www.aljazeera.com/">Al Jazeera</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> 「 2026 Iran war 」『 Wikipedia 』英語版。 2026 年 12 月 3 日閲覧。開戦の理由に体制転換が含まれたとの記述は、同項目の冒頭の要約による。最高指導者の死と後継の記述は、対になる記事が引く同項目の記述と一致する。 <a href="https://en.wikipedia.org/wiki/2026_Iran_war">Wikipedia</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> 米国とイランの交渉に関する 2026 年 12 月 1 日〜 2 日の報道。 Forbes, "Trump Says U.S. Is Not Looking For Iran Peace Deal 'In Any Way,'" 、 The Times of Israel, "Qatar touts efforts to revive US-Iran talks" 、 Al Jazeera, "An Iran-US deal is still possible" 。検索結果の見出しと要約で確かめた（ 2026 年 12 月 2 日）。 <a href="https://www.forbes.com/">Forbes</a> <a href="https://www.timesofisrael.com/">The Times of Israel</a> <a href="https://www.aljazeera.com/">Al Jazeera</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Michael W. Doyle, "Kant, Liberal Legacies, and Foreign Affairs," <em>Philosophy &amp; Public Affairs</em> 12 (3–4) , 1983. </li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Kosuke Imai and James Lo, "Robustness of Empirical Evidence for the Democratic Peace: A Nonparametric Sensitivity Analysis," <em>International Organization</em> 75 (3) , 2021, pp. 901–919. <a href="https://imai.fas.harvard.edu/research/dempeace.html">著者のサイト</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Edward D. Mansfield and Jack Snyder, "Democratization and the Danger of War," <em>International Security</em> 20 (1) , 1995, pp. 5–38. </li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> Vipin Narang and Rebecca M. Nelson, "Who Are These Belligerent Democratizers? Reassessing the Impact of Democratization on War," <em>International Organization</em> 63 (2) , 2009, pp. 357–379. <a href="https://www.belfercenter.org/publication/who-are-these-belligerent-democratizers-reassessing-impact-democratization-war">Belfer Center</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Marina Nord et al., "When autocratization is reversed: episodes of U-Turns since 1900," <em>Democratization</em> 32 (5) , 2025. 要旨を原文で確かめた（ 2026 年 12 月 3 日）。巻号は、対になる記事の記載による。 <a href="https://tandfonline.com/doi/full/10.1080/13510347.2024.2448742">Democratization 誌</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> Matías Bianchi, Nic Cheeseman, and Jennifer Cyr, "The Myth of Democratic Resilience," <em>Journal of Democracy</em> 36 (3) , 2025, pp. 33–46. 要旨を原文で確かめた（ 2026 年 12 月 3 日）。本文は有料で、未通読である。 <a href="https://www.journalofdemocracy.org/articles/the-myth-of-democratic-resilience/">Journal of Democracy</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> 「 1993 Russian constitutional crisis 」『 Wikipedia 』英語版。 2026 年 12 月 3 日閲覧。同項目には、生成 AI による文章の混入を疑う警告が付いているため、日付と死傷者数は、ほかの資料でも確かめる必要がある。 <a href="https://en.wikipedia.org/wiki/1993_Russian_constitutional_crisis">Wikipedia</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> マイケル・マクフォールの議論を紹介する <em>JSTOR Daily</em> の記事「 Was Russia Destined to Be an Autocracy? 」。 <a href="https://daily.jstor.org/was-russia-destined-to-be-an-autocracy/">JSTOR Daily</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> James D. Fearon, "Domestic Political Audiences and the Escalation of International Disputes," <em>American Political Science Review</em> 88 (3) , 1994, pp. 577–592. </li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Jessica L. Weeks, "Autocratic Audience Costs: Regime Type and Signaling Resolve," <em>International Organization</em> 62 (1) , 2008, pp. 35–64. </li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Freedom House, <em>Freedom in the World 2026</em>. 米国の点数と下落幅は、同機関の国別のページによる。 V-Dem Institute, <em>Democracy Report 2026: Unraveling the Democratic Era?</em>, University of Gothenburg, 2026 年 3 月。 <a href="https://freedomhouse.org/report/freedom-world/2026/growing-shadow-autocracy">Freedom House</a> <a href="https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf">V-Dem 公開 PDF</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> "Final 2026 midterm election results: Democrats reach 258 House seats, their most since 1992," Yahoo News, 2026 年 11 月 22 日更新。 <a href="https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-reach-258-house-seats-their-most-since-1992-as-foxx-concedes-in-north-carolina-what-they-can-and-cant-do-next-182515399.html">Yahoo News</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> 丸山眞男「超国家主義の論理と心理」『世界』 1946 年 5 月号、「軍国支配者の精神形態」『潮流』 1949 年 5 月号。ともに『超国家主義の論理と心理 他八篇』古矢旬編、岩波文庫に収める。 </li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> The Diplomat, "The Bitter Legacy of the 1979 China-Vietnam War," 2017; Hoover Institution, "The 1979 Sino-Vietnamese War and Its Consequences." ベトナム政府ポータル（ baochinhphu.vn ） , "'Four No's' Principle of National Defense Policy"; ベトナム国防白書 2019 年版。 </li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> Sixth Tone, "Fantastical, False, and Absurd: Ultrashort War Dramas Come Under Fire"; South China Morning Post, "China cracks down on over-the-top anti-Japan dramas"; Yi Wang and Matthew M. Chew, "State, market, and the manufacturing of war memory: China's television dramas on the War of Resistance against Japan," <em>Memory Studies</em> 14 (4) , 2021, pp. 877–891. <a href="https://www.sixthtone.com/news/1017391">Sixth Tone</a> <a href="https://www.scmp.com/news/china/article/1239629/china-cracks-down-over-top-anti-japan-dramas">SCMP</a> <a href="https://journals.sagepub.com/doi/10.1177/17506980211024319">Memory Studies</a></li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> 「 [ 社説 ] 米中ロに世界秩序は委ねられない」<em>日本経済新聞</em> 、 2026 年 11 月 19 日。北朝鮮の弾頭数の韓国の推計は、 2026 年 11 月の報道（ Reuters 、 Al Jazeera ほか）による。 <a href="https://www.nikkei.com/article/DGXZQODK191K30Z11C26A1000000/">日本経済新聞</a></li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> AFP 「米中ロ首脳会談、 1 時間 20 分で終了 核軍縮やウクライナ紛争に言及」 <em>AFPBB News</em> 、 2026 年 11 月 19 日。 <a href="https://www.afpbb.com/articles/-/3663299">AFPBB News</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> J. W. de Villiers, Roger Jardine, and Mitchell Reiss, "Why South Africa Gave Up the Bomb," <em>Foreign Affairs</em>, November/December 1993. </li>
+<li id="ref-23">^ <sup><a href="#fnref-23-1">a</a></sup> <sup><a href="#fnref-23-2">b</a></sup> 「 Budapest Memorandum 」『 Wikipedia 』英語版。 2026 年 12 月 3 日閲覧。覚書の内容、 1993 年の二国間合意、ロシアによる違反の記述は、同項目の要約による。 <a href="https://en.wikipedia.org/wiki/Budapest_Memorandum">Wikipedia</a></li>
+<li id="ref-24"><a href="#fnref-24-1">^</a> 北朝鮮の核・ロシア派兵に関する 2026 年 11 月の報道。 Reuters, "North Korea's Kim urges wider tactical nuclear weapons deployment" 、 Al Jazeera, "Kim Jong Un says North Korea should widen deployment of tactical nuclear weapons" 、 38 North, "Quick Take: Kim Jong Un Doubles Down on North Korea's Nuclear Status," 2026 年 12 月。いずれも検索結果の見出しと要約で確かめた（ 2026 年 12 月 2 日）。 <a href="https://www.reuters.com/">Reuters</a> <a href="https://www.aljazeera.com/">Al Jazeera</a> <a href="https://www.38north.org/">38 North</a></li>
+<li id="ref-25"><a href="#fnref-25-1">^</a> "Kim Jong Un uses Iran war to justify North Korea's decision to keep its nuclear weapons," CNN, 2026 年 3 月 25 日。 <a href="https://www.cnn.com/2026/03/25/asia/north-korea-nuclear-weapons-justified-iran-war-intl-hnk">CNN</a></li>
+<li id="ref-26"><a href="#fnref-26-1">^</a> Bruce W. Bennett, <em>Preparing for the Possibility of a North Korean Collapse</em>, RAND Corporation, 2013. <a href="https://www.rand.org">RAND</a></li>
+<li id="ref-27"><a href="#fnref-27-1">^</a> Bonny Lin et al., "CRINK Security Ties: Growing Cooperation, Anchored by China and Russia," CSIS, 2025 年 9 月 30 日。 <a href="https://www.csis.org/analysis/crink-security-ties-growing-cooperation-anchored-china-and-russia">CSIS</a></li>
+<li id="ref-28"><a href="#fnref-28-1">^</a> "China re-centers North Korea ties as nuclear silence reshapes balance," NPR, 2026 年 6 月 10 日。 <a href="https://www.npr.org/2026/06/10/g-s1-127013/xi-jinping-visits-pyongyang-north-korea">NPR</a></li>
+<li id="ref-29"><a href="#fnref-29-1">^</a> Robbie Gramer, "Looks Like 'Axis of Evil' Is Back on the Menu," Foreign Policy, 2023 年 11 月 29 日。 <a href="https://foreignpolicy.com/2023/11/29/axis-of-evil-russia-china-iran-north-korea-bush-era/">Foreign Policy</a></li>
+<li id="ref-30"><a href="#fnref-30-1">^</a> Christopher S. Chivvis and Jack Keating, <em>Cooperation Between China, Iran, North Korea, and Russia</em>, Carnegie Endowment for International Peace, 2024 年 10 月 8 日。 <a href="https://carnegieendowment.org/research/2024/10/cooperation-between-china-iran-north-korea-and-russia-current-and-potential-future-threats-to-america">カーネギー国際平和財団</a></li>
+<li id="ref-31"><a href="#fnref-31-1">^</a> Alexander B. Downes and Jonathan Monten, "Forced to Be Free? Why Foreign-Imposed Regime Change Rarely Leads to Democratization," <em>International Security</em> 37 (4) , 2013, pp. 90–131. <a href="https://www.belfercenter.org/publication/forced-be-free-why-foreign-imposed-regime-change-rarely-leads-democratization">Belfer Center</a></li>
+<li id="ref-32"><a href="#fnref-32-1">^</a> Alexander B. Downes, <em>Catastrophic Success: Why Foreign-Imposed Regime Change Goes Wrong</em>, Cornell University Press, 2021. <a href="https://muse.jhu.edu/book/94370/">Project MUSE</a></li>
+<li id="ref-33"><a href="#fnref-33-1">^</a> Steven E. Finkel, Aníbal Pérez-Liñán, and Mitchell A. Seligson, "The Effects of U.S. Foreign Assistance on Democracy Building, 1990–2003," <em>World Politics</em> 59 (3) , 2007, pp. 404–439. 要旨を Crossref の書誌情報で確かめた（ 2026 年 12 月 3 日）。 <a href="https://doi.org/10.1017/s0043887100020876">Cambridge University Press</a></li>
+<li id="ref-34"><a href="#fnref-34-1">^</a> Abel Escribà-Folch and Joseph Wright, "Dealing with Tyranny: International Sanctions and the Survival of Authoritarian Rulers," <em>International Studies Quarterly</em>, 2010. 結論の要約は、同題のワーキングペーパー（ 2008 年、 SSRN ）の要旨による。書誌は Crossref で確かめた（ 2026 年 12 月 3 日）。 <a href="https://doi.org/10.1111/j.1468-2478.2010.00590.x">International Studies Quarterly</a> <a href="https://doi.org/10.2139/ssrn.1159677">SSRN</a></li>
+<li id="ref-35"><a href="#fnref-35-1">^</a> 国立中正紀念堂「 From Authoritarianism to De-authoritarianism 」。 <a href="https://www.cksmh.gov.tw">国立中正紀念堂</a></li>
+<li id="ref-36"><a href="#fnref-36-1">^</a> University of Gothenburg, "Democratic backsliding reaches western democracies, with U.S. decline unprecedented," 2026 年 3 月 17 日。 V-Dem Institute, <em>Democracy Report 2026</em>. <a href="https://www.gu.se/en/news/democratic-backsliding-reaches-western-democracies-with-us-decline-unprecedented">ヨーテボリ大学</a> <a href="https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf">V-Dem 公開 PDF</a></li>
+<li id="ref-37"><a href="#fnref-37-1">^</a> 共同通信「米中ロ首脳、史上初の会談 『平和宣言』発表、核問題を協議」<em>東京新聞デジタル</em> 、 2026 年 11 月 19 日。 2026 年 11 月 19 日の米中ロ首脳会談の「平和宣言」に関する報道（ BBC 、 AFP 、 DW ）は、見出しと要約で確かめた（ 2026 年 12 月 2 日）。 <a href="https://www.tokyo-np.co.jp/article/529327">東京新聞デジタル</a> <a href="https://www.bbc.com/">BBC</a> <a href="https://www.afp.com/">AFP</a> <a href="https://www.dw.com/">DW</a></li>
+<li id="ref-38"><a href="#fnref-38-1">^</a> ノーバヤ・ガゼータ・ヨーロッパによる閉鎖発表の英語版記事（ 2026 年 10 月 30 日）。 RFE/RL, "Exiled Novaya Gazeta Team Publishes In Latvia," 2022 年。欧州議会議員 3 人の共同声明を伝える EuropaWire の配信（ 2026 年 11 月 10 日）。 <a href="https://novayagazeta.eu/en/articles/2026/10/30/they-killed-us-novaya-gazeta-announces-closure-after-more-than-30-years-en-news">Novaya Gazeta Europe</a> <a href="https://www.rferl.org/a/novaya-gazeta-exile-latvia-publication/31838037.html">RFE/RL</a> <a href="https://news.europawire.eu/meps-condemn-novaya-gazeta-closure-and-urge-eu-support-for-independent-russian-media/eu-press-release/2026/11/10/10/59/04/186875/">EuropaWire</a></li>
+<li id="ref-39"><a href="#fnref-39-1">^</a> Keith Barney, Roland Rajah, Mariza Cooray, <em>Trapped in Debt: China's Role in Laos' Economic Crisis</em>, Lowy Institute Analysis, 2025 年 4 月 13 日。 <a href="https://www.lowyinstitute.org/publications/trapped-debt-china-s-role-laos-economic-crisis">ローウィ研究所の公開ページ</a></li>
+</ol>
+<p class="endnote">本稿は、対になる記事の命題への反論として書いた論考であり、公開されている研究と報道に基づく整理である。特定の国や政党の将来を予言するものではない。確認できなかった事柄は、存在しないことの証明ではない。筆者の整理と見立ては、検証された予測モデルではない。</p>
+</div>
+</main>
+</body>
+</html>
