@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>一票は議席と政府にどう変わるか――選挙制度・政党・権力分立の設計論</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+
+  /* 図の中の文字を小さくする必要がある箇所だけに使う(1rem 未満にしない) */
+  svg .t.sm { font-size: 1.25rem; }
+
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">比較政治・選挙制度論</p>
+<h1>一票は議席と政府にどう変わるか<br>――選挙制度・政党・権力分立の設計論</h1>
+<p class="subtitle">From Votes to Seats to Governments: Electoral Systems, Party Labels and the Separation of Powers as Design Problems</p>
+<div class="lede">
+<p>2026 年 2 月 8 日、日本の有権者は同じ日に二枚の投票用紙を書いた。小選挙区では自民党の得票率 49.23% が議席率 86.2% に変わり、比例代表では 36.72% が 38.1% に変わった。票を議席へ換える規則が違うだけで、同じ民意が二つの顔を見せる。</p>
+<p>本稿は、票が議席になり、議席が政府になり、政府の権力が抑えられるまでの三段の変換を、選挙制度・政党・権力分立の順にたどる。結論を先にいえば、理想の制度は存在しない。ただし、どの欠陥を引き受けるかを選び、欠陥を直し続ける仕組みを備えることはできる。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong>本稿は、法令・公式の選挙結果・学術論文など公開資料にもとづく制度の整理であり、特定の政党や政治家への評価を含まない。数値は 2026 年 12 月 5 日時点の公表値による。制度の細部は改正されうるため、引用や政策の議論に使うときは、各国の選挙管理機関の最新の資料で確かめてほしい。第 7 章は米国とハンガリーの近年の事例に触れるが、人物や政策の評価ではなく、権力の構造の問題として扱う。</div>
+
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">同じ日に書いた二枚の紙</a></li>
+<li><a href="#sec2">ずれは例外ではない――マルタとニュージーランドの経験</a></li>
+<li><a href="#sec3">「理想」を測る物差しは一つではない</a>
+<ol>
+<li><a href="#sec3-1">数学が示す限界</a></li>
+<li><a href="#sec3-2">六つの物差し</a></li>
+</ol>
+</li>
+<li><a href="#sec4">七つの制度を歩く</a>
+<ol>
+<li><a href="#sec4-1">混合と併用――ニュージーランドとドイツ</a></li>
+<li><a href="#sec4-2">順位を書く――アイルランド・オーストラリア・マルタ</a></li>
+<li><a href="#sec4-3">比例の北欧と、選挙の外にあるスイス</a></li>
+<li><a href="#sec4-4">並べてみる</a></li>
+</ol>
+</li>
+<li><a href="#sec5">政党という看板――一票が決める三つのこと</a>
+<ol>
+<li><a href="#sec5-1">退場した一人の議員</a></li>
+<li><a href="#sec5-2">看板の中身を揃える義務は、どこにもない</a></li>
+<li><a href="#sec5-3">なぜ看板は大きくなるのか</a></li>
+<li><a href="#sec5-4">同じ力学は野党でも働いた</a></li>
+<li><a href="#sec5-5">看板の内側は、どこで決まっているのか</a></li>
+<li><a href="#sec5-6">縛るのではなく、見えるようにする</a></li>
+</ol>
+</li>
+<li><a href="#sec6">議席から政府へ――誰が政権をつくり、誰が倒すのか</a>
+<ol>
+<li><a href="#sec6-1">議院内閣制と大統領制</a></li>
+<li><a href="#sec6-2">責任の所在という設計変数</a></li>
+</ol>
+</li>
+<li><a href="#sec7">最悪の事態に備える――抑制の仕組みは何のためにあるか</a>
+<ol>
+<li><a href="#sec7-1">選挙で勝った多数派は、何をしてもよいのか</a></li>
+<li><a href="#sec7-2">抑制の道具箱</a></li>
+<li><a href="#sec7-3">最悪の事態への耐性を測る</a></li>
+</ol>
+</li>
+<li><a href="#sec8">結び――直し続けられる制度のために</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 同じ日に書いた二枚の紙</h2>
+<p>2026 年 2 月 8 日、日本の有権者は投票所で二枚の用紙を受け取った。一枚には選挙区の候補者の名を、もう一枚には政党の名を書く。同じ人が、同じ日に、ほとんど同じ政治的意思を二回表明したことになる。</p>
+<p>結果は大きく食い違った。自民党は小選挙区で 49.23% の票を得て、全 289 議席のうち 249 議席を取った。議席率は 86.2% で、得票率の約 1.75 倍である。同じ有権者が書いた比例代表の用紙では、得票率は 36.72% だった。割り当てられた 176 議席のうち 67 議席を得て、議席率は 38.1% 、得票率の約 1.04 倍にとどまった。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
+
+<figure>
+<svg viewBox="0 0 480 440" role="img" aria-label="2026 年衆院選の自民党と中道改革連合について、小選挙区と比例代表のそれぞれで得票率と議席率を並べた帯グラフ">
+<g>
+<text class="t" x="10" y="28">自民党・小選挙区</text>
+<rect class="f-gray s-accent" x="10" y="40" width="172" height="26"/>
+<text class="t sm" x="190" y="60">得票 49.2%</text>
+<rect class="f-accent s-accent" x="10" y="72" width="302" height="26"/>
+<text class="t sm" x="320" y="92">議席 86.2%</text>
+</g>
+<g>
+<text class="t" x="10" y="136">自民党・比例代表</text>
+<rect class="f-gray s-accent" x="10" y="148" width="129" height="26"/>
+<text class="t sm" x="147" y="168">得票 36.7%</text>
+<rect class="f-accent s-accent" x="10" y="180" width="133" height="26"/>
+<text class="t sm" x="151" y="200">議席 38.1%</text>
+</g>
+<g>
+<text class="t" x="10" y="244">中道改革連合・小選挙区</text>
+<rect class="f-gray s-accent" x="10" y="256" width="76" height="26"/>
+<text class="t sm" x="94" y="276">得票 21.6%</text>
+<rect class="f-accent s-accent" x="10" y="288" width="8" height="26"/>
+<text class="t sm" x="26" y="308">議席 2.4%</text>
+</g>
+<g>
+<text class="t" x="10" y="352">中道改革連合・比例代表</text>
+<rect class="f-gray s-accent" x="10" y="364" width="64" height="26"/>
+<text class="t sm" x="82" y="384">得票 18.2%</text>
+<rect class="f-accent s-accent" x="10" y="396" width="84" height="26"/>
+<text class="t sm" x="102" y="416">議席 23.9%</text>
+</g>
+</svg>
+<figcaption><span class="cap">図 1 ： 2026 年 2 月 8 日の衆院選における得票率と議席率</span>淡い帯が得票率、濃い帯が議席率である。小選挙区では、自民党の 49.2% が 86.2% に、中道改革連合の 21.6% が 2.4% に変わった。比例代表では、両者の帯の長さがほぼ重なる。</figcaption>
+</figure>
+
+<p>野党第一党の中道改革連合は、さらに鮮やかな対照を見せた。小選挙区では 21.63% の票を集めながら、当選は 289 のうち 7 で、議席率は 2.4% だった。比例代表では 18.23% の票で 42 議席を得て、議席率は 23.9% に達した。</p>
+<p>見落とされやすい数字がもう一つある。投票率は 56.26% だった。自民党の小選挙区の得票数を有権者の総数（約 1 億 352 万人）で割ると、約 26.8% になる。有権者の四人に一人強の積極的な支持が、小選挙区議席の 86.2% に変わった計算である。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></p>
+<p>二年前と比べると、増幅の大きさがよく分かる。自民党の小選挙区得票率は、 2024 年の 38.46% から 2026 年の 49.23% へ、 10.77 ポイント上がった。議席率は 45.7% （ 132 議席）から 86.2% （ 249 議席）へ、 40.5 ポイント動いた。得票の変化が、議席では約 3.8 倍に拡大したことになる。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup><sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup></p>
+<p>これを不正と呼ぶのは当たらない。誰も規則を破っておらず、規則どおりに作動した結果である。小選挙区制は、一位以外の票を議席に変えない装置だ。その切り捨てが 289 回積み重なると、小さな差が大きな差に化ける。</p>
+<p>本稿が問うのは、この「変換」の全体像である。票が議席になり、議席が政府になり、政府の権力が抑えられる。三段のそれぞれに、規則と主体が挟まっている。</p>
+
+<figure>
+<svg viewBox="0 0 480 370" role="img" aria-label="有権者の票から議席、政府、権力の行使まで、選挙制度、政党、権力分立という三つの装置を経由して変換される流れを示す図">
+<defs><marker id="ar1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="f-accent" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-gray s-accent" x="20" y="8" width="200" height="56" rx="3"/>
+<text class="t" x="120" y="44" text-anchor="middle">有権者の票</text>
+<rect class="f-gray s-accent" x="20" y="108" width="200" height="56" rx="3"/>
+<text class="t" x="120" y="144" text-anchor="middle">議会の議席</text>
+<rect class="f-gray s-accent" x="20" y="208" width="200" height="56" rx="3"/>
+<text class="t" x="120" y="244" text-anchor="middle">首相と内閣</text>
+<rect class="f-accent s-accent" x="20" y="308" width="200" height="56" rx="3"/>
+<text class="t white" x="120" y="344" text-anchor="middle">抑えられた権力</text>
+<path class="nf s-accent s-thick" d="M120 66 L120 104" marker-end="url(#ar1)"/>
+<path class="nf s-accent s-thick" d="M120 166 L120 204" marker-end="url(#ar1)"/>
+<path class="nf s-accent s-thick" d="M120 266 L120 304" marker-end="url(#ar1)"/>
+<text class="t" x="244" y="94">選挙制度が換える</text>
+<text class="t" x="244" y="194">政党が束ねる</text>
+<text class="t" x="244" y="294">権力分立が抑える</text>
+</svg>
+<figcaption><span class="cap">図 2 ：票から権力の抑制までの三段の変換</span>第 2 〜 4 章が選挙制度、第 5 章が政党、第 6 〜 7 章が権力分立と権力の抑制を扱う。</figcaption>
+</figure>
+
+<p>第一段は選挙制度である。票を議席に換える数式は、中立ではない。第二段は政党である。議席は個々の議員ではなく、政党という看板の下に束ねられて政府をつくる。第三段は権力分立である。政府ができたあと、誰がどの手段で見張り、必要なら交代させるのか。</p>
+<p>三段をつなぐ問いは、「理想の制度はあるのか」である。答えを先に述べておく。ない。ただし、それは悲観論ではない。何と引き換えに何を得るのかを自覚し、欠陥を直し続ける仕組みを持つことは、できるからである。</p>
+
+<h2 id="sec2">2. ずれは例外ではない――マルタとニュージーランドの経験</h2>
+<p>票と議席のずれは、日本に固有の現象ではない。</p>
+<p>1981 年のマルタ総選挙では、国民党が第一選好票の 50.9% を得て、過半数に達した。ところが 65 議席のうち労働党が 34 、国民党が 31 を占め、政権を握ったのは労働党だった。マルタは、有権者が候補者に順位をつけて投票する制度を採る。仕組みは公正に見えるが、選挙区の線の引き方と票の分布が組み合わさると、こうした逆転は起こる。 1987 年の憲法改正で、過半数の票を得た党が議席で過半数に届かない場合には、追加の議席を与えることになった。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
+<p>ニュージーランドも同じ経験をしている。かつては英国と同じ小選挙区制を使っていたが、 1978 年と 1981 年の総選挙では、全国の得票で上回った政党が議席で敗れた。不満が積もり、王立委員会が 1986 年に比例代表の導入を勧告して、 1993 年の国民投票で混合型比例代表制（ MMP ）が選ばれた。有権者は二票を持つ。選挙区の候補者と政党にそれぞれ一票を投じ、議席の総数は政党票の割合に合わせて決まる。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
+<p>その制度の下で、 2026 年 11 月 7 日の総選挙は、再び「ずれ」の事例になった。公式の集計では、労働党の政党票が 29.88% 、与党第一党の国民党が 28.35% である。それでも議席は、国民党が 40 、労働党が 36 だった。国民党が選挙区で、政党票に見合う数より多く勝ったからだ。この超過分は「超過議席」と呼ばれ、定数の 120 に上乗せされる。今回は、国民党とマオリ系政党の分を合わせて 10 議席が加わり、総数は 130 になった。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup><sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
+<p>連立の勘定も割れた。国民党・ ACT ・ニュージーランド・ファーストの与党三党は 65 議席で、過半数の 66 に一つ届かない。労働党・緑の党・マオリ系政党は合わせて 58 議席で、初当選のオポチュニティ党が 7 議席を持つ。 2026 年 12 月 5 日の時点で、与党側はオポチュニティ党を加えた連立の交渉を続けている。与党第一党が得票で二位でありながら最多の議席を得たのは、同国で 1981 年以来とされる。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup><sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></p>
+<p>この経験が示すのは、ずれが設計者の想定しない場面で現れることだ。比例代表を採り、超過議席という補正まで備えた国でも、有権者が選挙区票と政党票を分けて投じれば、新しい形のずれが生まれる。</p>
+
+<h2 id="sec3">3. 「理想」を測る物差しは一つではない</h2>
+<h3 id="sec3-1">3.1 数学が示す限界</h3>
+<p>経済学者ケネス・アローは、 1951 年の著書で、いくつかのもっともらしい条件を同時に満たす集計ルールは存在しないことを示した。三つ以上の選択肢に順位をつける人が二人以上いるとき、個々人の好みを一つの社会的な順位に束ねる万能の方法はない、という定理である。制度の不完全性は、設計者の知恵の不足ではなく、集計という営みに内在する限界である。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
+<p>政治学にも似た経験則がある。一選挙区一議席の制度は二大政党に収斂しやすい、というデュヴェルジェの法則である。ゲアリー・コックスは、定数 M の選挙区では有力候補の数が M+1 に近づくと一般化した。ただし、いずれも傾向であって、例外は多い。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup><sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
+<p>二つの知見は同じことを指している。選挙制度は、ある価値を得るために別の価値を差し出す設計だということである。なお、アローの定理の読み方と、投票の数学の全体像は、別稿「民意とは何か」で詳しく扱った。</p>
+
+<h3 id="sec3-2">3.2 六つの物差し</h3>
+<p>理想かどうかは、何を重んじるかで変わる。選挙制度を評価する物差しとして、次の六つを置く。</p>
+<ul>
+<li><strong>比例性と包摂</strong><br>政党の得票率と議席率がどれだけ近いか。少数の意見が議会に残るか。</li>
+<li><strong>責任の明確さ</strong><br>うまくいかなかったとき、誰を交代させればよいかが有権者に分かるか。政権を選べるかどうかも含む。</li>
+<li><strong>安定性</strong><br>安定した政権が生まれ、継続して政策を実行できるか。</li>
+<li><strong>地域との結びつき</strong><br>地域を代表する議員がいて、有権者が顔の見える関係を持てるか。</li>
+<li><strong>分かりやすさ</strong><br>有権者が、自分の一票がどう議席に変わるかを理解できるか。</li>
+<li><strong>最悪の事態への耐性</strong><br>権力が制御を失ったとき、被害をどこまで食い止められるか。第 7 章で独立に扱う。</li>
+</ul>
+<p>比例性を高めれば小党が議会に入りやすくなり、連立の組み合わせは複雑になる。責任の所在は見えにくくなる。逆に、勝者が総取りする仕組みは責任が明確だが、死票が増える。六つすべてで満点の制度は、少なくとも現実には見当たらない。</p>
+
+<h2 id="sec4">4. 七つの制度を歩く</h2>
+<p>七つの国と地域がどんな組み合わせを選んだかを見る。「七つ」は項目の数である。オーストラリアは下院と上院で制度が異なり、北欧はデンマークを軸に数か国をまとめて扱う。</p>
+
+<h3 id="sec4-1">4.1 混合と併用――ニュージーランドとドイツ</h3>
+<p>ニュージーランドの MMP は、先に見たとおり、二票制で議席の総数を政党票に合わせる。小党の乱立を抑えるため、政党票で 5% に届くか、選挙区で一議席を取らなければ議席は配分されない。 1996 年の初適用以来、連立政権が常態となった。 2020 年に労働党が単独過半数を得たのは、この制度下で初めてだった。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></p>
+<p>ドイツの連邦議会も二票制である。議席の総数を決めるのは政党票で、選挙区の当選者は政党の議席枠の中に数えられる。ワイマール共和国で小党が乱立した反省から、 5% の阻止条項が置かれてきた。選挙区で三議席を取れば、 5% に届かなくても比例の議席を得られる「基本議席条項」という例外もある。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
+<p>この制度は、思わぬ副作用を生んだ。ある政党が選挙区で議席を取りすぎると、比例の割合を保つために他党にも追加の議席が与えられる。その結果、 2021 年の選挙では、定数 598 に対して議員が 736 人に膨らんだ。 2023 年の改革は、定数を 630 に固定し、追加の議席を廃止した。代償として、選挙区で最多得票を得ても、所属政党の政党票による議席枠に収まらなければ当選できない。 <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup></p>
+<p>2024 年 7 月、連邦憲法裁判所は、定数の固定と、この「政党票による裏づけ」の仕組みを合憲とした。他方、基本議席条項を廃止した部分は違憲として、当面は条項を存続させた。 2025 年 2 月の選挙は新制度の初めての適用で、選挙区の勝者 23 人が議席を得られなかった（キリスト教民主同盟 15 人、ドイツのための選択肢 4 人、キリスト教社会同盟 3 人、社会民主党 1 人）。理想的に見える仕組みでも、運用して初めて見える欠陥があり、直し続ける作業が欠かせない。 <sup id="fnref-10-3"><a href="#ref-10">[10]</a></sup><sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup></p>
+
+<h3 id="sec4-2">4.2 順位を書く――アイルランド・オーストラリア・マルタ</h3>
+<p>アイルランドの下院は、一つの選挙区から三人から五人を選ぶ。有権者は候補者に順位をつけ、当選に必要な票を超えた分や落選者の票は、次の順位に従って他の候補者へ移される。単記移譲式投票である。同じ政党の候補者同士も票を争うため、有権者は政党だけでなく人物を選ぶ。 1959 年と 1968 年には、廃止して小選挙区制に切り替える案が国民投票にかけられたが、どちらも否決された。長く使われるうちに、国民の側が制度を支持したのである。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></p>
+<p>オーストラリアの下院は小選挙区だが、有権者は候補者全員に順位をつける。第一位の票で過半数を得た候補者がいなければ、最下位を除いてその票を次の順位へ振り分け、過半数が出るまで繰り返す。 1918 年に導入された優先順位つき投票である。上院は単記移譲式による比例代表で、下院は政権を選ぶ場、上院は多様な民意を映す場という役割分担になっている。連邦選挙では 1924 年から投票が義務で、投票率は例年九割前後に達する。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup></p>
+<p>マルタもアイルランドと同じ単記移譲式で、一つの選挙区から五人を選ぶ。理論上は小党が議席を得やすいが、実際には二大政党が議席をほぼ独占している。同じ制度でも国によって結果が違うのは、社会の亀裂や政党の歴史が、制度の働き方を変えるからである。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+
+<h3 id="sec4-3">4.3 比例の北欧と、選挙の外にあるスイス</h3>
+<p>デンマークは非拘束名簿式の比例代表制である。本土の 175 議席のうち 135 議席を複数の選挙区に割り振り、残る 40 議席は、全国の得票と選挙区の議席とのずれを埋める調整議席として配る。ほかにフェロー諸島とグリーンランドに各二議席がある。議席配分に必要な得票率は 2% と低い。 2026 年 3 月 24 日の総選挙でも、第一党の社会民主党は 38 議席にとどまり、得票率は 21.9% で、 1903 年以来の低さだった。過半数の政党がない状態が常で、少数与党が議会ごとに協力相手を探す運営が長く続いてきた。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup></p>
+<p>北欧の他の国も比例代表を基調とする。ノルウェーとスウェーデンも調整議席を持ち、 4% の基準を置く。ただしスウェーデンでは議席を得るための足切りで、ノルウェーでは調整議席の配分を受ける条件である。フィンランドに法定の阻止条項はなく、候補者個人への投票を重んじる。共通するのは、多様な民意を反映して合意で政策を決める政治文化だが、制度だけで生まれたものではない。労使の協調や政党間の長い交渉の慣習が支えている。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></p>
+<p>スイスの国民議会は 200 議席で、各州を選挙区とする比例代表制を採る。有権者は、他党の候補者を名簿に混ぜたり、同じ候補者に複数の票を書いたりできる。州の代表である全州議会は 46 議席で、多くの州が多数代表制を使う。スイスの特徴は選挙の外にある。法律には国民投票を求める権利があり、十万人の署名で憲法改正を発議できる。さらに、七人の閣僚からなる連邦内閣には、「魔法の公式」と呼ばれる慣行のもと、主要四政党が二・二・二・一の割合で参加してきた。選挙は政権を奪い合う場というより、議会の勢力を測る機会に近い。直接民主制と合意形成の仕組みが、選挙の役割を軽くしているのである。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup></p>
+
+<h3 id="sec4-4">4.4 並べてみる</h3>
+<table class="cards">
+<caption>七つの制度の骨格・強み・トレードオフ</caption>
+<thead>
+<tr><th>国・地域</th><th>制度の骨格</th><th>主な強み</th><th>主なトレードオフ</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="国・地域">ニュージーランド</td><td data-label="制度の骨格">混合型比例代表制、二票制、 5% 条項、超過議席あり</td><td data-label="主な強み">比例性と地元代表の両立</td><td data-label="主なトレードオフ">連立交渉の長期化、超過議席によるずれ</td></tr>
+<tr><td data-label="国・地域">アイルランド</td><td data-label="制度の骨格">中規模選挙区の単記移譲式</td><td data-label="主な強み">人物を選ぶ自由</td><td data-label="主なトレードオフ">同じ党内の競争、地元偏重</td></tr>
+<tr><td data-label="国・地域">オーストラリア</td><td data-label="制度の骨格">下院は優先順位つき投票、上院は比例、投票は義務</td><td data-label="主な強み">過半数の支持を得た議員、役割分担</td><td data-label="主なトレードオフ">制度の複雑さ、投票の強制</td></tr>
+<tr><td data-label="国・地域">ドイツ</td><td data-label="制度の骨格">小選挙区と比例の併用、定数 630 に固定</td><td data-label="主な強み">厳密な比例性と地元代表</td><td data-label="主なトレードオフ">仕組みの分かりにくさ、選挙区の勝者が議席を得られない場合がある</td></tr>
+<tr><td data-label="国・地域">マルタ</td><td data-label="制度の骨格">単記移譲式、五人区、補正議席の規定</td><td data-label="主な強み">順位づけの反映、逆転時の補正</td><td data-label="主なトレードオフ">二大政党化による小党の排除</td></tr>
+<tr><td data-label="国・地域">デンマーク・北欧</td><td data-label="制度の骨格">非拘束名簿式の比例代表、全国の調整議席</td><td data-label="主な強み">多様な民意の反映、高い比例性</td><td data-label="主なトレードオフ">責任の所在の見えにくさ</td></tr>
+<tr><td data-label="国・地域">スイス</td><td data-label="制度の骨格">州単位の比例、名簿の混合と票の累積、直接民主制</td><td data-label="主な強み">幅広い意見の反映、国民が政策を直接決める余地</td><td data-label="主なトレードオフ">意思決定の遅さ</td></tr>
+</tbody>
+</table>
+<div class="box"><strong>読み取れること</strong><br>
+<ul>
+<li>単独で六つの物差しすべてを満たす制度は、七つのどこにもない。</li>
+<li>どの国も、何かを得るために何かを差し出す選択をしている。</li>
+<li>主たる制度の弱点を、別の仕組みで補う国がある。オーストラリアは上院で、マルタは補正議席で、スイスは直接民主制で補っている。</li>
+<li>同じ制度でも、社会の亀裂の構造によって働き方が変わる。単記移譲式のアイルランドは人物中心の政治を、マルタは極端な二大政党化を生んだ。</li>
+</ul>
+</div>
+
+<h2 id="sec5">5. 政党という看板――一票が決める三つのこと</h2>
+
+<h3 id="sec5-1">5.1 退場した一人の議員</h3>
+<p>2026 年 6 月 30 日、衆議院本会議。国旗損壊罪を新設する法案の採決を前に、一人の自民党議員が議場を出た。石破内閣で外務大臣を務めた岩屋毅氏である。野党の各党が欠席するなかで採決が行われ、法案は自民党と日本維新の会などの賛成多数で可決された。岩屋氏は、国旗を尊重する意識は刑罰で強制すべきものではないと述べ、党として決めた以上は反対しないが、積極的に賛成もできない、と説明した。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup></p>
+<p>2026 年 2 月の総選挙で、大分 3 区では自民党公認の岩屋氏が、奈良 2 区では自民党公認の高市早苗氏が当選した。高市氏は党総裁として、法案を推し進める側にいる。ここで問いたいのは、どちらの主張が正しいかではない。二つの選挙区の有権者は、同じものを選んだのか、という点である。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup></p>
+<p>小選挙区に投じられる一票は、分けられない三つの選択を同時に行っている。候補者個人を選ぶこと。その候補者が属する政党を選ぶこと。その政党が構成する政権を選ぶこと。用紙に書けるのは一つの名前だけで、三つを別々に表明する手段はない。</p>
+<p>政党の内部が均質なら、三つはほぼ一致する。ラベルが中身を正確に示し、有権者は名前を見ただけで残りを推測できる。政党という制度の最大の機能は、この推測を可能にする情報の圧縮にある。内部が不均質だと、事情が変わる。票は候補者に投じられ、議席として党に渡り、党内の調整のなかで一議席として数えられる。奈良 2 区の票と大分 3 区の票は、党内では等価な一票になる。国旗損壊罪に賛成する有権者の票も、反対する有権者の票も、同じ「自民党の議席」に合流する。</p>
+<p>票が何に賛成し、何に反対したことになるのかは、投票日ではなく、その後の党内調整と採決で事後的に確定する。委任の内容が、委任の時点では決まっていない。有権者は投票日に選択を終えるが、その選択が何を意味したのかは、採決の日にしか分からない。</p>
+
+<h3 id="sec5-2">5.2 看板の中身を揃える義務は、どこにもない</h3>
+<p>日本国憲法に、政党を定義する条文はない。政党の結成・加入・脱退は、憲法 21 条 1 項が保障する結社の自由の一環として理解されている。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 政党に特別の法的地位を与える政党助成法も、「政党」を数の基準だけで定める。所属する国会議員が 5 人以上いること。または、所属する国会議員が 1 人以上いて、直近の国政選挙の得票率が 2% 以上であること。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 綱領や政策の一致を資格とする文言はない。公職選挙法上の政党要件も、議員数と得票率で決まる。</p>
+<p>内部の運営も同じである。最高裁判所第三小法廷は、 1988 年 12 月 20 日の判決（共産党袴田事件）で、政党を、政治上の信条を共通にする者が任意に結成する政治結社と位置づけた。政党は、内部的には自律的な規範を持ち、構成員に政治的な忠誠を求めたり、一定の統制を加えたりする自治権能を持つ。党員に対する処分が、一般市民法秩序と直接の関係を有しない内部的な問題にとどまる限り、司法審査は及ばないとした。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup></p>
+<p>党議拘束も、法律に根拠を持つ制度ではない。各政党が党則などにもとづいて運用する内部規律で、法律上の用語ですらない。憲法 51 条は、議員が議院で行った表決について、院外で責任を問われないと定める。これは国家権力による事後の責任追及を禁じるもので、政党という私的な結社が党内の手続で規律を課すことまでを禁じる趣旨ではないと理解されている。 <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup> 生命倫理に関わる法案などでは、党議拘束を外して議員個人の判断に委ねる運用もある。</p>
+<p>岩屋氏の説明は、法的な義務についての発言ではなかった。党内規律への応答である。退場は、法が禁じていない選択肢のなかで、取りうる最も強い意思表示だった。看板の均質性を保証する仕組みは、法のどこにも存在しない。ラベルが中身を表すかどうかは、制度の保証ではなく、政党の慣行に委ねられている。</p>
+
+<h3 id="sec5-3">5.3 なぜ看板は大きくなるのか</h3>
+<p>法が一致を求めないことと、看板が実際に大きくなることは別である。前者は可能性の条件にすぎない。看板が中身より大きくなるのは、制度がそれを合理的な戦略にしているからである。</p>
+<p>出発点は結党の経緯にある。 1955 年 11 月 15 日、自由党と日本民主党が合併して自民党が結成された。保守合同である。背景には、同年に左右の社会党が統一して勢力を伸ばしたことへの対抗があり、両党の政策の違いが合併の前に解消されていたわけではない。自民党は、政策の一致ではなく、勢力の結集として出発した。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup></p>
+<p>選挙制度が、この構造を組織として固定した。 1994 年の改革まで、衆議院は一つの選挙区から 2 〜 5 人が当選する中選挙区制だった。自民党が過半数を確保するには、同じ選挙区に複数の候補を立てる必要がある。ところが、政党名だけでは同じ党の候補者を区別できない。そこで、資金源と支援組織を候補者ごとに持つ派閥が、候補者の差別化と、資金・人事の配分を担った。派閥は、政治資金規正法上、党本部とは別の政治団体として届け出る。研究者のコックスらは、派閥を、思想の集まりである以前に、中選挙区制が構造的に要請した候補者の支援機構だったと論じた。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup></p>
+<p>この制度の下では、有権者が「自民党のなかのどの系譜か」を投票で選べた。同じ選挙区に並ぶ自民党の候補は、異なる派閥に属し、異なる政策傾向を代表していたからである。看板の内側は、選挙の対象だった。</p>
+<p>1994 年の政治改革は、候補者個人や派閥を単位とする選挙から、政党や政策を単位とする選挙への転換を目指した。小選挙区は当初 300 で、区割りの改定を経て、現在は 289 である。移行の帰結は非対称だった。選挙は政党単位になったが、党内の政策の多様性は解消されなかった。有権者は看板を選ぶ手段を得て、内側を選ぶ手段を失った。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 改革の直後に、自民党が抱える現職の数が小選挙区の数を大きく上回ったときは、あぶれた現職を比例代表名簿の上位に載せて、地方での決裂を避けたという分析がある。旧制度の人的資産を、新制度の部品で温存したのである。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup><sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup></p>
+<p>しかも新しい制度は、看板をさらに大きくする方向に働く。各選挙区で当選するのは一人で、次点以下の票は議席に反映されない。政党の数は、選挙区ごとに二つへ収斂しやすい。勝てそうにない候補への票は死票になるため、有権者は次善の選択に流れ、政党の側も競合を避ける。政党にとって、内部に多様性を抱え込むことが合理的になる。信条の違いは党内の調整で処理し、対外的には一枚の看板で戦う。分裂すれば両方が落選し、同居すれば片方は当選する。この計算の前では、思想の一貫性は高くつく贅沢になる。</p>
+<div class="box"><strong>包括政党（キャッチオール・パーティ）</strong><br>特定の階級や信条に立脚する大衆統合政党に代わり、支持層を限定せず、幅広い有権者に訴える政党の型。オットー・キルヒハイマーが 1960 年代に定式化した。思想の純度を下げて得票の幅を最大化する戦略で、多数決型の選挙制度と相性がよい。 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup></div>
+
+<figure>
+<svg viewBox="0 0 480 420" role="img" aria-label="自民党の小選挙区における得票率と議席率を、2017 年、2021 年、2024 年、2026 年の四回の総選挙で並べた帯グラフ">
+<g>
+<text class="t" x="10" y="28">2017 年（第 48 回）</text>
+<rect class="f-gray s-accent" x="10" y="40" width="167" height="26"/>
+<text class="t sm" x="185" y="60">得票 47.8%</text>
+<rect class="f-accent s-accent" x="10" y="72" width="264" height="26"/>
+<text class="t sm" x="282" y="92">議席 75.4%</text>
+</g>
+<g>
+<text class="t" x="10" y="128">2021 年（第 49 回）</text>
+<rect class="f-gray s-accent" x="10" y="140" width="168" height="26"/>
+<text class="t sm" x="186" y="160">得票 48.1%</text>
+<rect class="f-accent s-accent" x="10" y="172" width="229" height="26"/>
+<text class="t sm" x="247" y="192">議席 65.4%</text>
+</g>
+<g>
+<text class="t" x="10" y="228">2024 年（第 50 回）</text>
+<rect class="f-gray s-accent" x="10" y="240" width="135" height="26"/>
+<text class="t sm" x="153" y="260">得票 38.5%</text>
+<rect class="f-accent s-accent" x="10" y="272" width="160" height="26"/>
+<text class="t sm" x="178" y="292">議席 45.7%</text>
+</g>
+<g>
+<text class="t" x="10" y="328">2026 年（第 51 回）</text>
+<rect class="f-gray s-accent" x="10" y="340" width="172" height="26"/>
+<text class="t sm" x="190" y="360">得票 49.2%</text>
+<rect class="f-accent s-accent" x="10" y="372" width="302" height="26"/>
+<text class="t sm" x="320" y="392">議席 86.2%</text>
+</g>
+</svg>
+<figcaption><span class="cap">図 3 ：自民党の小選挙区における得票率と議席率（第 48 〜 51 回衆院選）</span>淡い帯が小選挙区の得票率、濃い帯が小選挙区の議席率である。議席は、 218 （ 2017 年）、 189 （ 2021 年）、 132 （ 2024 年）、 249 （ 2026 年）。参考までに比例代表の得票率は、 33.28% 、 34.66% 、 26.73% 、 36.72% だった。</figcaption>
+</figure>
+
+<p>増幅の度合いは、四回の総選挙で大きく振れた。ただし、この図から「制度は常に自民党を勝たせる」と結論することはできない。 2024 年の自民党は、小選挙区の議席率が 45.7% にとどまり、与党は過半数を失った。制度が増幅するのは特定の政党ではなく、相対的にまとまっている側である。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup><sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup></p>
+
+<h3 id="sec5-4">5.4 同じ力学は野党でも働いた</h3>
+<p>これを、自民党という包括政党の体質と読むこともできる。しかし 2026 年の政党再編は、同じ力学が反対側でも働くことを示した。同年 1 月 16 日、立憲民主党と公明党が合流して新党「中道改革連合」を発表し、 22 日に結党大会を開いた。綱領と基本政策には、存立危機事態における自衛権の行使を合憲と明記し、安全性の確認と地元合意を条件に原発の再稼働を認める内容が盛り込まれた。それまで立憲民主党が掲げた、安保法制の違憲部分の廃止や原発ゼロの方針は、新しい看板には引き継がれなかった。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup><sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup></p>
+<p>これを変節と責めるのは容易だが、生産的ではない。一人しか当選しない選挙区で、中道の票を分け合っていた二つの党が合流するのは、制度が推奨する合理的な行動である。それを妨げる法的な要件もない。だが有権者の側から見れば、事情は異なる。たとえば原発ゼロを理由に立憲民主党へ投じた票は、別の意味を持つ看板に吸収された。長く公明党を支持してきた人も同じである。どちらの支持者も、自分の選好が新しい看板のどこにあるかを、綱領を読んで事後に確かめるほかない。</p>
+<p>では、野党が候補を一本化すれば、問題は解けるのか。 2021 年の総選挙では、野党各党が全 289 選挙区の 75% にあたる 217 選挙区で候補を一本化し、与野党の一騎打ちはおよそ 140 選挙区に達した。 2026 年には野党間の一本化はほとんど行われず、再編は選挙協力ではなく合流の形をとった。 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 自民党の小選挙区得票率は、 48.08% から 49.23% へ、 1.15 ポイントしか動いていない。小選挙区の議席は 189 から 249 へ、 60 議席増えた。総議席は 261 から 316 へ増えている。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup><sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup></p>
+<p>もっとも、差のすべてを一本化の有無に帰すことはできない。 2026 年には国民民主党が 28 議席、参政党が 15 議席を得るなど、対抗勢力の分立の形が前回と違う。投票率も 2.41 ポイント上がった。言えるのは、対抗側の集約度が議席の配分に大きく効くという方向までである。</p>
+<p>本稿の主題にとって重要なのは、次の点である。候補者の一本化は、票を議席に換える効率を改善するが、<strong>看板の解像度は改善しない。</strong>統一候補は、安全保障で対立する複数の政党の支持者から票を集める。当選後、その議員が何を代表するのかは、投票の時点では決まっていない。集約が進むほど、一つの看板が抱える信条の幅は広がり、委任の内容はさらに曖昧になりうる。包括政党は解決すべき病理ではなく、多数決型の制度がもたらす構造的な帰結であり、一本化はその帰結を反対側に複製する。問うべきは、どちらの看板が大きいかではなく、看板の内側を有権者が投票日に見られるかどうかである。</p>
+
+<h3 id="sec5-5">5.5 看板の内側は、どこで決まっているのか</h3>
+<p>中選挙区制の時代、有権者は同じ政党のなかの系譜を、投票で選べた。小選挙区制はその手段を失わせた。では、その選択は消えたのか。消えてはいない。場所が移っただけである。</p>
+<p>自民党の総裁選挙は、党則にもとづく党内の手続で、国会議員と党員・党友が投票する。ところが自民党が衆参両院で多数を占める限り、総裁に選ばれた人が、国会の首相指名選挙で事実上首相になる。党内の手続が、行政府の長を実質的に決める。政治学者のジョヴァンニ・サルトーリは、複数政党による自由な選挙が行われているのに、一つの政党が長く政権を維持する政党制を、一党優位政党制と呼んだ。 1955 年から 1993 年までの自民党はその典型例とされ、この時期の党内の権力形成は、総裁選出をめぐる派閥間の競争を通じて行われたとする分析がある。 <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 看板の内側を選ぶ競争は、選挙区から党内へ移った。参加できるのは、国会議員と党員・党友に限られる。</p>
+<div class="note">一党優位政党制に関する記述は、政治学上の学説・分析であり、法律や判例で確立した事実ではない。その評価は、論者によって分かれる。</div>
+<p>この構造は、過去のものではない。 2023 年から 2024 年に発覚した、派閥の政治資金パーティー収入をめぐる問題で、複数の派閥所属議員が政治資金規正法違反で立件された。 2024 年 1 月から 4 月にかけて、麻生派を除く主要派閥が解散を決めた。だが 2025 年から 2026 年には、旧派閥を軸にした議員グループが、政策集団や研究会の名で相次いで発足し、派閥に似た機能を果たしていると報じられている。 <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup><sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 名称も、政治資金規正法上の位置づけも変わった。しかし、党内のまとまりが党の意思決定と人事に影響する構造は残っている。看板の内側を選ぶ競争は、消えたのではなく、有権者の参加できない場所へ移った。</p>
+
+<h3 id="sec5-6">5.6 縛るのではなく、見えるようにする</h3>
+<p>極端な案から考えてみる。候補者の政策位置を数値化し、一定以上離れた者どうしは同一政党の公認を受けられない、と法で定める。看板と中身の乖離を、入口で禁じる方法である。この案は採れない。理由は三つある。</p>
+<p>第一に、政党の公認は結社の自由の核心にあり、最高裁も政党の内部運営を自律的規範の領域とした。国家が思想の距離を理由に公認を制限する制度は、この構造と正面から衝突する。第二に、思想は連続的で、閾値をどこに引くかは恣意的になる。第三に、政治家の思想を測って公認資格を判定する権限を政府が持てば、その制度自体が濫用の対象になる。</p>
+<p>だが、この案が捉えようとした問題は本物である。景品表示法が企業の不当な表示を禁じるのは、消費者が中身を確かめられないからだ。政治で不足しているのも、禁止規定ではなく、中身を確かめる手段のほうである。そして測定の技術は、すでにある。東京大学谷口研究室と朝日新聞社の共同調査（ UTAS ）は、 2003 年から国政選挙のたびに候補者調査と有権者調査を行い、共通の質問で両者の政策位置を比べられる形で公開してきた。 2026 年の衆院選でも、各党の政策を比べる連載が組まれた。 <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> 報道各社のボートマッチも、同じ発想に立つ。</p>
+<p>足りないのは測定そのものではなく、その位置づけである。候補者調査への回答は任意で、参照されるのは選挙期間の数日に限られ、当選後の投票行動とは結びついていない。法で縛らずに解像度を上げる方向として、少なくとも三つがある。</p>
+<ol class="steps">
+<li><strong>公認の条件として政策位置の開示を求める</strong>国家が課すのではなく、政党が自らの規律として、公認候補に主要争点への回答と公表を求める。党内運営は政党の自律に委ねられているので、法改正は要らず、党の判断だけで始められる。</li>
+<li><strong>議員個人の投票行動を継続的に追える形で公開する</strong>衆議院の採決の多くは起立採決で、個人の賛否は記録に残らない。記名投票を増やすか、賛否を別の形で記録できれば、公約と行動の一致を選挙のたびに検証できる。退場のような劇的な行動がなくても、看板の内側の距離は数字として現れる。</li>
+<li class="goal"><strong>有権者が党名ではなく位置で読む</strong>情報が公開されても、参照されなければ制度は変わらない。党名という圧縮された情報を解凍して読む習慣は、有権者が自分の一票の宛先を確かめる、最も直接的な手段である。</li>
+</ol>
+<p>冒頭の問いに戻る。奈良 2 区と大分 3 区の有権者は、同じものを選んだのか。同じ看板を選んだが、同じ中身を選んだわけではない。党内に異論があること自体は、むしろ健全である。異論を抱えられる政党は、それだけ幅広い有権者を代表しうる。問題は異論の有無ではなく、その所在が投票日に見えないことである。投票は、支持の表明であると同時に、権限の委任である。委任の内容が分からなければ、選択と呼ぶには曖昧すぎる。看板の解像度を上げることは、政党を弱めることではなく、有権者の選択を選択として成立させる条件である。</p>
+
+<h2 id="sec6">6. 議席から政府へ――誰が政権をつくり、誰が倒すのか</h2>
+<h3 id="sec6-1">6.1 議院内閣制と大統領制</h3>
+<p>議席が決まっても、政府はまだできていない。議席を政権に変える段が残っている。</p>
+<p>議院内閣制では、議会の多数派が首相を選び、首相が内閣をつくる。内閣は議会の信任に支えられ、信任を失えば総辞職するか、議会を解散して信を問い直す。立法府と行政府は、同じ多数派でつながっている。日本では、首相の指名について衆議院の議決が参議院に優先する（憲法 67 条）。ニュージーランドの例で見たとおり、第一党がそのまま政権を握るとは限らず、連立の勘定が政権を決める。</p>
+<p>大統領制では、行政府の長が議会とは別に選ばれ、任期が保証される。議会の多数派と大統領の党派が食い違う「分割政府」が起こりうる。これは欠陥ではなく、設計である。互いを牽制させるために、二つの正統性を意図的に並べているのである。</p>
+<p>どちらが民主主義に適しているかは、長く論争されてきた。フアン・リンスは 1990 年の論文で、大統領制は議会との対立が解けないまま膠着しやすく、危機の際に退場の手段がないため不安定だと論じた。これに対し、ホセ・シェイブブは 2007 年の研究で、大統領制の民主主義が崩れやすく見えるのは、そうした国が、もともと軍の影響が強い体制から出発した事情に由来する面が大きいと反論した。両者の論争は、制度の形だけで結果を決めつけられないことを教える。 <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup><sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup></p>
+
+<h3 id="sec6-2">6.2 責任の所在という設計変数</h3>
+<p>六つの物差しのうち、責任の明確さは、政府の形成に最も直接に関わる。単独与党の政権は、成功も失敗もその党に帰せられる。連立政権では、功績と責任が複数の政党に分かれ、有権者は誰に帰すべきかを判断しにくい。逆に、少数意見が政権に影響力を持ちやすいのは連立の長所である。</p>
+<p>ここで、前章の議論がもう一度効いてくる。看板の中身が不明確な政党は、責任の所在をさらに曖昧にする。選挙制度が政権の形を決め、政党の透明度がその責任の見え方を決める。二つは別々の問題ではなく、連動している。</p>
+
+<h2 id="sec7">7. 最悪の事態に備える――抑制の仕組みは何のためにあるか</h2>
+<h3 id="sec7-1">7.1 選挙で勝った多数派は、何をしてもよいのか</h3>
+<p>ここまでの議論は、制度が民意を「どれだけ正確に」換えるかを中心にしてきた。しかし、もう一つの問いがある。換え終えたあと、多数派は何をしてもよいのか。</p>
+<p>2026 年 4 月のハンガリー総選挙では、野党のティサ党が 199 議席のうち 141 議席を得た。得票率は 53.18% である。議席率は 70.9% に達し、憲法の改正に必要な三分の二（ 133 議席）を超えた。 2010 年には、前の政権党が同じく三分の二を得て、憲法を全面的に書き換えている。多数派に与えられた権限が大きいほど、その使い方を縛る仕組みの重みも大きくなる。 <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup><sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup></p>
+<p>米国では、 2026 年の中間選挙で民主党が上下両院の多数を得た。大統領が属する党と議会の多数派が分かれたことで、議会による牽制が働く構図が戻った。これも、特定の人物や政策への評価とは切り離して、構造の問題として受け取るべき事実である。 <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup></p>
+<p>これらの事例を並べるのは、どの国が良い悪いと言うためではない。どの国でも、権力を握った多数派は、自らの権力を強めるように制度を動かす誘因を持つ、という一点を確かめるためである。</p>
+
+<h3 id="sec7-2">7.2 抑制の道具箱</h3>
+<p>権力の暴走を防ぐ手段は、選挙制度の外にある。主なものを挙げる。</p>
+<ul>
+<li><strong>憲法改正の要件を重くする</strong><br>通常の法律より高い賛成数を求め、改正の前に国民投票を挟む国もある。三分の二を取る政党が現れる国では、要件が最後の防壁になる。</li>
+<li><strong>独立した裁判所と違憲審査</strong><br>多数派の立法を、憲法に照らして取り消せる機関を置く。裁判官の任命と罷免の手続が、多数派の意のままにならないことが前提になる。</li>
+<li><strong>二院制と連邦制</strong><br>議会を二つに分け、選び方も任期も変える。地方に固有の権限を持たせる。一つの選挙での勝利では、全権力を握れなくなる。</li>
+<li><strong>独立機関</strong><br>中央銀行、会計検査、選挙管理、メディア規制などを、政権から距離を置いた機関に任せる。</li>
+<li><strong>少数派の手続的権利</strong><br>議会の調査権や質問権を、少数派にも保障する。</li>
+</ul>
+<p>この道具箱には、一つの大きな欠点がある。多数派が手に入れた権力を使って、道具そのものを取り除けることである。裁判所の構成を変える、独立機関の長を入れ替える、改正の要件を下げる。道具は、それが守られる限りでしか働かない。</p>
+
+<h3 id="sec7-3">7.3 最悪の事態への耐性を測る</h3>
+<p>六つの物差しの最後の一つは、ここで独立の問いになる。権力が制御を失ったとき、被害をどこまで食い止められるか。</p>
+<p>選挙制度の比例性が高いと、一政党が単独で三分の二を取ることは難しい。小選挙区制の増幅作用が大きいほど、少ない得票で大きな権限が手に入る。前者は暴走の入口を狭め、後者は広げる。ただし、比例代表なら安全とも言えない。連立の合意が、特定の方向へ全員を動かすこともあるからである。制度の設計は、権力が最悪の使われ方をしたときに何が残るかを、あらかじめ問う作業である。</p>
+<p>最悪の事態を想定することは、悲観ではない。善意の人が運営する前提で組んだ制度は、善意が尽きたときに止まらない。人が誤り、権力に惹かれることを前提にした制度は、誤りが起きてからも直しがきく。</p>
+
+<h2 id="sec8">8. 結び――直し続けられる制度のために</h2>
+<p>冒頭で、理想の制度は存在しないと述べた。本稿の検討は、その主張に三つの裏づけを与えた。</p>
+<ul>
+<li>票を議席に換える規則は、中立ではない。 2026 年の日本では、同じ有権者の意思が、小選挙区では 86.2% 、比例代表では 38.1% の議席率になった。マルタとニュージーランドの経験が示すように、ずれはどこでも起き、補正の仕組みを足しても新しい形で現れる。</li>
+<li>議席は個人ではなく、政党という看板の下に束ねられる。看板の中身を揃える義務はどこにもなく、制度は看板を大きくする方向に働く。法で縛るのではなく、内側を見える形にすることが、現実的な改善の方向である。</li>
+<li>政権ができたあとの権力は、選挙制度の外にある抑制の仕組みで縛るしかない。その仕組みも、多数派が手を入れれば崩れる。</li>
+</ul>
+<p>制度は変えられる。ドイツは 2023 年に議席数の膨張を止め、 2025 年の運用で別の欠陥を見つけた。ニュージーランドは 2026 年に、超過議席という副作用を目の当たりにした。日本でも、 2026 年 11 月 12 日に提出された、比例代表の議席を削減する法案が、 12 月 1 日に衆議院を通過し、参議院で審議されている。比例代表は、本稿で見たとおり、小選挙区の増幅を和らげている部分である。削減の是非は、六つの物差しのどれを重んじるかによって評価が分かれる。決めるのは、有権者が選んだ議会であり、その議論の材料に本稿の整理が役立てば幸いである。 <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup></p>
+<p>理想の制度を探す代わりに、何を得て何を手放すのかを自覚して選び、欠陥が見つかったら直せる回路を保つ。制度設計の仕事は、そこにある。</p>
+
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> 総務省・各報道機関が公表した第 51 回衆議院議員総選挙（ 2026 年 2 月 8 日）の確定得票・議席数。小選挙区 289 、比例代表 176 、投票率 56.26% 。自民党の小選挙区得票率 49.23% 、議席 249 。</li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> 総務省が公表した第 48 回（ 2017 年）、第 49 回（ 2021 年）、第 50 回（ 2024 年）衆議院議員総選挙の結果。</li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> マルタ共和国 1981 年総選挙の結果と 1987 年の憲法改正（得票で過半数を得た党に議席を補正する規定）に関する解説。</li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> ニュージーランド選挙管理委員会（ Electoral Commission ）の MMP 解説、および 1986 年の王立委員会報告と 1993 年の国民投票に関する資料。</li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> ニュージーランド選挙管理委員会が公表した 2026 年 11 月 7 日総選挙の公式結果（政党票・議席・超過議席）。</li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> 2026 年 11 月から 12 月にかけての、ニュージーランド連立協議に関する報道各社の記事。</li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Kenneth J. Arrow, Social Choice and Individual Values, Wiley, 1951 （第 2 版 1963 ）。</li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> Maurice Duverger, Les partis politiques, Armand Colin, 1951 。</li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Gary W. Cox, Making Votes Count: Strategic Coordination in the World's Electoral Systems, Cambridge University Press, 1997 。</li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> <sup><a href="#fnref-10-3">c</a></sup> ドイツ連邦議会・連邦選挙管理者（ Bundeswahlleiterin ）の選挙法解説と、 2023 年の選挙法改正に関する資料。</li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> ドイツ連邦憲法裁判所 2024 年 7 月 30 日判決（選挙法改正に関する判断）、および 2025 年 2 月 23 日連邦議会選挙の結果。</li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> アイルランド政府の公式資料による、単記移譲式投票制度の解説と、 1959 年・ 1968 年の国民投票の結果。</li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> オーストラリア選挙管理委員会（ AEC ）の、優先順位つき投票、上院の比例代表、義務投票に関する解説。</li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> デンマーク議会・統計局による、選挙制度の解説と 2026 年 3 月 24 日総選挙の結果。</li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> ノルウェー・スウェーデン・フィンランド各国の選挙管理当局が公表する選挙制度の解説。</li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> スイス連邦政府（ admin.ch ）の、国民議会・全州議会の選挙制度、国民発議、連邦内閣の構成に関する解説。</li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> 2026 年 6 月 30 日の衆議院本会議における国旗損壊罪新設法案の採決に関する報道各社の記事。</li>
+<li id="ref-18">^ <sup><a href="#fnref-18-1">a</a></sup> <sup><a href="#fnref-18-2">b</a></sup> 日本国憲法 21 条 1 項、 51 条、および結社の自由・議員の免責特権に関する憲法学の通説的理解。</li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> 政党助成法（平成 6 年法律第 5 号）第 2 条（政党の定義）。</li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> 最高裁判所第三小法廷 1988 年 12 月 20 日判決（共産党袴田事件）、最高裁判所民事判例集（集民）155 号 405 頁。</li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> 1955 年の保守合同（自由党と日本民主党の合同による自由民主党の結成）に関する政治史の概説。</li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> Gary W. Cox and Frances McCall Rosenbluth, 'Factional Competition for the Party Endorsement', British Journal of Political Science, 1996 、および政治資金規正法上の派閥の位置づけ。</li>
+<li id="ref-23"><a href="#fnref-23-1">^</a> 1994 年の政治改革四法（公職選挙法改正、政党助成法など）に関する資料。</li>
+<li id="ref-24"><a href="#fnref-24-1">^</a> Jochen Rehmert らによる、日本の小選挙区比例代表並立制における重複立候補と名簿順位に関する研究。</li>
+<li id="ref-25"><a href="#fnref-25-1">^</a> Ellis S. Krauss and Robert J. Pekkanen, The Rise and Fall of Japan's LDP, Cornell University Press, 2011 。</li>
+<li id="ref-26"><a href="#fnref-26-1">^</a> Otto Kirchheimer, 'The Transformation of the Western European Party Systems', in LaPalombara and Weiner (eds.), Political Parties and Political Development, Princeton University Press, 1966 。</li>
+<li id="ref-27"><a href="#fnref-27-1">^</a> 立憲民主党・公明党による「中道改革連合」の結成発表（ 2026 年 1 月 16 日）に関する報道各社の記事。</li>
+<li id="ref-28"><a href="#fnref-28-1">^</a> 中道改革連合の綱領・基本政策（ 2026 年 1 月 22 日結党大会）。</li>
+<li id="ref-29"><a href="#fnref-29-1">^</a> 第 49 回衆議院議員総選挙（ 2021 年）における野党の候補者一本化に関する報道各社の集計。</li>
+<li id="ref-30"><a href="#fnref-30-1">^</a> Giovanni Sartori, Parties and Party Systems: A Framework for Analysis, Cambridge University Press, 1976 。</li>
+<li id="ref-31"><a href="#fnref-31-1">^</a> 2023 年から 2024 年にかけての派閥の政治資金パーティー収入をめぐる問題と、主要派閥の解散決定（ 2024 年 1 月〜 4 月）に関する報道各社の記事。</li>
+<li id="ref-32"><a href="#fnref-32-1">^</a> 2025 年から 2026 年にかけての、自民党内の議員グループの発足に関する報道各社の記事。</li>
+<li id="ref-33"><a href="#fnref-33-1">^</a> 東京大学谷口研究室・朝日新聞社「東大谷口研究室・朝日新聞社共同調査（ UTAS ）」。</li>
+<li id="ref-34"><a href="#fnref-34-1">^</a> Juan J. Linz, 'The Perils of Presidentialism', Journal of Democracy, 1(1), 1990 。</li>
+<li id="ref-35"><a href="#fnref-35-1">^</a> José Antonio Cheibub, Presidentialism, Parliamentarism, and Democracy, Cambridge University Press, 2007 。</li>
+<li id="ref-36"><a href="#fnref-36-1">^</a> ハンガリー国家選挙事務所（ NVI ）が公表した 2026 年 4 月国民議会選挙の公式結果。</li>
+<li id="ref-37"><a href="#fnref-37-1">^</a> ハンガリー 2010 年国民議会選挙の結果と、 2011 年の基本法（新憲法）制定に関する資料。</li>
+<li id="ref-38"><a href="#fnref-38-1">^</a> 2026 年 11 月米国中間選挙の結果に関する報道各社の記事（上下両院の多数党の変化についてのみ参照）。</li>
+<li id="ref-39"><a href="#fnref-39-1">^</a> 衆議院・参議院の議案情報および報道各社による、比例代表の議席削減法案（ 2026 年 11 月 12 日提出、 12 月 1 日衆議院通過）の記事。</li>
+</ol>
+<p class="endnote">本稿の数値は、各国の選挙管理機関・議会・裁判所が公表した資料と、報道の集計にもとづく。出典に直接のリンクを付けていない項目は、題名・発行元で検索して確かめてほしい。</p>
+</div>
+
+</main>
+</body>
+</html>

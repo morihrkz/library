@@ -3,7 +3,7 @@
 **文書名** : `future-article-themes.md`
 **基準日** : 2026 年 12 月 2 日
 **対象** : 『余白の書庫――読むためのインデックス』の記事 71 本（ `index.html` を除く）・ 12 テーマ
-**基準日以降の追加** : 基準日の後に、記事を 3 本（ `unease-at-extraordinary-compensation.html` 、「比較と優劣」。 `democratization-as-remedy.html` 、「政治体制と国家間の関係」。 `rethinking-separation-of-powers.html` 、「選挙・世論・国の制度」）足した。現在は 74 本である。以下の本数と集計表は、基準日（ 71 本）のまま書き換えていない。
+**基準日以降の追加と統合** : 基準日の後に、記事を 3 本（ `unease-at-extraordinary-compensation.html` 、「比較と優劣」。 `democratization-as-remedy.html` 、「政治体制と国家間の関係」。 `rethinking-separation-of-powers.html` 、「選挙・世論・国の制度」）足して、 74 本にした。その後、 2026 年 12 月 5 日に、「選挙・世論・国の制度」の 5 本（ `rethinking-separation-of-powers.html` 、 `ideal-electoral-system.html` 、 `theory-of-popular-will.html` 、 `party-label-theory.html` 、 `left-right-and-conservative-progressive.html` ）を、 2 本（ `votes-seats-and-governments.html` と `what-is-popular-will.html` ）に統合した。現在は 71 本で、このテーマは 8 本である。以下の本数と集計表は、基準日（ 71 本）のまま書き換えていない。統合前の 5 本の字数と節番号は、基準日の測定にだけ残っており、現在の記事とは対応しない。
 **役割** : 書庫の現状を診断し、次に書く記事を優先順に提案する。候補ごとに、執筆の前に決めておくこと（置き場所、入口、論点の分担、確度の見通し、接続先）を示す。
 
 **この文書の根拠**
@@ -53,7 +53,7 @@
 - **薄いテーマ（本数が少ない）** : 「政治体制と国家間の関係」は 1 本で、テーマとしても小見出しとしても 1 本だけである。「比較と優劣」「集団の内と外」は 4 本、「自己像と心の支援」「選択と生の意味」は 5 本である。この五つを、薄いテーマと呼ぶ（ 4 章の基準は 5 本以下）。
 - **厚いテーマ** : 最も厚いのは「選挙・世論・国の制度」（ 10 本）で、 4 章の基準（ 10 本以上）を満たすのは、この 1 テーマだけである。ここへの追加は、他のテーマより強い理由を要する。
 - **字数の幅** : 4,448 字（ `strawman-fallacy.html` ）から 46,900 字（ `crink-democratization-and-global-welfare.html` ）まで。中央値は約 11,300 字で、 20,000 字以上が 11 本、 8,000 字未満が 19 本ある。
-- **平均字数は、薄さの根拠にしない** : 平均が 10,000 字を下回るのは、「動機と働くこと」（ 9,146 字）だけである。字数の差は、記事の型や問いの広さの差であり、テーマの薄さの証拠にはならない。「比較と優劣」の平均（ 22,343 字）は、 33,279 字の `superiority-striving-and-contempt-in-conflict.html` と、 24,375 字の `social-comparison-theory.html` が押し上げている。「選挙・世論・国の制度」の平均（ 17,301 字）も、 42,678 字の `theory-of-popular-will.html` 1 本が押し上げており、この記事を除くと約 14,500 字になる。均衡の根拠は、本数だけにする（ 4 章）。
+- **平均字数は、薄さの根拠にしない** : 平均が 10,000 字を下回るのは、「動機と働くこと」（ 9,146 字）だけである。字数の差は、記事の型や問いの広さの差であり、テーマの薄さの証拠にはならない。「比較と優劣」の平均（ 22,343 字）は、 33,279 字の `superiority-striving-and-contempt-in-conflict.html` と、 24,375 字の `social-comparison-theory.html` が押し上げている。「選挙・世論・国の制度」の平均（ 17,301 字）も、 42,678 字の `theory-of-popular-will.html` （統合前の記録。現在は `what-is-popular-will.html` に統合）1 本が押し上げており、この記事を除くと約 14,500 字になる。均衡の根拠は、本数だけにする（ 4 章）。
 
 ### 1.1 構成上の所見
 
@@ -76,8 +76,8 @@
 - **確度を区別する** : 「確立した」「確立に近い」の語は 32 本に現れる。「投機的」の語まで使って確度を段階づける記事は 7 本ある。確立した事実、有力な説、論争中の点、未決の問いを書き分け、表や図にまとめる記事が多い（例 : `brain-chemicals-happiness.html` の「主要な通説の確信度スペクトル」、 `punishment-populism.html` の 5.4 節「主張ごとの確度」）。
 - **反対の立場を最も強い形で立てる** : 「最も強い」の語は 16 本に現れる（例 : `environment-thought-experiment.html` の 4 章「二つの立場を最も強い形で」、 `punishment-populism.html` の 3 章「厳罰化を望む立場の最も強い論拠」）。
 - **限界と、確かめられなかったことを書く** : 「限界」の語は 67 本に現れ、「確認できていない」「確認できなかった」の語で、確かめられなかった点を明記する記事は 19 本ある。冒頭に【方法と限界】の注記を置く記事は 50 本である。
-- **身近な違和感から入る** : 同じ建物の中で死亡率だけが違った病院（ `types-of-reasoning.html` ）、同じ絵に付いた二つのラベル（ `taste-and-reasons-for-liking.html` ）、野球の「お見合い」（ `boundary-underestimation.html` ）、二枚の投票用紙（ `theory-of-popular-will.html` ）など、読者がすでに知っている場面から、構造の問いへ進む。
-- **「〜という言説」を分けて検証する** : 一つの言説を、要素に分けて検証する型が定着している（例 : `crink-democratization-and-global-welfare.html` は 1.1 節で命題を五つの主張に、 `left-right-and-conservative-progressive.html` は 7.1 節で「右派は環境を軽視し、左派は景気を冷やす」という見方を四つの主張に分け、 `education-and-conspiracy-belief.html` は 2.5 節で発言を主張ごとに照合する）。題名、副題、リード文に「言説」「言明」を含む記事は 5 本ある。
+- **身近な違和感から入る** : 同じ建物の中で死亡率だけが違った病院（ `types-of-reasoning.html` ）、同じ絵に付いた二つのラベル（ `taste-and-reasons-for-liking.html` ）、野球の「お見合い」（ `boundary-underestimation.html` ）、二枚の投票用紙（ `votes-seats-and-governments.html` ）など、読者がすでに知っている場面から、構造の問いへ進む。
+- **「〜という言説」を分けて検証する** : 一つの言説を、要素に分けて検証する型が定着している（例 : `crink-democratization-and-global-welfare.html` は 1.1 節で命題を五つの主張に、 `what-is-popular-will.html` は 1 章で「民意は示された」という一文を三つの前提に分け、 `education-and-conspiracy-belief.html` は 2.5 節で発言を主張ごとに照合する）。題名、副題、リード文に「言説」「言明」を含む記事は 5 本ある。
 - **思考実験の型** : 現実の実施を意図しない設定を置き、研究を手がかりにたどる記事が複数ある（ `environment-thought-experiment.html` 、 `lifetime-cash-thought-experiment.html` 、 `literacy-resilience-thought-experiment.html` ）。
 
 ---
@@ -88,16 +88,16 @@
 
 | 領域 | 現状 | 判断 |
 | :--- | :--- | :--- |
-| 統計の読み方 | 「有意な」「有意に」の語が 12 本に現れる。読者は統計的な主張を何度も読まされるが、記述と推測の段階を説明する記事はない。 p 値、信頼区間、相対リスク、絶対リスクの語は、どの記事にも現れない。基準率は 1 本（ `algorithm-and-responsibility.html` の 3.2 節）、効果量は 6 本で、いずれも別の主題の中の説明にとどまる。隣の論点は、標本と代表性を `types-of-reasoning.html`（ 4.3 節、 9.3 節）が、因果を `causal-inference-philosophy.html` が、相関係数を `left-right-and-conservative-progressive.html`（ 2.6 節）が扱う | 空白（最優先） |
+| 統計の読み方 | 「有意な」「有意に」の語が 12 本に現れる。読者は統計的な主張を何度も読まされるが、記述と推測の段階を説明する記事はない。 p 値、信頼区間、相対リスク、絶対リスクの語は、どの記事にも現れない。基準率は 1 本（ `algorithm-and-responsibility.html` の 3.2 節）、効果量は 6 本で、いずれも別の主題の中の説明にとどまる。隣の論点は、標本と代表性を `types-of-reasoning.html`（ 4.3 節、 9.3 節）が、因果を `causal-inference-philosophy.html` が、相関係数は、 `what-is-popular-will.html`（ 4.3 節）が数値を示すだけで、読み方を説明する節は統合で外れた | 空白（最優先） |
 | 歴史の方法 | 「史料」の語は 2 本（ `humanities-standards-of-validity.html` と `logic-argumentation.html` 。いずれも副次）、「史料批判」は 0 本。歴史の主張を確かめる場面は、他のテーマに散らばっている（ `logic-argumentation.html` の 4.1 節は「夫婦同姓は日本の伝統である」を年表で検証し、 `liberal-arts-history.html` の 3.5 節は「教養」という概念の歴史をたどり、 `humanities-standards-of-validity.html` の 4.3 節は史料による論証の例を示す）。歴史の方法そのものを主題とする記事は、 0 本 | 空白 |
-| 生命と進化 | 「進化」の語は 6 本に現れるが、いずれも説明の道具か副次的な言及である（ `free-will-and-determinism.html` の 3.3 節、 `theory-of-popular-will.html` の 5.4 節、 `humanities-standards-of-validity.html` の 6 章など）。「自然選択」「免疫」は 0 本、「遺伝」を主題とする記事は 2 本（ `environment-thought-experiment.html` と `meritocracy-and-effort-justice.html` の 3.2 節）。生命を扱う記事は、 03 の中では、脳内物質と老化の 2 本だけである | 空白 |
+| 生命と進化 | 「進化」の語は 6 本に現れるが、いずれも説明の道具か副次的な言及である（ `free-will-and-determinism.html` の 3.3 節、 `what-is-popular-will.html` の 6.4 節、 `humanities-standards-of-validity.html` の 6 章など）。「自然選択」「免疫」は 0 本、「遺伝」を主題とする記事は 2 本（ `environment-thought-experiment.html` と `meritocracy-and-effort-justice.html` の 3.2 節）。生命を扱う記事は、 03 の中では、脳内物質と老化の 2 本だけである | 空白 |
 | 孤独と人間関係 | 「孤独」は 1 本（ `social-comparison-theory.html` の 8.3 節）だけで、 SNS の利用制限の実験を紹介する一節に出る。「孤立」は 5 本に現れるが、人間関係の孤立を主題とする文脈ではない（国家の国際的孤立、概念上の用法。および、対立の場面で、味方の表明が「孤立の感覚」を和らげるという一節）。「独居」「ひとり暮らし」「単身」は、どの記事にも 0 本 | 空白 |
 | 美と好み | 「美学」は 3 本（ `ethics-and-philosophy.html` が下位分野として挙げる 1 本、 `taste-and-reasons-for-liking.html` 、および、人文学の「正しさ」の基準のなかで美の問いに触れる `humanities-standards-of-validity.html` ）、「美的」も 3 本。好みの成り立ちは、 `taste-and-reasons-for-liking.html` が主題として扱った。美術・音楽・文芸など、個別の領域の評価を主題とする記事は、まだない | 一部を埋めた（残りは小さい空白） |
 | 健康情報の読み方 | 疑似科学の線引き（ `aging-pseudoscience.html` ）、脳内物質の通説の検証（ `brain-chemicals-happiness.html` ）、論文の確かめ方（ `article-academic-vs-bestseller.html` ）がある。「サプリ」は 2 本、「栄養」「ランダム化」は各 1 本。食事やサプリの研究の読み方を主題とする記事はない | 部分的な空白 |
 | 時間と将来世代 | 「将来世代」「時間割引」「現在バイアス」「割引率」は、どの記事にも現れない。断片は、職業選択の記事の「双曲割引モデル」（ `vocational-choice-structure.html` の 1.4 節）、非同一性問題（ `antinatalism-asymmetry.html` の 5.2 節）、感情予測の誤り（ `antinatalism-asymmetry.html` の 6.1 節と `counterfactual-regret-psychology.html` の 5.2 節）にある | 部分的な空白 |
 | 東アジアの宗教と、「宗教」という語 | 「神道」「道教」「三教」「初詣」「無宗教」は 0 本、「儒教」は 2 本（いずれも副次）。「宗教」の語は 9 本・ 87 回に現れるが、うち 74 回は `moral-education-policy.html` の、道徳教育と宗教教育の制度の記述である。宗教そのものを主題とする記事は、 0 本 | 空白（いまは立てない。 7 章） |
 | 本人に代わって決める（認知症・成年後見） | 「成年後見」「意思決定支援」「認知症」は、どの記事にも 0 本。近い論点は、 `independence-norm-and-invisibility.html` の 4.1 節「保護のパターナリズムと選択の空洞化」にある | 空白（いまは立てない。 7 章） |
-| 電力とエネルギー | 電力需要と電気料金を `ai-datacenter-politics.html` が扱う。「火力」は 0 本、「再生可能」は 1 本、「原子力」は例示として 2 本に出るだけである（ `boundary-underestimation.html` の 8.2 節、 `theory-of-popular-will.html` の 2.4 節）。発電と供給の制約を扱う記事はない | 部分的な空白（いまは立てない。 7 章） |
+| 電力とエネルギー | 電力需要と電気料金を `ai-datacenter-politics.html` が扱う。「火力」は 0 本、「再生可能」は 1 本、「原子力」は例示として 1 本に出るだけである（ `boundary-underestimation.html` の 8.2 節）。統合前は、 `theory-of-popular-will.html` の 2.4 節にも例示があったが、統合で外れた。発電と供給の制約を扱う記事はない | 部分的な空白（いまは立てない。 7 章） |
 | 貨幣と信用 | 「貨幣」「円安」「暗号資産」は、どの記事にも 0 本。「物価」は 1 本（ `lifetime-cash-thought-experiment.html` ）だけである | 空白（準備が重い。いまは立てない。 7 章） |
 
 ### 3.1 検討して、いまは立てない領域
@@ -175,9 +175,9 @@
 - **仮題** : 『「有意な差」「 20% 増」をどう読むか――記述、推測、因果の三段階』
 - **置き場所** : 02 論理と言葉の「推論の型と因果」。 `types-of-reasoning.html` の隣に置く。
   - 理由 : この記事の中心は、標本から全体へ広げる推測であり、帰納の定量版にあたる。因果の段階は、同じ群の `causal-inference-philosophy.html` へ渡す。この記事は記述と推測に絞るので、群のなかでは推論の側に置く。
-- **入口** : ニュースや広告の「 20% 増加」「有意な差が見られた」。この書庫の記事にも、「有意な」「有意に」の語が 12 本に現れる。たとえば `left-right-and-conservative-progressive.html` の 5.3 節は、 99 か国の比較で、統計的に有意な正の相関を示した国が 7.4% から 20.8% 、有意な負の相関を示した国が 34.0% から 58.0% だったと書く。読者は、この一文をどう受け取ればよいか。この一節を、記事の中で実例として使える。
+- **入口** : ニュースや広告の「 20% 増加」「有意な差が見られた」。この書庫の記事にも、「有意な」「有意に」の語が 12 本に現れる。たとえば `what-is-popular-will.html` の 4.3 節は、 99 か国の比較で、統計的に有意な正の相関を示した国が 7.4% から 20.8% 、有意な負の相関を示した国が 34.0% から 58.0% だったと書く。読者は、この一文をどう受け取ればよいか。この一節を、記事の中で実例として使える。
 - **問いと骨格** : 統計の主張を、記述（何が起きたか）、推測（標本から全体へ広げられるか）、因果（原因は何か）の三段階に分ける。記述の段階では、相対リスクと絶対リスク、基準率、平均と分布を扱う。推測の段階では、標本の偏り、 p 値の意味、効果量（「有意」と「重要」は別）、信頼区間、出版バイアスを扱う。因果の段階は、既存記事へ渡す。
-- **論点の分担** : 因果の議論は `causal-inference-philosophy.html` に、相関係数の読み方は `left-right-and-conservative-progressive.html` の 2.6 節に任せる。反証可能性の一般論は扱わない（一般論は `falsifiability-introduction.html` が、人文学への適用は `humanities-standards-of-validity.html` が扱う）。この記事は、記述と推測の段階に絞る。
+- **論点の分担** : 因果の議論は `causal-inference-philosophy.html` に、相関係数の読み方は、説明する節が既存の記事にない（ `what-is-popular-will.html` の 4.3 節は数値を示すだけである）ので、この記事で扱う。反証可能性の一般論は扱わない（一般論は `falsifiability-introduction.html` が、人文学への適用は `humanities-standards-of-validity.html` が扱う）。この記事は、記述と推測の段階に絞る。
 - **確度の見通し** :
 
 | 主張 | 確度 |
@@ -196,7 +196,7 @@
   - `particle-physics-intro.html`（ 6.3 節「統計的に『発見』を判定する方法」）
   - `dual-process-theory.html`（ 5.3 節「関連する再現性の問題」）
   - `populism-vs-academia.html`（ 4.1 節の、統計的有意性の検定と留保）
-  - `left-right-and-conservative-progressive.html`（ 2.6 節、 5.3 節）
+  - `what-is-popular-will.html`（ 4.3 節）
   - `education-and-conspiracy-belief.html`（ 3 章。メタ分析の出版バイアスと小さな効果量）
   - `expert-knowledge-and-trust.html`（ 4.1 節「証拠の独立性と再現性」）
   - `meritocracy-and-effort-justice.html`（ 3.2 節「遺伝率の読み方」）と `environment-thought-experiment.html`（ 3.1 節。双生児研究のメタ分析）
@@ -272,7 +272,7 @@
 - **接続（本文で確認済み）** :
   - `moral-differences-and-their-measurement.html`（ 4.1 節「三つの倫理から六つの基盤へ」、 4.4 節「対抗する理論」）
   - `review-give-and-take.html`（ 2 章。トリヴァースの互恵的利他主義）
-  - `theory-of-popular-will.html`（ 5.4 節。推論の能力は、真理に到達するためではなく説得のために進化したという仮説）
+  - `what-is-popular-will.html`（ 6.4 節。推論の能力は、真理に到達するためではなく説得のために進化したという仮説）
   - `free-will-and-determinism.html`（ 3.3 節。デネットの、進化の過程で得た自己制御能力）
   - `humanities-standards-of-validity.html`（ 6 章。好みの進化的な由来を、進化心理学の説明として挙げる）
   - `geologic-time-scale.html`（ 5 章。人類の進化の時間尺度）
@@ -338,12 +338,12 @@
 | :--- | :--- | :--- | :--- |
 | 「無宗教」と言う人は、何を宗教に数えていないのか（設計の要点 : 問いの核は、「無宗教」と答える人が何を宗教に数えていないか。三教〔儒教・仏教・道教〕と神道の機能の住み分けは途中に置き、核には、「宗教」という分類が近代の制度で整えられたか、を据える。日本人論に傾かないことが条件） | 未定（宗教を扱う群がない。 06 道徳判断と公正、または 12 選挙・世論・国の制度が候補） | 書庫に、宗教を主題とする記事が 1 本もない。「神道」「道教」「三教」「無宗教」は 0 本で、接続先は `moral-education-policy.html`（ 3.4 節、 4.4 節）と `learning-without-pedantry.html`（ 4.3 節）の 2 本にとどまり、基準 6 を満たさない | 宗教を主題とする記事が書庫に入り、置き場所が決まり、接続先が 3 本以上に増えるとき |
 | 本人が決められなくなったとき、誰が決めるのか（設計の要点 : 判断能力、代わりに決める仕組み〔成年後見の後見・保佐・補助、家族による推定〕、代行決定から支援を受けた意思決定への三層。障害者権利条約の第 12 条の解釈は論争） | 06 道徳判断と公正の「依存と責任の所在」 | 「成年後見」「意思決定支援」「認知症」は 0 本。接続先は、 `independence-norm-and-invisibility.html`（ 4.1 節、 4.2 節）と `equality-vs-equity.html`（ 4.1 節）の 2 本で、基準 6 を満たさない。論理上の接続は `algorithm-and-responsibility.html` の 2.2 節（名目的な人間関与） | 医療・介護の意思決定を扱う記事など、 3 本目の接続先が書庫に入るとき。または、 `independence-norm-and-invisibility.html` の 4.1 節を広げる形で、論点の分担を立てられるとき |
-| 電気はどこから来るのか（設計の要点 : 電源の特性を並べ、「どの電源が良いか」でなく「何を優先すると何を失うか」の組み合わせとして整理する。原子力の是非などの立場の対立に引き込まれない設計が要る） | 未定（技術・産業のテーマがない。 12 の「世論が争点になるとき」が近い） | 接続先は 3 本あるが、 `ai-datacenter-politics.html` 以外の 2 本（ `boundary-underestimation.html` の 8.2 節、 `theory-of-popular-will.html` の 2.4 節）は、原子力を例示に使うだけである。時事の入口は、遅らせるほど古びる | 置き場所が決まり、電源の是非論に引き込まれない設計が立つとき |
+| 電気はどこから来るのか（設計の要点 : 電源の特性を並べ、「どの電源が良いか」でなく「何を優先すると何を失うか」の組み合わせとして整理する。原子力の是非などの立場の対立に引き込まれない設計が要る） | 未定（技術・産業のテーマがない。 12 の「世論が争点になるとき」が近い） | 接続先は 2 本あるが、 `ai-datacenter-politics.html` 以外の 1 本（ `boundary-underestimation.html` の 8.2 節）は、原子力を例示に使うだけである。時事の入口は、遅らせるほど古びる | 置き場所が決まり、電源の是非論に引き込まれない設計が立つとき |
 | 貨幣は何でできているのか（設計の要点 : 計算の単位・決済の手段・価値の保存の三機能と、国家・法・社会の慣行の三層で捉え、「実物の価値か、虚構の信用か」の二項対立を解きほぐす。表券主義や MMT などの論争的な理論は、紹介と是非を書き分ける） | 09 動機と働くことの「働く理由と分配」、または 12 | 「貨幣」「円安」「暗号資産」は 0 本。接続先は `ai-labor-and-redistribution.html`（ 4.3 節の再分配政策の四類型）と `lifetime-cash-thought-experiment.html` の 2 本で、基準 6 を満たさない。一次資料（クナップ、ミッチェル＝イネス、グレーバーとその批判）の事前調査が重い | 接続先が 3 本以上になり、原典または信頼できる解説で、確度の表を作れるとき |
 | 罰は何のためにあるのか（応報、抑止、更生、修復） | 12 選挙・世論・国の制度の「世論が争点になるとき」、または 06 道徳判断と公正 | `punishment-populism.html` が、応報と抑止を厳罰化の論拠として検討済み（ 3 章、 5.2 節）。応報は `free-will-and-determinism.html` と `meritocracy-and-effort-justice.html` にも現れる | 修復的司法や被害者の回復など、既存記事にない論点で一本の記事が立つことを確かめる |
 | ジェンダーをめぐる「差」の読み方 | 06 道徳判断と公正、または 12 選挙・世論・国の制度 | 主題とする記事はないが、性差別の心理（ `victim-blaming-psychology.html` の 7.2 節）、無償のケア労働（ `independence-norm-and-invisibility.html` の 5.1 節）、ギリガンの批判（ `moral-differences-and-their-measurement.html` の 2.3 節）で扱いが分散している。範囲が広すぎる | 6.1 節の記事を書いた後、賃金や家事時間など、一つの差に範囲を絞る |
 | 人口が減ると、何が困るのか | 12 選挙・世論・国の制度の「国の制度と社会」 | 書庫に、人口や少子化を扱う記事は 1 本もない。総数の減少の問題と、一人あたりの指標の問題が混ざりやすく、範囲を決めないと書けない | 総数の減少と、一人あたりの指標の問題を分け、扱う論点を一つ選べるとき |
-| わかりあえなさと熟議 | 02 論理と言葉、または 12 選挙・世論・国の制度 | 熟議民主主義は `theory-of-popular-will.html`（ 5.4 節）が扱い済み。他の記事に、熟議を主題とする節はない | 同記事にない論点（たとえば一対一の対話）で、新しさを示せるか確かめる |
+| わかりあえなさと熟議 | 02 論理と言葉、または 12 選挙・世論・国の制度 | 熟議民主主義は `what-is-popular-will.html`（ 6.4 節）が扱い済み。他の記事に、熟議を主題とする節はない | 同記事にない論点（たとえば一対一の対話）で、新しさを示せるか確かめる |
 | 休む技術 | 03 科学の線引きと自然の説明の「反証可能性と科学の線引き」 | 「睡眠」は 3 本に現れるが、いずれも副次的。休養に関する研究には、再現性に問題のあるものが多い | 6.5 節の記事の方法で、確度の区別を先に作る |
 | 道具と身体 | 未定 | 出発点の感覚（ AI の文章への違和感）が、読者に共有されるか分からない。置き場所を決める段階にない | その感覚を、読者が自分の経験で確かめられる問いに立て直す |
 | 地球温暖化の、何が確立していて何が論争中か | 03 科学の線引きと自然の説明 | 確度を区別する書き方に合う主題だが、政治的な対立が強い。 `expert-knowledge-and-trust.html` の 3.2 節が合意の測定を扱うだけで、気候科学の中身は扱っていない。観測された温暖化、人為起源、将来予測、対策の是非の四層を分けて書く設計が要る | 6.1 節と 6.3 節の記事の後。四層のうち、最後の層（対策の是非）に入らない設計が立つことを確かめる |
