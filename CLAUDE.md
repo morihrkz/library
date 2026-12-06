@@ -3,7 +3,7 @@
 「余白の書庫」（ GitHub Pages で公開する静的サイト）のリポジトリである。構成は、ポータルの `index.html` 1 枚、記事の `*.html` 、 `README.md` 、 `future-article-themes.md` （次に書く記事の計画）。 ビルド工程と外部ライブラリは使わない。 JavaScript は、 `index.html` の本文検索（後述）にだけ使い、記事には使わない。
 
 ## HTML 記事の意匠
-Markdown → HTML 変換、 HTML 記事の新規作成、既存記事の意匠修正・検証には、必ずローカルスキル `readable-html-style`(`~/.claude/skills/readable-html-style/SKILL.md`)を使う。
+Markdown → HTML 変換、 HTML 記事の新規作成、既存記事の意匠修正・検証には、必ずローカルスキル `readable-navy-html-style`(`~/.claude/skills/readable-navy-html-style/SKILL.md`)を使う。
 
 - 記事の意匠の正はこのスキルである。配色・寸法・マークアップ・出力前チェックは、すべてスキル側に書かれている。この `CLAUDE.md` にコピーしない。
 - このリポジトリでスキルを適用するのは記事だけで、 `index.html` は含まない。 `index.html` は別の意匠で、仕様は後述の「 index.html の構造」にある。
