@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>統計的主張の読み方――記述と推測の二段階</title>
+<style>
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">統計学・推論と読解</p>
+<h1>統計的主張の読み方――記述と推測の二段階</h1>
+<p class="subtitle">Reading Statistical Claims: Description and Inference</p>
+<div class="lede">
+<p>「 20% 増加した」「有意な差が見られた」という一文は、ニュースや広告で繰り返し現れる。読者はこれを、そのまま事実として受け取るか、「統計はいくらでも操作できる」という言葉で退けるかのどちらかになりやすい。どちらも、数字が何を言い、何を言っていないのかを確かめない点で同じである。</p>
+<p>本稿は、統計の数字を伴う主張を、二つの段階に分けて読む方法を示す。第一の段階は記述であり、数字が何を指しているかを確かめる。第二の段階は推測であり、標本で得た数字をどこまで全体へ広げてよいかを確かめる。因果の段階は本稿の範囲外とし、関連する論点を既存の記事へ渡す。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong>本稿は、統計学の声明と再現性の大規模な検証を一次資料で確かめ、書庫内の記事を本文で照合した。数値例はすべて架空であり、実在の研究の数値を含まない。確かめられなかった文献は本文に書いていない（限界は 7 章で述べる）。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">数字は、一文の中で何を指しているか（記述）</a>
+<ol>
+<li><a href="#sec1-1">「 20% 増加」の基準を確かめる</a></li>
+<li><a href="#sec1-2">相対の数字と絶対の数字</a></li>
+<li><a href="#sec1-3">相関係数と割合の読み方</a></li>
+</ol>
+</li>
+<li><a href="#sec2">標本から全体へ（推測）</a>
+<ol>
+<li><a href="#sec2-1">p 値とは何か</a></li>
+<li><a href="#sec2-2">閾値という習慣</a></li>
+<li><a href="#sec2-3">有意と重要は別である</a></li>
+<li><a href="#sec2-4">再現という検証</a></li>
+<li><a href="#sec2-5">標本の選び方</a></li>
+<li><a href="#sec2-6">どこまで広げてよいか</a></li>
+</ol>
+</li>
+<li><a href="#sec3">論争の二つの論点</a>
+<ol>
+<li><a href="#sec3-1">p 値を捨てるべきか</a></li>
+<li><a href="#sec3-2">閾値の慣行を改めるべきか</a></li>
+</ol>
+</li>
+<li><a href="#sec4">最も強い反対の立場</a></li>
+<li><a href="#sec5">読者が確かめる四つの手順</a></li>
+<li><a href="#sec6">確度の区別</a></li>
+<li><a href="#sec7">限界</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 数字は、一文の中で何を指しているか（記述）</h2>
+<p>記述の段階で問うのは、数字が現実の何を数えているかである。統計の計算を理解しなくても、この問いは立てられる。「 20% 増加」という一文は、増えた量を言っているのか、増えた割合を言っているのか、増えた後の水準を言っているのかを、まず区別する必要がある。</p>
+<p>この区別が要るのは、同じ現象が、書き手の選んだ数字によって大きくも小さくも見えるからである。読者が最初に確かめるべきは、数字の分母と、比較の基準である。</p>
+
+<h3 id="sec1-1">1.1 「 20% 増加」の基準を確かめる</h3>
+<p>割合の数字は、分母が示されて初めて意味を持つ。架空の例を一つ置く。ある町で、ある症状の人が 1,000 人のうち 10 人だったとする。翌年には 12 人になった。増えたのは 1,000 人あたり 2 人であり、割合では 20% 増である。一方で、人口に対する割合は 1% から 1.2% へ、 0.2 ポイントの変化にとどまる。どちらが正しいかという問いには意味がない。両方が同じ現象を別の側面から描いているからである。</p>
+<p>読者は、次の三つを確かめればよい。分母は何か。比較の基準（前年、他の集団、対照群）は何か。数が小さいとき、わずかな人数の違いが割合を大きく動かしていないか。</p>
+<div class="box">
+<p><strong>分母が示されていない割合</strong><br>分母が示されていない割合は、まず分母を求める。求められなければ、その割合を根拠に「増えた」「減った」とは言えない。</p>
+</div>
+
+<h3 id="sec1-2">1.2 相対の数字と絶対の数字</h3>
+<p>相対の数字（割合）と絶対の数字（差）は、別の情報である。相対の数字は、比較の規模を示す。絶対の数字は、実際に生じた量の差を示す。前節の例では、相対では 20% 増だが、絶対では 0.2 ポイント（ 1,000 人あたり 2 人）の差である。</p>
+<p>報道や広告が相対の数字を選ぶのは、それが大きく見えるからである。これは意図的な操作とは限らない。読者は、相対の数字を見たら、対応する絶対の数字を自分で求めることを習慣にするとよい。両方が揃って初めて、「どれほど大きいか」が判断できる。</p>
+
+<h3 id="sec1-3">1.3 相関係数と割合の読み方</h3>
+<p>相関を示す数字は、二つの量が連動する程度を示す。相関係数は、一般に -1 から 1 の間の値をとり、絶対値が大きいほど連動が強いことを表す。ただし、相関の強さは、連動の向きや原因を示すものではない。この点は、因果を扱う記事で論じるべき範囲である。本稿が扱うのは、相関を伴う主張が、何についての主張かを読む作業である。</p>
+<p>書庫の <a href="what-is-popular-will.html">民意の記事</a> は、 99 か国の個人データを用いた一つの研究を取り上げ、有意な正の相関を示した国の割合が 7.4% から 20.8% に、有意な負の相関を示した国の割合が 34.0% から 58.0% になったと述べる（ 4.3 節）。この数字は国の割合であり、個々の人の相関の強さを示すものではない。読者は、「割合が増えた」という文を見たら、その割合が何の割合か（国か、人か、研究か）を確かめる必要がある。</p>
+<p>7.4% から 20.8% への変化は、比で見ると約 2.8 倍である。ただし、この比の大きさは、国の数や有意の判定の仕方に依存する。割合の変化を読むときは、比の大きさと、母数の大きさを併せて見ることが大切である。</p>
+
+<h2 id="sec2">2. 標本から全体へ（推測）</h2>
+<p>推測の段階で問うのは、手元のデータから得た数字を、どこまで一般化してよいかである。調べた対象が全体のすべてであれば、この問いは生じない。実際には、多くの研究は一部の対象を調べ、その結果を全体へ広げる。そこに推測が入る。</p>
+<p>書庫の <a href="types-of-reasoning.html">推論の類型学</a> は、帰納について「たくさん見た」は「正しく見た」と同じではないと述べている（ 4.3 節）。数が多いことは、偏りがないことを保証しない。推測の段階では、数の多さより、どのように選ばれた対象かが問われる。</p>
+
+<h3 id="sec2-1">2.1 p 値とは何か</h3>
+<p>統計的検定でよく見る p 値は、何を意味するか。米国統計学会（ ASA ）の声明は、一般の読者にも通じる言い方で定義している。 p 値は、指定した統計モデルの下で、データの要約（たとえば二つの群の平均の差）が、観察された値以上に極端になる確率である <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>ここで大切なのは、 p 値が何でないかである。声明は、 p 値は調べている仮説が正しい確率ではなく、データが偶然だけで生じた確率でもないと明言する <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。 p 値は、データと、特定の仮説的な説明との関係についての記述であり、その説明が正しいかどうかの記述ではない。</p>
+<div class="caution"><p>「 p 値が 0.03 だから、効果がある確率は 97% だ」という読み方は誤りである。 p 値は、その確率を表していない。</p></div>
+
+<h3 id="sec2-2">2.2 閾値という習慣</h3>
+<p>多くの論文は、 p 値が 0.05 を下回るかどうかで「有意」と書く。声明は、この閾値による判断を戒めている。結論は、 p 値が特定の閾値を超えるかどうかだけで決めるべきではない。閾値を機械的なルールとして使うと、誤った信念や、よくない判断を生むとされる <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>声明は、この習慣が循環していることにも触れている。発端の一つは、統計を教える人々が「そうしているから教える」、教わった人々が「そう教わったから使う」という循環である <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 。読者にとって大切なのは、閾値を超えたことを、結論の証明としてではなく、検討の出発点として読むことである。</p>
+
+<h3 id="sec2-3">2.3 有意と重要は別である</h3>
+<p>「有意な差が見られた」と書かれたとき、差が大きいことを意味するとは限らない。有意とは、一定の統計モデルの下で、差が偶然だけでは説明しにくいことを指す。差の大きさや、その差が実際に重要かどうかは、別に問う必要がある。</p>
+<p>架空の例を置く。一つの薬が、血圧を平均 0.5 mmHg 下げる効果を示したとする。標本が非常に大きければ、この差は有意になりうる。しかし、 0.5 mmHg の差が患者の生活にどれほど関わるかは、別の判断である。読者は、有意という語を見たら、差の大きさを示す数字が本文にあるかを探すとよい。</p>
+
+<h3 id="sec2-4">2.4 再現という検証</h3>
+<p>一つの研究の有意な結果は、同じ問いを別の標本で確かめて初めて、信頼の根拠が増す。心理学の研究を大規模に再現した試みは、この点で示唆が大きい。 100 件の研究を再現したところ、元の研究は 97% が有意な結果を示していたのに対し、再現で有意だったのは 36% だった。再現された効果量の平均は、元の研究の約半分であった <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。</p>
+<p>この数字は、心理学という一分野の、一時点の検証の結果である。分野や方法によって率は異なる。それでも、有意と報告された結果が、別の標本で同じ強さで現れるとは限らないことを示す。読者は、一つの有意な報告を、最終的な答えではなく、確かめるべき仮説として扱うとよい。</p>
+
+<h3 id="sec2-5">2.5 標本の選び方</h3>
+<p>推測の妥当性は、標本がどのように選ばれたかに強く依存する。標本が全体のどの部分を代表するのかが分からなければ、そこから得た数字は、その標本の中でしか意味を持たない。書庫の <a href="types-of-reasoning.html">推論の類型学</a> は、代表性のないデータを、帰納の典型的な誤りとして扱う（ 9.3 節）。</p>
+<p>再現の検証でも、標本の選び方が問題になる。架空の例として、元の研究が特定の集団だけを対象にしていたとする。別の集団を対象にした再現で結果が変わったとき、その違いは、効果が弱いためだけでなく、対象の違いにもよりうる。読者は、結果が異なったときに、原因が標本にあるのか、効果そのものにあるのかを区別して考える必要がある。</p>
+<p>もう一つの論点は、報告されやすい結果と、報告されにくい結果の偏りである。一般に、有意な結果ほど報告されやすいと指摘される。そうであれば、報告された数字は、実際に行われた研究全体の平均より大きく見えることがある。読者は、報告された研究の数が、実際に行われた研究の数を反映しているかを、常に確かめられるわけではない。だからこそ、単一の報告に頼らず、結果の全体像を探すことが必要になる。</p>
+
+<h3 id="sec2-6">2.6 どこまで広げてよいか</h3>
+<p>推測の結論は、標本を得た条件の範囲にとどめるのが原則である。ある集団で得た結果は、その集団の制度や環境の中で意味を持つ。別の集団や別の時期に、同じ結果が成り立つかは、別に確かめる必要がある。この問題は、書庫の <a href="expert-knowledge-and-trust.html">専門知と信頼</a> の記事が論じる、証拠の独立性と再現性の問題に重なる（ 4.1 節）。</p>
+<p>読者は、結論の対象（誰について、どの時点について、どの条件について）を、報告の文から取り出すとよい。対象が明示されていなければ、その結論は示された範囲を超えて読まないほうがよい。</p>
+
+<h2 id="sec3">3. 論争の二つの論点</h2>
+<p>推測の段階には、専門家の間で意見が割れている論点がある。ここでは、どちらかの結論を先に示さず、両方の立場を示す。</p>
+
+<h3 id="sec3-1">3.1 p 値を捨てるべきか</h3>
+<p>一方の立場は、 p 値を含む有意性検定の利用を、やめるか大きく制限すべきだとする。ある社会心理学の学術誌は、 p 値による有意性検定の利用を禁じた。この決定は、声明でも触れられている <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 。この立場は、閾値による誤用が、研究の再現性の問題に寄与したと考える。</p>
+<p>他方の立場は、問題は統計量そのものではなく、その使い方にあるとする。 ASA 声明の補足資料には、「 p 値の問題は p 値のせいではない」という趣旨の寄稿がある <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。また、誤り統制（誤って結論を出す頻度を管理すること）の価値を、閾値の悪用とは分けて守るべきだとする寄稿もある <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。ここでは、寄稿の題名から立場を示すにとどまり、本文の論証は本稿では確かめていない。</p>
+
+<h3 id="sec3-2">3.2 閾値の慣行を改めるべきか</h3>
+<p>閾値の慣行を改めるべきかについては、声明自身が慎重である。声明は、 0.05 付近の p 値が、帰無仮説に対する弱い証拠しか与えないという議論を取り上げつつ、代替の方法について優劣を決めていない <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 。閾値を下げる案、閾値を使わない案、効果量と区間で示す案の間で、どれが妥当かは、なお開かれた論点である。</p>
+<p>読者にとって必要なのは、閾値の数字そのものより、閾値を超えたかどうかで判断が変わる場面を見分けることである。閾値の前後にしか結果がない報告は、その付近の結果として慎重に読むとよい。</p>
+
+<h2 id="sec4">4. 最も強い反対の立場</h2>
+<p>統計の数字に懐疑的な読者は、「数字はいくらでも操作できる」と考えやすい。この立場の最も強い形は、次のとおりである。研究者は閾値を超える結果を選んで報告するため、有意な結果の多くは偶然の産物である。そうであれば、統計そのものを信用しないのが合理的だという考えである。</p>
+<p>この論法には、一部の正しさがある。選択的な報告や分析は、実際に問題とされてきた。ただし、その結論は一段飛んでいる。問題が選択的な報告にあるなら、必要なのは統計を捨てることではなく、報告の全体を示させることである。声明も、適切な推測には、完全な報告と透明性が必要だと述べている <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 。数字を信用するかどうかは、数字が報告された経緯を見るかどうかで決まる。</p>
+<p>逆に、数字を示す側に悪意を前提とすることも、読みを誤らせる。多くの報告は誠実に行われているが、閾値の習慣や研究の選び方によって、結果が偏ることがある。読者は、誰かを疑うより、報告の構造を見るほうが正確に判断できる。</p>
+
+<h2 id="sec5">5. 読者が確かめる四つの手順</h2>
+<ol class="steps">
+<li><strong>分母と基準を探す</strong>割合なら、分母が示されているかを確かめる。比較の基準（前年、対照群）がなければ、増減の判断を保留する。</li>
+<li><strong>相対と絶対を並べる</strong>相対の数字を見たら、対応する差を自分で求める。両方が揃って、規模が判断できる。</li>
+<li><strong>有意と差の大きさを分ける</strong>「有意」の語を見たら、差の大きさを示す数字を探す。見つからなければ、重要かどうかは判断できない。</li>
+<li class="goal"><strong>一つの結果を全体にしない</strong>標本の選び方と、同じ問いの再現の有無を確かめる。確かめられないときは、結論を暫定的なものとして扱う。</li>
+</ol>
+
+<h2 id="sec6">6. 確度の区別</h2>
+<p>本稿の主張について、確度を次のように区別する。確度の区分は、確立、有力、論争、未決を用いる。</p>
+<table class="cards">
+<caption>本稿の主張の確度</caption>
+<thead><tr><th>主張</th><th>確度</th><th>根拠</th></tr></thead>
+<tbody>
+<tr><td data-label="主張">p 値は、仮説が正しい確率ではない</td><td data-label="確度">確立</td><td data-label="根拠">ASA 声明の原理 2 [1]</td></tr>
+<tr><td data-label="主張">閾値だけで結論を下すべきではない</td><td data-label="確度">確立</td><td data-label="根拠">ASA 声明の原理 3 [1]</td></tr>
+<tr><td data-label="主張">有意な結果の多くは、別の標本で同じ強さでは現れない（心理学の一件の検証）</td><td data-label="確度">有力</td><td data-label="根拠">一件の大規模検証 [2] 。分野により違う</td></tr>
+<tr><td data-label="主張">p 値を捨てるべきか</td><td data-label="確度">論争</td><td data-label="根拠">立場の対立 [1][3][4]</td></tr>
+<tr><td data-label="主張">閾値の慣行を改めるべきか</td><td data-label="確度">論争</td><td data-label="根拠">声明が代替の優劣を決めていない [1]</td></tr>
+</tbody>
+</table>
+
+<h2 id="sec7">7. 限界</h2>
+<p>本稿の確認は、限られた範囲にとどまる。 ASA 声明と心理学の一件の検証は、本文で原文を確かめた。論争の二つ目の論点で引いた補足資料は、題名から立場を示したにとどまり、本文の論証は確かめていない。確率を自然な頻度で示すことの効果や、基準率の無視に関する実証研究は、本稿では確認できなかったため、扱っていない。</p>
+<p>書庫の内部では、 <a href="causal-inference-philosophy.html">因果推論</a> を扱う記事が、シンプソンのパラドックスを論じている（ 3.3 節）。部分と全体で結論が逆転しうるという点は、標本の選び方を問う本稿の関心と重なる。ただし、因果の論証は、その記事で扱うべき範囲である。また、 <a href="expert-knowledge-and-trust.html">専門知と信頼</a> の記事は、証拠の独立性と再現性を論じており（ 4.1 節）、本稿の再現の論点と接続する。 <a href="what-is-popular-will.html">民意の記事</a> は、 99 か国を対象とした研究の割合を示しており（ 4.3 節）、その割合を読むときに、本稿の基準の確認が役立つ。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> Wasserstein, R. L. and Lazar, N. A. (2016) "The ASA's Statement on p-Values: Context, Process, and Purpose", <em>The American Statistician</em>, 70 (2) , 129–133 。 <a href="https://www.tandfonline.com/doi/full/10.1080/00031305.2016.1154108">Taylor &amp; Francis （論文ページ）</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Open Science Collaboration (2015) "Estimating the reproducibility of psychological science", <em>Science</em>, 349 (6251) , aac4716 。 <a href="https://www.science.org/doi/10.1126/science.aac4716">Science （論文ページ）</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Benjamini, Y. 「 It's not the p-values' fault 」（題名の訳は筆者による）、 ASA 声明の補足資料。 <a href="https://www.tandfonline.com/doi/full/10.1080/00031305.2016.1154108">Taylor &amp; Francis （補足資料の一覧）</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Mayo, D. G. 「 Don't throw out the error control baby with the bad statistics bathwater 」（題名の訳は筆者による）、 ASA 声明の補足資料。 <a href="https://www.tandfonline.com/doi/full/10.1080/00031305.2016.1154108">Taylor &amp; Francis （補足資料の一覧）</a></li>
+</ol>
+<p class="endnote">[3] と [4] は、補足資料の題名だけを確かめた。本文の論証は未確認である。</p>
+</div>
+</main>
+</body>
+</html>
