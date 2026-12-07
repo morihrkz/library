@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>民主国家と権威主義国家の報道――監視役・宣伝役・取り込まれた媒体</title>
+<style>
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">比較政治・メディア論</p>
+<h1>民主国家と権威主義国家の報道<br>――監視役・宣伝役・取り込まれた媒体</h1>
+<p class="subtitle">Press Roles across Political Regimes: Watchdog, Mouthpiece, and Captured Media</p>
+<div class="lede">
+<p>民主国家の報道は政権を監視し、権威主義国家の報道は政権の道具になる。この見方は大筋で正しい。しかし、二つの点で粗い。第一に、民主国家にも、政権を十分に監視していない報道がある。第二に、近年は民主国家の内部で、既存の報道そのものへの懐疑が、「オールドメディア」という語とともに語られている。</p>
+<p>本稿は、国境なき記者団の 2026 年版指数と、ロイタージャーナリズム研究所の調査を手がかりに、報道が政権との関係で果たす役割を、四つの型に整理する。そのうえで、既存メディアへの懐疑を、監視の失敗への批判と、監視の正統性への攻撃に分けて考える。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong>本稿は、報道の自由度の指数と各国の記述を一次資料で確かめ、日本の報道への信頼に関する調査と照合した。四つの型は、筆者の整理であり、測定された区分ではない。指数は専門家の評価を含むので、順位の小差に意味を持たせない。「オールドメディア」への懐疑が生じた原因は、本稿の資料では特定できない（限界は 7 章で述べる）。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">問い――報道の「監視」とは何か</a>
+<ol>
+<li><a href="#sec1-1">役割を何で測るか</a></li>
+<li><a href="#sec1-2">国境なき記者団の指数</a></li>
+</ol>
+</li>
+<li><a href="#sec2">統制型――報道が政権の器官である国</a>
+<ol>
+<li><a href="#sec2-1">中国・北朝鮮・イラン</a></li>
+<li><a href="#sec2-2">ロシア</a></li>
+</ol>
+</li>
+<li><a href="#sec3">民主国家で監視が成り立つ条件</a></li>
+<li><a href="#sec4">民主国家で監視が弱まる三つの経路</a>
+<ol>
+<li><a href="#sec4-1">取り込み型――ハンガリー</a></li>
+<li><a href="#sec4-2">依存型――日本</a></li>
+<li><a href="#sec4-3">圧力と集中――米国</a></li>
+<li><a href="#sec4-4">四つの型を並べる</a></li>
+</ol>
+</li>
+<li><a href="#sec5">既存メディアへの懐疑――「オールドメディア」という語</a>
+<ol>
+<li><a href="#sec5-1">何が起きているか</a></li>
+<li><a href="#sec5-2">批判の二つの顔</a></li>
+<li><a href="#sec5-3">二つを見分ける問い</a></li>
+</ol>
+</li>
+<li><a href="#sec6">最も強い反対の立場</a>
+<ol>
+<li><a href="#sec6-1">「どの国の報道も権力の道具だ」</a></li>
+<li><a href="#sec6-2">「既存メディアこそ権力の側にいる」</a></li>
+</ol>
+</li>
+<li><a href="#sec7">確度の区別と限界</a>
+<ol>
+<li><a href="#sec7-1">確度の区別</a></li>
+<li><a href="#sec7-2">限界</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 問い――報道の「監視」とは何か</h2>
+<p>民主国家の報道は政権を監視し、権威主義国家の報道は政権の道具になる。この対比は、報道の役割を考える出発点になる。ただし、対比が当てはまらない場面が二つある。一つは、民主国家の中で、監視が働いていない場面である。もう一つは、民主国家の人々が、既存の報道そのものを疑う場面である。本稿は、この二点を、一つの枠組みで考える。</p>
+
+<h3 id="sec1-1">1.1 役割を何で測るか</h3>
+<p>報道が担う役割は、体制によって一様でない。ハロインとマンチーニは、 2004 年の『比較メディア・システム』で、各国の報道を、メディア市場の構造、政治との結びつき、記者の職業的な規範、国家の関与という複数の軸で比べた。この比較は、民主国家の内部にも、報道と政治の距離が異なる複数のモデルがあることを示している。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
+<p>本稿は、この発想を借りて、「監視」を次のように定義する。</p>
+<div class="box">
+<p><strong>本稿での「監視」</strong><br>政権にとって不都合な事実を、報じる能力と、報じる機会の両方が、報道機関にあること。能力は取材力と資金を指し、機会は情報への接近と法的な保護を指す。</p>
+</div>
+<p>この定義は、報道が実際に不都合な事実を報じたかどうかではなく、報じうる条件が揃っているかを問う。条件の有無なら、国や制度を比べられるからである。個々の報道の質は、報道を一件ずつ検証しなければ言えない。本稿は、その検証を行わない。</p>
+
+<h3 id="sec1-2">1.2 国境なき記者団の指数</h3>
+<p>国境なき記者団（ RSF ）の世界報道自由度指数は、 180 の国と地域を、政治・経済・法・社会文化・安全の五つの指標で採点する。専門家への質問票と、報道への侵害の件数の集計が基になる。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 2026 年版の首位はノルウェーで、下位は北朝鮮（ 179 位）とエリトリア（ 180 位）である。表 1 は、本稿が扱う七か国を並べたものである。「型」の列は、筆者の整理であり、 RSF の分類ではない。</p>
+<table class="cards">
+<caption>表 1 : 本稿が扱う七か国の、 2026 年の順位と型</caption>
+<thead><tr><th>国</th><th>2026 年の順位</th><th>型</th><th>主な経路（ RSF の記述）</th></tr></thead>
+<tbody>
+<tr><td data-label="国">中国</td><td data-label="2026 年の順位">178 位</td><td data-label="型">統制型</td><td data-label="主な経路（ RSF の記述）">主要メディアが国有である。党の宣伝部が、毎日、編集の指針と検閲の対象を通知する</td></tr>
+<tr><td data-label="国">北朝鮮</td><td data-label="2026 年の順位">179 位</td><td data-label="型">統制型</td><td data-label="主な経路（ RSF の記述）">朝鮮中央通信（ KCNA ）が、唯一認められた情報源である</td></tr>
+<tr><td data-label="国">イラン</td><td data-label="2026 年の順位">177 位</td><td data-label="型">統制型</td><td data-label="主な経路（ RSF の記述）">報道の大部分を体制が管理する。主な情報源は国外の媒体である</td></tr>
+<tr><td data-label="国">ロシア</td><td data-label="2026 年の順位">172 位</td><td data-label="型">統制型</td><td data-label="主な経路（ RSF の記述）">独立系のほぼすべてが、禁止・遮断・指定を受けた。残る媒体は、国有か政権の同盟者の所有である</td></tr>
+<tr><td data-label="国">ハンガリー</td><td data-label="2026 年の順位">74 位</td><td data-label="型">取り込み型</td><td data-label="主な経路（ RSF の記述）">公共放送と、政権のために作られた KESMA 財団の傘下の媒体が、報道の大きな部分を占めた</td></tr>
+<tr><td data-label="国">日本</td><td data-label="2026 年の順位">62 位</td><td data-label="型">依存型</td><td data-label="主な経路（ RSF の記述）">記者クラブが、閣僚・高官の会見への出席を、会員に限ることが多い</td></tr>
+<tr><td data-label="国">米国</td><td data-label="2026 年の順位">64 位</td><td data-label="型">取り込みへの圧力</td><td data-label="主な経路（ RSF の記述）">所有の集中と、大統領による圧力</td></tr>
+</tbody>
+</table>
+<p>各国の記述は、 RSF の国別ページ <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup><sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup><sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup><sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup><sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup><sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup><sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> による。以下、章ごとに、型の順に見る。</p>
+
+<h2 id="sec2">2. 統制型――報道が政権の器官である国</h2>
+<p>統制型は、報道機関が、政権から独立した組織ではなく、政権の器官である型である。 CRINK （中国・ロシア・イラン・北朝鮮の頭文字）は、いずれもこの型に当たる。</p>
+
+<h3 id="sec2-1">2.1 中国・北朝鮮・イラン</h3>
+<p>RSF によれば、中国の主要メディア（新華社通信、中国中央テレビ、『人民日報』など）は、国有で、当局の直接の管理下にある。共産党の宣伝部は、編集の指針と検閲の対象を記した通知を、毎日、すべてのメディアに送る。体制の目には、メディアの機能は党の代弁者であり、宣伝の担い手である。国営の CGTN などは、体制の主張を、世界へ向けて発信する。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+<p>北朝鮮では、朝鮮中央通信が、国内メディアに認められた唯一の情報源である。独立した報道は禁じられている。 RSF は、金正恩が、党と軍と自身を称える内容だけを報道が伝えるよう、自ら確かめていると記す。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></p>
+<p>イランでは、報道の大部分を、イスラム体制が管理している。主要な情報は、国外に拠点を置く媒体から届く。最高指導者は、記者の逮捕を命じ、長期の刑や死刑を科すことができる。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></p>
+<p>これらの国では、「監視の失敗」は問題にならない。報道に、監視の役割が割り当てられていないからである。報道の機能は、監視ではなく、宣伝と動員に置かれている。</p>
+
+<h3 id="sec2-2">2.2 ロシア</h3>
+<p>ロシアは、変化の経過に特徴がある。 2022 年 2 月のウクライナへの全面侵攻のあと、独立系メディアのほぼすべてが、禁止・遮断され、あるいは「外国のエージェント」や「望ましくない組織」に指定された。 RSF は、最も人気のあった Meduza と TV Rain が「望ましくない組織」とされ、その言及や引用が、刑事手続の対象になりうると述べる。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></p>
+<p>残る媒体は、国有か、政権の同盟者の所有である。その従業員は、大統領府が出す、避けるべき話題の指示に従い、厳しく自己検閲する。国民の約三分の二は、主に、政府が管理するテレビと、国内の SNS からニュースを得ている。公式の言説は、「歴史的な不満」と陰謀論の語りに多くを負う。 <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup></p>
+<p>国外にいる記者も、曖昧な条文に基づく重い罪に問われるおそれから自由でない。 <sup id="fnref-6-4"><a href="#ref-6">[6]</a></sup> 統制は、国境の内側にとどまらない。</p>
+
+<h2 id="sec3">3. 民主国家で監視が成り立つ条件</h2>
+<p>民主国家の報道は、統制型と違い、法の上では、政権から独立している。それでも、独立は自動的に監視を意味しない。監視が成り立つには、条件が揃う必要がある。 RSF の五つの指標は、その条件の一覧として読める。次は、筆者による読み替えである。</p>
+<ul>
+<li>政治 : 報道が、政権や政党の圧力から離れて判断できること。</li>
+<li>経済 : 媒体が、自立した収入で運営できること。</li>
+<li>法 : 報道の自由が保障され、記者が不当に訴追されないこと。</li>
+<li>社会文化 : 記者が、社会の偏見や圧力に左右されずに働けること。</li>
+<li>安全 : 記者が、暴力や脅迫を受けないこと。</li>
+</ul>
+<p>統制型では、これらの条件が一括して失われる。民主国家で起きるのは、条件の一部が、少しずつ崩れることである。崩れ方の違いが、次章の三つの経路になる。</p>
+<p>日本を例に取る。表 2 は、 RSF の 2026 年版での、日本の指標ごとの順位である。</p>
+<table class="cards">
+<caption>表 2 : 日本の指標別の順位（ 2026 年版、 180 か国中）</caption>
+<thead><tr><th>指標</th><th>順位</th><th>点数</th></tr></thead>
+<tbody>
+<tr><td data-label="指標">政治</td><td data-label="順位">67 位</td><td data-label="点数">51.87</td></tr>
+<tr><td data-label="指標">経済</td><td data-label="順位">43 位</td><td data-label="点数">54.24</td></tr>
+<tr><td data-label="指標">法</td><td data-label="順位">68 位</td><td data-label="点数">65.99</td></tr>
+<tr><td data-label="指標">社会文化</td><td data-label="順位">108 位</td><td data-label="点数">53.81</td></tr>
+<tr><td data-label="指標">安全</td><td data-label="順位">52 位</td><td data-label="点数">88.60</td></tr>
+</tbody>
+</table>
+<p>総合は 62 位だが、指標ごとに見ると、社会文化の指標が 108 位と低い。 RSF は、日本について、伝統や業界の利害、政治の圧力、性別の不平等が、記者が監視役を十分に果たすことを妨げることが多い、と述べる。 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 日本の弱さは、法の禁止ではなく、制度と慣行の側にある、と読める。これは、筆者の解釈である。</p>
+
+<h2 id="sec4">4. 民主国家で監視が弱まる三つの経路</h2>
+<p>民主国家で、報道が政権を十分に監視しない経路は、一つではない。本稿は、 RSF の記述から、三つの経路を取り出す。</p>
+
+<h3 id="sec4-1">4.1 取り込み型――ハンガリー</h3>
+<p>RSF によれば、ハンガリーでは、 16 年に及んだオルバン政権のもとで、公共放送が宣伝機関に変わり、複数の民間メディアが、買収され、あるいは沈黙させられた。政権のために作られた KESMA 財団は、全国と地方の約 500 の媒体を持つ。 2021 年には、規制当局が、最後の主要な独立系ラジオ局 Klubradio を電波から排除し、 EU 司法裁判所から非難を受けた。国の広告は、政権寄りの媒体に有利に配分された。 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup></p>
+<p>ここで取り込みは、禁止ではなく、所有、広告、規制という経路で進んだ。独立系も残った。 RSF は、 RTL Klub 、 Partizán 、 24.hu 、 444.hu 、 Telex などが、市場の別の部分で強い位置を保つと述べる。 <sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup></p>
+<p>2026 年の総選挙で政権は交代した。 RSF は、これを、報道の自由の行き詰まりを破る、 16 年ぶりの機会と評する。 <sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup> この点で、取り込み型は統制型と質が異なる。選挙の結果によって、取り込みの解消が、政治の課題になりうるからである。これは、筆者の解釈である。</p>
+
+<h3 id="sec4-2">4.2 依存型――日本</h3>
+<p>日本には、報道を法で縛る仕組みはない。 RSF は、日本を、報道の自由と多様性の原則が概ね尊重される議会制民主主義とする。そのうえで、伝統や業界の利害、政治の圧力、性別の不平等のために、記者が監視役を十分に果たせないことが多いと述べる。 <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup></p>
+<p>経路の一つが、記者クラブである。 RSF によれば、記者クラブの制度は、情報への接近を、今も調整している。裁判所や検察庁、厚生労働省に付属するクラブのように、フリーランスや代替メディアの出席を認めるものもある。しかし、閣僚や高官の会見は、会員に限られることが多い。この選択的な接近は、報道機関の間の序列を強め、自己検閲を促しうる。 <sup id="fnref-8-4"><a href="#ref-8">[8]</a></sup> RSF は、 2012 年以降、記者が報道への不信や敵意を感じてきたとも記す。 <sup id="fnref-8-5"><a href="#ref-8">[8]</a></sup></p>
+<div class="box">
+<p><strong>筆者の整理</strong><br>依存型の特徴は、政権が報道に命じるのではなく、報道が、情報の出し手との継続的な関係に依存することにある。関係が良好なほど、取材の入口は開く。しかし、その関係を損なう報道への誘因は、弱まりうる。 RSF の「自己検閲を促しうる」という記述に、筆者が構造を与えたものである。</p>
+</div>
+<p>注意すべきは、本稿が、日本の報道は政権を監視していない、と述べているのではない点である。本稿の資料から言えるのは、監視を弱めうる制度上の条件がある、ということにとどまる。</p>
+
+<h3 id="sec4-3">4.3 圧力と集中――米国</h3>
+<p>RSF は、米国が、報道の権利を 1 世紀にわたり広げてきた末に、報道の自由の顕著で長期的な低下の中にあると述べる。トランプ大統領の再登板が、状況を大きく悪化させたという。 <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup></p>
+<p>伝統的メディアの所有は高度に集中し、多くの大企業が合併を求めている。大統領は、これらの企業に、自分への論調を和らげるよう圧力をかけ、同盟者を経営陣に据えようとした。 RSF が引くメディル・ローカルニュース・イニシアチブの調査では、 2025 年に最大で 5,000 万人の米国人が、地方ニュースのない「ニュース砂漠」に暮らしていた。 <sup id="fnref-9-3"><a href="#ref-9">[9]</a></sup></p>
+<p>米国の例は、所有の集中と、政権による直接の圧力が重なる経路を示す。ハンガリーのような取り込みが完成したとは、 RSF は述べていない。なお、 RSF の順位では、米国（ 64 位）と日本（ 62 位）の点差は 0.29 点（ 62.61 対 62.90 ）である。小差であり、順位だけで優劣は論じられない。</p>
+
+<h3 id="sec4-4">4.4 四つの型を並べる</h3>
+<p>以上を、図 1 に整理する。</p>
+<figure>
+<svg viewBox="0 0 480 234" role="img" aria-label="報道の四つの型を、政権の影響の強さの順に、長さの違う四本の帯で示した図">
+<rect class="f-accent s-accent" x="10" y="10" width="460" height="46" rx="3"/>
+<text class="t white" x="24" y="43">統制型　中国・ロシア</text>
+<rect class="f-gray s-accent" x="10" y="66" width="350" height="46" rx="3"/>
+<text class="t" x="24" y="99">取り込み型　ハンガリー</text>
+<rect class="f-gray s-accent" x="10" y="122" width="250" height="46" rx="3"/>
+<text class="t" x="24" y="155">依存型　記者クラブ</text>
+<rect class="f-bg s-accent" x="10" y="178" width="150" height="46" rx="3"/>
+<text class="t" x="24" y="211">監視型</text>
+</svg>
+<figcaption><span class="cap">図 1 : 報道の四つの型</span>統制型は、報道が政権の器官である型である。取り込み型は、所有・広告・規制・圧力を通じて、影響が及ぶ型である。依存型は、取材の入口での依存が、監視への誘因を弱める型である。監視型は、これらの影響が弱く、不都合な事実を報じる能力と機会が保たれる型である。帯の長さは、政権の影響の強さを概念として並べたものであり、測定値ではない。</figcaption>
+</figure>
+<p>一つの国は、一つの型に収まらない。型は、国を分ける分類ではなく、監視を弱める経路を分ける分類であり、一つの国に複数の経路が重なりうる。日本についても、 RSF は政治の圧力を挙げている。</p>
+
+<h2 id="sec5">5. 既存メディアへの懐疑――「オールドメディア」という語</h2>
+<p>ここまでは、政権と報道の関係を見てきた。しかし、民主国家には、もう一つの対立がある。 SNS 上で、既存メディアに懐疑的な論調が強まり、「オールドメディア」という語で批判される場面である。これは、報道が政権を監視するかどうかという問いと、どのように関わるのか。</p>
+
+<h3 id="sec5-1">5.1 何が起きているか</h3>
+<p>懐疑が大きくなっているという実感は、広く共有されているように見える。実感を確かめる材料は、三つある。</p>
+<p>第一は、語の広がりである。 2025 年 11 月 5 日に発表された新語・流行語大賞の候補 30 語に、「オールドメディア」が入った。主催の自由国民社は、この語が 2024 年ごろから一般に使われ、ネット上でも話題になる機会が増えたことを、選出の理由に挙げた。同じ記事は、この語が、「偏向」や「切り取り報道」など、既存メディアを揶揄する場面で多く使われるとも述べる。また、ネット上の言論に詳しい研究者は、既存メディアで掬い切れない不満の受け皿として、 SNS などの新しいメディアが発達したことが、対立の背景にあると分析する。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
+<p>第二は、信頼の水準である。ロイタージャーナリズム研究所の調査で、日本でニュース全般を信頼すると答えた人は、 2025 年に 39% だった。前年から 4 ポイント低く、 48 市場中 23 位である。 2026 年は 41% で、 2 ポイント上がり、全体の平均（ 37% ）を上回った。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup><sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 2025 年の低下について、調査の執筆者は、 SNS の影響の拡大と、テレビ局の不祥事が一因と見られるとし、特に若い層で目立つと述べる。 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup></p>
+<p>第三は、影響力の低下である。日刊紙の総発行部数は、 2004 年の約 5,300 万部から、 2024 年の約 2,600 万部へ、半減した。 2025 年 10 月には、約 2,400 万部になった。 <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup><sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 同じ調査は、近年の大きな選挙で、既存メディアが、有権者の主な情報源の位置を保つのに苦労していると述べる。 <sup id="fnref-12-3"><a href="#ref-12">[12]</a></sup></p>
+<p>三つを並べると、実感のうち、確かめられる部分と、確かめられない部分が分かれる。語の広がりと、影響力の低下は、確かめられる。しかし、報道への信頼が、大きく下がり続けているとは、この資料からは言えない。信頼は、 2025 年に下がり、 2026 年に一部戻った。 2 年分では、傾向を述べられない。懐疑が大きく見える理由は、信頼の平均の低下よりも、対立が目に見える形で現れたことにある、という解釈が成り立つ。次節で、その例を見る。</p>
+
+<h3 id="sec5-2">5.2 批判の二つの顔</h3>
+<p>「オールドメディア」という語が指す批判は、性質の異なる二つに分かれる。</p>
+<p>第一は、監視の失敗への批判である。 2025 年、フジテレビは、同局の番組に出演していた元タレントをめぐる性加害の疑惑で、公開の記者会見を当初避けた。この対応が隠蔽と批判され、多数の企業が広告を引き揚げ、社長が辞任した。調査は、すべてのテレビ局の信頼度が下がったと記し、フジテレビは 13 ポイント下がったとする。 <sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup> 記者クラブの制度への RSF の指摘（ 4.2 節）も、この種の批判に当たる。これらは、報道が説明責任を果たすべきだという規範を共有した批判であり、正当でありうる。</p>
+<p>第二は、監視の正統性そのものへの攻撃である。ニューマンは、世界の傾向として、ポピュリスト的な政治家が、伝統的な報道を迂回し、友好的な党派メディアや、「パーソナリティ」「インフルエンサー」を選ぶようになっていると述べる。彼らは、特別な接近を得る一方で、難しい質問をほとんどしない。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup></p>
+<p>日本では、 2024 年 11 月の兵庫県知事選が、この対立を象徴した。疑惑を受けて辞職した前知事が、再選を目指して立候補すると、ネット上に、伝統的メディアが前知事を不当に攻撃したと訴える声が現れた。前知事は当選した。選挙後の調査では、前知事への好意的な印象と、メディアへの低い信頼との間に、相関が見られた。前知事の集会を取材した記者が、支持者に囲まれ、撮影される場面もあった。 <sup id="fnref-11-5"><a href="#ref-11">[11]</a></sup></p>
+<p>相関は、因果を示さない。前知事への好意が不信を生んだのか、不信が好意を生んだのか、両方に共通する要因があるのか。この資料からは判断できない。報道の内容の当否も、本稿は判断しない。</p>
+<p>一つの語が、二つの批判を同時に指す。この語が揶揄にも多く使われることは、先に見た通りである。 <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 語を使う側も、受け取る側も、どちらの批判を指しているのかを区別しないまま、議論が進みやすい。これは、筆者の見方である。</p>
+
+<h3 id="sec5-3">5.3 二つを見分ける問い</h3>
+<p>二つを見分けるには、批判の中身を問うほかない。筆者は、次の四つの問いを提案する。検証された基準ではなく、筆者の整理である。</p>
+<div class="box">
+<ul>
+<li>批判は、どの事実の誤りや欠落を指しているか。検証できる形で示されているか。</li>
+<li>批判者は、代わりに推す情報源にも、同じ基準（訂正の仕組み、利害の開示、反対意見への応答）を当てているか。</li>
+<li>求めているのは、権力に対する点検の強化か、点検の排除か。</li>
+<li>批判の結果、権力者が質問を受ける機会は、増えるか、減るか。</li>
+</ul>
+</div>
+<p>代替の情報源の実態は、 2026 年版の調査が示している。 2026 年の解散総選挙では、与党の選挙動画が、 YouTube で 1.3 億回視聴された。一方、日本経済新聞の調査では、選挙関連の動画の総再生数のうち、 55% が匿名の制作者のものだった。調査の執筆者は、これが、検証されていない情報や、外国からの影響工作の検出を難しくすると指摘する。 <sup id="fnref-12-4"><a href="#ref-12">[12]</a></sup></p>
+<p>既存の報道の影響力が下がっても、点検の役割が、別の担い手に自動で移るわけではない。移らなければ、監視の空洞が生じる。友好的な情報源が難しい質問をしないという構造は、取り込み型と、結果として似る。ただし、日本で政権が報道を取り込もうとしているという証拠を、本稿は持たない。似るのは構造であり、意図ではない。これは、筆者の見方である。</p>
+<p>既存メディア側の応答も、記録されている。 NHK は、党首の演説の編集していない映像と全文の書き起こしを公開し、頻出する語を分析した。一部の民放は、誤情報が広がる前に正しい情報を示す「プレバンキング」を用いた。 <sup id="fnref-12-5"><a href="#ref-12">[12]</a></sup></p>
+
+<h2 id="sec6">6. 最も強い反対の立場</h2>
+<p>本稿の整理には、二つの強い反対が予想される。</p>
+
+<h3 id="sec6-1">6.1 「どの国の報道も権力の道具だ」</h3>
+<p>反対の主張は、次のとおりである。民主国家の「監視」は建前であり、中国と日本の差は、程度にすぎない。報道は結局、権力か資本に従う。</p>
+<p>この主張は、程度の差を指摘する点で有効である。しかし、程度の差が、質の差に変わる境目がある。境目の試金石として、筆者は次の四つを置く。独立系の媒体が存在できるか。その媒体を引用しても罰されないか。報道を理由に、刑事訴追や拘禁を受けないか。報道の結果として、政権が代わりうるか。</p>
+<p>ロシアでは、 Meduza などの引用が、刑事手続の対象になりうる。 <sup id="fnref-6-5"><a href="#ref-6">[6]</a></sup> 中国では、記者が、「スパイ」「国家転覆」「騒動の挑発」といった、広く解釈できる罪名で訴追される。 RSF は、専門家が「ポケット罪」と呼ぶ罪名として、これらを紹介する。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 日本では、記者クラブを批判する報道は、犯罪にならない。ハンガリーでは、取り込まれた報道の下でも、選挙によって政権が交代した。 <sup id="fnref-7-5"><a href="#ref-7">[7]</a></sup> 相対主義は、程度の差を示すが、質の差を消すものではない。</p>
+
+<h3 id="sec6-2">6.2 「既存メディアこそ権力の側にいる」</h3>
+<p>反対の主張は、次のとおりである。既存メディアは、寡占と記者クラブと広告主への配慮によって、すでに権力の側にいる。</p>
+<p>この批判に、本稿は一定の真実を認める。 RSF は、日本の主流の新聞と放送が、五つの大手系列に所有されていること、記者クラブが、フリーランスや代替メディアを周縁に置いていることを指摘する。 <sup id="fnref-8-6"><a href="#ref-8">[8]</a></sup> この批判は、 5.2 節の第一の批判に当たり、既存メディアが受け止めるべきものである。</p>
+<p>ただし、そこから、既存メディアは不要だという結論は導かれない。既存メディアの失敗は、代替の情報源が点検を担う保証にならないからである。ニューマンは、代替の情報環境が、最良の場合には、新しい視点をもたらし、抑圧的な政権に異を唱えうると認める。同時に、政治的な分極化の進行と、ネット上の議論の荒れに寄与しうるとも述べる。 <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 問うべきは、既存か新興かではなく、点検の役割を、どの担い手が、どの条件で果たすかである。</p>
+
+<h2 id="sec7">7. 確度の区別と限界</h2>
+<h3 id="sec7-1">7.1 確度の区別</h3>
+<dl class="spec">
+<div><dt>確かめた事実</dt><dd>2026 年版の各国の順位と、日本の指標別の点数。各国についての RSF の記述。日本の報道への信頼度（ 2025 年に 39% 、 2026 年に 41% ）。日刊紙の発行部数の推移。「オールドメディア」が 2025 年の新語・流行語大賞の候補 30 語に選ばれたこと。</dd></div>
+<div><dt>筆者の解釈</dt><dd>四つの型。記者クラブが、監視への誘因を弱めうるという見方。批判の二つの顔と、四つの問い。友好的な情報源への移行が、取り込み型と構造で似るという見方。</dd></div>
+<div class="hot"><dt>確かめていないこと</dt><dd>懐疑が広がった原因。兵庫県知事選での因果。個々の報道の質。ロシア国内で活動を続ける独立系媒体の有無。</dd></div>
+</dl>
+
+<h3 id="sec7-2">7.2 限界</h3>
+<ul>
+<li>RSF の指数は、専門家の評価を含む。 62 位と 64 位のような小差で、優劣を論じない。</li>
+<li>各国の記述は、一つの NGO の見方に依拠している。他の機関の指標との照合は、本稿では行っていない。</li>
+<li>中国・北朝鮮・イランの国内の実態は、外から確かめにくい。 RSF の記述は、そのための間接的な資料である。</li>
+<li>信頼度の調査は、 2 年分にとどまる。調査はインターネットを通じて行われており、インターネットを使わない層の意見を、十分に反映しない可能性がある。</li>
+<li>本稿は、監視が成り立つ条件を扱い、個別の報道の正否を判定しない。</li>
+</ul>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1"><a href="#fnref-1-1">^</a> Hallin, D. C., & Mancini, P. (2004). <em>Comparing Media Systems: Three Models of Media and Politics</em>. Cambridge University Press. <a href="https://www.cambridge.org/core/books/comparing-media-systems/B7A12371782B7A1D62BA1A72C1395E43">Cambridge University Press</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Reporters Without Borders (RSF). <em>World Press Freedom Index 2026</em>. <a href="https://rsf.org/en/index">RSF（世界報道自由度指数）</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> Reporters Without Borders (RSF). “China.” <em>World Press Freedom Index 2026</em>, country profile. <a href="https://rsf.org/en/country/china">RSF（中国）</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> Reporters Without Borders (RSF). “North Korea.” <em>World Press Freedom Index 2026</em>, country profile. <a href="https://rsf.org/en/country/north-korea">RSF（北朝鮮）</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> Reporters Without Borders (RSF). “Iran.” <em>World Press Freedom Index 2026</em>, country profile. <a href="https://rsf.org/en/country/iran">RSF（イラン）</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> <sup><a href="#fnref-6-4">d</a></sup> <sup><a href="#fnref-6-5">e</a></sup> Reporters Without Borders (RSF). “Russia.” <em>World Press Freedom Index 2026</em>, country profile. <a href="https://rsf.org/en/country/russia">RSF（ロシア）</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> <sup><a href="#fnref-7-3">c</a></sup> <sup><a href="#fnref-7-4">d</a></sup> <sup><a href="#fnref-7-5">e</a></sup> Reporters Without Borders (RSF). “Hungary.” <em>World Press Freedom Index 2026</em>, country profile. <a href="https://rsf.org/en/country/hungary">RSF（ハンガリー）</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> <sup><a href="#fnref-8-4">d</a></sup> <sup><a href="#fnref-8-5">e</a></sup> <sup><a href="#fnref-8-6">f</a></sup> Reporters Without Borders (RSF). “Japan.” <em>World Press Freedom Index 2026</em>, country profile. <a href="https://rsf.org/en/country/japan">RSF（日本）</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> <sup><a href="#fnref-9-3">c</a></sup> Reporters Without Borders (RSF). “United States.” <em>World Press Freedom Index 2026</em>, country profile. <a href="https://rsf.org/en/country/united-states">RSF（米国）</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> 産経新聞社「新語・流行語候補に「オールドメディア」 SNS では「表彰式には誰が」の声も」『産経ニュース』 2025 年 11 月 6 日。 <a href="https://www.sankei.com/article/20251106-IRBXRODUEFHP3FOGW3PPTFYOGM/">産経ニュース</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> <sup><a href="#fnref-11-3">c</a></sup> <sup><a href="#fnref-11-4">d</a></sup> <sup><a href="#fnref-11-5">e</a></sup> Sawa, Y., & Saisho, R. (2025). Japan. In <em>Digital News Report 2025</em>. Reuters Institute for the Study of Journalism, University of Oxford. <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/japan">Reuters Institute（ 2025 年版、日本）</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <sup><a href="#fnref-12-3">c</a></sup> <sup><a href="#fnref-12-4">d</a></sup> <sup><a href="#fnref-12-5">e</a></sup> Sawa, Y., & Saisho, R. (2026). Japan. In <em>Digital News Report 2026</em>. Reuters Institute for the Study of Journalism, University of Oxford. <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/japan">Reuters Institute（ 2026 年版、日本）</a></li>
+<li id="ref-13">^ <sup><a href="#fnref-13-1">a</a></sup> <sup><a href="#fnref-13-2">b</a></sup> Newman, N. (2025). Overview and key findings of the 2025 Digital News Report. In <em>Digital News Report 2025</em>. Reuters Institute for the Study of Journalism, University of Oxford. <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary">Reuters Institute（ 2025 年版、概要）</a></li>
+</ol>
+<p class="endnote">本稿は、 2026 年 12 月 7 日までに確認できた資料に基づく。各国の報道の自由度の評価と、報道への信頼の水準は、毎年更新されるので、引用する際は最新の版を確かめること。</p>
+</div>
+</main>
+</body>
+</html>
