@@ -4,180 +4,225 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>CRINK と親和国の民主化は世界を益するか――体制の型・連携の実態・移行の危険からの検証</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -284,10 +329,10 @@
 </nav>
 
 
-<h2 id="sec1">1. 命題を、検証できる形に直す</h2>
+<h2 id="sec1"><span class="gtag">1</span>命題を、検証できる形に直す</h2>
 <p>「独裁国家が民主化すれば、世界は安全になる」という命題は、直観に訴える力が強い。核兵器を持つ国が、自国の指導者を選挙で取り替えられるなら、誤算の代価を国民が払う前に、誰かが止められるはずだと思えるからである。しかし、直観は、検証の代わりにならない。この命題には、少なくとも五つの別々の主張が畳まれている。</p>
 
-<h3 id="sec1-1">1.1 命題は、五つの主張でできている</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span>命題は、五つの主張でできている</h3>
 <table class="cards">
 <caption>表 1 : 命題を構成する五つの主張と、本稿の検討箇所</caption>
 <thead><tr><th>主張</th><th>問い</th><th>検討する章</th></tr></thead>
@@ -301,7 +346,7 @@
 </table>
 <p>五つのうち一つでも崩れれば、命題は、そのままの形では成り立たない。連携が束でなければ、四か国を同じ処方で扱う理由がない。原因が体制になければ、民主化しても行動は変わらない。効果があっても、経路が戦争を伴うなら、益と害の比較になる。手段がなければ、命題は願望にとどまる。以下、順に確かめる。</p>
 
-<h3 id="sec1-2">1.2 「指数を上げる」とは何か</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>「指数を上げる」とは何か</h3>
 <p>「民主主義指数を上げる」という言い方は、三つの意味に分かれる。第一は、点数が上がることである。第二は、権力の交代と、権力への抑制という、制度の実体が変わることである。第三は、その結果として、人々の暮らしや国際関係が変わることである。命題が世界の利益を言うとき、本当に問われているのは第三の意味であり、第一の意味ではない。</p>
 <p>点数と実体は、一致しない。冷戦のあと、選挙は行うが、負けないように競技場を傾ける体制が増えた。シェドラーはその手口を「操作のメニュー」に並べ、レヴィツキーとウェイは「競争的権威主義」と呼んだ <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。点数だけを上げるなら、選挙の形を整えるだけで足りる場合がある。そこで本稿は、権威主義を次の二条件のいずれか、または両方を満たす体制と定義し、民主化を、その二条件が解けることと読む。</p>
 <div class="box">
@@ -312,17 +357,17 @@
 </div>
 <p>問うべきは、選挙の有無ではない。選挙が、負けうるものかどうかである。</p>
 
-<h3 id="sec1-3">1.3 誰を数えるのか</h3>
+<h3 id="sec1-3"><span class="ntag">1.3</span>誰を数えるのか</h3>
 <p>対象の線引きも、結論を左右する。 2002 年にブッシュ米大統領が北朝鮮、イラン、イラクを「悪の枢軸」と呼んだとき、国内の抑圧と国外の脅威は、一つの形容詞のなかで溶け合っていた。 2023 年 11 月には、カナダのハリファクスで開かれた国際安全保障フォーラムの会長が、中国、ロシア、イラン、北朝鮮を CRINK と呼んだ。研究から生まれた概念ではなく、開会の挨拶から生まれた標語である <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup><sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup><sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。名づけは、結論を先取りする。四か国を一つの敵と呼べば、四か国には、一つになる理由が生まれるからである。</p>
 <p>本稿は、対象を二層に分ける。内側の層は、中国、ロシア、イラン、北朝鮮の 4 か国である。外側の層は、これらに親和的な国である。ただし「親和的」の定義は、物差しごとに数が変わる。同盟条約なら 4 か国、国連での反対票なら 5 か国から 12 か国、中国を支持する共同声明なら約 80 か国になる。この幅は、次章で確かめる。</p>
-<h2 id="sec2">2. 測る――指数と陣営の数え方</h2>
+<h2 id="sec2"><span class="gtag">2</span>測る――指数と陣営の数え方</h2>
 <p>命題の検証は、物差しを揃えることから始まる。指数は、国内の体制を測る道具である。陣営の数は、対外的な立場を測る道具である。二つを混ぜると、数は水増しされ、論点は濁る。</p>
 
-<h3 id="sec2-1">2.1 権威主義とは、何か――言葉の来歴</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>権威主義とは、何か――言葉の来歴</h3>
 <p>独裁者がいれば権威主義だ、という直観は、すぐに壁に当たる。金正恩の北朝鮮と、リー・クアンユーのシンガポールを、同じ語で括れるだろうか。前者の選挙に競争はなく、後者では野党が議席を持ち続けた。この差を掬うために、リンスは 1975 年に、権威主義を全体主義から切り離して定義した。責任を負わない限定的な多元性があり、練り上げられたイデオロギーの代わりに独特の「メンタリティ」があり、広範な動員を伴わず、指導者や小集団が、輪郭は曖昧でも予測の利く範囲で権力を振るう体制である <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。国民の内面まで作り替えようとするのが全体主義なら、政治に口を出さない限り放っておくのが権威主義だ、と言い換えてもよい。全体主義は、アーレントが 1951 年に、テロルとイデオロギーを組み合わせて人間の複数性を解体する支配として描いた <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。さらに遡れば、モンテスキューが 1748 年に、法によらず一人の意志と気まぐれが支配する政体を「専制」と呼び、その原理を恐怖に見ている <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。専制は統治者の恣意を、全体主義は社会への浸透の深さを、権威主義は多元性の限られ方を問う語であり、同じ目盛りの上の強弱ではない。</p>
 <p>この定義の置き方自体が、議論の前提になる。北朝鮮は、国名に「民主主義」を掲げる。マルクス・レーニン主義の伝統では、複数政党の議会政治は資本に骨抜きにされた「形式的民主主義」であり、前衛党の支配こそ「人民民主主義」だと考えられた。政治哲学者のガリーは、こうした語を「本質的に係争的な概念」と呼んだ <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。本稿が北朝鮮を民主主義に数えないのも、交代と抑制を核に置く特定の系譜からの判定であって、辞書から自動的に出てくる答えではない。命題の「民主主義指数」も、この系譜の物差しである。</p>
 
-<h3 id="sec2-2">2.2 三つの指数は、後退を同じ強さでは語らない</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>三つの指数は、後退を同じ強さでは語らない</h3>
 <table class="cards">
 <caption>表 2 : 主な三つの指数と、 2025 年の世界の姿</caption>
 <thead><tr><th>指数</th><th>測るもの</th><th>世界の姿</th></tr></thead>
@@ -335,7 +380,7 @@
 <p>後退か、下げ止まりか。結論が割れるのは、計測の失敗ではなく、何を民主主義と呼ぶかが違うためである。 V-Dem は、人口で重みを付け、抑制の仕組みの劣化を強く読む。 EIU は、国を単位に、参加や文化も数える。リトルとメンは 2024 年に、現職の敗北率のような客観的な指標だけを集めると、この 10 年に世界規模の後退は見えにくい、と指摘した。 V-Dem の側は、客観的に見える指標にも人間の判断が埋め込まれていると反論している <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。</p>
 <p>本稿は、後退の規模には立ち入らない。命題が問うのは、 4 か国と親和国という特定の集団であり、世界の平均ではないからである。</p>
 
-<h3 id="sec2-3">2.3 四か国の位置――点数は、行動を測らない</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>四か国の位置――点数は、行動を測らない</h3>
 <p>フリーダム・ハウスの 2026 年版は、 100 点満点で、中国に 9 点、ロシアに 12 点、イランに 10 点、北朝鮮に 3 点を付けた。いずれも「不自由」である。ここまでは、命題の前提どおりである。ところが、並べる相手を変えると、景色が変わる。</p>
 <table class="cards">
 <caption>表 3 : フリーダム・ハウス 2026 年版の点数と、国際政治での位置</caption>
@@ -357,7 +402,7 @@
 <p>出典は、同機関の国別のページである <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。サウジアラビアと中国は同点で、イランはそれより高い。イランがサウジアラビアより「悪」の名に値するとすれば、その理由は、国内の自由の乏しさではありえない。点数だけで枢軸を選べば、南スーダンとトルクメニスタンが先頭に立つ。</p>
 <p>低さの中身も、一様ではない。 EIU の 2024 年版は、ロシアの総合点を 2.03 とし、選挙過程を 0.00 、市民的自由を 2.06 、政治文化を 3.75 とした <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。最も低い選挙過程と、法律や訴追で直接に左右される市民的自由は、政権の行為で説明しやすい。最も高い政治文化は、社会の側の態度も映しており、政権だけの仕業とは言いにくい。行為の証拠は積み上がっている。国連の特別報告者の集計として報じられたところでは、 2026 年 9 月の時点で、政治的な動機による訴追の対象は 4,968 人、うち 2,178 人が拘禁されている <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。数え方の違う別の集計では、政治的な言論・活動での拘束者は 1,902 人である <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。二つの数は直接には比べられないが、増える方向は一致している。</p>
 
-<h3 id="sec2-4">2.4 「親和的な国」は、何か国か</h3>
+<h3 id="sec2-4"><span class="ntag">2.4</span>「親和的な国」は、何か国か</h3>
 <p>「中国やロシアに親和的な国」を数える問いに、単一の答えはない。物差しを替えるたびに、桁が変わるからである。</p>
 <table class="cards">
 <caption>表 4 : 「親和的」の物差しごとの数</caption>
@@ -373,10 +418,10 @@
 </table>
 <p>各行は別々の集合であり、足し合わせても、入れ子にしてもならない。中国を支持する約 80 か国の声明は、「他国から内政に干渉されたくない」という、同盟していない国にも受け入れやすい主張への同調を含む。権威主義体制の数（ EIU の 2024 年版で 60 か国）を親和国の数と読み替えれば、数は大きく水増しされる <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。制裁に加わらない国も、ロシアの味方とは限らず、自国の利害を優先する国を多く含む <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。</p>
 <p>そこで本稿は、「親和国」を、筆者の整理として次のように置く。第一に、相互防衛の条約で結ばれた国。第二に、 2022 年と 2025 年の投票で、ロシアの側に立った国。第三に、中国に軍事上の足場を提供している国である。ベラルーシ、ニカラグア、エリトリア、ミャンマー、ラオス、カンボジアなどが、この層に入る。この集団には、君主制も、軍政も、一党支配も、個人支配も含まれる。命題が一つの処方を想定していること自体が、すでに強い仮定である。次章では、内側の層の連携の実態を確かめる。</p>
-<h2 id="sec3">3. 六本の糸――連携の実態</h2>
+<h2 id="sec3"><span class="gtag">3</span>六本の糸――連携の実態</h2>
 <p>命題の第一の主張は、 4 か国が一つの陣営をなす、というものである。陣営とは、似ていることではなく、動くことである。そこで、条約上の義務、兵器・兵力・部品・資金の移転、経済の相互依存、国連での同調という四つの物差しで、 4 か国の 6 組の二国間関係を測る。</p>
 
-<h3 id="sec3-1">3.1 濃さの違う六本の糸</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>濃さの違う六本の糸</h3>
 <table class="cards">
 <caption>表 5 : CRINK の六組の二国間関係</caption>
 <thead><tr><th>二国間</th><th>条約上の義務</th><th>動いたもの</th><th>限界</th></tr></thead>
@@ -392,7 +437,7 @@
 <p>軸は、中国とロシアである。ただし、中国が与えるのは、工作機械と部品と市場であって、砲弾や兵士ではない。中国は、二次制裁を警戒して、ロシアへの直接の投資も控えている <sup id="fnref-28-3"><a href="#ref-28">[28]</a></sup> 。最も軍事的な糸は、ロシアと北朝鮮の間にある。北朝鮮が送った砲弾は、推計の幅が大きく、 2024 年秋の報告書では最大 500 万発、 2025 年秋の論考では 1,200 万発超とされる <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup><sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup> 。韓国の国家情報院は、北朝鮮軍の死傷者の推計を、 2025 年 9 月の約 4,700 人から、 2026 年 2 月の約 6,000 人へ引き上げた <sup id="fnref-30-2"><a href="#ref-30">[30]</a></sup> 。金正恩は、援助の受け手から、替えの利かない供給者になった。ただし、その糸も一方向に強まり続けるわけではない。 11 月末には、ロシアが派兵を 8,500 人から 5 万人へ増やすよう求めたのに対し、平壌が留保したとの報道が出た。援助の一時停止の報道は未確認で、米国の研究機関は、 11 月 25 日の時点で、北朝鮮はなおロシアの長距離攻撃を大きく支えていると評価している <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 。</p>
 <p>中国は、北朝鮮がロシアという第二の後ろ盾を得たことに、黙っていなかった。 2026 年 6 月 8 日と 9 日、習近平は 7 年ぶりに平壌を訪れ、 2019 年の訪問で使われた「非核化」の語は、どちらの発表からも消えた <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> 。束の内側で、束ねる者どうしが競っている。</p>
 
-<h3 id="sec3-2">3.2 三度の試験――攻撃されたとき、仲間は動いたか</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>三度の試験――攻撃されたとき、仲間は動いたか</h3>
 <p>同盟の強さは、平時の取引より、仲間が攻撃されたときに測れる。この 2 年に、三度の試験があった。</p>
 <ol>
 <li>2025 年 6 月、イランの核施設が攻撃された。中国、ロシア、北朝鮮が与えたのは、言葉による支持だけだった <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup><sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> 。</li>
@@ -401,33 +446,33 @@
 </ol>
 <p>国連では、庇護は選り分けて与えられた。 3 月 11 日、湾岸諸国へのイランの攻撃を非難する安保理決議 2817 を、中国とロシアは棄権で通した。ところが 4 月 7 日、ホルムズ海峡の航行をめぐるバーレーンの決議案を、両国はそろって拒否権で葬った <sup id="fnref-45-1"><a href="#ref-45">[45]</a></sup><sup id="fnref-46-1"><a href="#ref-46">[46]</a></sup> 。戦争は終わっていない。 12 月 1 日、トランプ米大統領は、イランとの和平合意を「いかなる形でも」求めていないと述べ、カタールとパキスタンの仲介が続いている <sup id="fnref-47-1"><a href="#ref-47">[47]</a></sup> 。</p>
 
-<h3 id="sec3-3">3.3 線は六本あるが、面はない</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>線は六本あるが、面はない</h3>
 <p>2025 年 9 月 3 日、北京の軍事パレードで、習近平、プーチン、金正恩が初めてそろって姿を見せた <sup id="fnref-48-1"><a href="#ref-48">[48]</a></sup> 。写真は陣営に見えた。しかし、三者の会談は開かれず、首脳たちは二人ずつ部屋に入った。 4 か国の首脳が一堂に会した例は確認できない。ウクライナをめぐる総会決議 10 本のすべてに反対したのは北朝鮮だけで、中国とイランは 4 本に反対し、 6 本は棄権した <sup id="fnref-32-2"><a href="#ref-32">[32]</a></sup> 。 4 か国が同時に参加した演習は、一度もない <sup id="fnref-39-2"><a href="#ref-39">[39]</a></sup> 。</p>
 <p>深まらない理由は、体制の型とは別の変数に多く求められる。 CSIS は、取引的な性格と力の非対称、距離、紛争の時期のずれ、米国の関与、利害の食い違い、不信の六つを挙げた <sup id="fnref-39-3"><a href="#ref-39">[39]</a></sup> 。中国の経済規模は、ロシアの約 9 倍、イランの約 43 倍、北朝鮮の約 1,100 倍とされる <sup id="fnref-27-2"><a href="#ref-27">[27]</a></sup> 。中ソは 1969 年に国境で戦い、ソ連は 1941 年にイランへ侵攻した。似た体制であることは、記憶を消してくれない。他方で、束は解けない。制裁を逃れる抜け道、兵器と部品の交換、外交上の庇護という共通の需要が残るからである。</p>
 <div class="point"><p>第一の主張は、そのままの形では支持できない。 4 か国は、一つの陣営ではなく、六本の糸で、うち二本が太い。糸を結んだのは、体制の共通性よりも、制裁と戦争の需要である。したがって、 4 か国が同時に民主化する、という想定は、四つの別々の問題を一つに束ねてしまう。</p></div>
 <p>名づけが、現実を作る面もある。四か国を一つの敵として扱えば、四か国には、一つになる理由が生まれる。カーネギー国際平和財団の報告書は、予測の自己成就を避けよと警告し、中国を他の三国から離しておく政策を勧めた <sup id="fnref-35-2"><a href="#ref-35">[35]</a></sup> 。</p>
-<h2 id="sec4">4. 誤りの行方――体制の内側で、何が違うのか</h2>
+<h2 id="sec4"><span class="gtag">4</span>誤りの行方――体制の内側で、何が違うのか</h2>
 <p>第二の主張は、体制の型が国の行動を決める、というものである。決める道筋は、二つに分けて考えられる。一つは、誤りを正す回路が、あるか、ないかである。もう一つは、政権が正統性をどこに求めるかによって、敵を作る必要が変わることである。この章は、体制の内側を調べる。国外への行動は、次章で扱う。</p>
 
-<h3 id="sec4-1">4.1 あらゆる政府は誤る</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>あらゆる政府は誤る</h3>
 <p>体制を分けるのは、誤りの有無ではなく、誤りの一生である。誤りは、まず検知されなければならない。次に、誰の判断だったかが帰責されなければならない。そのうえで、責任を負う者が交代しなければならず、壊れた制度は修復されなければならない。権威主義は、この四つの駅のどこで列車を止めるのか。</p>
 
-<h3 id="sec4-2">4.2 検知――悪い知らせは届かない</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>検知――悪い知らせは届かない</h3>
 <p>権力を集め、批判を封じるほど、支配者は自分の国のことが分からなくなる。ウィントローブは、これを「独裁者のジレンマ」と呼んだ <sup id="fnref-49-1"><a href="#ref-49">[49]</a></sup> 。 2026 年 1 月、中国では、軍の制服組の頂点にいた張又侠と、統合参謀部を率いた劉振立が調査の対象になった。前年 10 月には、副主席だった何衛東を含む 9 人の将官が外されている。中央軍事委員会に残ったのは、習近平のほかに、規律検査を担う張昇民ただ一人である <sup id="fnref-50-1"><a href="#ref-50">[50]</a></sup> 。これを権力の強化と読むか、動揺の徴候と読むかは、専門家の間でも割れている <sup id="fnref-51-1"><a href="#ref-51">[51]</a></sup> 。どちらの読みを採っても、変わらないことがある。最高指導者に軍事の見通しを率直に述べる立場にあった人々が、短い間に、ほとんどいなくなった。</p>
 <p>検知の失敗が最も残酷に現れるのは、飢饉である。センは、機能している民主主義で飢饉が起きたことは、世界史上一度もないと述べた <sup id="fnref-52-1"><a href="#ref-52">[52]</a></sup> 。独立後のアフリカの飢饉と深刻な食料危機 22 件を V-Dem の分類に当てた 2025 年の分析では、 13 件が閉鎖的な権威主義、 8 件が選挙権威主義のもとで起き、自由民主主義のもとでは一件もなかった。ただし、残る一件の 2016 年のナイジェリア北東部は選挙民主主義であり、 22 件のうち 17 件は紛争のさなかに起きている <sup id="fnref-53-1"><a href="#ref-53">[53]</a></sup> 。センの命題は、選挙の効能としてではなく、知らせが届くことの効能として読むべきだろう。</p>
 <p>ロシアでは、知らせを届ける装置のほうが、順に取り除かれている。独立系紙ノーバヤ・ガゼータは、 2022 年 3 月に発行を停止し、同年 9 月に媒体登録を取り消された。 2026 年 9 月に「外国のエージェント」に指定されると、銀行が読者の寄付の処理を止め、 10 月に編集長の自宅が捜索され、事務所の建物から退去を告げられた。 10 月 30 日に閉鎖を発表し、 11 月 9 日に最後の編集会議を開いた <sup id="fnref-54-1"><a href="#ref-54">[54]</a></sup><sup id="fnref-55-1"><a href="#ref-55">[55]</a></sup><sup id="fnref-56-1"><a href="#ref-56">[56]</a></sup> 。「外国のエージェント」に指定された記者・媒体は 355 、「望ましくない」として禁止された媒体は 27 に及ぶ <sup id="fnref-57-1"><a href="#ref-57">[57]</a></sup> 。注目すべきは、禁止の命令が一度も必要とされていない点である。資金、場所、安全という条件を一つずつ外せば、媒体は続けられなくなる。新聞が一つ消えることは、言論の自由の問題であると同時に、国家が自分を知る手段が一つ消えることでもある。</p>
 
-<h3 id="sec4-3">4.3 帰責と交代――型によって、終わり方が違う</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>帰責と交代――型によって、終わり方が違う</h3>
 <p>知らせが届いても、誰も自分の誤りだと認めなければ、列車は次の駅で止まる。ゲデスらは、 1946 年から 2010 年までの 280 の権威主義体制を、軍事政権、一党支配、個人支配、君主制に分けた <sup id="fnref-58-1"><a href="#ref-58">[58]</a></sup> 。型は、寿命だけでなく、死に方を決める。軍の合議による政権は、兵営に戻るという出口があるため、交渉で退きやすい。党の支配は、昇進の規則と集団の慣行によって、継承をある程度まで手続きに変えられる。最も危ういのが個人支配である。指導者は、後継者になりうる者を排除し続けるほかなく、仲間は、失脚すれば行き場がない。だから最後まで戦い、倒れたあとに民主主義が育つ確率も低い。</p>
 <p>型は固定されていない。ネイサンは 2003 年、中国共産党の長続きの理由を、継承の規範、能力による昇進、機関の分業といった制度化に求めた <sup id="fnref-59-1"><a href="#ref-59">[59]</a></sup> 。その柱だった集団指導と任期の慣行は、 2018 年の国家主席の任期規定の撤廃と、その後の権力の集中で崩れた。一党支配が、内側から個人支配へ近づいている。ミャンマーでは、 2021 年のクーデターの指導者が、競争を封じた選挙のあと、 2026 年 4 月に議会によって大統領に選ばれた <sup id="fnref-60-1"><a href="#ref-60">[60]</a></sup> 。軍服を脱ぐことは、権力を手放すことではない。</p>
 <p>選挙は、負けないために行われる。 2026 年 9 月のロシア下院選で、与党「統一ロシア」は 450 議席のうち 349 議席を得た。公式の投票率は 59% を超えたが、フィンランド国際問題研究所は、得票率も投票率も、独立した事前調査に比べて信じがたいほど高いと評した。当選者のうち 46 人は、ウクライナでの戦争の参加者だった <sup id="fnref-61-1"><a href="#ref-61">[61]</a></sup><sup id="fnref-62-1"><a href="#ref-62">[62]</a></sup> 。針が常に満点を指す計器は、もう何も測っていない。</p>
 
-<h3 id="sec4-4">4.4 なぜ長続きするのか――恐怖だけでは足りない</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>なぜ長続きするのか――恐怖だけでは足りない</h3>
 <p>民主化の障害を知るには、体制が倒れない理由を知る必要がある。スヴォリクは、独裁者が解くべき問題を二つに分けた。大衆をどう抑えるか（統制）と、仲間とどう権力を分け合うか（分有）である <sup id="fnref-63-1"><a href="#ref-63">[63]</a></sup> 。独裁者を倒してきたのは、多くの場合、広場の群衆ではなく、隣の部屋にいる同僚だった。だから体制は、恐怖のほかに、仲間への利権、大衆への分配、成長や民族の誇りによる正統性、飼い慣らした選挙や議会、そして国外の後ろ盾を組み合わせる。</p>
 <p>国外の後ろ盾の威力は、冷戦がよく示している。米国は反共を理由に、韓国、インドネシア、フィリピン、中南米の軍事政権を支え、ソ連は自陣営の党国体制を支えた。民主主義対権威主義という看板の裏で、線は陣営ごとに引かれていた。オドンネルが 1960 年代の南米に見いだした「官僚的権威主義」も、この環境で育った <sup id="fnref-64-1"><a href="#ref-64">[64]</a></sup> 。資源のある国には、もう一つの処方がある。石油収入を分配し、税を取らなければ、「代表なくして課税なし」という要求そのものが弱まる。湾岸のレンティア国家である。ただし、財政が苦しくなれば民主化する、というほど話は単純ではない <sup id="fnref-65-1"><a href="#ref-65">[65]</a></sup> 。</p>
 <p>負ける気のない選挙に、なぜ手間をかけるのか。東島雅昌の分析が示すように、選挙は、仲間と民衆の忠誠を測る計器であり、力を見せつける儀式であり、正統性の証明書でもある <sup id="fnref-66-1"><a href="#ref-66">[66]</a></sup> 。検知の回路を壊した体制が、失った情報の一部を、管理された投票で買い戻していると見ることもできる。倒すことと、取り替えられるようにすることは、別の仕事である。 1974 年のポルトガルに始まり、 30 を超える国が民主化へ動いた「第三の波」のあと、フクヤマは自由民主主義をイデオロギーの到達点と見た <sup id="fnref-67-1"><a href="#ref-67">[67]</a></sup><sup id="fnref-68-1"><a href="#ref-68">[68]</a></sup> 。しかし、独裁を離れた国の多くは、実際には長い灰色の領域に入った。</p>
 
-<h3 id="sec4-5">4.5 正統性をどこに求めるか――敵意の動員という選択</h3>
+<h3 id="sec4-5"><span class="ntag">4.5</span>正統性をどこに求めるか――敵意の動員という選択</h3>
 <p>もう一つの道筋は、正統性である。選挙という審判の仕組みを持たない体制は、暴力装置だけでは統治を維持できない。「従うべき理由」を、どこから調達するか。ウェーバーは、伝統的支配、カリスマ的支配、合法的支配の三つの理念型を示した <sup id="fnref-69-1"><a href="#ref-69">[69]</a></sup> 。現代の権威主義研究は、業績、イデオロギー、カリスマ、歴史の四つの源泉に整理することが多い。歴史的正統性に頼る体制は、過去の被害を現在の敵に結びつけ、感情を動員し、異論を制約し、外交の材料にする。</p>
 <p>ただし、手法は一様ではない。以下は、論者の分類ではなく、先行稿が整理のために用いた、本稿の便宜的なラベルである。</p>
 <table class="cards">
@@ -443,85 +488,85 @@
 <p>この比較から、二つのことが言える。第一に、敵意の動員は、一党支配という型の産物ではなく、正統性の調達の仕方の産物である。第二に、選挙のある国でも、歴史の動員は起きる。韓国では、日本統治期の協力者を認定する作業が、独立から八十年を経ても続き、陣営どうしが互いの正統性を測る物差しになっている <sup id="fnref-82-1"><a href="#ref-82">[82]</a></sup> 。台湾では、 2026 年 4 月、国民党の主席が、南京の中山陵で日本を十回前後名指しし、中国共産党の語りに歩調を合わせた <sup id="fnref-83-1"><a href="#ref-83">[83]</a></sup><sup id="fnref-84-1"><a href="#ref-84">[84]</a></sup><sup id="fnref-85-1"><a href="#ref-85">[85]</a></sup> 。しかし、日本を最も好きな国・地域に挙げる台湾の回答者は 76% で、主席の訪中への評価は、否定的が約 47% 、肯定的が 35% だった <sup id="fnref-86-1"><a href="#ref-86">[86]</a></sup><sup id="fnref-87-1"><a href="#ref-87">[87]</a></sup> 。 11 月 28 日の統一地方選で、民進党は 22 県市のうち 10 を取り、 2014 年以降で最良の成績を収めた。国民党は 11 を保ち、台北の市長を再選させた <sup id="fnref-88-1"><a href="#ref-88">[88]</a></sup> 。歴史の値付けは、民主主義では有権者が行う。権威主義では、党と国家が行う。</p>
 <p>もう一つの動員者は、市場である。中国の「抗日神劇」は、視聴率と興行収入を求める制作側が、荒唐無稽な戦争の見世物を量産した結果であり、国営メディアでさえ批判した <sup id="fnref-89-1"><a href="#ref-89">[89]</a></sup><sup id="fnref-90-1"><a href="#ref-90">[90]</a></sup><sup id="fnref-91-1"><a href="#ref-91">[91]</a></sup> 。この種の敵意は、政権の正統性を経由せず、体制が変わっても消えない。</p>
 
-<h3 id="sec4-6">4.6 なぜ、ここまで後退が進むのか</h3>
+<h3 id="sec4-6"><span class="ntag">4.6</span>なぜ、ここまで後退が進むのか</h3>
 <p>ロシアは、民主主義から滑り落ちている途中ではない。フリーダム・ハウスの点数は 100 点中 12 点で、下限に近い <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> 。起きているのは、残っていた多元性を、さらに削る動きである。研究者の説明は、五つに分かれる。マクフォールは、エリートの選択が後退を決めたと論じ、 1993 年憲法の強い大統領権限と、プーチンの後継指名を例に挙げる <sup id="fnref-92-1"><a href="#ref-92">[92]</a></sup> 。レヴィツキーとウェイの型は、見せかけの競争を保つために、本物の競争を少しずつ削る方向へ動きやすい <sup id="fnref-93-1"><a href="#ref-93">[93]</a></sup> 。トライスマンは、説得による「スピン独裁」から、力に頼る「恐怖の独裁」へ移ったと見る <sup id="fnref-94-1"><a href="#ref-94">[94]</a></sup> 。筆者は、戦争が批判を敵への加担として扱えるようにし、後退を速めたと考える。ホーンとタックは、治安当局者、経済エリート、与党の派閥の均衡と、停滞する経済の圧力を挙げた <sup id="fnref-95-1"><a href="#ref-95">[95]</a></sup> 。五つは排他的ではなく、同時に働いていると考える方が自然である。</p>
 <div class="point"><p>国内の機構について言えるのは、次の三点である。検知、帰責、交代の回路は、権威主義の型のなかでも、個人支配に近づくほど細る。歴史の動員は、体制の型ではなく、正統性の調達の仕方に左右される。市場が生む敵意は、体制が変わっても残る。民主化が効くのは、一つ目に対してである。二つ目と三つ目には、効き方が弱い。</p></div>
-<h2 id="sec5">5. 体制は、対外行動を説明するか</h2>
+<h2 id="sec5"><span class="gtag">5</span>体制は、対外行動を説明するか</h2>
 <p>国内の機構の違いが、国外への行動の違いになるのか。ここで、命題の接着剤にあたる推論が試される。国内で人々を抑えつける国は、国外でも乱暴であり、似た者どうしで群れるはずだ、という推論である。前章で、群れる部分は否定された。残るのは、乱暴さの部分である。</p>
 
-<h3 id="sec5-1">5.1 観客に叱られる指導者、叱られない指導者</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>観客に叱られる指導者、叱られない指導者</h3>
 <p>国際関係論には、この推論を理論にした議論がある。フィアロンは 1994 年に、いったん表明した威嚇から退けば、国内の観客に罰せられるという「オーディエンス・コスト」を論じた <sup id="fnref-96-1"><a href="#ref-96">[96]</a></sup> 。民主主義国の指導者ほど罰は重く、だから威嚇は本気と受け取られ、戦争に至る前に決着しやすい。裏返せば、罰を受けない独裁者の賭けは大胆になる。ウィークスは 2008 年に、この裏返しに待ったをかけた。独裁者にも観客がいる。軍や党の有力者が指導者を罰せられる体制では、独裁者も約束に縛られる。例外は、誰も罰せられない個人支配や、観客が結果を見分けにくい体制である <sup id="fnref-97-1"><a href="#ref-97">[97]</a></sup> 。独裁という大きな箱は、ここで意味を失う。問題は、選挙の有無ではなく、失敗した指導者を罰する者が、体制のどこかにいるかどうかである。</p>
 
-<h3 id="sec5-2">5.2 止める者がいなくなる、三つの経路</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>止める者がいなくなる、三つの経路</h3>
 <p>止める者がいなくなる経路は、一つではない。第一は、一人への集中である。 2022 年の侵攻は、側近の誰も大統領に反対できない体制で決まったと見られている。ただし、ロシアの対外強硬は、大国としての自己認識にも根ざしており、国内の体制だけには還元できない <sup id="fnref-98-1"><a href="#ref-98">[98]</a></sup> 。第二は、責任の分散である。 1930 年代の日本には独裁者がおらず、陸軍、海軍、宮中、官僚の誰もが、自分に止める権限はないと言い、戦線は広がった。丸山眞男は、この構造を「無責任の体系」と名づけた <sup id="fnref-99-1"><a href="#ref-99">[99]</a></sup> 。権力の集中は検知を壊し、権力の分散は帰責を壊す。正反対の病から、同じ症状が出る。</p>
 <p>第三は、民主主義のなかの空白である。 2026 年、ベネズエラへの攻撃とイランへの攻撃を決めたのは、選挙で選ばれた政府だった。フリーダム・ハウスは米国を 81 点の「自由」に分類しながら、 2005 年以後の下落幅を 12 点とし、 V-Dem は、 2025 年の米国で最も損なわれたのは議会による抑制だったと指摘している <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup><sup id="fnref-100-1"><a href="#ref-100">[100]</a></sup> 。観客はいた。しかし、舞台に上がる前に止める仕組みは働かなかった。そして 11 月 3 日、有権者は中間選挙で両院の多数派を入れ替えた <sup id="fnref-101-1"><a href="#ref-101">[101]</a></sup> 。戦争だけが争点だったわけではなく、因果を読み込むことには慎重でありたい。ただ、止める仕組みが遅れて動くことも、この体制の特徴である。</p>
 
-<h3 id="sec5-3">5.3 威圧の手段は、国ごとに違う</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>威圧の手段は、国ごとに違う</h3>
 <p>したがって、第二の主張は、次のように言い直すべきである。威圧の手段は国ごとに違い、体制の型だけからは予測できない。ロシアは隣国に武力を使い、中国は貿易を使う。中国は 2023 年 8 月に日本産の水産物を全面的に止め、 2025 年 6 月に条件つきで緩め、 11 月 5 日に北海道産のホタテが出荷された。ところが、その 2 週間後、台湾有事をめぐる日本の首相の答弁への反発のなかで、再び止めた <sup id="fnref-102-1"><a href="#ref-102">[102]</a></sup> 。北朝鮮は、核を、体制の存続の保証として扱う。金正恩はイラン戦争から、仲間を助けることではなく、核を手放さないことの正しさを学んだと報じられ <sup id="fnref-103-1"><a href="#ref-103">[103]</a></sup> 、 11 月 25 日には、核保有の否定は「宣戦布告」にあたると述べた <sup id="fnref-37-2"><a href="#ref-37">[37]</a></sup> 。どれも威圧と呼べるが、同じ語で括れば、備え方を誤る。</p>
 <div class="point"><p>第二の主張は、半分だけ成り立つ。体制の型は、対外行動の原因というより、誤算を止める仕組みがあるかないかとして効く。この仕組みは、権威主義にも民主主義にも、備わっていないことがある。</p></div>
-<h2 id="sec6">6. 民主主義は平和をもたらすか――射程と、移行期の危険</h2>
+<h2 id="sec6"><span class="gtag">6</span>民主主義は平和をもたらすか――射程と、移行期の危険</h2>
 <p>第三の主張、すなわち民主化すれば対外行動が穏やかになるか、には、民主的平和という大きな研究の蓄積がある。しかし、その命題の主語を取り違えると、結論が逆さまになる。</p>
 
-<h3 id="sec6-1">6.1 頑健な経験則の、射程</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>頑健な経験則の、射程</h3>
 <p>1795 年、カントは『永遠平和のために』で、戦争の災いを自ら背負う市民の同意を要する体制は、開戦に慎重になると論じた <sup id="fnref-104-1"><a href="#ref-104">[104]</a></sup> 。 1983 年、ドイルはこれを経験的な命題に変えた。立憲的に安定したリベラルな国家どうしは、互いに戦争をしたことがない <sup id="fnref-105-1"><a href="#ref-105">[105]</a></sup> 。ラセットは、反例の候補を一つずつ検討し、命題は生き残った <sup id="fnref-106-1"><a href="#ref-106">[106]</a></sup> 。批判も多い。民主主義と戦争の定義に恣意が入る。組み合わせの数が少ない。冷戦期の平和は、共通の敵で説明できる。ミアシャイマーのように、国家を動かすのは体制ではなく力の配置だとする立場もある <sup id="fnref-107-1"><a href="#ref-107">[107]</a></sup> 。</p>
 <p>そこで今井耕介とジェームズ・ローは 2021 年、喫煙と肺がんの因果を論じるために作られた感度分析を、この命題に当てた。 1950 年から 1992 年の国の組を使い、見落とされた第三の要因が、民主主義どうしの組に、それ以外の組の 47 倍も多く存在していなければ、関連は消えない、と示した <sup id="fnref-108-1"><a href="#ref-108">[108]</a></sup> 。経験則としての頑健さは、疑いにくい。ただし、分析の対象は 1990 年代初めまでで、 21 世紀の事例は含まない。</p>
 <p>そして、主語を取り違えてはならない。平和なのは、安定した民主主義どうしの間である。民主主義国は、植民地で、そして弱い非民主主義国に対して、繰り返し戦ってきた。 2026 年の二つの攻撃は、命題の反例ではなく、命題がもともと何も約束していない領域での出来事である。命題が約束するのは、 4 か国が安定した民主主義になった、その先の世界であり、そこへ至る道ではない。</p>
 
-<h3 id="sec6-2">6.2 移行期は、危険か</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>移行期は、危険か</h3>
 <p>成熟した民主主義が平和だとしても、そこへ行く道が平和だとは限らない。マンスフィールドとスナイダーは 1995 年、独裁から大衆民主主義へ一気に跳んだ国は、その後の 10 年に戦争をする確率が、独裁のままの国の約 2 倍になると論じた。制度が弱いまま選挙が始まると、古いエリートも新しい政治家も、民族の旗を振って票を集めるからである <sup id="fnref-109-1"><a href="#ref-109">[109]</a></sup> 。ナラングとネルソンは 2009 年に、次のように指摘した。制度が弱いまま民主化の途中にある国が戦争をした例は、そもそも 6 件しかなく、すべて第一次世界大戦より前だった。統計的な関係は、オスマン帝国の解体に全面的に依存している <sup id="fnref-110-1"><a href="#ref-110">[110]</a></sup> 。民主化は危険だと言い切ることも、安全だと言い切ることもできない。残るのは、地味な教訓である。負けた側が、次の選挙を信じられる制度があるかどうかが、弾が飛ぶかどうかを分ける。</p>
 <p>もう一つの危険は、回復が長続きしないことである。ノードらは、 1900 年から 2023 年までの専制化の局面の 52% が、のちに民主化へ反転して「 U ターン」になったと報告した。直近の 30 年では 73% にのぼり、反転の 90% は、民主主義の水準を回復または改善した <sup id="fnref-111-1"><a href="#ref-111">[111]</a></sup> 。回復の力は、確かにある。ところが、ビアンキらは 1994 年以後に民主主義から権威主義へ傾き、また民主主義へ戻った国を調べた。ほとんどの国で、回復は維持されなかったと論じている <sup id="fnref-112-1"><a href="#ref-112">[112]</a></sup> 。二つの研究は、矛盾しないと考えられる。前者は反転の局面が終わった時点の水準を見ており、後者は、そのあとの持続を見ている。ただし、どちらも、いったん民主主義だった国の研究である。権威主義から初めて民主主義へ向かう国に、そのまま当てはまるとは限らない。回復はよく起き、そしてよく崩れる。チュニジアは、アラブの春の唯一の成功例とされながら、 2021 年 7 月に大統領が議会を止めた <sup id="fnref-113-1"><a href="#ref-113">[113]</a></sup> 。独裁を離れた国の多くは、民主主義への途上ではなく、長い灰色の領域に入る、というカロザースの警告どおりである <sup id="fnref-114-1"><a href="#ref-114">[114]</a></sup> 。</p>
 
-<h3 id="sec6-3">6.3 外から持ち込めるのか</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>外から持ち込めるのか</h3>
 <p>ダウンズとモンテンは 2013 年、外国が強制した体制転換は、めったに民主化をもたらさず、成功例は、もともと所得や民族構成などの条件に恵まれた国に偏ると論じた <sup id="fnref-115-1"><a href="#ref-115">[115]</a></sup> 。ダウンズの 2021 年の著作は、過去 2 世紀の事例から、強制された体制転換が内戦と指導者の暴力的な失脚を増やすことを示している <sup id="fnref-116-1"><a href="#ref-116">[116]</a></sup> 。イラクでは、旧軍の解体が反乱の人員を生み、リビアでは、権力の空白が内戦になり、アフガニスタンでは、 20 年の国家建設の末に、倒したはずの勢力が首都に戻った。</p>
 <p>2026 年は、この研究に二つの事例を加えつつある。ベネズエラでは、大統領は連れ去られたが、副大統領だったロドリゲスが暫定大統領として統治を続け、 12 月になっても選挙の日程は決まっていない。 12 月 1 日には、抗議に参加して投獄された人々の恩赦を発表した <sup id="fnref-117-1"><a href="#ref-117">[117]</a></sup><sup id="fnref-118-1"><a href="#ref-118">[118]</a></sup> 。イランでは、最高指導者が殺されても、その息子が継ぎ、体制は立ったままである <sup id="fnref-42-2"><a href="#ref-42">[42]</a></sup> 。首を取ることと、体制を替えることは違う。体制を替えることと、民主主義を作ることは、さらに違う。</p>
 
-<h3 id="sec6-4">6.4 民主化は、豊かさも、文化も、運命ではない</h3>
+<h3 id="sec6-4"><span class="ntag">6.4</span>民主化は、豊かさも、文化も、運命ではない</h3>
 <p>民主化の益を、平和の外にも尋ねておく。プシェヴォルスキらは、 1950 年から 1990 年までの 100 を超える国を調べ、総所得の成長率に、体制の型による差を見いださなかった。一方で、一人当たり所得が一定の水準を超えた民主主義は、一つも崩壊していなかった <sup id="fnref-119-1"><a href="#ref-119">[119]</a></sup> 。アセモグルらは 2019 年の論文で、民主化は長期に一人当たり GDP を約 20% 高めると推計した。エバーハルトは、標本の取り方や国ごとの差を考慮すると効果は小さく見積もり直されるとしたうえで、結論の方向には同意している <sup id="fnref-120-1"><a href="#ref-120">[120]</a></sup><sup id="fnref-121-1"><a href="#ref-121">[121]</a></sup> 。豊かさのために自由を手放せ、という主張を、成長の統計は支えていない。</p>
 <p>文化は、運命ではない。リー・クアンユーは 1994 年に、社会の調和のために個人の権利は制約されうると語ったが、同じ年に、のちの韓国大統領となる金大中は、孟子に民意に背いた君主を退ける思想があると反論した <sup id="fnref-122-1"><a href="#ref-122">[122]</a></sup><sup id="fnref-123-1"><a href="#ref-123">[123]</a></sup> 。その後、韓国と台湾は、同じ儒教文化圏のなかで民主化した。台湾は、 1986 年の民進党の結成から、 1987 年の戒厳令の解除を経て、 1996 年の総統直接選挙まで、 10 年をかけて、内側から歩いた <sup id="fnref-124-1"><a href="#ref-124">[124]</a></sup> 。民主主義は、出来事ではなく過程であり、過程には、外から配達できる部分が少ない。</p>
 <div class="point"><p>第三の主張は、条件つきで支持できる。安定した民主主義どうしは、戦争をしにくい。ただし、その安定に至る道には、危険があり、外から押しつけた道は、ほとんど通れない。第四、第五の主張が、ここで重くなる。</p></div>
-<h2 id="sec7">7. 国ごとの検討――同じ処方は、効かない</h2>
+<h2 id="sec7"><span class="gtag">7</span>国ごとの検討――同じ処方は、効かない</h2>
 <p>ここまでの結論は、一般論である。命題は、特定の国々について言われているので、国ごとに、民主化の意味と、障害と、危険を確かめる。資料の厚さは国によって違い、イランについては、体制内部の見通しを語れるだけの材料がない。そうした箇所は、そのように記す。</p>
 
-<h3 id="sec7-1">7.1 ロシア――一度は試みられ、挫折した</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>ロシア――一度は試みられ、挫折した</h3>
 <p>ロシアの民主化は、仮定の話ではない。 1991 年に一度試みられ、挫折した。ベイシンジャーが描いたように、ソ連の解体は、一つの民族の成功が次の民族を奮い立たせる連鎖で進み、バルト三国のような平和な分離もあれば、ナゴルノ・カラバフや沿ドニエストルのような紛争も残した <sup id="fnref-125-1"><a href="#ref-125">[125]</a></sup> 。マクフォールは、現在の体制を「安定し、粘り強く、行き詰まっている」と評し、プーチン個人に依存するため、その退任後は長く続かないだろうとみる <sup id="fnref-92-2"><a href="#ref-92">[92]</a></sup> 。トライスマンは、恐怖に頼る統治が短期には効いても新しい問題を残し、権力の緩やかな崩れが始まっている可能性にも触れるが、それは仮説である <sup id="fnref-94-2"><a href="#ref-94">[94]</a></sup> 。</p>
 <p>民主化の障害は、体制の側だけにあるのではない。ナショナリズムは、選挙で選ばれた指導者を、公にした主張から退きにくくする。フィアロンの理屈は、ここでは平和の敵に回りうる。 11 月には、ウクライナの和平協議がアブダビで 9 か月ぶりに再開したが、合意には至っていない <sup id="fnref-126-1"><a href="#ref-126">[126]</a></sup> 。 12 月初めには、米国の特使が上院に状況を説明し、欧州が次回の協議に席を得る見込みと報じられたが、日程は決まっていない <sup id="fnref-127-1"><a href="#ref-127">[127]</a></sup> 。戦争の終結は、体制の変化の前提でも、結果でもない。ただ、戦時の統制は、戦争が終わったあとも残るかもしれない。</p>
 
-<h3 id="sec7-2">7.2 中国――世論は一枚岩ではなく、核もある</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>中国――世論は一枚岩ではなく、核もある</h3>
 <p>中国の党は、 1949 年以来、競争を制度の外に置いてきた。ネイサンが長続きの柱とした制度化は、 2018 年以後、個人への集中に向かった <sup id="fnref-59-2"><a href="#ref-59">[59]</a></sup> 。民主化の見通しを、世論から占うことはむずかしい。リウとリーの全国調査では、台湾を武力で完全に取り戻すことを支持する回答が 55% にのぼった。ただし、調査は 2020 年末から 2021 年初めに行われたもので、経済制裁や限定的な武力などの、より穏やかな選択肢も、同程度に支持されていた。自己検閲を考慮すれば、実際の支持は 4 分の 1 程度だろうとする専門家もいれば、 55% こそ下限かもしれないとする著者の見方もある <sup id="fnref-128-1"><a href="#ref-128">[128]</a></sup><sup id="fnref-129-1"><a href="#ref-129">[129]</a></sup> 。若い世代は、上の世代よりナショナリズムが弱く、対米観も好意的だとする分析もある <sup id="fnref-130-1"><a href="#ref-130">[130]</a></sup> 。世論は一枚岩の鷹派だとは言えないが、党の宣伝が消えれば台湾への要求も消える、とも言えない。</p>
 <p>中国が持つ核弾頭は、米ロの各 5,000 発超に対して、 600 発強とされる <sup id="fnref-131-1"><a href="#ref-131">[131]</a></sup> 。核を持つ 14 億人の多民族国家の移行は、規模も賭け金も、台湾の 2,300 万人の移行とは違う。この点は、第 8 章で扱う。</p>
 
-<h3 id="sec7-3">7.3 北朝鮮――個人支配と、核の保有</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>北朝鮮――個人支配と、核の保有</h3>
 <p>北朝鮮は、 4 か国のなかで、民主化の見通しが最も暗い。正統性の中心は、金一族の神話と、世襲の継承にある。業績で稼げない体制は、神話への依存が強い（第 4 章）。個人支配は、後継者になりうる者を排除し続けるため、制度が食い尽くされ、倒れたあとに民主主義は育ちにくい。崩壊の場合は、人道危機と内戦に加え、核兵器の管理という問題が伴う <sup id="fnref-132-1"><a href="#ref-132">[132]</a></sup> 。 11 月 25 日、金正恩は、核物質の生産施設を視察して戦術核の配備拡大を指示し、核保有の否定は「宣戦布告」だと述べた。韓国は、弾頭を 80 〜 120 発と推計している <sup id="fnref-37-3"><a href="#ref-37">[37]</a></sup> 。核は、この体制にとって、存続の保証である。体制の変化を求める圧力と、核の放棄を求める圧力は、同じ方向を向いていない。</p>
 
-<h3 id="sec7-4">7.4 イラン――戦争のなかで、体制は立っている</h3>
+<h3 id="sec7-4"><span class="ntag">7.4</span>イラン――戦争のなかで、体制は立っている</h3>
 <p>イランは、 2026 年 2 月 28 日の攻撃で最高指導者を失い、 3 月 8 日に、その息子が後を継いだ <sup id="fnref-42-3"><a href="#ref-42">[42]</a></sup> 。体制は立ったままで、 12 月になっても、ホルムズ海峡の航行と核の問題をめぐって、米国との合意はできていない <sup id="fnref-47-2"><a href="#ref-47">[47]</a></sup> 。体制の内部の力学を語る材料は、本稿の資料にはない。</p>
 <p>国連の北朝鮮人権決議への投票は、イランの立場を知る小さな手がかりである。 2026 年 11 月 18 日、国連総会第三委員会は、決議を賛成 95 、反対 14 、棄権 58 で採択し、報道は、中国、ロシア、キューバとともに、イランが反対したと伝えた <sup id="fnref-133-1"><a href="#ref-133">[133]</a></sup><sup id="fnref-134-1"><a href="#ref-134">[134]</a></sup> 。票が記録された 2014 年と 2015 年も、イランは反対している <sup id="fnref-135-1"><a href="#ref-135">[135]</a></sup><sup id="fnref-136-1"><a href="#ref-136">[136]</a></sup><sup id="fnref-137-1"><a href="#ref-137">[137]</a></sup> 。ただし、その間の 2016 年から 2025 年は、投票なしの合意で採択されたと報じられ、立場は比較できない <sup id="fnref-138-1"><a href="#ref-138">[138]</a></sup> 。イランが、拉致問題と結びつけて語った記録も見つからない。投票は、国別の人権決議そのものへの、イランの一般的な反対と整合する。</p>
 
-<h3 id="sec7-5">7.5 周辺の親和国――依存の形は、国ごとに違う</h3>
+<h3 id="sec7-5"><span class="ntag">7.5</span>周辺の親和国――依存の形は、国ごとに違う</h3>
 <p>外側の層の国々は、同じ問題を持っていない。ベラルーシは、 2024 年 12 月に署名し 2025 年 3 月に発効した安全保障の保証に関する条約で、ロシアと結ばれている <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup> 。ミャンマーでは、クーデターの指導者が、競争を封じた選挙のあと大統領に選ばれた <sup id="fnref-60-2"><a href="#ref-60">[60]</a></sup> 。</p>
 <p>ラオスは、財政と送電網で、中国に深く依存している。対外政府債務約 105 億ドルのうち、約 51 億ドルが中国向けで、中国南方電網が、送電会社の持分の 90% を 25 年のリースで取得した <sup id="fnref-139-1"><a href="#ref-139">[139]</a></sup> 。しかし、電力の売り先や貿易の相手は、タイとベトナムに分散している <sup id="fnref-140-1"><a href="#ref-140">[140]</a></sup><sup id="fnref-141-1"><a href="#ref-141">[141]</a></sup> 。 2026 年 9 月 29 日には、バンクン空港で、中国軍とラオス軍の「合同支援訓練センター」が運用を始めた <sup id="fnref-142-1"><a href="#ref-142">[142]</a></sup><sup id="fnref-143-1"><a href="#ref-143">[143]</a></sup> 。カンボジアの依存は、債務と投資と海軍基地に集まるが、対中債務の比重はラオスより小さく、 2025 年の国境紛争では、米国の仲介も受け入れた。 2026 年 1 月には、米艦がリアム海軍基地に入港している <sup id="fnref-144-1"><a href="#ref-144">[144]</a></sup><sup id="fnref-145-1"><a href="#ref-145">[145]</a></sup><sup id="fnref-146-1"><a href="#ref-146">[146]</a></sup> 。同じ年、プリンス・グループの陳志を逮捕し、国籍を剝奪して中国へ送還した <sup id="fnref-147-1"><a href="#ref-147">[147]</a></sup> 。</p>
 <p>この 2 か国では、民主化は、依存を消さない。変わるのは、依存の条件が、誰によって、どれだけ公開されて決まるかである。確かめるべきは、協定が公開されているか、撤収や見直しの条項があるか、駐留部隊に現地の法律が適用されるか、第三国に施設が開かれているか、債務と担保が透明に開示されているか、の五項目である（筆者の整理）。これらの答えは、いまは大半が公表されていない。</p>
 <p>周辺の国々への中国の足場の広げ方は、 1898 年に清が列強へ港を貸し出した「租借地」と比べられることがある。港が海の足場を、鉄道が内陸への道を、守備隊がその両方の安全を握る型は、確かに重なる。ラオスの鉄道は、貧しい内陸国が孤立を脱する手段であり、同時に、人民解放軍の部隊を運ぶ線路にもなった。ラオスの送電網は 25 年、カンボジアのダラ・サコール開発区の借地権は 99 年で、期間の長さも似ている。しかし、 1898 年の租借は、占領と砲艦の圧力で結ばされたのに対し、いまの取引は、少なくとも形式上は、相手国政府の同意に立っている。総督府も、入植もない。「債務の罠」も、通説ほど単純ではない。ハンバントタ港の件を検証した研究は、建設を提案したのはスリランカ側の政権だったと指摘し、ケニアは、中国向けの融資を人民元建てに切り替えて返済額を減らした <sup id="fnref-148-1"><a href="#ref-148">[148]</a></sup><sup id="fnref-149-1"><a href="#ref-149">[149]</a></sup> 。手段は似ており、強制と統治は似ていない。歴史家のギャラガーとロビンソンの言う「非公式帝国」とは、領土を併合しなくても、貿易、投資、借款、鉄道、必要なときの軍事力によって相手国の選択肢を狭める関係である。この関係が、いまの物差しとしては収まりがよい <sup id="fnref-150-1"><a href="#ref-150">[150]</a></sup> 。ただし、この型は中国だけのものではない。バンクンの滑走路は、かつて米国の情報機関が使った。小国の側も、複数の大国を使い分けようとする。</p>
-<h2 id="sec8">8. 核兵器という制約――移行を、誰が管理するのか</h2>
+<h2 id="sec8"><span class="gtag">8</span>核兵器という制約――移行を、誰が管理するのか</h2>
 <p>この命題が、普通の民主化論と違うのは、対象の国が核兵器を持つ点にある。民主化の益が最も大きく見えるのも、失敗の代価が最も重いのも、ここである。</p>
 
-<h3 id="sec8-1">8.1 数と、枠組みの現状</h3>
+<h3 id="sec8-1"><span class="ntag">8.1</span>数と、枠組みの現状</h3>
 <p>核弾頭は、米ロが各 5,000 発超、中国が 600 発強、北朝鮮が韓国の推計で 80 〜 120 発とされる <sup id="fnref-131-2"><a href="#ref-131">[131]</a></sup><sup id="fnref-37-4"><a href="#ref-37">[37]</a></sup> 。米ロの戦略核を縛ってきた新 START は、 2026 年 2 月に失効し、中国は、米ロが先に削減すべきだという立場を保っている <sup id="fnref-151-1"><a href="#ref-151">[151]</a></sup> 。 11 月 19 日の「平和宣言」は、核戦争に勝者はなく、戦ってはならないと述べ、戦略的安定に向けた対話を掲げた。しかし、検証や強制の仕組みは示されていない <sup id="fnref-152-1"><a href="#ref-152">[152]</a></sup> 。民主化の有無にかかわらず、核の管理は、すでに綻びている。</p>
 
-<h3 id="sec8-2">8.2 南アフリカの先例と、その限定</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span>南アフリカの先例と、その限定</h3>
 <p>楽観の論拠は、南アフリカである。同国は、体制転換の過程で核兵器を解体し、 1991 年 7 月に核不拡散条約に加わった <sup id="fnref-153-1"><a href="#ref-153">[153]</a></sup> 。しかし、この先例には、限定がつく。解体は、 1994 年の全人種選挙よりも前に、アパルトヘイト政権自身が決めた。民主化の結果というより、先立つ自己改革である。しかも、持っていたのは少数の核であり、 14 億人の多民族国家や、体制の存続の保証として核を位置づける国とは、規模も賭け金も違う。</p>
 
-<h3 id="sec8-3">8.3 移行の瞬間に、誰が引き金を握るのか</h3>
+<h3 id="sec8-3"><span class="ntag">8.3</span>移行の瞬間に、誰が引き金を握るのか</h3>
 <p>核を持つ国の移行で、最も大きい危険は、体制の変化の最中に、核の管理が誰の手にあるかが曖昧になることである。北朝鮮の崩壊は、人道危機と内戦に加えて、核兵器の管理という問題を伴うと分析されてきた <sup id="fnref-132-2"><a href="#ref-132">[132]</a></sup> 。また、核の保有が体制の存続と結びついている国では、民主化への圧力は、核の放棄への圧力と受け取られる。 11 月 25 日の金正恩の発言は、まさにその受け止め方を示している <sup id="fnref-37-5"><a href="#ref-37">[37]</a></sup> 。</p>
 <div class="caution"><p>民主化の益が大きいほど、移行の失敗の代価も大きい。核を持つ国の民主化は、「するか、しないか」ではなく、「移行を内側から少しずつ統御できるか」「負けを受け入れる手続きを、紛争より先に備えられるか」という問いに置き換えなければならない。</p></div>
-<h2 id="sec9">9. 民主主義の側の足場――後押しする資格は、揃っているか</h2>
+<h2 id="sec9"><span class="gtag">9</span>民主主義の側の足場――後押しする資格は、揃っているか</h2>
 <p>第五の主張は、外部の国が民主化を後押しできるか、である。後押しする側の主役は、民主主義国である。その足場が固くなければ、後押しは、願望に終わる。</p>
 
-<h3 id="sec9-1">9.1 後退は、民主主義の側でも進んでいる</h3>
+<h3 id="sec9-1"><span class="ntag">9.1</span>後退は、民主主義の側でも進んでいる</h3>
 <p>V-Dem の 2026 年版は、新たに後退が確認された国に、英国、イタリア、米国を挙げた <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup><sup id="fnref-154-1"><a href="#ref-154">[154]</a></sup> 。フリーダム・ハウスは、「自由」の国のなかで、米国、ブルガリア、イタリアが最も大きく下げたと報じられている <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 。 2026 年の米国では、選挙の認証をめぐる訴訟や措置が相次いだが、その多くを裁判所が退け、 11 月の中間選挙で、野党の民主党が両院の多数派を奪還した <sup id="fnref-155-1"><a href="#ref-155">[155]</a></sup><sup id="fnref-101-2"><a href="#ref-101">[101]</a></sup> 。回路は、まだ動いている。</p>
 <p>ほかの国でも、分かれ目は微妙である。ドイツのザクセン・アンハルト州では、 9 月の州議選で AfD が 83 議席中 39 議席を得て、 12 月 8 日に州首相選が予定されている。過半数に 3 票足りず、 BSW は棄権の方針で、 CDU の対応は決まっていない <sup id="fnref-156-1"><a href="#ref-156">[156]</a></sup> 。日本では、 2 月の総選挙で自民党が 465 議席中 316 議席を得て、一つの政党が単独で 3 分の 2 を超えたのは戦後初めてであり、緊急事態条項の条文案が衆院の憲法審査会で議論されている <sup id="fnref-157-1"><a href="#ref-157">[157]</a></sup><sup id="fnref-158-1"><a href="#ref-158">[158]</a></sup> 。ハンガリーでは、 4 月の選挙で政権交代が起きたが、新政権は、憲法改正で特定の人物の任期を終わらせ、人権団体が懸念を示した。ポーランドでは、二つの裁判所のどちらが本物かを決める審判が、いなくなっている <sup id="fnref-159-1"><a href="#ref-159">[159]</a></sup><sup id="fnref-160-1"><a href="#ref-160">[160]</a></sup> 。</p>
 
-<h3 id="sec9-2">9.2 断線の順序と、修復の作法</h3>
+<h3 id="sec9-2"><span class="ntag">9.2</span>断線の順序と、修復の作法</h3>
 <p>民主化が定着するかどうかは、民主化したあとに、回路が内側から断たれないかにかかっている。軍が戦車で政権を倒す古典的なクーデターは減り、選挙で選ばれた指導者が、合法の手続きで自分への歯止めを外していく「行政府の肥大化」が増えた <sup id="fnref-161-1"><a href="#ref-161">[161]</a></sup> 。リュールマンとリンドバーグは、これを「専制化の第三の波」と呼ぶ <sup id="fnref-162-1"><a href="#ref-162">[162]</a></sup> 。先行研究と事例から筆者が整理すると、断線には標準的な順序がある。</p>
 <ol>
 <li>分極。相手を勝たせるよりは、味方の越権を許すほうがましだと考える有権者が増える。反民主的な有権者が過半数である必要はない <sup id="fnref-163-1"><a href="#ref-163">[163]</a></sup> 。</li>
@@ -534,20 +579,20 @@
 <p>修復の駅には、さらに難しい問いがある。ハンガリーでは、 2026 年 4 月の選挙で、ティサが 199 議席中 141 議席を得て政権交代を果たし、憲法を改正できる 3 分の 2 を手にした。フィデス時代に比重を高められた小選挙区で、得票率 53% の政党が議席の 71% を得た <sup id="fnref-170-1"><a href="#ref-170">[170]</a></sup> 。新政権は、大統領の任期を途中で終わらせ、憲法裁判所の裁判官 4 人の任期を終わらせたが、人権団体は、特定の人物を狙った改正は、次の多数派に先例を渡すと懸念を示した <sup id="fnref-159-2"><a href="#ref-159">[159]</a></sup> 。ポーランドでは、 3 分の 2 を持たない政権が、憲法裁判所の判決を官報に載せないまま、二つの裁判所が互いを偽物と呼び合っている。どの審判が本物かを決める審判が、いない <sup id="fnref-171-1"><a href="#ref-171">[171]</a></sup><sup id="fnref-160-2"><a href="#ref-160">[160]</a></sup> 。審判を一度失うと、勝っても直せないのである。</p>
 <p>ここから、修復の作法が引き出せる。特定の人物ではなく、一般的な規則を変えること。自分たちにも不利に働く歯止めを、先に入れること。国際機関や野党を手続きに招き、次の多数派が同じ道具を使いにくくすること <sup id="fnref-159-3"><a href="#ref-159">[159]</a></sup> 。この作法は、 4 か国が民主化する場合にも、そのまま当てはまる。旧体制が制度を忠実な人物で埋めているほど、新体制は、規則を曲げたくなる誘惑に、早い段階で直面すると考えられるからである。</p>
 
-<h3 id="sec9-3">9.3 深センの円卓――価値から取引へ</h3>
+<h3 id="sec9-3"><span class="ntag">9.3</span>深センの円卓――価値から取引へ</h3>
 <p>11 月 19 日の 3 者会談は、この足場の揺れを象徴する。トランプ米大統領は、会談後、プーチンと握手する写真に「 My Friend 」と添え、深センの会談と 1945 年のヤルタ会談を並べた画像を投稿した。ゼレンスキー大統領は、プーチンを「友人」と呼ぶことは外交的な圧力を弱めると批判し、メルツ首相は、会談を「フォトオップ」と評した <sup id="fnref-172-1"><a href="#ref-172">[172]</a></sup> 。 NBC は、儀礼は華やかだが成果は乏しいと評している <sup id="fnref-173-1"><a href="#ref-173">[173]</a></sup> 。</p>
 <p>この光景は、米国の二大政党の図式では説明できない。 Pew の 2025 年の調査では、民主党支持層は、最大の脅威に中国（ 28% ）よりロシア（ 39% ）を挙げ、共和党支持層は、 58% が中国を挙げた。ロシアに好意的な人は、共和党支持層で 16% 、民主党支持層で 9% だった <sup id="fnref-174-1"><a href="#ref-174">[174]</a></sup><sup id="fnref-175-1"><a href="#ref-175">[175]</a></sup> 。党員の平均的な感覚は、歴代の共和党から大きくは離れていない。動いたのは党首である。筆者は、米国の対中露政策を、国際的な枠組みへの態度で三つの型に分けるのが見通しがよいと考える。価値で線を引く強硬型、条約や機関で関係を管理する協調型、そして国際機関に縛られず大国どうしが直接取引する取引型である。取引型が現れたことで、強硬型と協調型は、枠組みや価値を前提にする点で、同じ側に回った。 3 首脳は、いずれも国際刑事裁判所に加盟しておらず、宣言には、同裁判所が権限を乱用しないよう警告する項目が含まれた <sup id="fnref-176-1"><a href="#ref-176">[176]</a></sup><sup id="fnref-173-2"><a href="#ref-173">[173]</a></sup> 。会談を結びつけたのは、思想の近さではなく、国際的な法に自国の手を縛られたくないという利害の一致だったと考えられる。</p>
 
-<h3 id="sec9-4">9.4 二重基準という、古い弱点</h3>
+<h3 id="sec9-4"><span class="ntag">9.4</span>二重基準という、古い弱点</h3>
 <p>民主主義の側の弱点には、古いものもある。今日の民主主義国の多くは、国内の選挙権を制限しながら、国外で植民地を支配し、資源国や同盟国の独裁には目をつぶってきた。西側の政策が一貫していないという記述は、おおむね正しい。ただし、だから民主主義と権威主義の間に優劣はない、という結論は出てこない。規範の適用が偏っていることは、規範が間違っていることの証明にはならないからである。</p>
 <div class="point"><p>第五の主張は、足場の側で条件がつく。民主化を後押しする資格を持つのは、自国の回路を保っている民主主義国であり、その国が価値より取引を優先している間は、後押しの声は弱くなる。</p></div>
-<h2 id="sec10">10. 経路――何ができ、何ができないか</h2>
+<h2 id="sec10"><span class="gtag">10</span>経路――何ができ、何ができないか</h2>
 <p>ここまでの検討を、手段の問いに集める。指数を上げさせる確かな手段は乏しい。だが、乏しいことは、何もできないことではない。</p>
 
-<h3 id="sec10-1">10.1 体制の内側に備わるべき二つのもの</h3>
+<h3 id="sec10-1"><span class="ntag">10.1</span>体制の内側に備わるべき二つのもの</h3>
 <p>民主化の益が現れる条件は、点数の上昇ではなく、二つの機能が体制の内側に備わることである。一つは、負けを受け入れる手続きである。負けた側が、次の選挙を信じられなければ、移行は暴力に傾く（第 6 章）。もう一つは、誤算を止める観客である。失敗した指導者を罰する者が、体制のどこかにいなければ、検知も帰責も交代も止まる（第 4 章、第 5 章）。台湾は、この二つを、 10 年をかけて内側から作った。南アフリカは、先立つ自己改革で作った。いずれも、外から配達されたものではない。</p>
 
-<h3 id="sec10-2">10.2 外からの手段を、仕分ける</h3>
+<h3 id="sec10-2"><span class="ntag">10.2</span>外からの手段を、仕分ける</h3>
 <table class="cards">
 <caption>表 7 : 外部の手段と、見込み（筆者の整理）</caption>
 <thead><tr><th>手段</th><th>見込み</th><th>根拠</th></tr></thead>
@@ -562,7 +607,7 @@
 </table>
 <p>この表は、検証済みの予測ではなく、これまでの論点を、手段ごとに並べ直したものである。見込みの語は、手段の優劣ではなく、資料からどこまで言えるかを示している。</p>
 
-<h3 id="sec10-3">10.3 日本から見る――糸を一本ずつ</h3>
+<h3 id="sec10-3"><span class="ntag">10.3</span>日本から見る――糸を一本ずつ</h3>
 <p>中国、ロシア、北朝鮮は日本の隣国であり、イランは、日本の石油の 95% ほどが通う地域の出口に立つ。ホルムズ海峡の通航は、紛争前より約 65% 少ない状態が、 11 月にも続いていた <sup id="fnref-33-3"><a href="#ref-33">[33]</a></sup><sup id="fnref-180-1"><a href="#ref-180">[180]</a></sup> 。植木千可子は、日米が 4 か国を一つの陣営として扱うことを避け、国ごとの戦略を立てるよう勧めている <sup id="fnref-33-4"><a href="#ref-33">[33]</a></sup> 。中ロの爆撃機の共同飛行、ロシアから北朝鮮へ渡りうる技術、中国の貿易の威圧、湾岸の海上交通は、それぞれ別の糸であり、別の備えを要する。報道を読むときは、三つを問うとよい。</p>
 <ol>
 <li>誰と誰の糸か。 4 か国の話か、特定の二国間の話か。「結束」という見出しの下で、実際に会ったのは何人か。</li>
@@ -570,9 +615,9 @@
 <li>止める者はいるか。その国の指導者が誤算をしたとき、罰する観客はどこにいるか。選挙か、党か、将軍たちか。それとも、誰もいないか。</li>
 </ol>
 <p>三つ目の問いだけは、 4 か国の外にも向けなければならない。</p>
-<h2 id="sec11">11. 結論と、その限界</h2>
+<h2 id="sec11"><span class="gtag">11</span>結論と、その限界</h2>
 
-<h3 id="sec11-1">11.1 五つの主張への判定</h3>
+<h3 id="sec11-1"><span class="ntag">11.1</span>五つの主張への判定</h3>
 <table class="cards">
 <caption>表 8 : 命題を構成する五つの主張の判定</caption>
 <thead><tr><th>主張</th><th>判定</th><th>要点</th></tr></thead>
@@ -585,12 +630,12 @@
 </tbody>
 </table>
 
-<h3 id="sec11-2">11.2 命題への答え</h3>
+<h3 id="sec11-2"><span class="ntag">11.2</span>命題への答え</h3>
 <p>冒頭の命題に戻る。 CRINK と親和国が、すべて民主主義の水準を上げることは、世界のためになるのか。答えは、条件つきの「はい」である。成熟した民主主義の間の平和は、頑健な経験則であり、誤りを正す回路を持つ体制は、破局を避けやすい。民主化は、長期には豊かさも高める。核兵器を持つ国の指導者が、選挙で取り替えられ、独立した新聞が誤算を暴き、負けた側が次の選挙を信じられるなら、世界はより安全になる。</p>
 <p>しかし、命題が想定する道筋は、三つの点で、そのままでは成り立たない。第一に、 4 か国は束ではなく、親和国は一つの型ではない。同じ処方は効かず、国ごとに、障害も危険も違う。第二に、益をもたらすのは、点数の上昇ではなく、負けを受け入れる手続きと、誤算を止める観客が、内側に備わることである。そして、それは外から配達できない。第三に、移行の道には、後戻りと、核の管理という、重い危険がある。民主化は、目的地として望ましいが、道としては、危うい。</p>
 <p>だからこそ、検証の結果は、行動の指針としては地味になる。束と呼ぶ前に、糸を数える。悪と呼ぶ前に、観客を探す。指数を上げようと言う前に、自国の回路が動いているかを確かめる。遠回りに見えるこの手順だけが、次の戦争の形を、起きる前に見せてくれる。</p>
 
-<h3 id="sec11-3">11.3 確認の限界</h3>
+<h3 id="sec11-3"><span class="ntag">11.3</span>確認の限界</h3>
 <ul>
 <li>イラン戦争での中国とロシアの補給は、匿名の情報源と情報機関の評価に基づく報道が大半で、当事国は認めていない。停戦が崩れた時期は、資料の間で食い違う。</li>
 <li>CSIS の連作と、国連人権高等弁務官事務所（ OHCHR ）の発表は、原文を確かめ直せていない箇所がある。ロシアの訴追の件数は、報道が伝えた国連特別報告者の集計による。</li>
@@ -788,5 +833,60 @@
 <p class="endnote">本稿は、公開されている研究と報道に基づく整理であり、特定の国や政党の将来を予言するものではない。各国の軍事・外交の内情を独自に調査したものでもない。確認できなかった事柄は、存在しないことの証明ではない。筆者の整理と見立ては、検証された予測モデルではない。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
