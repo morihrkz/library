@@ -122,6 +122,9 @@
   th { background: var(--box); font-weight: 700; }
   td + td, th + th, th + td { border-left: 1px solid var(--line); }
   tbody tr:hover td { background: var(--accent-soft); }
+  /* 表 2 は 8 列で、狭い幅では国名と順位が 1 字ずつ折り返されるので、この 2 列は折り返さない */
+  table.cards th:first-child, table.cards td[data-label="順位"], table.cards td[data-label="国"] { white-space: nowrap; }
+  @media (min-width: 760px) { table.cards td[data-label="体制の型"], table.cards td[data-label="対ロ関係"] { white-space: nowrap; } }
 
   /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
   .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
@@ -293,25 +296,26 @@
 
 <h2 id="sec3"><span class="gtag">3</span>15 ヶ国の一覧</h2>
 <p>表 2 は、 2025 年版の点数が高い順に、ロシアを含む 15 ヶ国を並べたものである。「世界順位」は、 167 の国と地域の中での順位で、同点の国は「 = 」で示す。「前年差」は、 2025 年の点数から、 2024 年の点数を引いた値で、「ロシアとの差」は、各国の点数から、ロシアの点数（ 2.03 ）を引いた値である。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></p>
+<p>「対ロ関係」（ロシアとの関係）は、 2026 年 12 月時点の筆者の分類で、 EIU の指標ではない。分類は 4 段階である。「良好」は、同盟や経済統合の枠組み（ CSTO 、 EAEU 、連合国家など）の下で協力が続く国、「中立」は、協力と距離が併存する国、「緊張」は、対立が目立つが、公然たる敵対には至らない国、「敵対」は、制裁、戦争、国境の閉鎖など、対立が公然と続く国である。国交の有無ではなく、直近の動きで分類した。報道で個別に確かめた 5 ヶ国には、参考文献の番号を付けた。</p>
 <table class="cards">
 <caption>表 2 : 旧ソ連 15 ヶ国の民主主義指数、 2025 年版</caption>
-<thead><tr><th>順位</th><th>国</th><th>2025 年の点数</th><th>世界順位</th><th>体制の型</th><th>前年差</th><th>ロシアとの差</th></tr></thead>
+<thead><tr><th>順位</th><th>国</th><th>2025 年の点数</th><th>世界順位</th><th>体制の型</th><th>前年差</th><th>ロシアとの差</th><th>対ロ関係</th></tr></thead>
 <tbody>
-<tr><td data-label="順位">1</td><td data-label="国">エストニア</td><td data-label="2025 年の点数">8.07</td><td data-label="世界順位">24=</td><td data-label="体制の型">完全な民主主義</td><td data-label="前年差">−0.06</td><td data-label="ロシアとの差">+6.04</td></tr>
-<tr><td data-label="順位">2</td><td data-label="国">ラトビア</td><td data-label="2025 年の点数">7.73</td><td data-label="世界順位">33</td><td data-label="体制の型">欠陥のある民主主義</td><td data-label="前年差">+0.07</td><td data-label="ロシアとの差">+5.70</td></tr>
-<tr><td data-label="順位">3</td><td data-label="国">リトアニア</td><td data-label="2025 年の点数">7.55</td><td data-label="世界順位">39</td><td data-label="体制の型">欠陥のある民主主義</td><td data-label="前年差">−0.04</td><td data-label="ロシアとの差">+5.52</td></tr>
-<tr><td data-label="順位">4</td><td data-label="国">モルドバ</td><td data-label="2025 年の点数">5.86</td><td data-label="世界順位">77</td><td data-label="体制の型">混合体制</td><td data-label="前年差">−0.18</td><td data-label="ロシアとの差">+3.83</td></tr>
-<tr><td data-label="順位">5</td><td data-label="国">アルメニア</td><td data-label="2025 年の点数">5.35</td><td data-label="世界順位">84</td><td data-label="体制の型">混合体制</td><td data-label="前年差">±0.00</td><td data-label="ロシアとの差">+3.32</td></tr>
-<tr><td data-label="順位">6</td><td data-label="国">ウクライナ</td><td data-label="2025 年の点数">4.79</td><td data-label="世界順位">93</td><td data-label="体制の型">混合体制</td><td data-label="前年差">−0.11</td><td data-label="ロシアとの差">+2.76</td></tr>
-<tr><td data-label="順位">7</td><td data-label="国">ジョージア</td><td data-label="2025 年の点数">4.36</td><td data-label="世界順位">99</td><td data-label="体制の型">混合体制</td><td data-label="前年差">−0.34</td><td data-label="ロシアとの差">+2.33</td></tr>
-<tr><td data-label="順位">8</td><td data-label="国">キルギス</td><td data-label="2025 年の点数">3.27</td><td data-label="世界順位">116</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">−0.25</td><td data-label="ロシアとの差">+1.24</td></tr>
-<tr><td data-label="順位">9</td><td data-label="国">カザフスタン</td><td data-label="2025 年の点数">2.91</td><td data-label="世界順位">123</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">−0.17</td><td data-label="ロシアとの差">+0.88</td></tr>
-<tr><td data-label="順位">10</td><td data-label="国">アゼルバイジャン</td><td data-label="2025 年の点数">2.80</td><td data-label="世界順位">127</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">±0.00</td><td data-label="ロシアとの差">+0.77</td></tr>
-<tr><td data-label="順位">11</td><td data-label="国">ウズベキスタン</td><td data-label="2025 年の点数">2.10</td><td data-label="世界順位">146</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">±0.00</td><td data-label="ロシアとの差">+0.07</td></tr>
-<tr><td data-label="順位"><strong>12</strong></td><td data-label="国"><strong>ロシア</strong></td><td data-label="2025 年の点数"><strong>2.03</strong></td><td data-label="世界順位"><strong>148</strong></td><td data-label="体制の型"><strong>権威主義体制</strong></td><td data-label="前年差"><strong>±0.00</strong></td><td data-label="ロシアとの差"><strong>基準</strong></td></tr>
-<tr><td data-label="順位">13</td><td data-label="国">ベラルーシ</td><td data-label="2025 年の点数">1.99</td><td data-label="世界順位">149</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">±0.00</td><td data-label="ロシアとの差">−0.04</td></tr>
-<tr><td data-label="順位">14</td><td data-label="国">タジキスタン</td><td data-label="2025 年の点数">1.94</td><td data-label="世界順位">155</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">+0.11</td><td data-label="ロシアとの差">−0.09</td></tr>
-<tr><td data-label="順位">15</td><td data-label="国">トルクメニスタン</td><td data-label="2025 年の点数">1.54</td><td data-label="世界順位">160</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">−0.12</td><td data-label="ロシアとの差">−0.49</td></tr>
+<tr><td data-label="順位">1</td><td data-label="国">エストニア</td><td data-label="2025 年の点数">8.07</td><td data-label="世界順位">24=</td><td data-label="体制の型">完全な民主主義</td><td data-label="前年差">−0.06</td><td data-label="ロシアとの差">+6.04</td><td data-label="対ロ関係">敵対<sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></td></tr>
+<tr><td data-label="順位">2</td><td data-label="国">ラトビア</td><td data-label="2025 年の点数">7.73</td><td data-label="世界順位">33</td><td data-label="体制の型">欠陥のある民主主義</td><td data-label="前年差">+0.07</td><td data-label="ロシアとの差">+5.70</td><td data-label="対ロ関係">敵対</td></tr>
+<tr><td data-label="順位">3</td><td data-label="国">リトアニア</td><td data-label="2025 年の点数">7.55</td><td data-label="世界順位">39</td><td data-label="体制の型">欠陥のある民主主義</td><td data-label="前年差">−0.04</td><td data-label="ロシアとの差">+5.52</td><td data-label="対ロ関係">敵対</td></tr>
+<tr><td data-label="順位">4</td><td data-label="国">モルドバ</td><td data-label="2025 年の点数">5.86</td><td data-label="世界順位">77</td><td data-label="体制の型">混合体制</td><td data-label="前年差">−0.18</td><td data-label="ロシアとの差">+3.83</td><td data-label="対ロ関係">緊張<sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="順位">5</td><td data-label="国">アルメニア</td><td data-label="2025 年の点数">5.35</td><td data-label="世界順位">84</td><td data-label="体制の型">混合体制</td><td data-label="前年差">±0.00</td><td data-label="ロシアとの差">+3.32</td><td data-label="対ロ関係">中立<sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td data-label="順位">6</td><td data-label="国">ウクライナ</td><td data-label="2025 年の点数">4.79</td><td data-label="世界順位">93</td><td data-label="体制の型">混合体制</td><td data-label="前年差">−0.11</td><td data-label="ロシアとの差">+2.76</td><td data-label="対ロ関係">敵対</td></tr>
+<tr><td data-label="順位">7</td><td data-label="国">ジョージア</td><td data-label="2025 年の点数">4.36</td><td data-label="世界順位">99</td><td data-label="体制の型">混合体制</td><td data-label="前年差">−0.34</td><td data-label="ロシアとの差">+2.33</td><td data-label="対ロ関係">中立<sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></td></tr>
+<tr><td data-label="順位">8</td><td data-label="国">キルギス</td><td data-label="2025 年の点数">3.27</td><td data-label="世界順位">116</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">−0.25</td><td data-label="ロシアとの差">+1.24</td><td data-label="対ロ関係">良好</td></tr>
+<tr><td data-label="順位">9</td><td data-label="国">カザフスタン</td><td data-label="2025 年の点数">2.91</td><td data-label="世界順位">123</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">−0.17</td><td data-label="ロシアとの差">+0.88</td><td data-label="対ロ関係">良好</td></tr>
+<tr><td data-label="順位">10</td><td data-label="国">アゼルバイジャン</td><td data-label="2025 年の点数">2.80</td><td data-label="世界順位">127</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">±0.00</td><td data-label="ロシアとの差">+0.77</td><td data-label="対ロ関係">中立<sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="順位">11</td><td data-label="国">ウズベキスタン</td><td data-label="2025 年の点数">2.10</td><td data-label="世界順位">146</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">±0.00</td><td data-label="ロシアとの差">+0.07</td><td data-label="対ロ関係">良好</td></tr>
+<tr><td data-label="順位"><strong>12</strong></td><td data-label="国"><strong>ロシア</strong></td><td data-label="2025 年の点数"><strong>2.03</strong></td><td data-label="世界順位"><strong>148</strong></td><td data-label="体制の型"><strong>権威主義体制</strong></td><td data-label="前年差"><strong>±0.00</strong></td><td data-label="ロシアとの差"><strong>基準</strong></td><td data-label="対ロ関係"><strong>―</strong></td></tr>
+<tr><td data-label="順位">13</td><td data-label="国">ベラルーシ</td><td data-label="2025 年の点数">1.99</td><td data-label="世界順位">149</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">±0.00</td><td data-label="ロシアとの差">−0.04</td><td data-label="対ロ関係">良好</td></tr>
+<tr><td data-label="順位">14</td><td data-label="国">タジキスタン</td><td data-label="2025 年の点数">1.94</td><td data-label="世界順位">155</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">+0.11</td><td data-label="ロシアとの差">−0.09</td><td data-label="対ロ関係">良好</td></tr>
+<tr><td data-label="順位">15</td><td data-label="国">トルクメニスタン</td><td data-label="2025 年の点数">1.54</td><td data-label="世界順位">160</td><td data-label="体制の型">権威主義体制</td><td data-label="前年差">−0.12</td><td data-label="ロシアとの差">−0.49</td><td data-label="対ロ関係">中立</td></tr>
 </tbody>
 </table>
 
@@ -354,11 +358,12 @@
 
 <h2 id="sec5"><span class="gtag">5</span> 読むときの留意点</h2>
 <div class="caution"><p>指数の点数は、同じ年の順位を比べるには便利でも、小さな差を、そのまま実態の差と読むことはできない。ロシアの 2.03 と、ウズベキスタンの 2.10 、ベラルーシの 1.99 との差は、 0.07 点と 0.04 点にすぎない。この程度の差は、評価の方法や、採点の細部で入れ替わりうる。「ロシアより上か下か」は、点数の上では明確でも、近い国については、「ほぼ同水準」と読むのが妥当である。</p></div>
-<p>留意点は、次の三つである。</p>
+<p>留意点は、次の四つである。</p>
 <ul>
 <li><strong>評価者の判断が混じる。</strong> 指数は、専門家の評価と世論調査を組み合わせたもので、評価者の見方が、点数に反映される。ほかの指数（ V-Dem 、フリーダム・ハウスなど）とは、測る対象も方法も異なる。順位や点数を、指数のあいだで換算することはできない。</li>
 <li><strong>国内の差は見えない。</strong> 総合点は、国全体の平均である。ウクライナのように、戦争の影響を受けている国では、地域や時期による事情の違いが、一つの点数に押し込まれる。</li>
 <li><strong>出典の確認の度合い。</strong> 本稿の数値は、 Wikipedia の表で確かめたもので、 EIU の原典の報告書と直接照合したものではない。引用や転載の前には、原典で確かめることを勧める。</li>
+<li><strong>関係の分類は、筆者の判断である。</strong> 「対ロ関係」の列は、報道をもとにした分類で、点数のように測った値ではない。報道で個別に確かめたのは、アゼルバイジャン、アルメニア、ジョージア、モルドバ、エストニアの 5 ヶ国である。そのほかの国は、 EU ・ NATO への加盟や、 CSTO ・ EAEU への参加といった周知の枠組みと、首脳会談などの報道から分類した。関係は短い期間で変わるので、引用の前に、最新の状況を確かめることを勧める。</li>
 </ul>
 
 <div class="refs">
@@ -366,8 +371,13 @@
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> “The Economist Democracy Index,” <em>Wikipedia</em>, 2025 年版の国別の表（ 2026 年 12 月 8 日に閲覧）。 <a href="https://en.wikipedia.org/wiki/The_Economist_Democracy_Index">Wikipedia の該当ページ</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> Economist Intelligence Unit, “Democracy Index 2025.” 指数の発行元のページ（ 2026 年 12 月 8 日に閲覧。ページ上で報告書の本文は確かめられなかった）。 <a href="https://www.eiu.com/n/campaigns/democracy-index-2025/">EIU の該当ページ</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Caspian News, “Russia Says Crisis With Azerbaijan Is Over, Calls for Stronger Cooperation,” 2026 年 9 月 18 日付（ 2026 年 12 月 9 日に閲覧）。 <a href="https://caspiannews.com/news-detail/russia-says-crisis-with-azerbaijan-is-over-calls-for-stronger-cooperation-2026-9-18-30/">Caspian News の該当記事</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Asbarez, “In Reversal, Pashinyan Tells Putin Armenia’s Ties with Russia are Strategic,” 2026 年 12 月 2 日付（ 2026 年 12 月 9 日に閲覧）。 <a href="https://asbarez.com/in-reversal-pashinyan-tells-putin-armenias-ties-with-russia-are-strategic/">Asbarez の該当記事</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Reuters, “Russia and Georgia Resume Direct Dialogue With Official Meeting in Minsk, Moscow Says,” <em>The Moscow Times</em> 転載、 2026 年 11 月 19 日付（ 2026 年 12 月 9 日に閲覧）。 <a href="https://www.themoscowtimes.com/2026/11/19/russia-and-georgia-resume-direct-dialogue-with-official-meeting-in-minsk-moscow-says-a94323">The Moscow Times の該当記事</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Denis Cenusa, “Russia’s Drone Incursions Multiply in Moldova,” CEPA, 2026 年 10 月 27 日付（ 2026 年 12 月 9 日に閲覧）。 <a href="https://cepa.org/article/russias-drone-incursions-multiply-in-moldova/">CEPA の該当記事</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Andrius Sytas and Essi Lehto, “Estonia to close border with Russia, Moscow decries ‘new Iron Curtain’,” Reuters, 2026 年 11 月 20 日付（ 2026 年 12 月 9 日に閲覧）。 <a href="https://www.reuters.com/world/estonia-close-border-with-russia-least-six-months-2026-11-20/">Reuters の該当記事</a></li>
 </ol>
-<p class="endnote">この文書は、公開された指数の数値を整理したもので、各国の政治体制についての筆者の評価を示すものではない。</p>
+<p class="endnote">この文書は、公開された指数の数値を整理したもので、各国の政治体制についての筆者の評価を示すものではない（「対ロ関係」の列は、筆者の分類である）。</p>
 </div>
 </main>
 <script>
