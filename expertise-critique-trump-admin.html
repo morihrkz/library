@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>トランプ第二次政権と「専門知への戦い」――批判の根拠と反論を検討する</title>
+<style>
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">米国政治・科学政策の論点整理</p>
+<h1>トランプ第二次政権と「専門知への戦い」<br>――批判の根拠と反論を検討する</h1>
+<p class="subtitle">The Second Trump Administration and the “War on Expertise”: An Examination of the Criticism and the Rebuttals</p>
+<div class="lede">
+<p><strong>要旨</strong></p>
+<p>米国の第二次トランプ政権は「反知性主義」「専門知への戦い」という言葉で批判されている。本稿はその批判の中身と根拠および擁護側の反論を整理する。研究費の打ち切り、大学への資金凍結、専門機関の人員減や解任は資料で確認できる。裁判所や議会が政権の措置を止めた例もある。一方で政権側は、思想的な偏りの是正や研究制度の改革を理由に挙げる。それを支持する論者もいる。これらを知性や科学への敵意と呼べるかは、言葉の定義と解釈に大きく依存する。本稿は結論を一つに絞らず、論点ごとに確かめられる事実と解釈が分かれる部分を示す。</p>
+</div>
+<div class="meta"><p><strong>【基準日と限界】</strong> 情報は 2026 年 12 月 13 日時点である。キーワードは反知性主義、専門知、科学政策、高等教育、トランプ政権の五つ。出典はウェブで閲覧できる資料が中心であり、一部は抜粋や要旨の範囲で確認した。政策への批判は扱うが、政権の人物の知能や人格は評価しない。</p></div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">はじめに</a></li>
+<li><a href="#sec2">概念を整理する</a>
+<ol>
+<li><a href="#sec2-1">反知性主義</a></li>
+<li><a href="#sec2-2">専門知の軽視</a></li>
+<li><a href="#sec2-3">近い言葉との違い</a></li>
+</ol>
+</li>
+<li><a href="#sec3">批判の論点</a>
+<ol>
+<li><a href="#sec3-1">研究費</a></li>
+<li><a href="#sec3-2">大学</a></li>
+<li><a href="#sec3-3">保健</a></li>
+<li><a href="#sec3-4">統計・気象・気候</a></li>
+<li><a href="#sec3-5">専門職の公務員</a></li>
+<li><a href="#sec3-6">助成の審査</a></li>
+</ol>
+</li>
+<li><a href="#sec4">擁護と反論の論点</a>
+<ol>
+<li><a href="#sec4-1">大学の偏りと説明責任</a></li>
+<li><a href="#sec4-2">研究制度の改革</a></li>
+<li><a href="#sec4-3">前政権下の政治化への批判</a></li>
+<li><a href="#sec4-4">分野ごとの政権側の説明</a></li>
+</ol>
+</li>
+<li><a href="#sec5">中間の見方と比較</a>
+<ol>
+<li><a href="#sec5-1">問題は認め、手法を批判する立場</a></li>
+<li><a href="#sec5-2">歴史と他国との比較</a></li>
+<li><a href="#sec5-3">裁判所・議会・世論</a></li>
+</ol>
+</li>
+<li><a href="#sec6">検討</a></li>
+<li><a href="#sec7">おわりに</a></li>
+</ol>
+</nav>
+<h2 id="sec1"><span class="gtag">1</span> はじめに</h2>
+<p>2025 年 1 月に始まったドナルド・トランプ（ Donald Trump ）大統領の第二次政権は、科学研究と大学に関わる政策を大きく変えた。批判する側は、これを「専門知への戦い」や「反科学」と呼ぶ <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。政権側は、研究機関の近代化と実力本位の助成だと説明している <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。</p>
+<p>本稿の問いは三つある。第一に、批判は具体的に何を指すのか。第二に、どこまで事実に裏づけられるのか。第三に、擁護側はどう反論するのか。あわせて、この現象が現政権に固有のものかも考える。</p>
+<p>読むうえで区別したいのは、政策の評価と人物の評価である。「非知性的」という言葉は両方を含みうる。本稿が扱うのは政策と制度だけだ。また、記述は「出来事や数値」「当事者の主張」「論評者の解釈」を分けるように努めた。</p>
+<p>限界もある。対象は 2 年近くにわたる広い範囲であり、網羅はできない。訴訟や予算には進行中のものが多い。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> 概念を整理する</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span> 反知性主義</h3>
+<p>反知性主義（ anti-intellectualism ）という言葉を広く知らしめたのは、歴史家リチャード・ホーフスタッター（ Richard Hofstadter ）である。 1963 年の著書<cite>『アメリカの反知性主義』</cite>は、ピューリタニズムから実業界や教育までをたどった <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。邦訳は田村哲夫訳で、 2003 年にみすず書房から出ている。</p>
+<p>同書のいう反知性主義は、知的な営みとそれを代表すると見なされる人々への反感や疑いを指す。そうした営みの価値を低く見ようとする傾向も含まれる <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。ただし著者自身は、厳密な定義を与えることに慎重だった。この現象は多くの形をとるからである。</p>
+<p>ここで重要なのは、反知性主義が知能の低さを意味しない点だ。それは知的な権威に対する態度である。高い学歴をもつ人がこの態度をとることもありうる。</p>
+<h3 id="sec2-2"><span class="ntag">2.2</span> 専門知の軽視</h3>
+<p>米海軍大学校で教えたトム・ニコルズ（ Tom Nichols ）は、 2017 年の<cite>『 The Death of Expertise 』</cite>で専門知の軽視を論じた。邦訳は<cite>『専門知は、もういらないのか』</cite>である <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。同書は、平等意識の誤解や確証バイアスに加えて、インターネットや大学教育のあり方に原因を求める。章の一つは専門家が誤る場合を扱っている。専門知を擁護する議論でも、専門家への批判がすべて退けられるわけではない。</p>
+<h3 id="sec2-3"><span class="ntag">2.3</span> 近い言葉との違い</h3>
+<p>研究者の Eric Merkley は、反知性主義を専門家や知識人への一般化した不信と疑いとして扱う <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。そのうえで、ポピュリズム（ populism ）との強い結びつきを示した。ポピュリズムは、政治を庶民と特権的なエリートの対立として見る考え方である。同研究では、反エリート的な言説に触れると反知性的な傾向が表に出やすくなった。両者は関連するが、同じものではない。</p>
+<p>「反科学」は批判する側がよく使う言葉である <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。本稿は、この語の学術的な定義を示す文献を確認できていない。そこで、科学的な知見や方法そのものを退けるという批判として受け取る。特定の研究分野への予算を減らすことや、大学の運営を問題にすることは、それだけでは反科学と同じではない。</p>
+<div class="point"><p>批判には、少なくとも「専門家への不信」「科学的知見の否定」「研究基盤の縮小」「大学への政治的圧力」の四つが混ざっている。分けて検討する必要がある。</p></div>
+
+<h2 id="sec3"><span class="gtag">3</span> 批判の論点</h2>
+<p>この章では、批判の対象になった出来事を分野ごとに整理する。事実の記述と批判者の評価は分けて示す。</p>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 研究費</h3>
+<p>国立衛生研究所（ NIH ）と全米科学財団（ NSF ）では、交付済みの助成金が打ち切られたり止められたりした。 Nature 誌の集計では、 2025 年に NIH で 5,844 件、 NSF で 1,996 件が対象になった <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。別の論説は、 NIH について同年 6 月までに約 2,100 件、約 95 億ドルと記す <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。ニューヨーク・タイムズの記事は、 NIH で 2,000 件を超える助成が延期または取り消されたとする <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。集計の時点と対象が違うため、数字をそのまま比べることはできない。</p>
+<p>議会の監査機関である政府監査院（ GAO ）は、 2025 年 8 月に判断を示した。 NIH が予算の執行を控えたことは、執行留保統制法に違反するという内容である <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。</p>
+<p>政権は 2026 会計年度の予算案で、 NIH を 279 億 1,500 万ドルとするよう求めた。前年度より 40.6% 少ない。しかし成立した額は 474 億 9,300 万ドルで、前年度より 1.0% 多かった <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。 NSF は約 87 億 5,000 万ドルで、 3.4% の減額にとどまった <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。大幅な削減案は、議会で退けられた。</p>
+<p>間接経費（施設の維持や事務の費用）の扱いも争点になった。 NIH は 2025 年 2 月、この経費の率を一律 15% に制限すると発表した。第 1 巡回区控訴裁判所は 2026 年 1 月、制限を差し止めた地裁の判断を支持した <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。司法省は同年 4 月の上訴期限までに最高裁へ申し立てなかった <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。</p>
+<p>批判する側の論理はこうである。基礎研究は成果が出るまでに長い時間がかかる。いま失う研究者や計画は、後で予算を戻しても簡単には回復しない <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup><sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。</p>
+<p>ただし政府の研究支出は年約 2,000 億ドルで、以前の政権とほぼ同じ水準だという報道もある <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 。研究費の全体が急減したという理解は正確ではない。</p>
+<h3 id="sec3-2"><span class="ntag">3.2</span> 大学</h3>
+<p>教育省は 2025 年 3 月、 60 の高等教育機関に書簡を送った。反ユダヤ主義をめぐる調査の対象校に、公民権法第 6 編（ Title VI ）の順守を求めるものである <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。資金の凍結も相次いだ。</p>
+<p>コロンビア大学は約 4 億ドルの資金を止められた <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。同大学は 2025 年 7 月に政府と合意し、 2 億ドルを 3 年間で支払うことになった。雇用機会均等委員会の調査に関する 2,100 万ドルも支払う。打ち切られた助成は復活する。合意には、政府が教員の採用や入学判定、学問上の言論の内容を指図する権限を与えないという条項がある <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。</p>
+<p>ハーバード大学は政権の要求を拒み、約 22 億ドルの助成を凍結された。連邦地裁は 2025 年 9 月、大学側の訴えを認めた。言論を理由にした報復があり、第 6 編の手続きも踏まれていないという判断である。政府は控訴し、 2026 年 10 月に控訴審の弁論があった。 11 月 18 日時点で判決は出ておらず、和解もしていない <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。</p>
+<p>2025 年 10 月には、政権が「学術の卓越のための協定」を示した。入学や採用で人種や性を考慮しないことなどを約束した大学を、資金配分で優先する案である。学費の凍結や留学生の上限も条件に含まれた <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。</p>
+<p>留学生への影響も指摘されている。主要大学の博士課程では、 2026 年の外国人の出願が 21% 減った <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup> 。批判する側は、資金を使って大学の人事や教育内容を変えさせる手法だとみる <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup><sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。</p>
+<h3 id="sec3-3"><span class="ntag">3.3</span> 保健</h3>
+<p>保健福祉長官のロバート・ F ・ケネディ・ジュニア（ Robert F. Kennedy Jr. ）は、予防接種に関する諮問委員会（ ACIP ）の委員を入れ替えた <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。保健福祉省は 2026 年 1 月に小児の接種推奨を大きく改めた。連邦地裁は同年 3 月、この改定と新しい委員の任命を仮に差し止めた。委員の任命は諮問委員会に関する法律に違反する可能性が高いという理由である <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。政府は任命の差し止めについて控訴し、 10 月に弁論が開かれた <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 。本稿の基準日までの判決は確認できていない。</p>
+<p>大統領は 2026 年 8 月、接種推奨を他の先進国にそろえるための大統領令に署名した <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。批判する側は、根拠の乏しい主張が公衆衛生政策に入り込んだと論じる <sup id="fnref-9-3"><a href="#ref-9">[9]</a></sup> 。この点は政権の説明と正面から対立する。</p>
+<h3 id="sec3-4"><span class="ntag">3.4</span> 統計・気象・気候</h3>
+<p>2025 年 8 月 1 日、大統領は労働統計局長の解任を指示した。同日発表の雇用統計は伸びの鈍化と過去分の大幅な下方修正を示していた。大統領は数字が正確でなく操作されたものだという趣旨の主張をした。 CBS は、根拠は示されていないと報じた。過去の数値の改定は通常の手続きでもある <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。批判する側は、統計の独立性が損なわれると懸念する。</p>
+<p>政権は 2025 年 4 月、国家気候評価の執筆に当たっていた約 400 人を解任した <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。エネルギー省が別に組織した作業部会については、 2026 年 1 月に連邦地裁が判断を示した。連邦諮問委員会法に違反していたという内容である <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。</p>
+<p>海洋大気局（ NOAA ）には、 2026 会計年度で 28% の削減が提案された。気象局では解雇や早期退職で 560 人超が離れたと報じられた <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 。ただし成立した予算で NOAA はほぼ横ばいだった <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 。</p>
+<h3 id="sec3-5"><span class="ntag">3.5</span> 専門職の公務員</h3>
+<p>人事管理局の公開データを分析した米国物理学協会の記事は、科学系機関の人員減を伝えている <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。 NSF で 30% 超、地質調査所・ NOAA ・ NIH で約 20% である。連邦の文民職員全体の減少は約 10% だった。ホワイトハウスは、離職の多くは解雇ではなく本人の意思によると説明する <sup id="fnref-3-6"><a href="#ref-3">[3]</a></sup> 。</p>
+<p>2026 年 2 月には、政策に影響する職を対象にした新しい身分区分の規則が確定した。該当する職員には、従来の解任手続きが適用されなくなる <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 。批判する側にとって気がかりなのは、専門的な助言が政治の意向から独立して出せるかである。</p>
+<h3 id="sec3-6"><span class="ntag">3.6</span> 助成の審査</h3>
+<p>行政管理予算局（ OMB ）は 2026 年 5 月、連邦の助成制度を改める規則案を出した <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 。政治任用の幹部が研究助成を管理し、専門家による審査の比重を下げる内容と報じられた。国際共同研究の制限も含まれる <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> 。議会はつなぎ予算でこの規則の実施を止めてきた。 2026 年 12 月 11 日には停止を 2027 年 3 月まで延ばす法案を可決した。基準日の直前の報道では、大統領の署名が見込まれる段階だった <sup id="fnref-33-2"><a href="#ref-33">[33]</a></sup> 。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 擁護と反論の論点</h2>
+<p>この章では、政権側と支持する論者の主張を、できるだけ筋の通った形で紹介する。</p>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 大学の偏りと説明責任</h3>
+<p>第一の主張は、公費を受ける機関には条件がつくというものである。ヘリテージ財団の Mike Gonzalez は、大学に税金を受け取る当然の権利はないと論じる。資金を受けるなら多様な見解を確保すべきだというのが大統領の考えだ、とも説明している <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> 。</p>
+<p>第二の主張は、大学が政治的に偏り、異なる意見を排除してきたというものである。保守系メディアのワシントン・エグザミナーに載った論説は、大学が国民の半分に敵対する機関になった以上、特権的な扱いを守ることは難しいと述べる <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup> 。連邦資金に条件がつくのは以前からだ、という指摘もある。</p>
+<p>研究者の Jukka Savolainen は、学界の思想的な単一化と政治活動が反発を招いたと論じる <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup> 。一部の削減は価値ある研究を損なうと認める。それでも、学界自身に大きな責任があるという見方である。同じ記事は、上院の調査が NSF の 3,400 件超を多様性施策や左派的な宣伝に当たるとした一方、ある検証ではそう分類できたのは抽出分の 4 割だったことも紹介している。</p>
+<p>第三は反ユダヤ主義への対処である。政権は、大学がユダヤ系学生を守る法的義務を果たしていないとして調査と資金措置を正当化する <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup><sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup> 。抗議活動の一部に違法な行為があったことは、政権を批判する団体も認めている <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 。</p>
+<h3 id="sec4-2"><span class="ntag">4.2</span> 研究制度の改革</h3>
+<p>2025 年 5 月の大統領令 14303 号は「ゴールドスタンダード科学」の回復を掲げた <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> 。理由に挙げたのは、科学者への信頼の低下と再現性の危機（同じ研究をやり直しても結果が再現できない問題）である。透明で検証できる研究を求めるという主張は、それ自体は科学の方法に沿う。</p>
+<p>科学技術政策局長のマイケル・クラツィオス（ Michael Kratsios ）は、同月の講演でより詳しく述べた <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup> 。研究予算が増えても成果は比例して伸びていない。研究者は事務作業に時間を取られている。研究不正や誤りの訂正が遅れた例もある。資金の総額よりも、何にどう使うかが重要だという議論である。民間の研究開発費が連邦政府の 3 倍を超える現状では、公的資金の役割を見直すべきだとも述べた。</p>
+<p>この立場からは、研究費の削減や審査の変更は知性の否定ではない。古くなった制度の改革である。ホワイトハウスの報道官も、国益に沿う分野に集中し実力本位で助成すると説明している <sup id="fnref-3-7"><a href="#ref-3">[3]</a></sup> 。</p>
+<p>影響の大きさについても政権側の反論がある。若手研究者を支援する事業は広げており、博士課程の定員を減らしたのは大学の判断だという。政府を離れた科学者の多くは、解雇ではなく自ら退職したとも説明する <sup id="fnref-3-8"><a href="#ref-3">[3]</a></sup> 。これに対して米国大学協会は、定員の削減は主に連邦の研究資金の不透明さが原因だとしている。</p>
+<h3 id="sec4-3"><span class="ntag">4.3</span> 前政権下の政治化への批判</h3>
+<p>大統領令 14303 号は、科学の政治化は前政権で起きたと主張する <sup id="fnref-38-2"><a href="#ref-38">[38]</a></sup> 。例に挙げるのは、疾病対策センター（ CDC ）の学校再開の指針に教員組合の修正が取り入れられたことである。気候影響の評価で可能性の低い高排出の想定が使われたことや、多様性施策を科学行政に組み込んだことも批判している。</p>
+<p>保守系の研究者 Andrew Hartz と Eric Kaufmann は、削減の多くは遅すぎたほどだと論じる <sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> 。 1990 年から 2020 年にかけて、 NSF の助成で多様性関連の語を含む要旨の割合は 3% 未満から 30% 超に増えたという。そのうえで、削るだけでなく異論を扱う研究に助成すべきだと提案する。</p>
+<h3 id="sec4-4"><span class="ntag">4.4</span> 分野ごとの政権側の説明</h3>
+<p>接種推奨について大統領令 14420 号は、米国の推奨する小児ワクチンが同等の国より多いという評価を根拠にする <sup id="fnref-25-2"><a href="#ref-25">[25]</a></sup> 。多くの国は義務化ではなく信頼と教育で高い接種率を保っている、とも述べる。現在受けられるワクチンの入手は維持するとしている。</p>
+<p>気候についてエネルギー省は、独立した科学者 5 人の報告書を公表して意見を募った <sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup> 。クリス・ライト（ Chris Wright ）長官は、気候変動は現実だが人類最大の脅威ではないと述べた。通説を批判的に検討すること自体は科学の営みだ、というのが擁護側の論理になる。ただし前章のとおり、作業部会の組織の仕方は違法と判断された。</p>
+<p>公務員制度について人事管理局は、政策を担う職員に成果の説明責任を求める改革だと説明する <sup id="fnref-31-2"><a href="#ref-31">[31]</a></sup> 。規則は、政治的な縁故採用や忠誠テストを禁じ、大量解雇の手段にはしないと明記している。気象局については、商務長官が議会で十分な体制にあると主張した <sup id="fnref-29-2"><a href="#ref-29">[29]</a></sup> 。</p>
+<p>雇用統計をめぐっては、大統領の投稿を超える体系的な政権の説明を確認できなかった。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 中間の見方と比較</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span> 問題は認め、手法を批判する立場</h3>
+<p>表現の自由を擁護する団体 FIRE は、大学側の問題を認めながら政権の手法を批判する <sup id="fnref-37-2"><a href="#ref-37">[37]</a></sup> 。抗議活動には違法なものがあり、大学が法に違反した可能性もある。違反を正さなければ資金の取り消しが正当になる場合もある。しかし政府は、法が定める調査と是正の手続きを踏まなければならない。今回認められた権限は、将来の政権も使える。 FIRE はこう論じる。同団体はまた、ハーバードが言論の自由の大学ランキングで 2 年続けて最下位だったことも認めている。</p>
+<p>物理学者の Lawrence Krauss も二つの問題を並べる <sup id="fnref-42-1"><a href="#ref-42">[42]</a></sup> 。大学内部では言論の抑圧や属性による人事があり、改革が必要だ。しかし政権による研究基盤への攻撃は、少なくとも短期的にはより破壊的になりうる。一方の不寛容を、別の不寛容で正すべきではないという議論である。</p>
+<p>保守系シンクタンク AEI の Frederick Hess は、協定案が重要な問題を捉えた一方で解決策には手直しが必要だという大まかな合意があったと述べる <sup id="fnref-20-2"><a href="#ref-20">[20]</a></sup> 。より長続きする改革は、議会や州議会と大学の手で進めるべきだという方向である。</p>
+<p>政治化は一方の側だけの問題ではないことを示す研究もある。科学誌 Nature は 2020 年の大統領選でバイデン候補への支持を表明した。実験では、その情報を知ったトランプ支持者の間で同誌と科学者全般への信頼が下がった <sup id="fnref-43-1"><a href="#ref-43">[43]</a></sup> 。バイデン支持者の信頼はほとんど上がらなかった。</p>
+<h3 id="sec5-2"><span class="ntag">5.2</span> 歴史と他国との比較</h3>
+<p>不信は現政権で始まったものではない。研究者の Gordon Gauchat は 1974 年から 2010 年の調査を分析した <sup id="fnref-44-1"><a href="#ref-44">[44]</a></sup> 。保守層の科学への信頼は、期間の初めには他の政治的立場より高く、終わりには最も低くなっていた。歴史家の Julian Zelizer は、専門知への攻撃は共和党政治の長い要素であり、ブッシュ（子）政権との連続性があると論じる <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>一方で、違いを強調する見方もある。科学政策研究者の Kenneth Evans によれば、第一次政権は科学機関の一律削減を試みたほかには一貫した科学政策を欠いていた <sup id="fnref-22-2"><a href="#ref-22">[22]</a></sup> 。第二次政権は、科学政策を思想的な目標の手段にしているという解釈である。</p>
+<p>他国との比較もある。 Sefa Secen と Ramazan Kılınç は、トルコ、ハンガリー、米国の大学への圧力を並べて分析した <sup id="fnref-45-1"><a href="#ref-45">[45]</a></sup> 。非自由主義的な政府が大学を政敵と見なし、強制や制度の変更、言葉による正当性の否定を使うという議論である。ただし各国の制度は大きく異なる。米国では以下に見るように裁判所と議会が一定の歯止めになっている。これは著者らの解釈の一つとして読むべきである。</p>
+<h3 id="sec5-3"><span class="ntag">5.3</span> 裁判所・議会・世論</h3>
+<p>裁判所の判断は一方向ではない。控訴審は NIH の間接経費の制限を退けた <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 。他方で最高裁は 2025 年 8 月、研究助成の打ち切りを無効とした地裁の判決の執行を止めた <sup id="fnref-46-1"><a href="#ref-46">[46]</a></sup> 。地裁にはこの訴えを扱う管轄がないという考え方による。ほかの申し立ては退けており、政権の全面的な勝訴でもない。これらは主に手続きや権限の判断であり、政策の当否を決めたものではない。</p>
+<p>議会は予算の大幅な削減案を退け、間接経費の率の変更も法律で禁じた <sup id="fnref-12-3"><a href="#ref-12">[12]</a></sup> 。 2026 年 11 月の中間選挙では、民主党が上下両院の多数を得た <sup id="fnref-47-1"><a href="#ref-47">[47]</a></sup> 。今後の歯止めは強まる可能性がある。</p>
+<p>世論は単純に割れてはいない。ピュー研究所の調査では、科学者が公共の利益のために行動すると信頼する人は 77% だった <sup id="fnref-48-1"><a href="#ref-48">[48]</a></sup> 。民主党系は 90% 、共和党系は 65% である。新型コロナ流行初期の 2020 年 4 月には全体で 87% だった。一方、科学研究への政府投資に価値があると答えた人は 84% で、共和党系でも 76% にのぼった <sup id="fnref-49-1"><a href="#ref-49">[49]</a></sup> 。ただし共和党系の 54% は、政府の投資がなくても民間投資で科学は十分に進むと答えた。</p>
+<p>大学への信頼は低い。ギャラップの 2026 年 6 月の調査で、高等教育を「非常に」または「かなり」信頼する人は 38% だった。民主党支持者 50% 、無党派 39% 、共和党支持者 23% である <sup id="fnref-50-1"><a href="#ref-50">[50]</a></sup> 。信頼しない理由で多いのは政治的な偏りと費用の高さだった。また 2025 年 3 月の YouGov 調査では、親パレスチナの抗議を支持する大学への資金停止について、 65% が賛成または態度なしだった <sup id="fnref-21-2"><a href="#ref-21">[21]</a></sup> 。政権の大学政策への反対は、世論の総意とは言えない。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> 検討</h2>
+<p>ここまでの材料を論点ごとに整理する。「確認できる事実」は出典で確かめた出来事や数値である。「解釈に依存する部分」は、同じ事実から異なる結論が引き出される点を指す。</p>
+<table class="cards">
+<caption>表 1 : 論点別の整理</caption>
+<thead><tr><th scope="col">論点</th><th scope="col">批判側の主張</th><th scope="col">擁護側の主張</th><th scope="col">確認できる事実</th><th scope="col">解釈に依存する部分</th></tr></thead>
+<tbody>
+<tr><td data-label="論点">研究費</td><td data-label="批判側の主張">長期の研究基盤を壊す</td><td data-label="擁護側の主張">成果に見合う制度へ改める</td><td data-label="確認できる事実">多数の打ち切りがあった。大幅な削減案は成立せず、 NIH の予算は微増 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup><sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup></td><td data-label="解釈に依存する部分">打ち切りや削減案を改革と見るか、専門知の軽視と見るか</td></tr>
+<tr><td data-label="論点">大学</td><td data-label="批判側の主張">資金で大学を従わせる</td><td data-label="擁護側の主張">偏りと差別を正す</td><td data-label="確認できる事実">凍結、合意、地裁の大学側勝訴がある。控訴審は判決待ち <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup><sup id="fnref-19-3"><a href="#ref-19">[19]</a></sup></td><td data-label="解釈に依存する部分">差別への対処か、思想への圧力か</td></tr>
+<tr><td data-label="論点">保健</td><td data-label="批判側の主張">根拠の乏しい主張が政策に入る</td><td data-label="擁護側の主張">他の先進国にそろえ、親の選択を尊重する</td><td data-label="確認できる事実">推奨の改定は地裁で仮に差し止められた <sup id="fnref-23-2"><a href="#ref-23">[23]</a></sup></td><td data-label="解釈に依存する部分">国際比較が改定の十分な根拠になるか</td></tr>
+<tr><td data-label="論点">統計・気候</td><td data-label="批判側の主張">都合の悪い情報を退ける</td><td data-label="擁護側の主張">不正確さを正し、通説を再検討する</td><td data-label="確認できる事実">局長と評価執筆者が解任された。作業部会は違法と判断された <sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup><sup id="fnref-27-2"><a href="#ref-27">[27]</a></sup><sup id="fnref-28-2"><a href="#ref-28">[28]</a></sup></td><td data-label="解釈に依存する部分">是正や再検討か、政治的介入か</td></tr>
+<tr><td data-label="論点">公務員</td><td data-label="批判側の主張">専門能力が失われる</td><td data-label="擁護側の主張">効率化と説明責任を進める</td><td data-label="確認できる事実">科学系機関の人員が減り、身分の区分が新設された <sup id="fnref-30-2"><a href="#ref-30">[30]</a></sup><sup id="fnref-31-3"><a href="#ref-31">[31]</a></sup></td><td data-label="解釈に依存する部分">失われた能力の大きさと、独立した助言への影響</td></tr>
+</tbody>
+</table>
+<p>表から言えることは三つある。</p>
+<p>第一に、出来事の多くは争いにくい。助成の打ち切り、資金の凍結、人員の減少、専門機関の幹部や執筆者の解任は確認できる。違法と判断された措置もある。</p>
+<p>第二に、それを何と呼ぶかは別の問題である。反知性主義を「知的な権威への反感や疑い」と広くとれば、大学や専門家を敵視する言説と政策は議論の対象になる。一方で政権は再現性や透明性という科学の言葉で政策を説明し、人工知能などの分野は重視している <sup id="fnref-3-9"><a href="#ref-3">[3]</a></sup> 。ただし重視する分野でも人員が減ったという報道がある。科学一般を否定しているとまでは、本稿の材料からは言えない。「反科学」という批判は、接種や気候のように知見そのものが争われる分野で個別に検討すべきである。</p>
+<p>第三に、大学の偏りを指摘する議論と、政権の手法への批判は両立する。偏りがあると認めても、どの手段が適切かは別に問える。逆に手法を批判しても、大学に問題がないことにはならない。</p>
+<div class="box">
+<p><strong>読者が判断するための問い</strong></p>
+<ul>
+<li>批判は、政策、手続き、言説、人物のどれを対象にしているか。</li>
+<li>示された数字は、予算の案か成立額か。どの時点の集計か。</li>
+<li>裁判の判断は、権限や手続きのものか、内容の当否のものか。</li>
+<li>支持する政党が逆の政権が同じ手段をとった場合にも、同じ評価をするか。</li>
+<li>その政策を改革と呼ぶなら、何が改善すれば成功と言えるか。</li>
+</ul>
+</div>
+
+<h2 id="sec7"><span class="gtag">7</span> おわりに</h2>
+<p>第二次トランプ政権への批判は、研究費、大学、保健、統計と気候、公務員制度にまたがる。助成の打ち切りや人員の減少には具体的な根拠がある。裁判所や議会が止めた措置もある。他方で、大学の偏りや研究制度の欠陥を理由にする反論には、政権を批判する側が一部を認める論点も含まれる。</p>
+<p>「非知性的」という印象は、そのままでは検証できない。「どの知見を、どの手続きで、何の目的で退けたのか」と問い直すと、検討できる形になる。答えは分野ごとに違いうる。</p>
+<p>本稿には限界がある。「反科学」の学術的な定義は確認できていない。雇用統計をめぐる政権側の体系的な説明も見つからなかった。一部の出典は抜粋や要旨で確認した。中間の立場の資料は、批判側と擁護側より少ない。日本の事例は扱わなかった。</p>
+<p>今後変わりうるのは、次の事項である。ハーバード大学の控訴審判決、接種諮問委員会をめぐる控訴審判決、 OMB の規則案の扱い、 2027 会計年度の予算、そして新しい議会の調査と立法である。</p>
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p>アクセス日は、すべて 2026 年 12 月 13 日。各項目の印は、出典の立場を示す。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Julian E. Zelizer, <em>Foreign Policy</em> 。“Trump and George W. Bush’s Common Cause （冒頭部を確認）”。 2025 年 3 月 3 日。 <a href="https://foreignpolicy.com/2025/03/03/trump-george-w-bush-anti-intellectualism-expertise-war/">Foreign Policy</a> <span class="tag">批判側の論説</span></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Katherine Stewart, <em>The New Republic</em> 。“The MAGA War on Science Is Deadly—and It’s Just Getting Started”。 2025 年 5 月 29 日。 <a href="https://newrepublic.com/article/195801/trump-maga-war-science-deadly">The New Republic</a> <span class="tag">リベラル系論説</span></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> <sup><a href="#fnref-3-5">e</a></sup> <sup><a href="#fnref-3-6">f</a></sup> <sup><a href="#fnref-3-7">g</a></sup> <sup><a href="#fnref-3-8">h</a></sup> <sup><a href="#fnref-3-9">i</a></sup> Christopher Flavelle ほか , <em>The New York Times</em> （ <em>Boston Globe</em> 掲載）。“How Trump is dismantling America’s scientific research machine”。 2026 年 11 月 1 日。 <a href="https://www.bostonglobe.com/2026/11/01/nation/americas-scientific-research-machine-and-trump/">Boston Globe</a> <span class="tag">中立的報道</span></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> リチャード・ホーフスタッター（田村哲夫訳） , みすず書房。“<em>アメリカの反知性主義</em>”。 2003 年 12 月 19 日（原著 1963 年）。<a href="https://www.msz.co.jp/book/detail/07066/">版元の書誌</a> <span class="tag">学術書（版元の書誌）</span></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Encyclopedia.com 。“Anti-Intellectualism”。発行日の記載を確認できず。 <a href="https://www.encyclopedia.com/history/culture-magazines/anti-intellectualism">Encyclopedia.com</a> <span class="tag">事典</span></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> トム・ニコルズ（高里ひろ訳） , みすず書房。“<em>専門知は、もういらないのか――無知礼賛と民主主義</em>”。 2019 年 7 月 10 日（原著 2017 年）。<a href="https://www.msz.co.jp/book/detail/08816/">版元の書誌</a> <span class="tag">学術・一般書（版元の書誌）</span></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Eric Merkley, <em>Public Opinion Quarterly</em> 84 巻 1 号（要旨を確認）。“Anti-Intellectualism, Populism, and Motivated Resistance to Expert Consensus”。掲載号の発行日は未確認（プレプリントは 2019 年 9 月 10 日）。<a href="https://mediawell.ssrc.org/citations/anti-intellectualism-anti-elitism-and-motivated-resistance-to-expert-consensus/">要旨（ SSRC MediaWell ）</a> <span class="tag">学術</span></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> Max Kozlov ほか , <em>Nature</em> 。“US science after a year of Trump”。 2026 年 1 月 20 日。 <a href="https://www.nature.com/immersive/d41586-026-00088-9/index.html">Nature</a> <span class="tag">学術誌の報道</span></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> <sup><a href="#fnref-9-3">c</a></sup> Steven Vaughan-Nichols, <em>Computerworld</em> 。“In the US, the death of expertise”。 2026 年 1 月 7 日。 <a href="https://www.computerworld.com/article/4113421/in-the-us-the-death-of-expertise.html">Computerworld</a> <span class="tag">批判側の論説</span></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> U.S. Government Accountability Office 。“B-337203: National Institutes of Health—Application of Impoundment Control Act”。 2025 年 8 月 5 日。 <a href="https://www.gao.gov/products/b-337203">GAO</a> <span class="tag">政府・一次資料</span></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> Congressional Research Service （ R43341 ）。“National Institutes of Health (NIH) Funding: FY1996-FY2026”。 2026 年 5 月 18 日更新。 <a href="https://www.everycrsreport.com/files/2026-05-18_R43341_3cc14d4f8e161830185f61cc3883386300b058ba.html">EveryCRSReport</a> <span class="tag">議会調査局（写しを掲載する民間サイト）</span></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <sup><a href="#fnref-12-3">c</a></sup> Clare Zhang, <em>Physics Today</em> 。“Multiple science agencies escape Trump’s proposed cuts”。 2026 年 2 月 9 日。 <a href="https://physicstoday.aip.org/news/multiple-science-agencies-escape-trumps-proposed-cuts">Physics Today</a> <span class="tag">学会系の報道</span></li>
+<li id="ref-13">^ <sup><a href="#fnref-13-1">a</a></sup> <sup><a href="#fnref-13-2">b</a></sup> Ropes &amp; Gray LLP 。“First Circuit Affirms a Lower Court Decision Prohibiting NIH from Capping Reimbursements”。 2026 年 1 月。 <a href="https://www.ropesgray.com/en/insights/alerts/2026/01/first-circuit-affirms-a-lower-court-decision-permanently-vacating-and-prohibiting-nih">Ropes &amp; Gray</a> <span class="tag">法律事務所（原告側の代理人）</span></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> CASRAI 。“NIH’s Indirect Cost Cap Litigation: How It Ended”。 2026 年 7 月 23 日（ 12 月 1 日更新）。 <a href="https://casrai.org/news/nih-indirect-cost-cap-litigation-how-it-ended">CASRAI</a> <span class="tag">業界団体の解説</span></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Michael Feuer, Brookings Institution 。“The end of the endless frontier? A warning on research cuts”。 2025 年 7 月 24 日。 <a href="https://www.brookings.edu/articles/the-end-of-the-endless-frontier-a-warning-on-research-cuts/">Brookings</a> <span class="tag">批判側の論考（シンクタンク）</span></li>
+<li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> U.S. Department of Education 。“Office for Civil Rights Sends Letters to 60 Universities”。 2025 年 3 月 10 日。<a href="https://www.ed.gov/about/news/press-release/us-department-of-educations-office-civil-rights-sends-letters-60-universities-under-investigation-antisemitic-discrimination-and-harassment">教育省の発表</a> <span class="tag">政府・一次資料</span></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Columbia University 。“Resolution Agreement Frequently Asked Questions”。発行日は未確認。<a href="https://www.columbia.edu/content/resolution-agreement-frequently-asked-questions">大学の FAQ</a> <span class="tag">当事者・一次資料</span></li>
+<li id="ref-18">^ <sup><a href="#fnref-18-1">a</a></sup> <sup><a href="#fnref-18-2">b</a></sup> Columbia University, Office of the President 。“Resolution of Federal Investigations and Restoration of the University’s Research Funding”。 2025 年 7 月 23 日。<a href="https://president.columbia.edu/news/resolution-federal-investigations-and-restoration-universitys-research-funding">大学の発表</a> <span class="tag">当事者・一次資料</span></li>
+<li id="ref-19">^ <sup><a href="#fnref-19-1">a</a></sup> <sup><a href="#fnref-19-2">b</a></sup> <sup><a href="#fnref-19-3">c</a></sup> Harvard Alumni for Free Speech 。“Harvard v. the Trump Administration: Status of the Disputes”。 2026 年 11 月 18 日時点。<a href="https://www.harvardalumniforfreespeech.com/news/harvardlegalupdate">訴訟の経過</a> <span class="tag">同窓生団体</span></li>
+<li id="ref-20">^ <sup><a href="#fnref-20-1">a</a></sup> <sup><a href="#fnref-20-2">b</a></sup> Frederick M. Hess, American Enterprise Institute 。“The Trump Administration’s Higher Education Compact”。 2025 年 12 月 3 日。 <a href="https://www.aei.org/research-products/report/the-trump-administrations-higher-education-compact-eight-proposals-for-delivering-on-its-vision/">AEI</a> <span class="tag">中間（保守系シンクタンク）</span></li>
+<li id="ref-21">^ <sup><a href="#fnref-21-1">a</a></sup> <sup><a href="#fnref-21-2">b</a></sup> Matt Motta, Dominik Stecuła, <em>Scientific American</em> 。“Attacks on Higher Education Are Attacks on All Americans”。 2025 年 7 月 10 日。 <a href="https://www.scientificamerican.com/article/attacks-on-higher-education-are-attacks-on-all-americans/">Scientific American</a> <span class="tag">批判側の論説</span></li>
+<li id="ref-22">^ <sup><a href="#fnref-22-1">a</a></sup> <sup><a href="#fnref-22-2">b</a></sup> Kenneth M. Evans, <em>Social Science Space</em> 。“Mutually Assured Distrust and the Gyrations of Trump’s Science Policy”。 2025 年 12 月 17 日。 <a href="https://www.socialsciencespace.com/2025/12/mutually-assured-distrust-and-the-gyrations-of-trumps-science-policy/">Social Science Space</a> <span class="tag">批判寄りの分析</span></li>
+<li id="ref-23">^ <sup><a href="#fnref-23-1">a</a></sup> <sup><a href="#fnref-23-2">b</a></sup> American Public Health Association 。“Federal Judge Blocks Immunization Schedule Changes, Stays ACIP Member Appointments”。 2026 年 3 月 16 日。 <a href="https://www.apha.org/news-and-media/news-releases/apha-news-releases/federal-judge-blocks-immunization-schedule-changes">APHA</a> <span class="tag">原告団体の発表</span></li>
+<li id="ref-24"><a href="#fnref-24-1">^</a> Groom Law Group 。“Who’s Calling the Shots? Vaccine Policy in Court”。 2026 年 10 月 14 日。 <a href="https://www.groom.com/resources/whos-calling-the-shots-vaccine-policy-in-court-102o5cu/">Groom</a> <span class="tag">法律事務所の解説</span></li>
+<li id="ref-25">^ <sup><a href="#fnref-25-1">a</a></sup> <sup><a href="#fnref-25-2">b</a></sup> The White House 。“Delivering Gold Standard Childhood Vaccine Recommendations for Americans （大統領令 14420 号）”。 2026 年 8 月 10 日。<a href="https://www.whitehouse.gov/presidential-actions/2026/08/delivering-gold-standard-childhood-vaccine-recommendations-for-americans/">大統領令</a> <span class="tag">政府・一次資料（政権側）</span></li>
+<li id="ref-26">^ <sup><a href="#fnref-26-1">a</a></sup> <sup><a href="#fnref-26-2">b</a></sup> Aimee Picchi, CBS News 。“Trump fires Bureau of Labor Statistics commissioner after disappointing job numbers”。 2025 年 8 月 2 日更新。 <a href="https://www.cbsnews.com/news/trump-fires-commissioner-of-labor-statistics-july-jobs-report-erika-mcentarfer/">CBS News</a> <span class="tag">中立的報道</span></li>
+<li id="ref-27">^ <sup><a href="#fnref-27-1">a</a></sup> <sup><a href="#fnref-27-2">b</a></sup> Rebecca Hersher, NPR 。“White House dismisses authors of major climate report”。 2025 年 4 月 29 日。 <a href="https://www.npr.org/2025/04/29/nx-s1-5380816/climate-assessment-authors-released">NPR</a> <span class="tag">中立的報道</span></li>
+<li id="ref-28">^ <sup><a href="#fnref-28-1">a</a></sup> <sup><a href="#fnref-28-2">b</a></sup> Environmental Defense Fund 。“Court Rules Trump Administration’s Secret “Climate Working Group” Violated Federal Law”。 2026 年 1 月 30 日。 <a href="https://www.edf.org/media/court-rules-trump-administrations-secret-climate-working-group-violated-federal-law">EDF</a> <span class="tag">原告団体の発表</span></li>
+<li id="ref-29">^ <sup><a href="#fnref-29-1">a</a></sup> <sup><a href="#fnref-29-2">b</a></sup> Hannah Daniel, FYI （ American Institute of Physics ）。“Commerce Secretary Grilled on NOAA Staffing Shortages”。 2025 年 6 月 11 日。 <a href="https://www.aip.org/fyi/commerce-secretary-grilled-on-noaa-staffing-shortages">AIP FYI</a> <span class="tag">学会の報道</span></li>
+<li id="ref-30">^ <sup><a href="#fnref-30-1">a</a></sup> <sup><a href="#fnref-30-2">b</a></sup> Clare Zhang, FYI （ American Institute of Physics ）。“Federal Science Workforce Declines Sharply Under Trump”。 2026 年 2 月 26 日。 <a href="https://www.aip.org/fyi/federal-science-workforce-declines-sharply-under-trump">AIP FYI</a> <span class="tag">学会の報道</span></li>
+<li id="ref-31">^ <sup><a href="#fnref-31-1">a</a></sup> <sup><a href="#fnref-31-2">b</a></sup> <sup><a href="#fnref-31-3">c</a></sup> U.S. Office of Personnel Management 。“OPM Finalizes Schedule Policy/Career Rule to Strengthen Accountability”。 2026 年 2 月。 <a href="https://www.opm.gov/news/news-releases/opm-finalizes-schedule-policycareer-rule-to-strengthen-accountability/">OPM の発表</a> <span class="tag">政府・一次資料（政権側）</span></li>
+<li id="ref-32"><a href="#fnref-32-1">^</a> Office of Management and Budget ほか , <em>Federal Register</em> 。“Regulation for Federal Financial Assistance （規則案、 91 FR 32198 ）”。 2026 年 5 月 29 日。<a href="https://www.federalregister.gov/documents/2026/05/29/2026-10817/regulation-for-federal-financial-assistance">連邦官報</a> <span class="tag">政府・一次資料</span></li>
+<li id="ref-33">^ <sup><a href="#fnref-33-1">a</a></sup> <sup><a href="#fnref-33-2">b</a></sup> Dan Garisto, <em>Nature</em> 。“US lawmakers block controversial White House science overhaul”。 2026 年 12 月 12 日。 <a href="https://www.nature.com/articles/d41586-026-04068-x">Nature</a> <span class="tag">学術誌の報道</span></li>
+<li id="ref-34"><a href="#fnref-34-1">^</a> Mike Gonzalez, The Heritage Foundation 。“Elite Universities Should Stop Digging Themselves Into a Hole”。 2025 年 5 月 2 日。 <a href="https://www.heritage.org/education/commentary/elite-universities-should-stop-digging-themselves-hole">Heritage</a> <span class="tag">保守系シンクタンク</span></li>
+<li id="ref-35"><a href="#fnref-35-1">^</a> Timothy P. Carney, <em>Washington Examiner</em> 。“America’s leading universities abused public trust （冒頭部を確認）”。 2025 年 6 月 6 日。 <a href="https://www.washingtonexaminer.com/in_focus/3433535/america-leading-universities-abused-public-trust/">Washington Examiner</a> <span class="tag">保守系論説</span></li>
+<li id="ref-36"><a href="#fnref-36-1">^</a> Jukka Savolainen, <em>UnHerd</em> 。“Federal science research cuts were a long time coming”。 2025 年 2 月 19 日。 <a href="https://unherd.com/newsroom/trumps-science-research-cuts-were-a-long-time-coming/">UnHerd</a> <span class="tag">擁護寄りの論説</span></li>
+<li id="ref-37">^ <sup><a href="#fnref-37-1">a</a></sup> <sup><a href="#fnref-37-2">b</a></sup> Foundation for Individual Rights and Expression 。“FAQ: Responding to common questions about the fight between Harvard and the Trump administration”。 2025 年 5 月 23 日更新。 <a href="https://www.fire.org/news/faq-responding-common-questions-about-fight-between-harvard-and-trump-administration">FIRE</a> <span class="tag">中間（言論の自由の擁護団体）</span></li>
+<li id="ref-38">^ <sup><a href="#fnref-38-1">a</a></sup> <sup><a href="#fnref-38-2">b</a></sup> The White House 。“Restoring Gold Standard Science （大統領令 14303 号）”。 2025 年 5 月 23 日。<a href="https://www.whitehouse.gov/presidential-actions/2025/05/restoring-gold-standard-science/">大統領令</a> <span class="tag">政府・一次資料（政権側）</span></li>
+<li id="ref-39"><a href="#fnref-39-1">^</a> Michael Kratsios, The White House 。“Remarks by Director Kratsios at the National Academy of Sciences”。 2025 年 5 月 19 日。<a href="https://www.whitehouse.gov/briefings-statements/2025/05/remarks-by-director-kratsios-at-the-national-academy-of-sciences/">講演録</a> <span class="tag">政府・一次資料（政権側）</span></li>
+<li id="ref-40"><a href="#fnref-40-1">^</a> Andrew Hartz, Eric Kaufmann, <em>City Journal</em> 。“To Fix Higher Education, Fund Heterodox Research”。 2026 年 8 月 6 日。 <a href="https://www.city-journal.org/article/higher-education-heterodox-research-bias">City Journal</a> <span class="tag">保守系論説</span></li>
+<li id="ref-41"><a href="#fnref-41-1">^</a> U.S. Department of Energy 。“Department of Energy Issues Report Evaluating Impact of Greenhouse Gasses on U.S. Climate”。 2025 年 7 月 29 日。<a href="https://www.energy.gov/articles/department-energy-issues-report-evaluating-impact-greenhouse-gasses-us-climate-invites">エネルギー省の発表</a> <span class="tag">政府・一次資料（政権側）</span></li>
+<li id="ref-42"><a href="#fnref-42-1">^</a> Lawrence M. Krauss, <em>Reason</em> 。“America’s Two-Front War on Science”。 2025 年 8 月 14 日。 <a href="https://reason.com/2025/08/14/americas-two-front-war-on-science/">Reason</a> <span class="tag">中間（リバタリアン系）</span></li>
+<li id="ref-43"><a href="#fnref-43-1">^</a> Floyd Jiuyun Zhang, <em>Nature Human Behaviour</em> 7:696–706 （要旨を確認）。“Political endorsement by Nature and trust in scientific expertise during COVID-19”。 2023 年 3 月 20 日。<a href="https://www.nature.com/articles/s41562-023-01537-5">論文</a> <span class="tag">学術</span></li>
+<li id="ref-44"><a href="#fnref-44-1">^</a> Gordon Gauchat, <em>American Sociological Review</em> 77 巻 2 号（要旨を確認）。“Politicization of Science in the Public Sphere”。 2012 年。<a href="https://journals.sagepub.com/doi/abs/10.1177/0003122412438225">論文の要旨</a> <span class="tag">学術</span></li>
+<li id="ref-45"><a href="#fnref-45-1">^</a> Sefa Secen, Ramazan Kılınç, <em>Perspectives on Politics</em> （要旨を確認）。“The War on Universities: Illiberal Tactics in Turkey, Hungary, and the United States”。 2026 年 8 月 12 日（オンライン）。<a href="https://www.cambridge.org/core/journals/perspectives-on-politics/article/war-on-universities-illiberal-tactics-in-turkey-hungary-and-the-united-states/BD3B46F6726E3D869A1B468579AF118E">論文</a> <span class="tag">学術</span></li>
+<li id="ref-46"><a href="#fnref-46-1">^</a> Supreme Court of the United States （ Legal Information Institute 掲載）。“National Institutes of Health v. American Public Health Association, No. 25A103”。 2025 年 8 月 21 日。<a href="https://www.law.cornell.edu/supremecourt/text/25A103">判断の本文</a> <span class="tag">司法・一次資料</span></li>
+<li id="ref-47"><a href="#fnref-47-1">^</a> Dan Garisto, Max Kozlov, <em>Nature</em> 。“‘Historic change’: what the 2026 US mid-term election results mean for science （冒頭部を確認）”。 2026 年 11 月 4 日。 <a href="https://www.nature.com/articles/d41586-026-03579-x">Nature</a> <span class="tag">学術誌の報道</span></li>
+<li id="ref-48"><a href="#fnref-48-1">^</a> Brian Kennedy, Emma Kikuchi, Pew Research Center 。“Americans’ confidence in scientists”。 2026 年 1 月 15 日。 <a href="https://www.pewresearch.org/science/2026/01/15/americans-confidence-in-scientists/">Pew （信頼度）</a> <span class="tag">調査機関</span></li>
+<li id="ref-49"><a href="#fnref-49-1">^</a> Brian Kennedy, Emma Kikuchi, Pew Research Center 。“Do Americans Think the Country Is Losing or Gaining Ground in Science?”。 2026 年 1 月 15 日。 <a href="https://www.pewresearch.org/science/2026/01/15/do-americans-think-the-country-is-losing-or-gaining-ground-in-science/">Pew （研究投資）</a> <span class="tag">調査機関</span></li>
+<li id="ref-50"><a href="#fnref-50-1">^</a> Jeffrey M. Jones, Gallup 。“Confidence in U.S. Higher Education Slips Back Slightly”。 2026 年 7 月 13 日。 <a href="https://news.gallup.com/poll/712322/confidence-higher-education-slips-back-slightly.aspx">Gallup</a> <span class="tag">調査機関</span></li>
+</ol>
+<p class="endnote">作成 : AI による執筆、依頼者による確認前の版。基準日 : 2026 年 12 月 13 日。版 : 第 1 版。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
