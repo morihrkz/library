@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>米国の民主社会主義と民主党主流派――資本主義をどこまで作り替えるか</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">政治思想・米国政治</p>
+<h1>米国の民主社会主義と民主党主流派<br>――資本主義をどこまで作り替えるか</h1>
+<p class="subtitle">Democratic Socialism in the United States and Its Differences from the Democratic Mainstream</p>
+<div class="lede">
+<p>2026 年 12 月 13 日、ロサンゼルスで民主社会主義者の市長が宣誓した。ニューヨークとシアトルでは、すでに同じ看板の市長が市政を担っている。米国政治で長く敬遠されてきた「社会主義」の語は、いまや大都市の市長が掲げる看板になった。</p>
+<p>では、その中身は何か。民主党の主流派とはどこで重なり、どこで分かれるのか。本稿は思想の定義、担い手、政策、医療制度、世論、そしてトランプ大統領の反応を順にたどる。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong> 記述は 2026 年 12 月 14 日時点の公開情報による。経歴・選挙結果・制度の一部は Wikipedia に依拠しており、一次資料での確認を経ていない。「主流派」は厳密な派閥名ではなく、党の綱領と指導部に代表される中道左派の多数派を指す。</div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">結論――看板は一つ、射程は二つ</a></li>
+<li><a href="#sec2">「社会主義」は何を指すのか</a>
+<ol>
+<li><a href="#sec2-1">サンダース氏の定義</a></li>
+<li><a href="#sec2-2">DSA の公式見解</a></li>
+</ol>
+</li>
+<li><a href="#sec3">誰が担っているのか</a></li>
+<li><a href="#sec4">主流派とはどこで分かれるのか</a>
+<ol>
+<li><a href="#sec4-1">資本主義は直すのか、置き換えるのか</a></li>
+<li><a href="#sec4-2">所得で線を引くか、全員に配るか</a></li>
+<li><a href="#sec4-3">中東政策をめぐる亀裂</a></li>
+<li><a href="#sec4-4">党の看板を使い、指導部と競う</a></li>
+</ol>
+</li>
+<li><a href="#sec5">医療で見る違い――オバマケア、国民皆保険、日本</a>
+<ol>
+<li><a href="#sec5-1">オバマケアは廃止されたのか</a></li>
+<li><a href="#sec5-2">メディケア・フォー・オール</a></li>
+<li><a href="#sec5-3">日本は手本なのか</a></li>
+</ol>
+</li>
+<li><a href="#sec6">世論はどこまで追いついたのか</a>
+<ol>
+<li><a href="#sec6-1">世代で逆転する評価</a></li>
+<li><a href="#sec6-2">党内の議員は割れている</a></li>
+</ol>
+</li>
+<li><a href="#sec7">トランプ大統領の攻撃と揺れ</a>
+<ol>
+<li><a href="#sec7-1">敵の名前にする</a></li>
+<li><a href="#sec7-2">握手の手も伸ばす</a></li>
+</ol>
+</li>
+<li><a href="#sec8">理念は政治を動かせるのか</a>
+<ol>
+<li><a href="#sec8-1">ニューヨーク市の 1 年目</a></li>
+<li><a href="#sec8-2">大勝した民主党の中で</a></li>
+</ol>
+</li>
+<li><a href="#sec9">何を見ればよいのか</a></li>
+</ol>
+</nav>
+<h2 id="sec1">1. 結論――看板は一つ、射程は二つ</h2>
+<p>米国の民主社会主義は、一つの固まった教義ではない。福祉の拡充を求める有権者と、資本主義からの移行を目指す活動家が、同じ名前の下にいる。主流派との距離は、どちらの層を見るかで大きく変わる。</p>
+<figure>
+<svg viewBox="0 0 480 320" role="img" aria-label="当面の改革は主流派と重なり、長期の目標である経済の組み替えは主流派と分かれることを示す図">
+<rect class="f-gray s-accent" x="20" y="10" width="440" height="120" rx="6"/><text class="t" x="240.0" y="46.0" text-anchor="middle">当面の改革</text><text class="t" x="240.0" y="78.0" text-anchor="middle">医療・住宅・保育の公的保障</text><text class="t" x="240.0" y="110.0" text-anchor="middle">主流派とも重なる部分がある</text><path class="nf s-accent s-thick" d="M240 134 L240 176"/><path class="f-accent" d="M230 172 L240 188 L250 172 z"/><rect class="f-accent s-accent" x="20" y="190" width="440" height="120" rx="6"/><text class="t white" x="240.0" y="226.0" text-anchor="middle">長期の目標</text><text class="t white" x="240.0" y="258.0" text-anchor="middle">経済の所有と支配の組み替え</text><text class="t white" x="240.0" y="290.0" text-anchor="middle">主流派とは分かれる</text>
+</svg>
+<figcaption><span class="cap">図 1 : 看板は一つ、射程は二つ</span>民主社会主義を名乗る人々のなかでも、どこまでを目指すかは人と組織で異なる。本稿はこの二層を分けて読む。</figcaption>
+</figure>
+<dl class="spec">
+<div><dt>重なる点</dt><dd>医療を権利とみること、最低賃金の引き上げ、労働組合の重視。</dd></div>
+<div><dt>分かれる点</dt><dd>資本主義への評価、給付の設計、中東政策、党との距離。</dd></div>
+<div><dt>現在地</dt><dd>若い世代と大都市で伸びる一方、全米の成人では資本主義の評価がなお上回る。</dd></div>
+</dl>
+<p>以下では、まず言葉の意味を確かめる。同じ「社会主義」でも、話し手によって指すものが違うからである。</p>
+
+<h2 id="sec2">2. 「社会主義」は何を指すのか</h2>
+<p>批判する側は、ソビエト連邦やベネズエラを思い浮かべる。名乗る側の多くが念頭に置くのは、北欧のような手厚い福祉国家や職場の民主化である。議論がかみ合わない一因は、この指す対象の違いにある。</p>
+<p>政治思想の用語としての民主社会主義は、政治の民主主義と何らかの社会的所有に基づく経済の両方を支持する。職場の民主主義を重んじ、ソ連型の指令経済と一党支配を退ける <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。似た言葉の社会民主主義は、私企業中心の市場経済を残して税と社会保障で格差を抑える立場である。</p>
+<figure>
+<svg viewBox="0 0 480 438" role="img" aria-label="市場を基本とする立場から国家統制まで四つの立場を並べ、民主主義を退ける立場を線で区切った図">
+<rect class="f-gray s-accent" x="20" y="6" width="440" height="76" rx="6"/><text class="t" x="240.0" y="36.0" text-anchor="middle">米国のリベラル</text><text class="t" x="240.0" y="68.0" text-anchor="middle">市場経済を規制と給付で是正</text><rect class="f-gray s-accent" x="20" y="94" width="440" height="76" rx="6"/><text class="t" x="240.0" y="124.0" text-anchor="middle">社会民主主義</text><text class="t" x="240.0" y="156.0" text-anchor="middle">市場経済＋手厚い福祉</text><rect class="f-accent s-accent" x="20" y="182" width="440" height="76" rx="6"/><text class="t white" x="240.0" y="212.0" text-anchor="middle">民主社会主義</text><text class="t white" x="240.0" y="244.0" text-anchor="middle">所有の形そのものを変える</text><path class="nf s-red s-thick" stroke-dasharray="12 8" d="M20 290 L460 290"/><text class="t" x="240" y="320" text-anchor="middle">ここより下は一党支配を認める</text><rect class="f-bg s-red" x="20" y="340" width="440" height="76" rx="6"/><text class="t" x="240.0" y="370.0" text-anchor="middle">権威主義的な社会主義</text><text class="t" x="240.0" y="402.0" text-anchor="middle">国家が指令し、党が独占する</text>
+</svg>
+<figcaption><span class="cap">図 2 : 四つの立場の位置関係</span>上の三つはいずれも議会制民主主義を前提とする。違いは経済の作り替えの深さにある。</figcaption>
+</figure>
+<h3 id="sec2-1">2.1 サンダース氏の定義</h3>
+<p>バーニー・サンダース上院議員は 2015 年の演説で、自らの民主社会主義をフランクリン・ルーズベルト大統領の「第二の権利章典」に結びつけた。医療や教育を権利として保障し、経済が富裕層だけでなく全員のために働くようにするという構想である <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。 2020 年の大統領選挙では、年間収益が 1 億ドルを超える企業について、株式の 20% を従業員が持ち、取締役の 45% を従業員が選ぶ案も掲げた <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。</p>
+<p>生産手段の全面的な公有化は求めていない。そのため、実態は社会民主主義だという研究者がいる。他方で、労働者所有を重んじる点から社会民主主義を超えると読む論者もいる <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 。</p>
+<h3 id="sec2-2">2.2 DSA の公式見解</h3>
+<p>運動の中心にあるアメリカ民主社会主義者（ Democratic Socialists of America 、 DSA ）の表現は、より急進的である。公式サイトは、資本主義は所有する側が他の人々を搾取する仕組みであり、民主社会主義に置き換えるべきだと述べる <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。歴史上の社会民主主義より先へ進み、権威主義的な社会主義の構想は過去に置いていくとも明言する。</p>
+<p>政策には、単一の公的医療保険「メディケア・フォー・オール」、減給なしの週 32 時間労働、大規模な気候投資（グリーン・ニューディール）が並ぶ。上院の廃止や大統領制の組み替えといった統治機構の改革まで含む <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。福祉の拡充にとどまらない性格がここに表れている。</p>
+<div class="point"><p>当面の改革と長期の目標のどちらを強調するかで、同じ「民主社会主義」が穏健にも急進的にも見える。</p></div>
+
+<h2 id="sec3">3. 誰が担っているのか</h2>
+<p>担い手は政党ではない。 DSA は政治団体であり、民主党などの予備選挙で候補者を推薦して選挙運動を支える。では、長く小さかったこの団体は、なぜ急に目立つようになったのか。</p>
+<ul class="tl">
+<li><span class="yr">1982 年</span> <strong>DSA の発足</strong><br>二つの左派団体が合流した。初代の指導者マイケル・ハリントンは、第三党をつくらず民主党の内側から党を左へ動かす戦略をとった <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。</li>
+<li><span class="yr">2016 年</span><strong>サンダース氏の善戦</strong><br>大統領選挙の予備選挙で、民主社会主義という言葉が主流の政治の場に持ち込まれた <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> 。</li>
+<li><span class="yr">2018 年</span><strong>オカシオコルテス氏の初当選</strong><br>DSA の支援を受けて現職を破り、入会者が急増した <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup> 。</li>
+<li><span class="yr">2025 年</span><strong>市長選挙の勝利</strong><br>ニューヨークでマムダニ氏、シアトルでウィルソン氏が当選した <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup><sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。</li>
+<li><span class="yr">2026 年</span><strong>議会と大都市への拡大</strong><br>中間選挙で DSA が支援する新人が複数の下院議席を得た。ロサンゼルスとワシントン D.C. の市長選挙でも勝った <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup><sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup><sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。</li>
+</ul>
+<figure>
+<svg viewBox="0 0 480 288" role="img" aria-label="DSA の会員数は 2015 年の約 6000 人から 2021 年に 9 万人超、2024 年に約 6 万 4000 人、2026 年に 13 万人超">
+<text class="t" x="10" y="26" text-anchor="start">2015 年</text><rect class="f-accent" x="10" y="36" width="14" height="24" rx="3"/><text class="t" x="32" y="56" text-anchor="start">約 6,000 人</text><text class="t" x="10" y="98" text-anchor="start">2021 年</text><rect class="f-accent" x="10" y="108" width="215" height="24" rx="3"/><text class="t" x="233" y="128" text-anchor="start">約 9 万 3,000 人</text><text class="t" x="10" y="170" text-anchor="start">2024 年 10 月</text><rect class="f-accent" x="10" y="180" width="148" height="24" rx="3"/><text class="t" x="166" y="200" text-anchor="start">約 6 万 4,000 人</text><text class="t" x="10" y="242" text-anchor="start">2026 年</text><rect class="f-accent" x="10" y="252" width="300" height="24" rx="3"/><text class="t" x="318" y="272" text-anchor="start">13 万人超</text>
+</svg>
+<figcaption><span class="cap">図 3 : DSA の会員数の推移</span>増加は一本調子ではない。 2021 年の山のあと会員は減り、 2024 年の大統領選挙後に再び増えた。</figcaption>
+</figure>
+<p>会員は 2015 年の約 6,000 人から、 2026 年には 13 万人を超えたとされる <sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup> 。勢いは増したが、担い手の立ち位置はそろっていない。</p>
+<table class="cards">
+<caption>表 1 : 民主社会主義を掲げる主な政治家（ 2026 年 12 月 14 日時点）</caption>
+<thead><tr><th>人物</th><th>立場</th><th>いま</th></tr></thead>
+<tbody>
+<tr><td data-label="人物">バーニー・サンダース</td><td data-label="立場">上院議員（バーモント州）</td><td data-label="いま">無所属。 2016 年と 2020 年に民主党の大統領候補指名を争った</td></tr>
+<tr><td data-label="人物">アレクサンドリア・オカシオコルテス</td><td data-label="立場">下院議員（ニューヨーク州）</td><td data-label="いま">2028 年の上院選への立候補を表明 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></td></tr>
+<tr><td data-label="人物">ゾーラン・マムダニ</td><td data-label="立場">ニューヨーク市長</td><td data-label="いま">2026 年 1 月に就任。 DSA 会員 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></td></tr>
+<tr><td data-label="人物">ケイティ・ウィルソン</td><td data-label="立場">シアトル市長</td><td data-label="いま">2026 年 1 月に就任。現職を僅差で破った <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="人物">ニティヤ・ラマン</td><td data-label="立場">ロサンゼルス市長</td><td data-label="いま">12 月 13 日に宣誓し、 14 日に任期が始まった。 DSA 会員 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup></td></tr>
+<tr><td data-label="人物">ジャニーズ・ルイス・ジョージ</td><td data-label="立場">ワシントン D.C. 次期市長</td><td data-label="いま">2027 年 1 月 2 日に就任予定。 DSA 会員 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup></td></tr>
+</tbody>
+</table>
+<p>サンダース氏は民主党員ではなく、院内で民主党と会派を組む無所属議員である。ラマン氏は自らを「資本主義者でもあり民主社会主義者でもある」と説明し、 DSA は間口の広い団体だと述べている <sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup> 。看板が同じでも、中身が同じとは限らない。</p>
+
+<h2 id="sec4">4. 主流派とはどこで分かれるのか</h2>
+<p>比較の基準には、 2024 年の党大会で採択された民主党綱領を使う <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。 DSA の欄は団体の立場であり、個々の政治家にはより穏健な例がある。</p>
+<table class="cards">
+<caption>表 2 : 2024 年の民主党綱領と DSA の主な違い</caption>
+<thead><tr><th>論点</th><th>民主党綱領（ 2024 年）</th><th>DSA</th></tr></thead>
+<tbody>
+<tr><td data-label="論点">資本主義</td><td data-label="民主党綱領（ 2024 年）">競争を回復して市場経済を公正にする</td><td data-label="DSA">民主社会主義に置き換える</td></tr>
+<tr><td data-label="論点">医療</td><td data-label="民主党綱領（ 2024 年）">オバマケアを守り、拡充する</td><td data-label="DSA">自己負担のない単一の公的保険</td></tr>
+<tr><td data-label="論点">高等教育</td><td data-label="民主党綱領（ 2024 年）">職業訓練校と公立の短期大学の無償化</td><td data-label="DSA">公立大学の無償化と学生ローンの帳消し</td></tr>
+<tr><td data-label="論点">税と賃金</td><td data-label="民主党綱領（ 2024 年）">大企業増税と最低賃金の時給 15 ドル以上</td><td data-label="DSA">富裕層への大幅な増税と週 32 時間労働</td></tr>
+<tr><td data-label="論点">気候</td><td data-label="民主党綱領（ 2024 年）">税制や公共投資で民間投資を促す</td><td data-label="DSA">公的投資と主要な基盤の共同所有</td></tr>
+<tr><td data-label="論点">イスラエル</td><td data-label="民主党綱領（ 2024 年）">安全保障への「鉄壁の」関与</td><td data-label="DSA">反シオニズムと軍事支援への反対</td></tr>
+</tbody>
+</table>
+<h3 id="sec4-1">4.1 資本主義は直すのか、置き換えるのか</h3>
+<p>もっとも根の深い違いはここにある。 2024 年の綱領は、競争のない資本主義は搾取だというバイデン大統領の言葉を引く <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 。問題は資本主義の歪みであり、治療法は競争の回復と再分配だという立場である。 DSA は仕組みそのものを搾取の原因とみる <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。</p>
+<h3 id="sec4-2">4.2 所得で線を引くか、全員に配るか</h3>
+<p>主流派は、既存の制度を土台に対象と補助を広げる方法を選ぶことが多い。民主社会主義者は、所得で線を引かない普遍的な制度を好む。全員が受け取る制度は支持層が広く、後から削りにくいという考えである <sup id="fnref-4-7"><a href="#ref-4">[4]</a></sup> 。</p>
+<p>方向は近くても、到達点と手段が違う。この差がもっとも具体的に現れるのが、後で扱う医療制度である。</p>
+<h3 id="sec4-3">4.3 中東政策をめぐる亀裂</h3>
+<p>経済政策よりも激しい対立を生んでいるのが中東政策である。 DSA は 2025 年の全国大会で、イスラエルへの物質的な支援に加担する会員や推薦議員の除名を求める決議を採択した。ただし、代議員の 4 割は反対した <sup id="fnref-4-8"><a href="#ref-4">[4]</a></sup> 。ウクライナへの軍事援助にも反対しており、この点でも主流派と大きく異なる <sup id="fnref-4-9"><a href="#ref-4">[4]</a></sup> 。</p>
+<p>亀裂は内部にも及ぶ。 2024 年、 DSA の全国指導部はオカシオコルテス氏の推薦を取り消した。イスラエルの生存権の否定を反ユダヤ主義の一形態とする下院決議を、氏が支持したためである。地元のニューヨーク市支部は推薦を維持した <sup id="fnref-4-10"><a href="#ref-4">[4]</a></sup> 。</p>
+<h3 id="sec4-4">4.4 党の看板を使い、指導部と競う</h3>
+<p>DSA は民主党の現職に予備選挙で挑むことが多い。 2024 年の大統領選挙ではどの候補も推薦せず、 2025 年の大会では 2028 年に社会主義者の大統領候補を立てる方針を決めた。民主党の予備選挙への出馬が想定されている <sup id="fnref-4-11"><a href="#ref-4">[4]</a></sup> 。</p>
+<p>ただし、有力視されたオカシオコルテス氏は 2026 年 12 月 8 日、大統領選ではなく 2028 年の上院選への立候補を表明した <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。左派が大統領候補に誰を推すのかは、見通せなくなっている。</p>
+
+<h2 id="sec5">5. 医療で見る違い――オバマケア、国民皆保険、日本</h2>
+<p>米国では医療費の高さが大きな政治問題である。請求額は加入している保険で大きく変わるが、国全体の支出が突出して多いことは数字に表れている。</p>
+<figure>
+<svg viewBox="0 0 480 432" role="img" aria-label="1 人あたり医療費は米国 14570 ドルで、フランス、カナダ、オーストラリア、英国、日本の約 2 倍以上">
+<text class="t" x="10" y="26" text-anchor="start">米国</text><rect class="f-red" x="10" y="36" width="300" height="24" rx="3"/><text class="t" x="318" y="56" text-anchor="start">14,570</text><text class="t" x="10" y="98" text-anchor="start">フランス</text><rect class="f-accent" x="10" y="108" width="147" height="24" rx="3"/><text class="t" x="165" y="128" text-anchor="start">7,136</text><text class="t" x="10" y="170" text-anchor="start">カナダ</text><rect class="f-accent" x="10" y="180" width="144" height="24" rx="3"/><text class="t" x="162" y="200" text-anchor="start">7,013</text><text class="t" x="10" y="242" text-anchor="start">オーストラリア</text><rect class="f-accent" x="10" y="252" width="143" height="24" rx="3"/><text class="t" x="161" y="272" text-anchor="start">6,931</text><text class="t" x="10" y="314" text-anchor="start">英国</text><rect class="f-accent" x="10" y="324" width="124" height="24" rx="3"/><text class="t" x="142" y="344" text-anchor="start">6,023</text><text class="t" x="10" y="386" text-anchor="start">日本</text><rect class="f-accent" x="10" y="396" width="116" height="24" rx="3"/><text class="t" x="134" y="416" text-anchor="start">5,640</text>
+</svg>
+<figcaption><span class="cap">図 4 : 1 人あたりの医療費の比較</span>単位は米ドル。サンダース氏が 2025 年の寄稿で示した値による。調査年は寄稿に明記されていない。</figcaption>
+</figure>
+<p>サンダース氏は、米国には無保険や保険の不十分な人が 8,500 万人を超えるとも指摘する <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。この現状に、二つの処方がある。今ある制度を守り広げる道と、制度を一本化する道である。</p>
+<h3 id="sec5-1">5.1 オバマケアは廃止されたのか</h3>
+<p>廃止されていない。 2010 年の医療保険制度改革法（通称オバマケア）は、大部分がいまも有効である <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。 2017 年の廃止法案は上院で否決された。同年の税制改革で、未加入者への罰金が 2019 年から 0 ドルになった <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 。</p>
+<p>一方で、縮小は進んでいる。コロナ禍で拡充された保険料の補助は、 2026 年 1 月 1 日に失効した <sup id="fnref-12-3"><a href="#ref-12">[12]</a></sup> 。下院は 1 月に 3 年間の延長法案を可決したが <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 、失効した補助は本稿の調査時点で戻っていない。低所得者向けの公的医療保険（メディケイド）も 2025 年の大型の税制・歳出法で削られた <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。 2027 年 1 月からは、対象拡大で加入した 19 〜 64 歳の多くに月 80 時間の就労などが条件になる。民主党議員はこの条件の撤回を求めたが、年末の短期の予算では残された <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。</p>
+<h3 id="sec5-2">5.2 メディケア・フォー・オール</h3>
+<p>民主社会主義者が掲げるのは、公的な保険者を一つにまとめ、窓口負担をなくす案である。近い例はカナダや台湾の制度とされる <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。サンダース氏は、今の制度を守るだけでは足りず、保険料も自己負担もない仕組みへ移るべきだと訴える <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 。連邦議会予算局の推計として、年に 6,500 億ドルの節約になるとも述べている <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> 。</p>
+<p>この案は、民主社会主義者だけのものではない。下院の法案には 2026 年 11 月の時点で 118 人が名を連ねた。民主党の下院議員の約 55% にあたる <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup> 。反面、巨額の財政支出を税で賄えるかという批判は根強い。</p>
+<h3 id="sec5-3">5.3 日本は手本なのか</h3>
+<p>サンダース氏の寄稿で、日本は少ない費用で全員を保障する国の一つに挙げられている。米国の 14,570 ドルに対して日本は 5,640 ドルである <sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup> 。ただし、日本と同じ制度の導入を求めたものではない。</p>
+<table class="cards">
+<caption>表 3 : メディケア・フォー・オール案と日本の制度</caption>
+<thead><tr><th>項目</th><th>メディケア・フォー・オール案</th><th>日本</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">保険者</td><td data-label="メディケア・フォー・オール案">連邦政府に一本化</td><td data-label="日本">勤め先の健康保険や国民健康保険など複数</td></tr>
+<tr><td data-label="項目">窓口負担</td><td data-label="メディケア・フォー・オール案">なし</td><td data-label="日本">年齢と所得に応じて 1 〜 3 割。月ごとの上限あり</td></tr>
+<tr><td data-label="項目">加入と価格</td><td data-label="メディケア・フォー・オール案">全住民を対象にする</td><td data-label="日本">全住民に加入義務。診療の価格は政府が定める</td></tr>
+</tbody>
+</table>
+<p>日本では全住民に公的保険への加入が義務づけられ、診療の価格は政府が定める <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。窓口負担には高額療養費制度の上限がある。 2026 年 8 月以降の上限額では、 70 歳未満の中間的な所得区分の場合、保険診療の医療費が月 100 万円でも自己負担は約 9 万 3,000 円である <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。</p>
+<p><strong>筆者の見方</strong><br>日本の制度は、民主社会主義者の手本にはなりにくい。複数の保険者と窓口負担は、彼らがなくそうとしているものだからである。全員加入と公定価格を保ちながら保険者を一本化しない形は、むしろ既存の制度を土台にする穏健派の発想に近い。</p>
+
+<h2 id="sec6">6. 世論はどこまで追いついたのか</h2>
+<p>ギャラップ社の 2026 年 8 月の調査では、米国の成人の 43% が社会主義を肯定的にみた。 2010 年に調査を始めて以来、 40% を超えたのは初めてである <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。それでも資本主義の 55% には届かない。</p>
+<p>党派別では景色が変わる。民主党支持者では社会主義が 65% 、資本主義が 35% である。今年の伸びを支えたのは無党派層で、 37% から 45% に上がった <sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup> 。ここで尋ねられたのは「社会主義」であり、特定の綱領への支持ではない。</p>
+<h3 id="sec6-1">6.1 世代で逆転する評価</h3>
+<figure>
+<svg viewBox="0 0 480 368" role="img" aria-label="社会主義を肯定的にみる割合は 18 から 34 歳で 57%、35 から 54 歳で 45%、55 歳以上で 34%">
+<text class="t" x="10" y="28" text-anchor="start">18 〜 34 歳</text><rect class="f-accent" x="10" y="40" width="262" height="30" rx="3"/><text class="t" x="280.2" y="64" text-anchor="start">社会 57%</text><rect class="f-gray s-accent" x="10" y="76" width="198" height="30" rx="3"/><text class="t" x="215.79999999999998" y="100" text-anchor="start">資本 43%</text><text class="t" x="10" y="152" text-anchor="start">35 〜 54 歳</text><rect class="f-accent" x="10" y="164" width="207" height="30" rx="3"/><text class="t" x="224.99999999999997" y="188" text-anchor="start">社会 45%</text><text class="t" x="10" y="224" text-anchor="start">資本主義はほぼ同じ水準</text><text class="t" x="10" y="276" text-anchor="start">55 歳以上</text><rect class="f-accent" x="10" y="288" width="156" height="30" rx="3"/><text class="t" x="174.39999999999998" y="312" text-anchor="start">社会 34%</text><rect class="f-gray s-accent" x="10" y="324" width="299" height="30" rx="3"/><text class="t" x="317.0" y="348" text-anchor="start">資本 65%</text>
+</svg>
+<figcaption><span class="cap">図 5 : 年齢層で逆転する評価</span>「社会」は社会主義、「資本」は資本主義を肯定的にみる割合。 2026 年 8 月のギャラップ社の調査による。</figcaption>
+</figure>
+<p>18 〜 34 歳では社会主義が資本主義を上回り、 55 歳以上では大きく逆になる <sup id="fnref-19-3"><a href="#ref-19">[19]</a></sup> 。もっとも、若者だけの変化ではない。社会主義を肯定する割合は 35 〜 54 歳の 45% も 55 歳以上の 34% も、過去の水準（それぞれ 31 〜 42% 、 26 〜 32% ）を上回った <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。</p>
+<p>「民主社会主義」と尋ねた調査もある。 CNBC Generation Lab が 2026 年 8 月に 18 〜 34 歳の 1,088 人に聞くと、好意的が 46% 、否定的が 23% だった <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。同じ調査では経済の先行きへの悲観が広がり、住居費を最大の負担に挙げる人が多かった。冷戦期を知る高齢層には、この言葉への警戒が強いとも指摘される <sup id="fnref-20-2"><a href="#ref-20">[20]</a></sup> 。</p>
+<p>有権者全体では、 2026 年 10 月の Economist / YouGov 調査で、民主社会主義者の候補に投票することがありうると答えた人が 50% 、ありえないが 41% だった <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。支持ではなく、選択肢から外さないかを尋ねた数字である。</p>
+<h3 id="sec6-2">6.2 党内の議員は割れている</h3>
+<p>世論の変化は、議員の足並みまではそろえていない。下院で多数を握っていた共和党は「社会主義の惨禍を非難する」決議を二度採決にかけた。民主党の票は次のように分かれた。</p>
+<table class="cards">
+<caption>表 4 : 社会主義を非難する下院決議での民主党議員の投票</caption>
+<thead><tr><th>採決</th><th>賛成</th><th>反対</th><th>出席のみ</th><th>不投票</th></tr></thead>
+<tbody>
+<tr><td data-label="採決">2023 年 2 月 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup></td><td data-label="賛成">109</td><td data-label="反対">86</td><td data-label="出席のみ">14</td><td data-label="不投票">3</td></tr>
+<tr><td data-label="採決">2025 年 11 月 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup></td><td data-label="賛成">86</td><td data-label="反対">98</td><td data-label="出席のみ">2</td><td data-label="不投票">27</td></tr>
+</tbody>
+</table>
+<p>相手党に踏み絵を迫る性格の決議であり、賛成票がただちに国内の民主社会主義者への非難を意味するわけではない。それでも、この言葉の扱いで党が二分されていることは読み取れる。ギャラップ社も、市場から社会主義への全面的な移行を示す結果ではないと注意を促す <sup id="fnref-19-4"><a href="#ref-19">[19]</a></sup> 。小規模事業や自由企業は、若年層や民主党支持者にも広く好まれている。</p>
+
+<h2 id="sec7">7. トランプ大統領の攻撃と揺れ</h2>
+<p>最も激しい批判者はドナルド・トランプ大統領である。その言葉は政策への反論にとどまらず、相手を「共産主義者」と呼ぶ形をとることが多い。ところが、態度は一貫していない。</p>
+<h3 id="sec7-1">7.1 敵の名前にする</h3>
+<p>2019 年の一般教書演説で、大統領は社会主義を求める新たな声に警戒を示し、米国が社会主義の国になることは決してないと宣言した <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。 2025 年のニューヨーク市長選挙以後、言葉はさらに強くなった。マムダニ氏を「 100% の共産主義者の狂人」と呼び <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 、投票日の前には対立候補への投票を呼びかけた <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 。</p>
+<p>2026 年 6 月、同市長が推す候補が下院の予備選挙を制した。大統領は SNS で、米国は決して共産主義の国にならないと投稿し、勝者らを「 3 人の本物の共産主義者」と呼んだ <sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup> 。</p>
+<h3 id="sec7-2">7.2 握手の手も伸ばす</h3>
+<p>2025 年 11 月にホワイトハウスでマムダニ氏と会った後、大統領は思ったより多くの点で意見が合うと述べた <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup> 。 2026 年 11 月には、ミシガン州の上院選で当選したアブドゥル・エルサイード氏が、国民皆保険を「トランプケア」と呼ぶ案を投稿した。大統領はこれを再投稿し、会って協議する意向を示した <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。 12 月には、上院選への立候補を表明したオカシオコルテス氏を評価する発言もしている <sup id="fnref-9-3"><a href="#ref-9">[9]</a></sup> 。</p>
+<div class="caution"><p>民主社会主義と共産主義は別の思想である。民主社会主義者は選挙と議会を通じた変化を掲げ、一党支配や国家の指令経済を退ける。「共産主義者」という呼び方は、この区別を消してしまう。</p></div>
+<p>米国では冷戦の記憶から、「共産主義」は強い拒否感を呼ぶ言葉である。政策の中身を論じる前に、相手を敵の側へ分類する効果がある点には注意が必要である。</p>
+
+<h2 id="sec8">8. 理念は政治を動かせるのか</h2>
+<h3 id="sec8-1">8.1 ニューヨーク市の 1 年目</h3>
+<p>理念が行政でどこまで実現するかは、マムダニ市政が手がかりになる <sup id="fnref-5-5"><a href="#ref-5">[5]</a></sup> 。</p>
+<table class="cards">
+<caption>表 5 : ニューヨーク市の主な公約の状況（ 2026 年）</caption>
+<thead><tr><th>公約</th><th>状況</th></tr></thead>
+<tbody>
+<tr><td data-label="公約">家賃の凍結</td><td data-label="状況">6 月に市の委員会が決定した。約 100 万戸の家賃安定化住宅が対象で、市場家賃の住宅には及ばない</td></tr>
+<tr><td data-label="公約">保育の無償化</td><td data-label="状況">州が約 12 億ドルを拠出し、 2 歳児の無償保育から着手した</td></tr>
+<tr><td data-label="公約">市営の食料品店</td><td data-label="状況">4 月に最初の用地を公表した。 2027 年から 2029 年にかけて五つの行政区に一店ずつ開く計画である</td></tr>
+<tr><td data-label="公約">バスの無料化</td><td data-label="状況">州予算に財源が盛り込まれず、 2026 年の実施は見送られた</td></tr>
+</tbody>
+</table>
+<p>市の権限で進められる政策と、州の同意が要る政策とで差が出た。高額な別宅への新税は州議会で成立したが、実施の手続きは裁判で争われている <sup id="fnref-5-6"><a href="#ref-5">[5]</a></sup> 。思想の当否とは別に、市長の権限の限界が成果を左右する。</p>
+<h3 id="sec8-2">8.2 大勝した民主党の中で</h3>
+<p>2026 年 11 月の中間選挙で、民主党は上下両院の多数を取り戻した <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。 DSA が支援する新人も下院に入り、国民皆保険やイスラエルへの援助削減を指導部に迫る構えである <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 。ただし、勝利には政権への反発や物価高など複数の要因がある <sup id="fnref-28-2"><a href="#ref-28">[28]</a></sup> 。勝利全体を民主社会主義への支持と読むことはできない。</p>
+<p>むしろ大勝は、左派の発言力を薄める可能性もある。民主党の議席が大きく増えれば、左派の票がなくても法案を通せる場面が生じるからである。上院の院内総務選挙で左派が推した候補は敗れ、オカシオコルテス氏は大統領選を見送った <sup id="fnref-15-2"><a href="#ref-15">[15]</a></sup> 。</p>
+
+<h2 id="sec9">9. 何を見ればよいのか</h2>
+<p>支持する側は、家賃・医療・保育の負担が重くなった現実に従来の政策は応えきれていないと主張する。批判する側の論点は主に三つある。増税と公的支出に経済が耐えられるか、家賃の凍結が住宅の供給や修繕を細らせないか、急進的な看板が激戦区で不利にならないか、である。</p>
+<p>これらの問いに、まだ決着はついていない。今後の手がかりは三つある。市政が公約を形にできるか、下院で国民皆保険の支持がどこまで広がるか、 2028 年の予備選挙で誰が左派の旗を担うかである。</p>
+<p>民主社会主義者を一括りにして恐れることも、世代交代の象徴として持ち上げることも、実態を見誤らせる。問うべきは一つである。その人は資本主義を直そうとしているのか、置き換えようとしているのか。</p>
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1"><a href="#fnref-1-1">^</a> Wikipedia, “Democratic socialism”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Democratic_socialism">英語版記事</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> Wikipedia, “Political positions of Bernie Sanders”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders">英語版記事</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> Democratic Socialists of America, “What is Democratic Socialism?”（ 2026 年 12 月 14 日閲覧）。 <a href="https://www.dsausa.org/about-us/what-is-democratic-socialism/">DSA 公式サイト</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> <sup><a href="#fnref-4-4">d</a></sup> <sup><a href="#fnref-4-5">e</a></sup> <sup><a href="#fnref-4-6">f</a></sup> <sup><a href="#fnref-4-7">g</a></sup> <sup><a href="#fnref-4-8">h</a></sup> <sup><a href="#fnref-4-9">i</a></sup> <sup><a href="#fnref-4-10">j</a></sup> <sup><a href="#fnref-4-11">k</a></sup> Wikipedia, “Democratic Socialists of America”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Democratic_Socialists_of_America">英語版記事</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> <sup><a href="#fnref-5-4">d</a></sup> <sup><a href="#fnref-5-5">e</a></sup> <sup><a href="#fnref-5-6">f</a></sup> Wikipedia, “Zohran Mamdani”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Zohran_Mamdani">英語版記事</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> Wikipedia, “Katie Wilson”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Katie_Wilson">英語版記事</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> <sup><a href="#fnref-7-3">c</a></sup> Wikipedia, “Nithya Raman”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Nithya_Raman">英語版記事</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> Wikipedia, “Janeese Lewis George”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Janeese_Lewis_George">英語版記事</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> <sup><a href="#fnref-9-3">c</a></sup> Suryatapa Chakraborty, “Trump gives Ocasio-Cortez ‘a lot of credit’ amid Senate run”, <em>The Hill</em>, December 10, 2026. <a href="https://thehill.com/homenews/campaign/6272341-trump-credits-ocasio-cortez-senate-bid/">記事</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> “2024 Democratic Party Platform”, August 19, 2024, The American Presidency Project. <a href="https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform">綱領の全文</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> <sup><a href="#fnref-11-3">c</a></sup> <sup><a href="#fnref-11-4">d</a></sup> Bernie Sanders, “It’s time for the US to guarantee healthcare to all”, <em>The Guardian</em>, April 29, 2025. 上院議員公式サイトに再録。 <a href="https://www.sanders.senate.gov/op-eds/its-time-for-the-us-to-guarantee-healthcare-to-all/">寄稿の全文</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <sup><a href="#fnref-12-3">c</a></sup> Wikipedia, “Affordable Care Act”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Affordable_Care_Act">英語版記事</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Wikipedia, “Lauren Underwood”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Lauren_Underwood">英語版記事</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Wikipedia, “One Big Beautiful Bill Act”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/One_Big_Beautiful_Bill_Act">英語版記事</a></li>
+<li id="ref-15">^ <sup><a href="#fnref-15-1">a</a></sup> <sup><a href="#fnref-15-2">b</a></sup> Sarah Fortinsky, “Progressives face reckoning after string of political setbacks”, <em>The Hill</em>, December 13, 2026. <a href="https://thehill.com/homenews/house/6276283-progressives-face-setbacks-ocasio-cortez-van-hollen/">記事</a></li>
+<li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> Wikipedia, “Medicare for All Act”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Medicare_for_All_Act">英語版記事</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Wikipedia, “Health care system in Japan”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Health_care_system_in_Japan">英語版記事</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Wikipedia 「高額療養費」（ 2026 年 12 月 14 日閲覧）。 <a href="https://ja.wikipedia.org/wiki/%E9%AB%98%E9%A1%8D%E7%99%82%E9%A4%8A%E8%B2%BB">日本語版記事</a></li>
+<li id="ref-19">^ <sup><a href="#fnref-19-1">a</a></sup> <sup><a href="#fnref-19-2">b</a></sup> <sup><a href="#fnref-19-3">c</a></sup> <sup><a href="#fnref-19-4">d</a></sup> Lydia Saad, “Socialism’s Positive Rating Tops 40% for First Time”, Gallup, September 23, 2026. <a href="https://news.gallup.com/poll/714653/socialism-positive-rating-tops-first-time.aspx">調査結果</a></li>
+<li id="ref-20">^ <sup><a href="#fnref-20-1">a</a></sup> <sup><a href="#fnref-20-2">b</a></sup> Stella Garner, “U.S. Acceptance of Socialism Hits Record High, Poll Says”, <em>U.S. News &amp; World Report</em>, September 23, 2026. <a href="https://www.usnews.com/news/national-news/articles/2026-09-23/u-s-acceptance-of-socialism-hits-record-high-poll-says">記事</a></li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> “Young Americans Warm to Democratic Socialism Amid Economic, AI Concerns”, <em>GV Wire</em>, August 13, 2026. CNBC Generation Lab 調査の紹介。 <a href="https://gvwire.com/2026/08/13/young-americans-warm-to-democratic-socialism-amid-economic-ai-concerns/">記事</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> Taylor Orth and David Montgomery, “Democrats’ midterms lead, voter-fraud concerns, Ramaswamy’s ad, and more: October 23–26, 2026 Economist / YouGov Poll”, YouGov, October 30, 2026. <a href="https://yougov.com/en-us/articles/55847-democrats-2026-midterms-lead-voter-fraud-concerns-ramaswamy-ad-more-october-23-26-2026-economist-yougov-poll">調査結果</a></li>
+<li id="ref-23"><a href="#fnref-23-1">^</a> Office of the Clerk, U.S. House of Representatives, Roll Call 106, H. Con. Res. 9, February 2, 2023. <a href="https://clerk.house.gov/Votes/2023106">採決記録</a></li>
+<li id="ref-24"><a href="#fnref-24-1">^</a> Office of the Clerk, U.S. House of Representatives, Roll Call 305, H. Con. Res. 58, November 21, 2025. <a href="https://clerk.house.gov/evs/2025/roll305.xml">採決記録</a></li>
+<li id="ref-25"><a href="#fnref-25-1">^</a> “Remarks by President Trump in State of the Union Address”, February 5, 2019, The White House. 保存版。 <a href="https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-state-union-address-2/">演説の全文</a></li>
+<li id="ref-26">^ <sup><a href="#fnref-26-1">a</a></sup> <sup><a href="#fnref-26-2">b</a></sup> Sarah Davis, “Trump says US will never be ‘Communist Country’ after Mamdani-backed candidates’ wins”, <em>The Hill</em>, June 24, 2026. <a href="https://thehill.com/homenews/campaign/5937747-donald-trump-zohran-mamdani-wins-new-york-primaries-critique/">記事</a></li>
+<li id="ref-27"><a href="#fnref-27-1">^</a> Wikipedia, “Abdul El-Sayed”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Abdul_El-Sayed">英語版記事</a></li>
+<li id="ref-28">^ <sup><a href="#fnref-28-1">a</a></sup> <sup><a href="#fnref-28-2">b</a></sup> Wikipedia, “2026 United States elections”（ 2026 年 12 月 14 日閲覧）。 <a href="https://en.wikipedia.org/wiki/2026_United_States_elections">英語版記事</a></li>
+<li id="ref-29"><a href="#fnref-29-1">^</a> Mike Lillis and Amie Parnes, “A new socialist bloc could test Jeffries from Day 1”, <em>The Hill</em>, October 22, 2026. <a href="https://thehill.com/homenews/house/6163973-jeffries-faces-dsa-challenge/">記事</a></li>
+</ol>
+<p class="endnote">本稿は公開情報をもとに立場の違いを整理したもので、特定の政党や政策への支持を目的としない。人事や議席の状況は今後変わりうる。</p>
+</div>
+</main>
+</body>
+</html>
