@@ -4,119 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>「受け身の人は習得できない」という言明の検討</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
   .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
   .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
@@ -125,60 +237,6 @@
   .checklist li:last-child { border-bottom: none; }
   .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
   .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
-  @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
-  }
 </style>
 </head>
 <body>
@@ -250,15 +308,15 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 序論――成功者の名簿は何を証明するか</h2>
-<h3 id="sec1-1">1.1 二人の指導者</h3>
+<h2 id="sec1"><span class="gtag">1</span>序論――成功者の名簿は何を証明するか</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span>二人の指導者</h3>
 <p>あるスポーツのコーチと、ある塾の数学講師がいる。分野は違うが、二人の口癖は似ている。</p>
 <p>「受け身で俺の指導を受けても身に付かないぞ。俺の過去の教え子には、プロの選手になった者がいる（難関大学に合格した者がいる）。だから俺の指導は間違っていない。しかし、受け身で参加する者のレベルを引き上げることは不可能だ。」</p>
 <p>これは筆者が想定する型であり、実在の発言ではない。以下、この趣旨の言明を言明 S と呼ぶ。</p>
 <p>二人の主張の前半に、事実として大きな誤りはないだろう。学習は、学ぶ者の側で処理が行われなければ起きない。誤りが潜みうるのは、その先である。「だから俺の指導は間違っていない」と「伸びない者は本人の問題だ」の二つは、前半の正しさから自動的には導けない。</p>
 <p>プロになった者や難関大学に合格した者は、そのコーチや講師に師事しなくても、それぞれプロになり、合格していたのではないか。この問いに「否」と答える材料は、成功者の名簿のどこにも載っていない。成功は自分の手柄、失敗は本人の責任という解釈は、名簿が増えるほど補強され、反証される機会を持たない。その解釈を続ける指導者は、自らの指導を改める契機を、構造的に失う。</p>
 <p>この点は、預ける側にとって軽くない。若く、才能を開花させる可能性を持つ人材を預けた先で、修正されない誤りの代償を支払うのは、指導者ではなく学習者である。そこで本稿は、二つのことを行う。一つは、 S のどこまでが正しく、どこからが証明されていないかを切り分けること。もう一つは、指導者に考えを改めさせ、行動を変えさせるには何が有効かを、文献から考察することである。</p>
-<h3 id="sec1-2">1.2 問いと仮説</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>問いと仮説</h3>
 <p>本稿の主問は、 S が習得の成否の責任を教える側と学ぶ側にどう振り分けているか、その振り分けが心理学・学習科学・哲学の知見に照らしてどこまで妥当か、である。これを次の六つの副問に分ける。</p>
 <ul>
 <li><strong>Q1</strong><br>S はどのような読みを許し、それぞれの読みはどの意味で正しいか。</li>
@@ -271,7 +329,7 @@
 <p>S の働きについては、二つの仮説を並べる。 <span class="tag">H1</span>S は、使われ方によっては、指導者自身の寄与への問いを遮る盾として働く。 <span class="tag">H2</span>S は、学習者の主体性を守り、教える側への過度の依存を防ぐ働きを持つ。 H1 だけを検証対象にすると、論の枠組みが H1 に寄るため、反対の仮説を置く。</p>
 <p>二人の指導者を「不誠実」「怠慢」と呼べるかという論点もある。しかし、内心や誠実さの評価は、評価者の価値観に依存し、観察や論証では決着しない。本稿はこの種の評価を除き、代わりに、観察できる構造に置き換えて扱う (7.2) 。</p>
 
-<h2 id="sec2">2. 方法と範囲</h2>
+<h2 id="sec2"><span class="gtag">2</span>方法と範囲</h2>
 <p>本稿は文献に基づく概念的検討であり、新たな調査や実験を含まない。 S のような言明が実際になされていることを示す出典つきの用例は、日本語と英語で検索したが確認できなかった。そこで S を、存在しうる言明として扱い、その論理構造と機能を論じる。 S がどれだけの頻度で、どのような意図で用いられているかについては、何も主張しない。</p>
 <p>文献は、書誌データと抄録または要約で内容を確認した。全文を通読していないものを含み、そのような文献からは、確認した範囲の記述だけを用いる。論じる主張は、次の三つの区分を文末で書き分ける。</p>
 <table class="cards">
@@ -283,9 +341,9 @@
 </tbody>
 </table>
 
-<h2 id="sec3">3. 言明の前半は支持される</h2>
+<h2 id="sec3"><span class="gtag">3</span>言明の前半は支持される</h2>
 <p>最初に、 S の最も穏当な部分を確認する。この確認を先に行うのは、後の検討が、 S の弱い形だけを退ける議論にならないようにするためである。</p>
-<h3 id="sec3-1">3.1 言明の読み分けと三つの語</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>言明の読み分けと三つの語</h3>
 <p>S は、少なくとも次の四つの読みを許す。</p>
 <table class="cards">
 <thead><tr><th>読み</th><th>内容</th><th>検討する節</th></tr></thead>
@@ -302,7 +360,7 @@
 <li><strong>習得</strong><br>一定の期間と条件のもとで、課題を定められた水準で遂行できるようになること。習得の有無は、受け身であったかどうかとは独立に、課題の遂行で判定する。習得できなかった者を後から「受け身だった」と認定する定義（循環した定義）は、本稿では用いない。</li>
 <li><strong>わかりやすく伝える</strong><br>課題の遂行に必要な情報が、学習者の既有知識のもとで、利用可能な形で提示されること。哲学者 Grice が会話の公理（会話が成り立つために話し手が守るとされる規範）として挙げた、明瞭であれという様態の公理の考え方を足場にする。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> Grice の議論は会話一般についてのもので、教育への適用は筆者の援用である。</li>
 </ul>
-<h3 id="sec3-2">3.2 学習者の処理が要る理由</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>学習者の処理が要る理由</h3>
 <p>必要条件の読みは、四つの観点から支えられる。</p>
 <p>第一に、動機づけである。心理学者の Ryan と Deci の自己決定理論（人の動機づけを、生得的な心理的欲求の充足から説明する理論）は、有能感、自律性、関係性という三つの欲求が満たされることが、自己動機づけと幸福感の高さと結びつくと論じる。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 習得が長期の取り組みを要するなら、その源泉は最終的に学習者の内にある。教える側は、条件を外から整えることはできても、学習者に代わって動機づけを維持することはできない。この論理は実証で完全に検証されたものではなく、筆者による整理である。</p>
 <p>第二に、認知である。 Chi と Wylie は、学習活動を passive 、 active 、 constructive 、 interactive の四つの様式に分け、学習がこの順に高まると予測した（ ICAP 仮説）。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> この順序は、課題や学習者の条件に依存しうる未確定の仮説である。ただし、学習が学習者の側の処理に依存するという主張の、体系的な形として参照できる。 Freeman らによる、学部 STEM （科学・技術・工学・数学）の授業を対象とした 225 研究のメタ分析（複数の研究の結果を統計的に統合する分析）のうち、試験と概念テストを扱った 158 研究では、能動的学習の授業は、伝統的な講義より、得点が平均で約 0.47 標準偏差（得点のばらつきの大きさを単位とした差）高かった。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> ただし、ここでの能動的学習は教員が設計した授業方式を含み、 S の言う学習者の自発性と同じではない。この研究が支えるのは、学習者の側の処理が成績を左右するという点までである。さらに、哲学者の Polanyi は、人は語れる以上のことを知りうると述べ、知識に言語化できない側面があることを論じた。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 技能の習得に言葉で伝えきれない部分があるなら、その部分は学習者自身の探索と練習で獲得される比重が大きいと考えられる。ただし同じ議論は、教える側が示範や修正で補う余地があるという読みも許す。 Polanyi の議論は哲学的な主張であり、投機的な理論の区分に置く。</p>
@@ -310,8 +368,8 @@
 <p>第四に、教育哲学と実践上の制約である。哲学者の Rancière は、教師ジャコトの実践を題材に、すべての人の知性は等しいという前提から出発し、教師による説明が不平等を前提とし、学習者を教師への依存に置くと論じた。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 学習者の自立を重んじる限り、 S はこの議論と親和的に読める。ただし、本稿が参照した Rancière の内容は二次情報に基づく要約であり、解釈は暫定的である。また、教える側の時間、担当する人数、資源には限りがある。学習者が不明点を自ら探して補うことが、現実の教育を成り立たせている面がある。この点を裏付ける実証資料は収集していないため、論理的な指摘にとどめる。</p>
 <p>以上を合わせると、必要条件の読みの最も強い形は次のようになる。習得の成否を分ける最後の一歩は学習者の内側の処理であり、教える側はそれを代行できない。それゆえ、学習者の取り組みを欠いた習得は起きない。二人の指導者の主張の前半は、この意味で正しい。では、この前半から、「だから自分の指導は間違っていない」という後半は導けるのか。</p>
 
-<h2 id="sec4">4. 言明の後半は証明されていない</h2>
-<h3 id="sec4-1">4.1 名簿が示さないもの</h3>
+<h2 id="sec4"><span class="gtag">4</span>言明の後半は証明されていない</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>名簿が示さないもの</h3>
 <p>指導者が根拠に挙げるのは、過去の教え子の成功である。この根拠が支えられる範囲を、因果の考え方から確かめる。統計学者の Holland は、因果推論の根本問題を次のように述べた。一人の人について、ある働きかけを受けた場合の結果と、受けなかった場合の結果を、同時に観察することはできない。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> したがって、指導の効果は、観察された結果そのものではなく、指導を受けなかった場合の結果との差であり、後者は推定するしかない。成功者の名簿が載せているのは前者だけである。</p>
 <p>そのため、名簿からは、次の四つが読み取れない（一般的な推論についての筆者の整理）。</p>
 <ul>
@@ -322,12 +380,12 @@
 </ul>
 <p>指導者の寄与を取り出すには、到達点ではなく、入り口からの変化を見る必要がある。経済学者の Chetty らは、公立学校の 100 万人を超える児童のデータで、前年の得点を統制した付加価値モデル（教員が担当した児童の得点の伸びから、教員の寄与を推定する方法）が、教員の効果の予測にほとんど偏りを示さないと報告した。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> ただし、この結果は、米国の公立学校と学力テストの場面のものである。スポーツ指導や塾にそのまま当てはまるとは言えない。ここから言えるのは、指導者の寄与が、原理的には、到達点ではなく変化で測れるという範囲である。</p>
 <p>以上から、成功者の存在が示すのは、その指導のもとで成功が起こりうること、までである。その指導が成功をもたらしたことも、その指導が最善であることも、名簿は示さない。存在から因果へ、因果から比較へ。「自分の指導は間違っていない」と言うには、この二つの距離を埋める必要がある。</p>
-<h3 id="sec4-2">4.2 「受け身」の後づけ認定</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>「受け身」の後づけ認定</h3>
 <p>次に、言明の排他の読みを検討する。科学哲学者の Popper は、科学と非科学を分ける基準として反証可能性を挙げ、反証を避けるための場当たり的な仮説の追加を認めなかった。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> S が、習得の予測や説明として用いられる場合を考える。習得できた者を「能動的だった」とし、できなかった者を「受け身だった」と後から認定するなら、どのような結果も S と矛盾しない。この場合、 S は反証できない。 3.1 で、受け身の有無を習得の結果と独立に定める定義を置いたのは、このためである。</p>
 <p>もう一つの飛躍は、「不可能だ」という断言にある。二人が示せるのは、自分の指導法が、受け身と判定した者を引き上げられなかったという観察までである。それが、どの指導法でも不可能であるという主張に変わるには、ほかの方法を試した記録が要る。</p>
 <p>ここで、擁護側から強い再反論が成り立つ。 S を励ましや規範の発話として用いるなら、 S は科学的な主張ではなく、取り組みを促す働きかけである。そのような発話に反証可能性を求めるのは適切でない。したがって、反証可能性が問題になるのは、 S が予測や説明として用いられる場合に限られる。</p>
 <p>もう一つ、指導者の判断が正確である可能性も退けられない。心理学者の Jussim と Harber は、教師の期待の自己成就的な効果を扱った約 35 年分の研究を整理し、教師の期待が生徒の成績を予測するのは、期待が成績を生み出すからというより、期待が正確だからである可能性が高いと論じた。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 指導者が「受け身の者は伸びない」と見立てるとき、その見立ては、観察として当たっていることがありうる。しかし、予測が当たることと、その原因が学習者の変えられない性質にあることとは、別の問題である。では、受け身は学習者の性質なのか、それとも指導が作る状態でもあるのか。</p>
-<h3 id="sec4-3">4.3 受け身は指導がつくりうる</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>受け身は指導がつくりうる</h3>
 <p>四つの研究が、受け身が指導者から独立ではない可能性を示唆する。</p>
 <p>第一に、 Bartholomew らは、スポーツの指導者が用いる統制的な動機づけの方略について、親と教育の文献を主に用いて予備的な分類を提案し、こうした働きかけが、選手の自律性、有能感、関係性の欲求を満たしにくくする可能性を論じた。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 自律性が損なわれる状況では、自ら取り組む構えが育ちにくいと考えられる。ただし、これは先行研究を整理して論点を示す論文であり、特定の指導法と受け身の関係を直接に検証したものではない。</p>
 <p>第二に、 Deslauriers らは、大規模な大学の入門物理で、学生を無作為に割り当て、内容と配布資料を同じにして、能動的な授業と、経験豊富で評価の高い教員による受動的な講義を比較した。能動的な授業の学生の得点は高かったが、学習したという実感は低かった。著者らは、能動的学習で増える努力を、学習が進んでいない兆しと誤って読むことが原因の一部であると述べ、教員が早期に対処する方略を取りうることを論じた。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 学習者が自らの努力をどう意味づけるかは、教える側の説明に左右される可能性がある。ただし、対処の方略の効果は、本稿が確認した範囲では検証されていない。</p>
@@ -335,22 +393,22 @@
 <p>第四に、社会心理学者の Weiner の帰属理論は、失敗の原因が、本人にとって統制可能なものと見なされるとき、他者は同情ではなく怒りを覚えやすく、助けようとする意欲が下がると論じる。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 抄録と二次情報による理解であり、助けの意欲の部分は後続の研究で展開されたものを含む。この議論を借りれば、「受け身」を学習者の統制下にある選択とみなす指導者ほど、その学習者への働きかけを減らす可能性がある。ただし、これは筆者の推論であり、投機的な理論にとどまる。</p>
 <p>これらを合わせると、受け身は、学習者の特性と指導の設計が共同でつくる状態である可能性がある（投機的な理論）。他方で、学習者の能動性が、指導者しだいで決まると読むのは言い過ぎである。言えるのは、設計と説明に左右されうるという範囲までだ。では、指導者の寄与が及ぶ範囲について、研究は何を言っているのか。</p>
 
-<h2 id="sec5">5. 指導者の寄与は研究が支えている</h2>
-<h3 id="sec5-1">5.1 指導の程度をめぐる論争</h3>
+<h2 id="sec5"><span class="gtag">5</span>指導者の寄与は研究が支えている</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>指導の程度をめぐる論争</h3>
 <p>Kirschner 、 Sweller 、 Clark は、発見学習（学習者が自力で規則を見つけるよう促す方式）や問題基盤学習（複雑な問題への取り組みを通じて学ぶ方式）など、指導を最小限にとどめる方式が、学習の認知処理を支えるよう設計された指導より、効果と効率で劣ると論じた。根拠は、人間の認知の構造、専門家と初心者の差、認知負荷（一度に処理できる情報量には限りがあるという考えに基づく概念）である。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> これに対して Hmelo-Silver らは、問題基盤学習や探究学習は発見学習と同一ではなく、足場かけ（学習者が自力でできない部分を、他者が必要に応じて支える支援）に大きく依存していると反論した。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> Sweller らは、無作為化対照実験の重要性を再び強調し、関連情報の提示を減らして情報の探し方を教えることには反対した。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 教育研究者の Rosenshine は、認知科学の研究、熟達した教師の研究、認知的支援の研究から、新しい内容を小さな手順で示す、理解を頻繁に確認する、といった指導の原則を導いた。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup></p>
 <p>この論争は、どの程度の手引きが必要かについて、研究者の間で結果が割れていることを示す。必要な指導の程度は未確定の仮説である。ただし、論争の両側が、学習者を導く支えの存在を前提にしている点では重なっている（筆者の整理）。「受け身の者には、指導は届かない」という前提に立つ研究者は、この論争のどちらの側にも見当たらない。</p>
-<h3 id="sec5-2">5.2 伝達の困難は悪意なしに生じる</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>伝達の困難は悪意なしに生じる</h3>
 <p>教える側の説明の不備は、悪意や怠慢がなくても生じうると考えられる（筆者の解釈）。 Camerer らは、情報を多く持つ側が、持たない側の判断を予測するときに、自分の持つ情報を切り離せない偏りを「知識の呪い」として実験的に示した。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> Hinds は、新しい携帯機器の操作を題材に、専門家が初心者の誤りと所要時間を過小に見積もること、自分が初心者だったときを思い出すという対処では改善しなかったことを報告した（二次情報による）。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> Wood らは、幼児が積み木のピラミッドを組む課題で、大人が必要なときだけ介入する支援を観察し、これを足場かけと呼んだ（二次情報による）。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup></p>
 <p>これらの研究は、実験場面や特定の課題、幼児を対象としている。学校、講習会、スポーツ指導に広げられるかは、検証されていない。ここから言えるのは、専門家が初心者の困難を過小に見積もる傾向が、条件によっては生じうるという範囲にとどまる。個々の指導者がそうであると言うことはできない。ただし、 Hinds の報告は、重要な含意を持つ。内省だけでは、この偏りは直らない。外から情報を入れる仕組みが要る、という含意である（ 8 節で用いる）。</p>
 <p>指導者の寄与は、ゼロでも全能でもない。では、その寄与を見えなくする力は、どこから来るのか。</p>
 
-<h2 id="sec6">6. 都合のよい帰属の構造</h2>
-<h3 id="sec6-1">6.1 成功は自分に、失敗は相手に</h3>
+<h2 id="sec6"><span class="gtag">6</span>都合のよい帰属の構造</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span>成功は自分に、失敗は相手に</h3>
 <p>社会心理学者の Ross は、他者の行動を、状況の要請が妥当な場合でも、個人の特性や態度に帰属させる傾向を「根本的な帰属の誤り」と呼んだ。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 一方、 Miller と Ross は、成功と失敗の原因が自分に有利に帰属されるという命題（自己奉仕的帰属）を、文献に照らして検討した。成功の後に自分の寄与を大きく見積もる傾向には一定の支持があるが、失敗の後に責任を避ける傾向への支持は乏しい、というのが彼らの整理である。 <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> この整理には後続の研究から異論があり、動機づけによる説明を支持する立場もある（本稿は異論の文献を確認していない）。したがって、これらの傾向は未確定の仮説として扱う。</p>
 <p>この二つの傾向を、指導の場面に重ねると、次の読み分けが成り立ちうる。成果のあった教え子は自分の指導の成果、伸びなかった教え子は本人の資質や態度の問題、という読み分けである。この読み分けが行われているなら、どのような結果も、指導法の評価を変えない。これは、 4.2 で見た反証できない構造と同じであり、 S の論理と同型である。</p>
 <p>さらに、情報の流れが、この構造を固める。成功した者は名簿に残り、指導者の手柄として語られる。伸びなかった者は、去っていく。去った者は、指導者の目の前から消えるため、失敗の事例が、指導法を問い直す材料として届かない。すると、指導者の手元には、自分の指導がうまくいった事例だけが蓄積する。これは、悪意のない構造として成り立つ（筆者の整理。投機的な理論）。</p>
 <p>なお、この傾向は教える側にだけ働くわけではない。学ぶ側が、教える側の説明の不備を、その人の性格や怠慢のせいにする可能性もある。指導者への一括りの非難も、同じ傾向の現れでありうる。本稿は、双方に同じ注意を向ける。また、これは構造の可能性の指摘であり、個々の指導者が実際にそう読み分けているかは、本稿の範囲外である。</p>
-<h3 id="sec6-2">6.2 言明の働き――盾か励ましか</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>言明の働き――盾か励ましか</h3>
 <p>1.2 で置いた二つの仮説を、ここで評価する。個々の指導者の内心は外から確かめられないため、 S の働きを、観察できる使い方の型で整理する。指標は次の三つである。 (i) S が、失敗の後の説明として用いられているか、事前の励ましとして用いられているか。 (ii) 設計を改善する試みと併せて用いられているか。 (iii) 学習者が理解したかを確かめる手段を持っているか。</p>
 <ul>
 <li><strong>H1 （盾の機能）</strong><br>論理的に成り立ちうる（投機的な理論）。 S を失敗の後の説明として用い、かつ設計の改善や理解の確認を伴わない場合に限り、指導者の寄与への問いを遮る構造を持つと考えられる。事前の励ましとして用い、改善の試みを伴う場合は、この機能は認められない。</li>
@@ -359,8 +417,8 @@
 <p>どちらの仮説も、 S の用例のデータを持たない以上、支持の程度は判定できない。 H1 を反証する条件は、可能性の主張の形に合わせて示せる。失敗の後の説明として、設計の改善や理解の確認を伴わずに用いられる型が、調査しても観察されなければ、 H1 の言う機能は現実には成立していない。逆に、この型が観察されれば、 H1 は実際に起きていることとして支持される。</p>
 <p>この整理から、問題の所在が移る。問題は S という言葉の欠陥ではなく、 S がどのような使い方と組になっているか、にある。使い方が盾なら、その指導者には、修正の回路がない。では、教える役割を引き受けた者には、どこまでの責任があるのか。</p>
 
-<h2 id="sec7">7. 預けられた者の責任</h2>
-<h3 id="sec7-1">7.1 結果の責任と手段の責任</h3>
+<h2 id="sec7"><span class="gtag">7</span>預けられた者の責任</h2>
+<h3 id="sec7-1"><span class="ntag">7.1</span>結果の責任と手段の責任</h3>
 <p>法哲学者の Hart は、責任の語の意味を区別し、そのうち役割責任を、社会組織で特定の地位や職にある者に、特定の義務が付随することと説明した。 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 教える役割を引き受けた者は、この意味で責任を負う。何が義務に含まれるかは、役割の定義に依存する（筆者の解釈）。</p>
 <p>ここで、結果の責任と手段の責任を区別する。結果の責任は、学習者を習得させることを義務とする。手段の責任は、習得できる条件を整えることを義務とする。この区別は筆者の整理であり、出典を確認できていない。前者を教える側に課すと、学習者の側の処理を無視することになり、 3.2 の必要条件の読みと衝突する。後者なら、必要条件の読みと両立する。条件には、 5 節に見た、困難の予測、足場かけ、理解の確認などが含まれうる。 Rancière の立場も、この区別で読み直せる。説明を控える教師にも、学習者の意志を問い、注意を向けさせる責任は残ると読める余地がある。したがって、 Rancière の立場は、教える側の責任が軽いという主張と同じではない（筆者の解釈。投機的な理論）。</p>
 <p>この区別から、責任の分担を、ゼロサムの前提を置かずに整理できる。教える側の責任が大きい分だけ、学ぶ側の責任が小さくなるとは限らない。条件が整っても、処理は学習者にしか実行できず、学習者の努力だけでは、条件の欠如を補いきれない場合があるためである。次の表は、筆者の整理である。</p>
@@ -373,7 +431,7 @@
 </tbody>
 </table>
 <p>この表で、二人の指導者の主張は、「学ぶ側が担う行」だけを取り上げ、「教える側が担う行」の最終項目、すなわち自分の指導の点検を落としている。そして、教える側は、学ぶ側より多くの情報を持ち、練習の場の条件を決める立場にある。この非対称のために、手段の責任は、教える側にいっそう重く掛かると考えられる（筆者の解釈）。</p>
-<h3 id="sec7-2">7.2 怠慢を観察できる形に置き換える</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>怠慢を観察できる形に置き換える</h3>
 <p>二人の指導者が「努力を怠っている」と言えるかについて、本稿は内心の評価を行わない。代わりに、観察できる形に置き換える。置き換えた問いは、次のとおりである。その指導者の側に、学習者が伸びなかったという事実が、指導法を変える回路があるか。</p>
 <p>回路の有無は、三つの事実で確かめられる。</p>
 <ul>
@@ -382,17 +440,17 @@
 <li><strong>外からの目</strong><br>自分の指導が、第三者の観察や、学習者の声にさらされているか。</li>
 </ul>
 <p>三つともない状態では、結果がどうであれ、指導は変わらない。この状態は、努力を「怠っている」というより、努力が生じる契機がない、と呼ぶ方が正確である。この言い換えは、道徳的な譲歩ではない。契機がないという診断は、契機を作るという処方につながる。内心を責める言い方には、処方がつながらない。</p>
-<h3 id="sec7-3">7.3 預ける側が負うリスク</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>預ける側が負うリスク</h3>
 <p>回路のない指導者に若い学習者を預けるとき、損失は非対称に生じる。伸びなかった学習者は、時間と自信を失い、競技や学習から離れる場合がある。指導者の側は、成功者の名簿という成果を保ち続ける。修正されない誤りの代償が、預けられた者に集中して現れる、という構造である。本稿が「危険」と呼ぶのは、指導者が悪意を持つことではなく、この構造である（筆者の整理）。</p>
 <p>報道があったとされる事例の型を一つ挙げる。ある少年野球の指導者が、少年たちに大声で恫喝するような指導法をとっていることが問題となった。指導者本人は、過去の教え子にその後プロ野球に進んだ選手がいることを挙げ、自分の指導法に自信を持っていると主張した。個別の事実関係は確認していない。この主張は、 4.1 の二つの距離（存在から因果へ、因果から比較へ）を、そのまま抱えている。加えて、指導法の許容性という問いは、成果とは別の基準で問われる。成果があったことは、手段が選ばれた過程の適切さを示さず、手段に疑問があることも、成果がなかったことを意味しない。両者は独立に問える。手段が許容されるかの基準は、教わる側が子どもであることへの配慮を含み、価値判断が入るため、本稿は定めない。</p>
 <p>預ける側、つまり保護者、学校、クラブ、塾の運営者は、成功者の名簿ではなく、 7.2 の三つの回路の有無を見るべきだと考えられる。では、その回路がない指導者に、どうすれば作らせられるのか。</p>
 
-<h2 id="sec8">8. 考えを改めさせ、行動を変える方法</h2>
+<h2 id="sec8"><span class="gtag">8</span>考えを改めさせ、行動を変える方法</h2>
 <p>この節の内容は、確立した処方ではない。 4 節から 7 節の議論と、以下の文献から導いた設計案であり、効果は、この母集団（スポーツの指導者、塾の講師）では検証されていない。</p>
-<h3 id="sec8-1">8.1 正面からの説得が効きにくい理由</h3>
+<h3 id="sec8-1"><span class="ntag">8.1</span>正面からの説得が効きにくい理由</h3>
 <p>「指導に欠陥がある」と告げる形の説得は、失敗しやすいと考えられる。組織行動の研究者の Argyris は、高い成果を上げてきた専門職ほど、自分の行動を批判的に振り返るよう求められたときに防衛的になると論じた。失敗の経験が少ないため、失敗から学ぶ方法を学んでこなかった、という説明である（要約による）。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 指導者にとって、成功者の名簿は、成果であるとともに、自己認識の土台でもある。その土台への疑義は、脅威として受け取られうる。さらに、 5.2 で見た Hinds の報告のように、内省だけでは偏りは直らない。そして 6.1 で見たとおり、失敗の事例は指導者の目に届かない。</p>
 <p>つまり、指導者が変わらない理由は、意志の弱さだけではない。脅威への防衛と、情報の欠如という、二つの構造的な理由が考えられる。ならば、働きかけも、この二つに向けて設計するのが筋である。</p>
-<h3 id="sec8-2">8.2 四つの設計原則</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span>四つの設計原則</h3>
 <p>次の表に、四つの原則を示す。確度の欄は、 2 節の区分による。</p>
 <table class="cards">
 <thead><tr><th>原則</th><th>働きかけ</th><th>根拠</th><th>確度</th></tr></thead>
@@ -407,7 +465,7 @@
 <p><strong>原則 2 ――見える情報を変える</strong><br>この原則は、 8.1 の情報の欠如に応える。 6.1 の循環を断つには、去った者と伸びなかった者を、見える場所に戻すしかない。名簿を「成功者の一覧」から「入会者全員の変化の一覧」に替えることは、費用のかからない第一歩である。記録の目的は、指導者の評価ではなく、指導法を点検する材料を作ることだと明示するのが望ましい。</p>
 <p><strong>原則 3 ――言明を検証できる形にする</strong><br>この原則は、 S を反証できる形に変える。 Kraft らは、教師への個別の指導（コーチング）の因果効果を調べた 60 の研究のメタ分析で、授業の質に 0.49 標準偏差、学力に 0.18 標準偏差の改善を報告した。ただし、大規模に実施した場合の効果は、小規模の試験より小さく、証拠の多くは、幼児期から小学校の読み書きの指導に関するものである。 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 観察と助言を繰り返す形の支援が、指導の実践を変えうることを示す一方、スポーツや塾への適用は未検証である。助言の向け方については、 Hattie と Timperley が、フィードバックを、課題、過程、自己調整、自己（人格への評価）の四つの水準に分け、人格への評価は学習の助けになりにくいと整理している。 <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 指導者へのフィードバックにも、同じ原則が使えると考えられる。「受け身だった」という判定を、固定した性質から、指導法を変えれば動くかもしれない状態に読み替えることも、この原則の一部である。</p>
 <p><strong>原則 4 ――仕組みで支える</strong><br>この原則は、個人の改心に頼らない。役割を手段の責任として定義すること (7.1) 、第三者に見えること、懸念を言える経路を設けることは、組織の側が行う。組織行動の研究者の Edmondson は、製造業の 51 のチームで、心理的安全性（対人関係のリスクを取っても安全だというチームの共有された信念）が、学習行動と関連することを示した。 <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 学習者や補助の指導者が、懸念を声に出せる環境は、指導の場の失敗が指導者の目に届く経路になりうる。ただし、これは職場のチームの研究であり、指導の場への適用は筆者の推論である。</p>
-<h3 id="sec8-3">8.3 変わらない場合の備え</h3>
+<h3 id="sec8-3"><span class="ntag">8.3</span>変わらない場合の備え</h3>
 <p>以上の働きかけが、すべての指導者に効くとは限らない。変わらない指導者が残る可能性を、設計に織り込む必要がある。その場合に頼れるのは、指導者の内面ではなく、預ける側の判断と、仕組みである。次の二つの点検項目は、 7.2 の三つの回路をもとにした、筆者の設計案である。</p>
 <div class="checklist">
 <span class="cl-title">預ける側の点検項目</span>
@@ -430,7 +488,7 @@
 </ul>
 </div>
 
-<h2 id="sec9">9. 結論</h2>
+<h2 id="sec9"><span class="gtag">9</span>結論</h2>
 <p>Q1 から Q6 に、一つずつ答える。</p>
 <ul>
 <li><strong>Q1</strong><br>必要条件の読みは、 3.2 の材料から支持される。排他の読みと原因の帰属の読みは、「受け身」の定義と教える側の寄与の考慮に依存する。励ましの読みは、反証可能性を求める対象としては適切でない。</li>
@@ -442,7 +500,7 @@
 </ul>
 <p>受け身の者は、伸びにくい。この観察は、おそらく正しい。しかし、その事実は、指導者が自らの指導を改めなくてよい理由にはならない。学習者は処理を担い、指導者は条件を担い、預ける側は、その両方が働いているかを見る。伸びなかった一人の事実が、指導を変える力を持つとき、その指導者の「受け身では身に付かない」という言葉は、盾ではなく、励ましになる。</p>
 
-<h2 id="sec10">10. 限界</h2>
+<h2 id="sec10"><span class="gtag">10</span>限界</h2>
 <ul>
 <li>S の出典つきの用例を確認できなかった。 S の実在、頻度、意図は、本稿の検討の外にある。二人の指導者も、想定した型であり、実在の人物ではない。</li>
 <li>H1 と H2 の評価は、 S の用例の調査を欠くため、論理的に成り立つかどうかの水準にとどまる。</li>
@@ -455,7 +513,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Chi, M. T. H., &amp; Wylie, R. (2014). The ICAP framework: Linking cognitive engagement to active learning outcomes. <em>Educational Psychologist</em>, 49(4), 219–243. <a href="https://doi.org/10.1080/00461520.2014.965823">DOI</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> Grice, H. P. (1975). Logic and conversation. In P. Cole &amp; J. L. Morgan (Eds.), <em>Syntax and semantics, Vol. 3: Speech acts</em> (pp. 41–58). Academic Press.</li>
@@ -494,5 +551,60 @@
 <p class="endnote">本稿は、実証研究の知見と哲学的な主張を、確立した事実・未確定の仮説・投機的な理論に分けて扱った。後二者は、新たな証拠や別の解釈によって修正されうる。</p>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

@@ -4,119 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>「レベルの低い人たち」という説明の成立――話題の不一致から優越の物語へ</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
   .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
   .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
@@ -125,60 +237,6 @@
   .checklist li:last-child { border-bottom: none; }
   .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
   .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
-  @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
-  }
 </style>
 </head>
 <body>
@@ -248,10 +306,10 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 問題の所在――「合わない」と「劣っている」は別の命題である</h2>
+<h2 id="sec1"><span class="gtag">1</span>問題の所在――「合わない」と「劣っている」は別の命題である</h2>
 <p>周囲と話題が合わないという経験は、ほとんどの人にある。転職先の昼食の席、親族の集まり、久しぶりの同窓会など、共有されている前提を自分だけが持たない場面では、会話の流れに乗れない時間が生じる。ここまでは、特別な出来事ではない。</p>
 <p>問題は、その後に起こることである。一部の人は、この経験を「相手のレベルが低く、レベルの高い自分は合わなかった」と説明する。さらにその根拠として、自分が有名大学を卒業していることなどを挙げる者もいる。この説明は観察の報告のように聞こえるが、実際には性質の異なる複数の命題が連結している。</p>
-<h3 id="sec1-1">1.1 三つの命題と三つの飛躍</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span>三つの命題と三つの飛躍</h3>
 <p>「レベルが違う」という説明は、次の三つの命題に分けられる。</p>
 <div class="box">
 <ul>
@@ -269,17 +327,17 @@
 <li><strong>根拠の飛躍</strong><br>過去の一時点の達成を、現在の優劣の証拠にする。（命題 B から C へ。第 4 章）</li>
 </ul>
 </div>
-<h3 id="sec1-2">1.2 差の存在を否定しない</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>差の存在を否定しない</h3>
 <p>知識や技能の差そのものは、現実に存在する。専門的な議論の場で、特定分野の素養が足りない参加者とそうでない参加者がいることは珍しくない。誤りは、そうした差を認めることにはない。領域と時点を限った差を、集団全体に対する、人格を含む序列へ拡張する点にある。</p>
-<h3 id="sec1-3">1.3 本稿の位置づけ</h3>
+<h3 id="sec1-3"><span class="ntag">1.3</span>本稿の位置づけ</h3>
 <p>「レベルが低い」という見下しは、二つの異なる場面から生じる。一つは、話題が合わず、集団から締め出されるのではないかという不安（所属の脅威）が生じる場面である。もう一つは、反論を受け、自分の見方の正しさや自分の順位が試される場面（自己像の脅威）である。本稿が扱うのは前者である。</p>
 <p>後者と、両者の背後にある成因（自己価値が他者との相対的な位置に懸かる構え。姉妹稿は「順位の物差し」と呼ぶ）、および修正の方策は、姉妹稿が扱う。用語は姉妹稿に合わせる。「見下し」は、相手の価値を切り下げて自分の位置を保つ働きを指す。本稿の題にある「優越の物語」は、その見下しを正当化する説明の筋を指す。</p>
 
-<h2 id="sec2">2. 不一致はなぜ強く感じられ、説明を求めるのか</h2>
-<h3 id="sec2-1">2.1 所属の脅威としての不一致</h3>
+<h2 id="sec2"><span class="gtag">2</span>不一致はなぜ強く感じられ、説明を求めるのか</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>所属の脅威としての不一致</h3>
 <p>バウマイスターとリアリーは、他者との持続的で良好な関係を持ちたいという「所属欲求」を、人間の基本的な動機として整理した <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。会話に入れない経験は、集団から完全に排除されることではないが、その最も軽い形にあたる。社会的排除の場面では、身体的な痛みに関与する脳領域（前部帯状皮質）の活動が見られたとする報告もある <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。ただし、この種の脳画像研究の解釈には異論があり、痛みと同一視できるかは確定していない。確かなのは、不一致が中立の出来事ではなく、何らかの不快を伴いやすいということである。</p>
 <p>不快な出来事が起きると、人はその原因を知りたくなる。ここで重要なのは、原因の候補が一つではないことである。</p>
-<h3 id="sec2-2">2.2 実際には多くの説明が成り立つ</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>実際には多くの説明が成り立つ</h3>
 <div class="box">
 <strong>話題が合わなかったときの説明の候補</strong><br>
 <ul>
@@ -293,37 +351,37 @@
 <p>クラークは、会話が成立するには参加者の間に「共通基盤」、つまり互いが共有していると互いに知っている知識が必要だと論じた <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。共通基盤は、共に過ごした時間と経験の量で決まる。新しく加わった者がそれを欠くのは、知性の問題ではなく、時間の問題である。社会学の研究は、人間関係が出身・年齢・職業などの類似した者どうしに偏って形成されること（ホモフィリー）を示している <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。ブルデューは、趣味や話題が階層の違いに応じて分化し、それ自体が社会的な区別の標識として働くことを論じた <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。これらに従えば、話題の不一致の多くは、知的な距離ではなく、社会的・文脈的な距離を測っている可能性が高い。</p>
 <p>それにもかかわらず、五番目の説明だけが選ばれる。次章は、その選択の仕組みを扱う。</p>
 
-<h2 id="sec3">3. 優越の物語が選ばれる心理的機構</h2>
-<h3 id="sec3-1">3.1 失敗を外に置く――自己奉仕的帰属</h3>
+<h2 id="sec3"><span class="gtag">3</span>優越の物語が選ばれる心理的機構</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>失敗を外に置く――自己奉仕的帰属</h3>
 <p>人は、成功を自分の能力に、失敗を状況や他者に帰属させる傾向がある。これを自己奉仕的帰属という。ミラーとロスは、この傾向を検討した古典的な論文で、動機による説明だけでなく、情報処理上の偏りによる説明も成り立つことを指摘している <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。原因が「ごまかし」にあるとは限らず、自然な推論の癖としても生じうる。</p>
 <p>「話が合わなかった」は社会的な不首尾である。その原因を「相手の水準の低さ」に置く説明は、責任を外部へ移すと同時に、自分を高い位置に置く。単に「相手の関心が違った」という説明より、自己防衛としての効果が大きい。これが、数ある候補の中でこの説明が選ばれやすい第一の理由と考えられる。</p>
-<h3 id="sec3-2">3.2 自己価値の置き場所――随伴性と脆い自尊心</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>自己価値の置き場所――随伴性と脆い自尊心</h3>
 <p>第二の理由は、自己価値が何に依存しているかである。クロッカーとパークは、人が自己価値を特定の領域（学業、外見、他者の承認など）の成否に懸けることの代償を論じた <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。自己価値が学業上の能力や学歴に強く懸かっている人にとって、会話で「分からない」立場に置かれることは、単なる不便ではなく、自己価値への脅威になる。この構えの成因と性質は、姉妹稿が詳しく扱う。</p>
 <p>関連して、カーニスは、自尊心が高くても不安定で条件付きの場合（脆い高自尊心）には、批判や脅威に対して防衛的になりやすいと整理した <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。ブッシュマンとバウマイスターは、自己愛の強い者が侮辱を受けたとき、侮辱した相手に対してより攻撃的になることを実験で示した <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。これらは本稿の場面そのものを扱った研究ではないが、「脅威を受けた高い自己評価が、他者の価値を引き下げる方向に働く」という同じ型の防衛を示唆する。</p>
-<h3 id="sec3-3">3.3 序列への圧縮――下方比較と「レベル」という尺度</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>序列への圧縮――下方比較と「レベル」という尺度</h3>
 <p>ウィルズは、自分より不利な他者との比較（下方比較）が、脅威下の主観的な安定を高めると論じた <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。下方比較をするには、比べる軸が要る。しかし、話題・関心・経験・人柄といった多次元の差異を「レベル」という一本の軸に圧縮する操作は、論理的には保証されていない。圧縮が起きるとき、違いは「別」ではなく「上下」として読み替えられる。社会的比較の構造については、本ライブラリの別の記事、<a href="social-comparison-theory.html">社会的比較の理論と構造</a>で詳しく扱っている。</p>
 <p>ただし、人が脅威下で下方の相手を積極的に選ぶとは限らない。社会的比較の 60 年以上の研究を整理したメタ分析では、上方と下方の二つから比較の相手を選ぶ場面で、脅威を感じる条件でも、下方の相手が選ばれやすくなったわけではない <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。ウィルズが論じたのは、下方比較が行われた後の主観的な安定であり、どの相手が選ばれやすいかとは別の問いである。本稿が述べるのは、不一致の説明として相手の劣位が採られたとき、その説明が自己防衛として働く、という点にとどまる。</p>
 <p>フィスクらの「ステレオタイプ内容モデル」は、集団に対する評価が「温かさ」と「能力」の二軸で整理できることを示した <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。能力が低いと見なされた集団には、軽蔑や憐れみが向けられやすい。「あの人たちはレベルが低い」という認識は、能力軸への一次元化が、感情的な軽蔑を正当化する形で働いた結果といえる。</p>
-<h3 id="sec3-4">3.4 個人から集団へ――外集団の同質視と帰属の誤り</h3>
+<h3 id="sec3-4"><span class="ntag">3.4</span>個人から集団へ――外集団の同質視と帰属の誤り</h3>
 <p>数人との会話での不一致は、いつのまにか「あの集団」「ああいう人たち」の属性へ拡張される。これが一般化の飛躍である。社会的アイデンティティ理論は、人が所属集団の優位性を保つことで自己評価を支える傾向を説明する <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。このとき「自分たちは高学歴の人間であり、目の前の人々は別の集団である」という区分が、過去の経歴から呼び出される。</p>
 <p>外集団の成員は互いに似ていると知覚されやすい（外集団同質性効果）<sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。また、外集団の望ましくない行動は性格や能力といった内的特性に帰属され、望ましい行動は例外や状況によると解釈されやすい。ペティグルーはこれを「究極的帰属の誤り」と名づけた <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。この二つが重なると、数人の観察が、集団全体の属性についての確信に変わる。</p>
-<h3 id="sec3-5">3.5 自分の見方は客観に見える</h3>
+<h3 id="sec3-5"><span class="ntag">3.5</span>自分の見方は客観に見える</h3>
 <p>最後に、この判断が当人には「偏見」ではなく「事実の認識」として経験される理由がある。ロスとウォードは、人が自分の知覚を現実の客観的な反映と見なし、見解の異なる他者を、情報不足か偏りのある者と見なしやすいことを素朴実在論として論じた <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。プローニンらは、人が他者の偏りは見えても自分の偏りは見えにくい「バイアスの盲点」を報告している <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。さらにウェストらは、この盲点が、認知的能力が高い者でも弱まらないことを示した <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。高い学歴や知的能力が、この種の偏りを防ぐ保証にはならない。</p>
 
-<h2 id="sec4">4. なぜ学歴が根拠として持ち出されるのか</h2>
-<h3 id="sec4-1">4.1 学歴は何の証拠なのか</h3>
+<h2 id="sec4"><span class="gtag">4</span>なぜ学歴が根拠として持ち出されるのか</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>学歴は何の証拠なのか</h3>
 <p>学歴は、少なくとも三つの異なる意味を同時に持つ指標である。第一は、教育によって実際に身につけた知識・技能（人的資本）である。第二は、入学前から備わっていた能力や努力を雇用者や他者に示す「信号」としての機能である。スペンスのモデルでは、教育が生産性を高めなくても、能力の高い者が教育を獲得しやすいという条件があれば、学歴は有効な信号になりうる <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。第三は、出身家庭の資源を含む社会的地位の標識である。日本の学歴社会に関する研究も、学歴が能力の指標であると同時に、地位や機会の配分と結びついた社会的な記号として働くことを論じている <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。コリンズの「学歴社会」論も、学位が職務の必要技能より、地位集団への所属の証として機能する側面を指摘する <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。</p>
 <p>学歴が示す「能力」の部分についても、実証には留保が要る。デイルとクルーガーは、出願・合格した大学の水準が同程度の学生どうしを比べ、より選抜性の高い大学に進んだことによる賃金の上乗せは、平均ではほとんど見られないことを報告した <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。ただし、後続の分析では、低所得家庭の出身者などで効果が見られるとされており、結果は一様ではない <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 。いずれにせよ、有名大学の卒業が、現在の個人の優れた特性をそのまま示すという単純な見方は、支持されていない。</p>
-<h3 id="sec4-2">4.2 過去の達成が現在の属性に変わる</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>過去の達成が現在の属性に変わる</h3>
 <p>心理学的本質主義の研究は、人が社会的カテゴリーを、固定的で内在的な本質をもつ自然種のように扱う傾向を示している <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。筆者の整理では、「有名大学を卒業した」という 18 歳前後の一時点の出来事が、「頭のいい人間である」という恒常的な属性へ読み替えられる過程は、これと類比できる。選抜の結果は特定の時点・特定の試験・特定の領域での成績にすぎないが、記憶の中では人格の一部に組み込まれる。</p>
 <p>能力の領域固有性を示す例として、セシとライカーの研究がある。競馬の予想に熟達した人々は、複雑な要因を統合した予想で高い精度を示したが、その精度は IQ とは関連していなかった <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。また、クルーガーとダニングは、ある領域で能力の低い者ほど、その領域の自分の成績を過大評価することを報告した <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。この結果の解釈には異論があり、統計的なアーティファクトで大部分が説明できるとする批判もある <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。そのため本稿は、この効果の大きさには依拠しない。ここから引き出すのは、能力は領域ごとに分かれており、ある領域で高い者が別の領域でも高いとは限らないという、より控えめな点である。</p>
 <p>この点は、本稿の場面にそのまま当てはまる。会話で「自分に分からない」と感じられるのは、自分の議題に相手が乗ってこない部分である。相手が自分の知らない話題について知っていることは、数に入っていない。観察される差が、観察者の関心に沿った一方向からしか数えられていないのである。</p>
-<h3 id="sec4-3">4.3 功績の物語と、その哲学的な問題</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>功績の物語と、その哲学的な問題</h3>
 <p>イギリスの社会学者ヤングは、 1958 年に「メリトクラシー」という語を、風刺的な未来小説の中で作り出した <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 。能力による選抜が徹底された社会では、成功者は自分の地位を自らの功績と信じて傲慢になり、そうでない者は自分の失敗を能力の欠如として突きつけられる、という警告を含んでいた。</p>
 <p>ロールズは、生まれつきの才能や家庭環境が、道徳的な観点からは偶然（恣意的）な配分であると論じた <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。たとえ能力の差が実在し、それが努力と結びついていても、能力を持つ者がそれゆえに道徳的に優れた者である、あるいはより多くを受けるに値する者であるとは、直ちには言えない。サンデルはこれを現代に引き継ぎ、成功を自分の功績とみなす「能力主義の傲慢」と、学歴に基づく蔑視が、他の偏見と異なり公然と許容されやすいことを批判した <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 。</p>
 <p>以上の議論は、学歴を理由とする優越感が、事実の誤認であるだけでなく、規範的にも支持しにくいことを示している。仮に学歴が能力を正確に反映していたとしても、能力の差から人間の序列を導くことには、別の正当化が要る。</p>
 
-<h2 id="sec5">5. 全体の過程――五段の連鎖と固定化</h2>
+<h2 id="sec5"><span class="gtag">5</span>全体の過程――五段の連鎖と固定化</h2>
 <p>ここまでの知見を、筆者の整理として時系列に並べると、次の五段になる。各段は独立した研究に裏づけられているが、この連鎖全体を直接検証した研究は、筆者の知る限りない。したがって、以下は仮説的な整理である。</p>
 <table class="cards">
 <thead>
@@ -341,29 +399,29 @@
 <p>この連鎖は、強化される。第 3 段で選ばれた説明は、同じ経歴や考え方の者どうしが集まる場で語られると、同意を得て確信に変わる。出身や経歴の近い者に関係が偏る傾向は <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 、その確認の機会を増やす。語ることで、仮説は事実として扱われるようになる。</p>
 <p>なお、この連鎖の入口は、所属の脅威である。反論を受けた場面では、入口が自己像の脅威に替わり、怒りが責任の帰属先を人柄に絞る層が加わる。その場合の連鎖は、姉妹稿が対立の場面として扱う。</p>
 
-<h2 id="sec6">6. 反対説の検討</h2>
+<h2 id="sec6"><span class="gtag">6</span>反対説の検討</h2>
 <p>ここまでの議論には、二つの反論が考えられる。</p>
-<h3 id="sec6-1">6.1 学歴は何も示さないのか</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>学歴は何も示さないのか</h3>
 <p>本稿は、学歴が能力についての情報をまったく持たない、とは主張しない。選抜を通過したことは、その時点で、特定の試験の領域で一定の成績を収めた確かな事実である。教育による学習も、実際に起こる。デイルとクルーガーの結果も、「同程度の志望者の間では、選抜性の高い大学に進んだことによる賃金の上乗せが平均では小さい」という限られた命題であり、個々の卒業生の学力が低いという意味ではない。</p>
 <p>問題は、情報の有無ではなく、射程である。学歴が示すのは、過去の一時点と特定の領域の達成である。見下しの根拠として使うには、三つの距離を越えなければならない。現在までの時間の距離、目の前の会話の領域との距離、そして能力から人格への距離である。第 4 章が論じたのは、このどれも、学歴だけでは越えられないという点である。</p>
-<h3 id="sec6-2">6.2 距離を置く判断が正当なとき</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>距離を置く判断が正当なとき</h3>
 <p>相手が実際に不誠実であり、わざと話をねじ曲げたり、敵意をもって扱ったりする場合は、その場から離れる判断が正当である。また、話題が合わない集団とは付き合わないという選択も、本人の自由である。</p>
 <p>ただし、離れる理由は二通りに書ける。「相手が低い」と書けば、評価の飛躍を含む。「この場では、実のある関係が築けない」と書けば、場の条件の記述にとどまる。後者であれば、状況が変わったとき、関係を戻す余地が残る。本稿が防ごうとしているのは、距離を置くこと自体ではなく、距離を置く理由を相手の人格の序列に翻訳する操作である。</p>
 
-<h2 id="sec7">7. 防ぐための認識上の習慣</h2>
+<h2 id="sec7"><span class="gtag">7</span>防ぐための認識上の習慣</h2>
 <p>上の連鎖は、特別に悪意のある人の思考ではなく、所属への脅威という普遍的な経験から、標準的な認知の癖を経て生じる。したがって、対策は「性格を直す」ことよりも、各段に歯止めを置く習慣として組み立てるほうが現実的と考えられる。</p>
-<h3 id="sec7-1">7.1 説明を複数持ち、逆の立場から検討する</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>説明を複数持ち、逆の立場から検討する</h3>
 <p>ロードらは、自分の信念に合う証拠を偏って受け入れる傾向が、「反対の立場の可能性を考える」よう求めるだけで弱まることを示した <sup id="fnref-33-2"><a href="#ref-33">[33]</a></sup> 。「相手のレベルが低かった」と感じたとき、先に挙げた五つの説明を紙に書き出し、とくに自分に不利なもの（自分の話題選び、相手の話題への無関心）から先に検討するのが、実践的な形である。「もし相手の側から見たら、自分は共通基盤を欠いた、話の合わない人物として映っているのではないか」という問いも有効である。</p>
-<h3 id="sec7-2">7.2 自己価値の源泉を分散する</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>自己価値の源泉を分散する</h3>
 <p>自己価値を学歴や知的能力という一つの源泉に懸けるほど、その領域への脅威に敏感になる <sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup> 。コーエンとシャーマンの総説によれば、自分にとって重要な価値（家族、誠実さ、創造性など）を確認する「自己肯定化」の操作は、脅威に対する防衛的な反応を弱めることがある <sup id="fnref-34-2"><a href="#ref-34">[34]</a></sup> 。ネフが整理した自己への思いやり（セルフ・コンパッション）も、成功・失敗に左右されない安定した自己受容の一形態として位置づけられる <sup id="fnref-35-2"><a href="#ref-35">[35]</a></sup> 。脅威への防衛が不要になれば、他者を引き下げる必要も小さくなる。自己肯定感と自己効力感の区別については、別の記事、<a href="self-esteem-self-efficacy.html">「自己肯定感」と「自己効力感」</a>が参考になる。自己価値の随伴性をどこまで緩められるかは、姉妹稿が修正の可能性として検討している。</p>
-<h3 id="sec7-3">7.3 能力を領域と時点で区切る</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>能力を領域と時点で区切る</h3>
 <p>プラトンの『ソクラテスの弁明』には、ソクラテスが知者と評判の人々を訪ね歩く場面がある。職人たちは、実際に自分の技術については自分より多くを知っていた。しかしその職人たちは、技術に長けているがゆえに、最も重要な事柄についても自分は賢いと思い込んでいた、とソクラテスは述べる <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 。ここから読み取れるのは、他者の優れた領域を認めることと、自分の知らなさを自覚することが、同じ姿勢の二面だという点である。</p>
 <p>現代の哲学では、この姿勢は「知的謙虚さ」として論じられる。ウィットコムらは、知的謙虚さを、自らの知的な限界に適切に注意を払い、それを自分のものとして受け入れる徳として定義した <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> 。日常の実践としては、「自分の経歴が示すのは、いつ・どの領域での達成か」「その領域は、いま目の前にある会話と関係があるか」を問うことになる。</p>
-<h3 id="sec7-4">7.4 人の価値と能力の序列を切り離す</h3>
+<h3 id="sec7-4"><span class="ntag">7.4</span>人の価値と能力の序列を切り離す</h3>
 <p>カントは、世界の事物には「価格」を持つものと「尊厳」を持つものがあり、人格は後者であって、何か別のものと取り換えられる等価物を持たないと述べた <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup> 。この見方に立てば、能力の差を認めることと、人格の序列を認めることは、別の問題である。ある領域で相手より知識が多いと確認できても、それは相手を「劣った人」と呼ぶ根拠にはならない。能力の差を認めることは、誠実な認識の一部である。誤りがあるのは、そこから人格の格付けへ進む部分である。</p>
-<h3 id="sec7-5">7.5 個人としての接触と、相手の文脈の学習</h3>
+<h3 id="sec7-5"><span class="ntag">7.5</span>個人としての接触と、相手の文脈の学習</h3>
 <p>ペティグルーとトロップのメタ分析は、集団間の接触が偏見を平均して低減することを示している <sup id="fnref-36-2"><a href="#ref-36">[36]</a></sup> 。重要なのは、「あの集団」ではなく、具体的な個人として相手を知ることである。実践としては、相手が共有している話題について尋ね、共通基盤を作る側に回ることが考えられる。共通基盤の不足が不一致の主因なら <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 、それを埋める行為が最も直接的な対策になる。</p>
-<h3 id="sec7-6">7.6 点検のための項目</h3>
+<h3 id="sec7-6"><span class="ntag">7.6</span>点検のための項目</h3>
 <div class="checklist">
 <span class="cl-title">思考の点検チェックリスト</span>
 <ul>
@@ -376,7 +434,7 @@
 </ul>
 </div>
 
-<h2 id="sec8">8. 結論――三つの飛躍と、それぞれの歯止め</h2>
+<h2 id="sec8"><span class="gtag">8</span>結論――三つの飛躍と、それぞれの歯止め</h2>
 <p>話題が合わなかったことは、事実でありうる。しかし、そこから「相手はレベルが低い」と結論するまでには、三つの飛躍がある。多数の候補から自分に有利な原因だけを選ぶ帰属の飛躍、数人の観察を集団全体へ広げる一般化の飛躍、過去の一時点の達成を現在の優劣の証拠にする根拠の飛躍である。</p>
 <p>三つはいずれも、悪意よりも、所属が脅かされたときの自己防衛と、人間に共通する推論の癖から生じる。このため、「自分はそんな考え方はしない」という自己認識は、防止にはならない。バイアスの盲点は、認知的能力の高い者にも及ぶからである <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup> 。有効なのは、各飛躍の手前で立ち止まり、別の説明を並べ、相手の文脈を学び、自己価値を複数の場所に置いておくという、具体的な習慣である。</p>
 <p>この構図は、学歴以外の根拠にも当てはまる。年収、肩書、専門、年齢、出身地のどれを根拠にしても、一部の領域・時点の優位が全体の序列へ拡張されるときに、同じ飛躍が起きる。「レベルが違う」という言葉が心に浮かんだときは、それを結論としてではなく、まだ検証されていない仮説として扱うことが、この思考に対する最も小さな、しかし確実な歯止めである。</p>
@@ -384,7 +442,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Baumeister, R. F., &amp; Leary, M. R. (1995) . The need to belong: Desire for interpersonal attachments as a fundamental human motivation. <em>Psychological Bulletin</em>, 117 (3) , 497–529. <a href="https://doi.org/10.1037/0033-2909.117.3.497">DOI</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Eisenberger, N. I., Lieberman, M. D., &amp; Williams, K. D. (2003) . Does rejection hurt? An fMRI study of social exclusion. <em>Science</em>, 302 (5643) , 290–292. <a href="https://doi.org/10.1126/science.1089134">DOI</a></li>
@@ -431,5 +488,60 @@
 <p class="endnote">※ 本稿は、断定を避けて仮説的な整理を提示したものであり、個々の研究の知見を実際の個人に機械的に当てはめることを意図しない。関連する記事として、本稿の<strong>後に</strong>読む<a href="superiority-striving-and-contempt-in-conflict.html">「上か下か」を測る心と、相手を見下す心</a>のほか、<a href="social-comparison-theory.html">社会的比較の理論と構造</a>と、<a href="self-esteem-self-efficacy.html">「自己肯定感」と「自己効力感」</a>がある。</p>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

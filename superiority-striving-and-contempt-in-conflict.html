@@ -4,119 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>「上か下か」を測る心と、相手を見下す心――社会的比較の習性と、対立場面での価値の切り下げ</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
   .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
   .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
@@ -125,52 +237,8 @@
   .checklist li:last-child { border-bottom: none; }
   .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
   .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
   @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
     table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
     table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
     table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
     table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
@@ -268,13 +336,13 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 序論</h2>
-<h3 id="sec1-1">1.1 二つの場面</h3>
+<h2 id="sec1"><span class="gtag">1</span>序論</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span>二つの場面</h3>
 <p>会議で、同僚が反対意見を述べる。聞きながら、「この人は、前提がわかっていない」と思う。インターネットの掲示板で反論を読み、「読解力がない」と思う。家族との口論で、同じ説明を三度目に繰り返し、「何度言えばわかるのか」と思う。三つの場面に共通するのは、食い違いの原因を相手の側の欠落に置いている点である。しかもこの考えは、考えた末の結論というより、気づいたときにはすでに頭にある。</p>
 <p>もう一つの場面は、争いのない平穏な席である。その場の人の中で、自分がどの位置にいるのかを、気づけば測っている。優位な立ち位置にありたいと思い、その位置を他者の目に示して飾り、虚栄心を満たす。この習性が子供のころから続くと、当人にとって重い問題になりうる。大人になっても続いていることを自覚する人は、恥ずかしく、情けなく感じ、「この癖をなくしたい」と望む。同時に、この癖のために自分で自分を不幸にしているとも感じる。習性への気づきが、解決ではなく、苦しさの一部になっている点が、こうした人に見られる特徴である。</p>
 <p>前者は対立の場面、後者は平穏な場面である。しかし、頭の中で起きていることは、どちらも「自分は上か、下か」という問いの作動ではないか。本稿は、この見立てを、既存の学問の言葉で確かめる。</p>
 
-<h3 id="sec1-2">1.2 研究課題と立場</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>研究課題と立場</h3>
 <p>本稿が答えたい問いは四つある。</p>
 <ul>
 <li><strong>課題 1</strong><br>相手と比べて上か下かを考える心の働きと、それに伴う優越感や虚栄心を、心理学や社会科学は何と呼び、どう説明しているか。</li>
@@ -285,7 +353,7 @@
 <p>課題 3 のうち、話題が合わないことから見下しが生じる経路は、姉妹稿が詳しく扱う。本稿は、反論を受けた場面を中心に論じる。課題 3 と課題 4 の答えは、調べる前から決まっているものとしては扱わない。</p>
 <p>本稿の作業仮説は、次のとおりである。平穏な場面の比較と、対立の場面の見下しは、同じ仕組みの平時の姿と非常時の姿である。その仕組みの中核には、他者との相対的な位置（上か下か）を、自分の価値の目盛りとして使う構えがある。本稿では、この構えを、作業上「順位の物差し」と呼ぶ。この語は、議論のために置いたもので、確立した用語ではない。また、この仮説は、複数の知見をつなぎ合わせた筆者の解釈であり、一つの研究で検証されたものではない。感情そのものは、打ち消す対象としては扱わない。感情があることと、その感情が習性の正体を示していることは、別の問題である。</p>
 
-<h3 id="sec1-3">1.3 想定する場面と人物</h3>
+<h3 id="sec1-3"><span class="ntag">1.3</span>想定する場面と人物</h3>
 <p>本稿が念頭に置くのは、次の四つの特徴を自覚している人物である。特定の個人の報告ではなく、議論のために置いた類型である。</p>
 <ul>
 <li>子供のころから、その場の人の中で優位でありたいという思いが強い。</li>
@@ -295,22 +363,22 @@
 </ul>
 <p>以下、この四点をあわせ持つ人物を「この習性を自覚する人」と呼ぶ。対立の場面は、職場・家庭・インターネット上で、意見や評価が食い違う場面を指す。この類型は、成因を考える手がかりであり、類型から成因を証明することはできない。ある説明がこの類型に「当てはまる」と書く場合も、当てはまる可能性があるという意味にとどめる。</p>
 
-<h2 id="sec2">2. 方法と資料</h2>
+<h2 id="sec2"><span class="gtag">2</span>方法と資料</h2>
 <p>文献は、 Web 検索で書誌と要旨を確認できたものに限った。確認の範囲は、論文の要旨、出版社や大学の書誌記録、百科事典の記述である。原著の本文は確認していないため、効果の大きさや標本の詳細など、要旨に現れない事項は、本文で「確認できていない」と記した。哲学の議論はスタンフォード哲学百科事典、アドラーはブリタニカ百科事典の記述を通して確認したので、扱うのは、百科事典が整理した範囲での主張である。</p>
 <p>基本的帰属の誤りのように広く知られた事項は、周知の事項として書いた。出典ごとの確認の程度は、参考文献欄に記した。</p>
 
-<h2 id="sec3">3. 先行研究――社会的比較の基本的知見</h2>
-<h3 id="sec3-1">3.1 社会的比較と上方比較</h3>
+<h2 id="sec3"><span class="gtag">3</span>先行研究――社会的比較の基本的知見</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>社会的比較と上方比較</h3>
 <p>相手と自分を比べて、自分の位置を知ろうとする働きは、社会的比較と呼ばれる。理論の出発点は、フェスティンガーの 1954 年の論文で、人は自分の意見や能力を客観的な物差しで確かめられないとき、周囲の人と比べて評価しようとする、と論じた <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。比較の相手が自分より優れていると見なされる場合を上方比較、劣っていると見なされる場合を下方比較と呼ぶ。 60 年以上の研究を整理したメタ分析によると、上方と下方の二つから相手を選ぶ研究では、脅威を感じていない条件で、上方の相手が選ばれやすかった <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。脅威を感じた条件でも、下方比較が優勢な選択肢にはならなかった。直感とは逆に見えるが、これを人間に固定した性質として読むことはできない。また、上方の相手を選ぶことは、「優位でありたい」という欲求の証拠でもない。上方の相手は、自分を改善するための情報を得たいときにも選ばれうるからである。</p>
 
-<h3 id="sec3-2">3.2 比較の結果は対比として現れる</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>比較の結果は対比として現れる</h3>
 <p>比較の結果として、気分や自己評価はどう動くのか。同じメタ分析の主な反応は対比である <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。対比とは、比べた相手と自分の差が強調され、差の向きと逆に自分が感じられることを指す。上方比較の後には自分を低く感じやすく、下方比較の後には自分を高く感じやすい。この効果は、能力の自己評価と感情で最も強く現れた（推定値は −0.83 〜 −0.65 の範囲で、負の値は対比の向きを表す）。比較の相手と自分が似ているという意識を喚起した条件では、わずかに同化が見られたが、弱く、出版バイアスの補正で結果が左右された。</p>
 <p>この知見は、後の議論に二つの足場を与える。第一に、下方比較の後に自分を高く感じるという対比は、相手を「下」に置くと気分が回復することの、実験上の裏づけになる（第 6 章）。第二に、類似性の意識が対比を和らげうるという点は、修正の方策を考える手がかりになる（第 8 章）。</p>
 
-<h3 id="sec3-3">3.3 比較志向の個人差</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>比較志向の個人差</h3>
 <p>社会的比較の頻度や強さには、個人差がある。ギボンズとブンクは、人が自分を他者と比べる傾向の個人差を測る尺度を、アメリカとオランダの双方で使えるものとして開発し <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 、比較の行動を予測できたと報告している。「常に比較し続ける」という、この習性を自覚する人の特徴は、比較志向の高い側にあると考えられるが、この人物像を実際に尺度で測ったわけではない。個人差がなぜ生じるのかは、第 4 章が検討する。</p>
 
-<h3 id="sec3-4">3.4 優越感・優越への欲求・虚栄心・見下しの区別</h3>
+<h3 id="sec3-4"><span class="ntag">3.4</span>優越感・優越への欲求・虚栄心・見下しの区別</h3>
 <p>ここまで「その場で優位でありたい」とひとまとめに呼んできた事柄には、性質の異なる層が含まれうる。<br>
 第一は<strong>優越感</strong>で、自分が相手より上にいると感じる感情である。<br>
 第二は<strong>優越への欲求</strong>で、上にいようとする動機である。<br>
@@ -332,34 +400,34 @@
 </table>
 <p>四つの層は、実際には結びつきうる。上にいるという感覚が得られると、それを他者に示したくなる。示して認められると、その感覚が確かめられる。認められなければ、相手を下げて位置を保つ。この往復が繰り返されるなら、優越感も虚栄心も、比較のたびに満たし直す必要が生じる。ただし、これは複数の知見をつなぎ合わせた仮説であり、検証された事実ではない。</p>
 
-<h2 id="sec4">4. 習性の成因をめぐる諸説</h2>
+<h2 id="sec4"><span class="gtag">4</span>習性の成因をめぐる諸説</h2>
 <p>「その場の人の中で優位でありたい」という欲求と、比較の習性が強まる原因について、確認できた範囲の説明を、領域ごとに順に見る。六つの説は、証拠の種類が同じではない。 4.1 と 4.2 は実証研究で検討された心理的な機序、 4.3 は発達上の関連を示す調査、 4.4 と 4.5 は臨床的な理論とその周辺の研究、 4.6 は哲学的な解釈の枠組みである。とくに 4.6 は、個人の習性の原因ではなく、習性を理解するための背景として扱う。</p>
 
-<h3 id="sec4-1">4.1 自己価値の随伴性</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>自己価値の随伴性</h3>
 <p>テッサーの自己評価維持モデルは、人が自己評価を維持・高めようとし、その自己評価が他者との関係の影響を受けると仮定する <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。比較は、自分にとって重要な領域で、身近な相手が自分より優れているときに、とくに苦痛になりうる。クロッカーとパークは、自尊心を追求すること自体の代償に注目し、自己価値が特定の条件（たとえば、他者より優れていること）に懸かっている状態を、<strong>自己価値の随伴性</strong>(contingencies of self-worth) として論じた <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。随伴性が強いほど、動機づけは高まる一方で、感情面の脆弱さも増す。前者が比較の場面の条件を扱うのに対し、後者は、何を条件に自分の価値を感じるかという、その人の側の構えを扱う。</p>
 <p>この説は、前述の「順位の物差し」と、ほぼ同じ構えを指す。優位であることが自己価値の条件になっているなら、場が変わるたびに自己価値が試され、比較は、その条件が満たされているかを確かめる作業として、常に作動し続ける。ただし、その人の自己価値が実際に優位に懸かっているかは、測定されておらず、仮説である。</p>
 
-<h3 id="sec4-2">4.2 社会的ランクの感受性</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>社会的ランクの感受性</h3>
 <p>リアリーらのソシオメーター仮説は、自尊心を、他者からの受容や排除を監視する警報装置と見なす <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。ギルバートは、恥、社会的不安、抑うつが、社会的ランクの評価を介して結びつくと論じ、学生 109 人と抑うつ患者 50 人の調査で、これらが劣等感と服従的な行動に強く関連することを報告した <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。敗北感も、絶望感を統制したうえで、抑うつと強く関連した <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。低い位置は、心身の不調と結びつきうる経験である。ただし、これらが扱ったのは抑うつであり、比較の習性ではない。アンダーソンらの総説は、地位（他者からの尊敬や賞賛、自発的な服従）への欲求が基本的な動機かを検討した <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。地位が他者の評価によって与えられる以上、「その場で優位でありたい」という思いは、その評価を受け取る側の敏感さとして理解できる。ただし、この総説は、個人差を説明しない。</p>
 <p>ソシオメーター仮説が扱うのは所属と受容、総説や調査が扱うのは地位と序列であり、二つは関連しうるが、同じ概念ではない。これを踏まえると、優位でありたいという思いは、集団の中での位置を絶えず確認し、低い位置に置かれることを避けようとする感受性の高さとして理解できる。低い位置は恥や不安と結びつくので、優位であることは、虚栄心の満足にとどまらず、苦痛を避ける手段にもなりうる。これは 3.4 の区別を用いた本稿の読みであり、この習性を自覚する人で実際にそうかは、確認できていない。</p>
 
-<h3 id="sec4-3">4.3 条件付きの関心を受けた経験</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>条件付きの関心を受けた経験</h3>
 <p>想定する人物像には、「子供のころから」という時間の指定がある。親が子の望ましい行動に対してのみ関心や愛情を示す「条件付きの関心」は、望ましい行動を引き出す一方で、感情面で大きな代償を伴う。大学生では、条件付きの関心を受けたという知覚が、取り入れられた動機、自尊心の変動、親への憤りと関連していた <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。 9 年生の二つの研究（ 169 人と 156 人）では、条件付きの肯定的な関心にも、自律性の支援に比べて、感情を抑え込む調整と成績に偏った関与という代償が確認された <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。好ましく見える関わり方でも、「優れているときに、より価値がある」という感覚を育てる経路になりうる。</p>
 <p>ただし、これらは、「他者より優れているときにだけ価値がある」という感覚と幼少期の経験の関連を考えるための、間接的な資料にとどまる。対象は青年期の学生で、測定は感情調整や学業が中心であり、比較の習性は測られていない。成人期への長期的な影響も、確認できていない。この習性を自覚する人の幼少期について、本稿は何も想定せず、この説を、適用できる可能性のある一つの仮説として挙げる。</p>
 
-<h3 id="sec4-4">4.4 劣等感の補償</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>劣等感の補償</h3>
 <p>アドラーは、人の主要な動機を、優越性への努力と捉えた。ブリタニカ百科事典によれば、この努力は、身体的な欠陥、低い地位、幼少期の甘やかしや放任に由来する劣等感によって妨げられうる。補償が過剰になると、他者を犠牲にした権力の追求や自己誇大化として現れる <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。優越性への努力は、他者に勝つことだけを指さず、その対極には、他者と協力する「共同体感覚」がある。「その場で優位でありたい」という思いは、その努力のうち、比較に向かう形に当たると考えられる。この概念は、のちに尺度として操作化され、劣等と優越は、相関する二つの次元として分けられた <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。ギルバートらは、遅れを取ることへの批判や拒絶の恐れに根ざす「不安定な努力」と、成否によらない「安定した非努力」の二因子を見いだし <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 、劣位を避ける努力が、自分を低いランクにあると見る人で、精神的な不調をとくに予測することを示した。優位への執着は、何かを得ようとする努力としてだけでなく、劣っていると見られることを避けようとする努力としても読める。</p>
 <p>補償の読みは個人の発達史に説明を求めるのに対し、回避の読みは、その場の評価の脅威への反応に光を当てる。ただし、アドラーの理論は、検証可能性や実証的な裏づけの面で議論が多く、本稿は、類型を解釈するための一つの見方として扱うにとどめる。</p>
 
-<h3 id="sec4-5">4.5 脆弱な自己愛の自己調整</h3>
+<h3 id="sec4-5"><span class="ntag">4.5</span>脆弱な自己愛の自己調整</h3>
 <p>ディキンソンとピンカスは、誇大型と脆弱型の自己愛を比較し、非臨床の集団で、誇大型は支配的・復讐的な対人問題を報告するが対人関係の苦痛は否定し、脆弱型は対人関係の苦痛が高いことを示した <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。モーフとローデワルトは、自己愛を固定した特性ではなく、自己像を築き維持する自己調整の過程として捉え、その方略がしばしば逆効果になり、求める肯定的なフィードバックを妨げる、と論じた <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。想定する人物像に関わる点は二つある。優位でありたいという欲求が、否定的な自己像と苦痛を抱えた形でも現れうること、そして、優位を保とうとする努力が、かえって望む結果を遠ざけることである。後者は、「自分で自分を不幸にしている」という実感と、構造が似ている。ただし、恥や苦痛の自覚は多くの状態に共通しており、この重なりは診断を意味しない。本稿は、類型を特定の個人に当てはめず、診断名も用いない。</p>
 
-<h3 id="sec4-6">4.6 承認の比較的な構造</h3>
+<h3 id="sec4-6"><span class="ntag">4.6</span>承認の比較的な構造</h3>
 <p>哲学は、「他者との比較の中で自分の位置を確かめたい」という欲求を、人間の社会的なあり方の根本から考えてきた。スタンフォード哲学百科事典によれば、ルソーの「自尊心・虚栄 (amour propre) 」は、自己保存を目指す「自己愛 (amour de soi) 」と区別される、他者との比較に伴う社会的な情念であり、「承認の欲求は、つねに比較の側面を持つ」とされる。人は他者から優れた者として尊重されることを求め、それが対立と憤りを生む。不平等が強まると、偽りの自己呈示が促され、力のある側も満たされないままになる <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。この指摘は、常に比較し、そのたびに虚栄心を満たしているという記述 (1.1) と、構造が似ている。 amour propre は、 3.4 の虚栄心の、哲学的な原型として読める。</p>
 <p>ヘーゲルは、自己意識が他の自己意識による承認に依存し、承認は相互の形をとらなければならないと論じた <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。優位でありたいという欲求を、他者に認めさせたいという欲求として読むなら、相互承認の形を取れないとき、満たされないままになる。サルトルは、他者に見られることで自分が対象であると気づく経験（「まなざし」）を恥と結びつけ、意識どうしの関係の本質を、共存ではなく葛藤と見た <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。現代の承認論は、ホネットの区分に従い、承認を「愛」（親による無条件のケア）、「尊重」（平等な尊厳と権利）、「評価」（社会に貢献する業績）に分ける <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。この区分を借りると、「その場で優位である」ことは、第三の「評価」の領域で承認を得る形であり、「愛」の領域で、条件に懸からない承認が十分に得られなかったとすれば、評価への依存は強まりうる。これは 4.3 と概念の上でつながるが、「愛」の形態がどうだったかについて、本稿は何も想定しない。</p>
 <p>これらは、実証的な成因の説明ではなく、習性を理解するための枠組みである。含意は、習性が個人の欠陥だけに帰されるものではない、という点にある。ただし、個人差は哲学では説明できず、前の各説に委ねられる。</p>
 
-<h3 id="sec4-7">4.7 諸説の整理と、順位の物差し</h3>
+<h3 id="sec4-7"><span class="ntag">4.7</span>諸説の整理と、順位の物差し</h3>
 <p>ここまでの各説を、主張の要点、この類型への当てはめ、根拠の状態の順に整理する。「根拠の状態」は、確認できた範囲での見立てであり、この類型に対する妥当性を保証するものではない。</p>
 <table class="cardrow">
 <thead>
@@ -377,23 +445,23 @@
 <p>六つの説は、競合するものではなく、異なる層の説明として併存しうる。哲学は習性の普遍的な背景を、心理学は自己価値の仕組みと社会的な位置の感受性を、発達心理学は形成の経路の候補を、アドラー心理学と精神医学は優位の追求の背後にある苦痛を示す。どの説が最もよく当てはまるかは判断できず、一つの説明で足りるとも考えにくい。たとえば、条件付きの関心を受け (4.3) 、自己価値が優位に懸かるようになり (4.1) 、低い位置が恥と結びつく (4.2) という連なりは、論理的には成り立つが、これを裏づける研究は確認できなかった。</p>
 <p>ただし、六つの説には、一つの共通点が読み取れる。どの説も、自己価値や自己像を支える足場が、他者との相対的な位置、あるいは他者からの評価に置かれる場合に、比較が絶えず作動し、感情が揺れる、という構図を含んでいる。 1.2 で置いた「順位の物差し」とは、この共通の構図を指す。これは、諸説を貫く筆者の整理であり、六つの説自身が主張する概念ではない。次章以降は、この物差しが、対立の場面でどう働くかを見る。</p>
 
-<h2 id="sec5">5. 対立の場面で比較は見下しに変わる</h2>
+<h2 id="sec5"><span class="gtag">5</span>対立の場面で比較は見下しに変わる</h2>
 <p>先に答えを言えば、見下しは、食い違いの説明としての「手軽さ」で選ばれる。以下、その手軽さを生む四つの層を、順に見る。</p>
-<h3 id="sec5-1">5.1 いちばん手軽な説明</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>いちばん手軽な説明</h3>
 <p>食い違いには、説明が要る。「自分が間違っている」「双方が、別の前提に立っている」「相手が劣っている」。三つのうち、最も手間がかからず、最も気分を損なわないのは、三つ目である。</p>
 <p>社会心理学者のロスとウォードは、この傾向を「素朴実在論」と呼んで整理した。人は、自分が物事をありのままに見ていると感じる。理性的な人は、同じ情報を得れば、同じ見方に至るはずだと感じる。この二つから、第三の見積もりが導かれる。自分と違う見方をする人は、情報が足りないか、理屈が通らないか、偏っているかのどれかだ、という見積もりである <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。「レベルが低い」は、この三つの総称だと考えられる。これに、他人の行動を、状況よりも、その人の性格で説明しやすい傾向（基本的帰属の誤り。周知の事項）が加わる。食い違いの原因を「その人の頭」に求める判断は、この傾向とも合う。</p>
-<h3 id="sec5-2">5.2 伝わらなかったのは誰のせいか</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>伝わらなかったのは誰のせいか</h3>
 <p>説明を尽くしたのに、伝わらない。このとき、人は、自分の説明の側を疑いにくい。 1990 年にスタンフォード大学の大学院生ニュートンが行った実験では、一人が有名な曲の拍子を机で叩き、もう一人が曲名を当てた。叩く側は、聞き手の半数が当てると見積もった。実際の正答は、 120 曲のうち 3 曲、約 2.5% だった <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 。叩く側の頭の中では、曲が鳴っている。聞く側には、ただの打音しか届かない。</p>
 <p>議論でも、同じことが起きる。話し手の頭の中には、前提も、背景も、結論の筋道も揃っている。聞き手に届くのは、その一部である。届かなかったとき、人は、「伝え方が悪かった」より先に、「聞く側の理解力が低い」と考えやすい。人が他者の偏りは見えても自分の偏りは見えにくいことは、「バイアスの盲点」として報告されている <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。</p>
-<h3 id="sec5-3">5.3 反論は自己像への脅威になる</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>反論は自己像への脅威になる</h3>
 <p>認知の偏りだけでは、見下しに混ざる「熱」は説明できない。熱の出どころは、自己像である。フェインとスペンサーの実験では、テストの成績について悪い評価を受けた参加者が、その後、固定観念の対象となる人物を、より低く評価した。そして、その人物を低く評価することで、自尊心が回復した。自己肯定の機会を先に与えると、この傾向は弱まった <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。傷ついた自己像を、他者を下げることで繕う働きが、うかがえる。これは、 3.2 で見た、下方比較の後に自分を高く感じるという対比の、対立場面での現れとも読める。</p>
 <p>なぜ、自己像は他者の評価に揺れるのか。 4.2 で見たソシオメーター理論は、自尊心を、他者から受け入れられているかどうかを測る計器だと考える <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 。この見方では、自分の主張への反論は、「受け入れられていない」という警報になりうる。警報は、怒りに変わる。ケルトナーらの研究は、怒りの状態の人が、悲しみの状態の人より、出来事の責任を、他者の側に見出しやすいことを示した <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。反論という脅威が、怒りを呼び、怒りが責任を相手の人柄に帰属させ、「あの人は、そういう人だ」という見下しが、自己像を守る。この連鎖が、「熱のある見下し」の正体だと考えられる。</p>
-<h3 id="sec5-4">5.4 「こちら」と「あちら」</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>「こちら」と「あちら」</h3>
 <p>対立が、個人どうしから、立場どうしになると、四つ目の層が加わる。社会的アイデンティティ理論によれば、人は、自分が属する集団を、他の集団より好意的に見る <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。外集団の成員は、互いに似ていると知覚されやすく <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 、外集団の望ましくない行動は、性格や能力といった内的特性に帰属されやすい <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。相手を「あちら側」の人と見たとき、その人の個別の事情は見えにくくなり、相手は「あちら側の人」という一括りで評価されやすくなる。</p>
-<h3 id="sec5-5">5.5 もう一つの入口――所属の脅威</h3>
+<h3 id="sec5-5"><span class="ntag">5.5</span>もう一つの入口――所属の脅威</h3>
 <p>ここまでの入口は、反論による自己像の脅威だった。見下しには、もう一つの入口がある。話題が合わず、会話に入れないことである。バウマイスターとリアリーは、他者との持続的で良好な関係を持ちたいという所属欲求を、人間の基本的な動機として整理した <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 。 4.2 のソシオメーター仮説に従えば、会話に入れない経験は、受け入れられていないという警報の、最も軽い形にあたる。警報が鳴ると、人は原因の説明を求め、共通基盤の差のような能力と無関係な説明があるにもかかわらず、「相手のレベルが低い」という最も手軽な説明を選ぶことがある。そのとき、出身大学などの過去の経歴が、優越の根拠として呼び出されやすい。</p>
 <p>この経路では、反論も、議論も起きていない。それでも、第 3 章の比較の習性と、本章の四つの層が、同じように働く。この入口から見下しに至る過程と、そこに含まれる三つの飛躍（帰属、一般化、根拠）、およびそれぞれの歯止めは、<a href="from-mismatch-to-superiority.html">姉妹稿</a>が詳しく扱う。</p>
-<h3 id="sec5-6">5.6 四つの層と成因論の接続</h3>
+<h3 id="sec5-6"><span class="ntag">5.6</span>四つの層と成因論の接続</h3>
 <p>四つの層は、別々に働くのではなく、重なって働く。表の右端の列は、第 4 章の諸説との接続を、本稿の読みとして示したものである。</p>
 <table class="cardrow">
 <thead>
@@ -409,12 +477,12 @@
 <p>認知の層は、誰にでも働く。したがって、対立のたびに見下しが起きること自体は、特殊な癖ではない。個人差を生むのは、動機と感情の層の強さ、すなわち、自己価値が順位にどれだけ懸かっているかだと考えられる。この習性を自覚する人は、この二つの層が強く働く側にいる可能性があるが、それを確かめた研究は、確認できていない。</p>
 <p>見下しは、相手を正確に評価した結果ではなく、自分の側の事情が作る説明である。「相手のレベルが低い」と感じたとき、まず疑う対象は、相手の頭ではなく、その感じ自体になる。</p>
 
-<h2 id="sec6">6. 第三者の一言はなぜ怒りを鎮めるのか</h2>
+<h2 id="sec6"><span class="gtag">6</span>第三者の一言はなぜ怒りを鎮めるのか</h2>
 <p>対立する二人の一方に、第三者が、「あの人は、たいした人間ではない」と伝える。内容は証明されていないのに、怒りはしばしば、すっと引く。この過程を直接検証した研究は、筆者の調べた範囲では見つからなかった。本章は、関連する理論を組み合わせた筆者の解釈である。</p>
-<h3 id="sec6-1">6.1 怒りの燃料は「軽んじられた」という感覚</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>怒りの燃料は「軽んじられた」という感覚</h3>
 <p>アリストテレスは、『弁論術』で、怒りを、自分や身内に向けられた不当な軽視に対する、報復の欲求と定義した。軽視には、軽蔑、意地悪な妨害、侮辱の三つの型がある。このうち軽蔑は、相手を「取るに足りない」と見なす意見だとされる <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 。</p>
 <p>この定義に従えば、怒りの燃料は、「自分は、軽んじられてよい者ではない。あの人には、そうする資格がない」という感覚である。燃料の半分は、「軽んじた側」への評価にある。ここで第三者が、「あの人は、人を評価できるほどの人ではない」と告げれば、燃料の半分が取り除かれる。</p>
-<h3 id="sec6-2">6.2 心理学の解釈――四つの働きと代償</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>心理学の解釈――四つの働きと代償</h3>
 <p>第三者の一言が怒りを鎮める働きは、少なくとも四つに分けて考えられる。</p>
 <table class="cardrow">
 <thead>
@@ -429,16 +497,16 @@
 </table>
 <p>怒りを鎮める力は、確かにある。ただし、四つのどれにも、代償の側に、相手から学ぶ機会の喪失と関係の硬直が並ぶ。怒りは鎮まるが、理解は止まる。</p>
 <p>四つの働きは、順位の物差しの観点から、一つに束ねて読める。第三者の一言は、相手の位置を下げる操作を、本人の頭の中ではなく、外から与える。本人は、自分で見下しを作る手間と、見下したことへの後ろめたさを、負わずに済む。他方で、位置を下げる操作を使う以上、物差しそのものは、そのまま残る。</p>
-<h3 id="sec6-3">6.3 哲学の解釈――承認、判断、尊厳</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>哲学の解釈――承認、判断、尊厳</h3>
 <p>哲学の側からは、三つの視座が、この現象を照らす。</p>
 <p><strong>ヘーゲル：承認の逆説</strong><br>ヘーゲルの「主と奴」の議論には、標準的な解釈がある。主人は、奴隷から承認を得る。だが、奴隷を人として扱わない以上、その承認には価値がない。この構図を第三者の一言に当てはめると、示唆がある。相手が本当に取るに足りないなら、その一言に傷つく理由も消えるはずである。傷ついているという事実は、その相手の評価に、重みを置いていた証拠である。「たいした人間ではない」という言葉は、怒りを鎮めるが、同時に、自分が相手の承認を求めていたことを、見えなくする。</p>
 <p><strong>エピクテトス：傷を作るのは、判断である</strong><br>ストア派のエピクテトスは、人を侮辱するのは、罵る人や殴る人ではなく、それを侮辱だと考える、自分の判断だと説いた <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> 。この見方に立つと、第三者の一言が鎮めるのは、「相手が下だから」ではなく、「その言葉を、重く扱う必要はない」と判断を改めさせるからだ、とも読める。そうであれば、相手の価値を下げなくても、判断を改めることで、同じ地点に至れる。</p>
 <p><strong>カント：価格と尊厳</strong><br>カントは、あらゆるものは、価格をもつか、尊厳をもつかのどちらかだと述べ、人格には尊厳があるとした <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup> 。この区別に立てば、「たいした人間ではない」という言葉は、人を価格の秤で測る、範疇の誤りになる。測れるのは、相手の主張や行為の出来であって、人の値打ちではない。第三者の一言は、「行為の評価」を、「人の評価」にすり替えている。</p>
-<h3 id="sec6-4">6.4 小結――鎮静の代償</h3>
+<h3 id="sec6-4"><span class="ntag">6.4</span>小結――鎮静の代償</h3>
 <p>第三者の「たいした人間ではない」が効くのは、怒りの燃料である「重んじるべき相手に軽んじられた」という感覚を、相手の重みを下げることで、取り除くからである。味方の表明、下方比較、冷静さの獲得も、同時に働くと考えられる。ただし、その手当ては、見下しという、対立の出発点と同じ道具を使っている。</p>
 <p>怒りが鎮まるのは、事実である。問題は、鎮め方である。同じ結果を、見下しを使わずに得る道はないのか。第 8 章で扱う前に、まず、不幸が生まれる仕組みを整理し（第 7 章）、見下しを使うほうが正しい場合を検討する（第 9 章）。</p>
 
-<h2 id="sec7">7. 習性が不幸を生む仕組み</h2>
+<h2 id="sec7"><span class="gtag">7</span>習性が不幸を生む仕組み</h2>
 <p>習性が不幸を生む仕組みを、確認できた知見から組み立てる。次の連なりは、複数の研究の知見をつなぎ合わせた本稿の仮説であり、一つの研究で検証されたものではない。</p>
 <ol>
 <li><strong>比較が起きる</strong><br>優位が自己価値の条件になっていれば、場に入るたびに比較が作動する <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 。</li>
@@ -452,37 +520,37 @@
 <p>3.4 の区別を加えると、別の側面が見える。自己価値が不安定なまま次の比較へ進むとき、優越感は一時的にしか得られない。位置を確かめ直そうとして、見え方を整える行為や、相手を下げる行為が繰り返されうる。この往復は、満たすたびに次の比較の必要を生むので、満足が積み上がりにくい。ただし、この往復を検証した研究は、確認できなかった。</p>
 <p>さらに、この習性を自覚する人には、この連なりに加わる、もう一つの層がある。習性を自覚していること自体が、恥ずかしさ、情けなさ、みっともなさという感情を生むことがある。つまり、比較をする自分を、さらに比較の目で眺め、劣ると判定している可能性がある。これも本稿の仮説であり、確認できた研究はない。習性への気づきが、改善の出発点であると同時に、新しい苦痛の源にもなりうる、という点は、方策を考えるときに重要になる。</p>
 
-<h2 id="sec8">8. 習性は修正できるか</h2>
+<h2 id="sec8"><span class="gtag">8</span>習性は修正できるか</h2>
 <p>ここでは、課題 4 を検討する。方策を挙げるにあたっては、「効果がある」と断定せず、研究で何が確認できたかを書く。各方策の根拠の強さは、 8.7 の区分にまとめる。</p>
-<h3 id="sec8-1">8.1 習性を消すことは可能か</h3>
+<h3 id="sec8-1"><span class="ntag">8.1</span>習性を消すことは可能か</h3>
 <p>この習性を自覚する人が知りたいのは、習性を修正する方法である。しかし、比較する心そのものを消せるかについて、比較の傾向の消去を主な目標にした研究は、本稿の検索の範囲では確認できなかった。第 4 章で見たとおり、比較は、人が自分の位置を知ろうとする働きや、承認を求める人間のあり方と結びついている。また、第 5 章で見たとおり、見下しも、仕組みが自動で作る。確認できなかったことは、研究が存在しないことの証明ではない。そのため本稿は、「消すこと」を検討の対象外とし、比較や見下しが起きたときに、どう受け止め、どう付き合うかに焦点を当てる。</p>
 <p>目標は二つある。観察の精度を上げることと、心の負担を下げることである。両者は独立ではない。負担の大半は、「自分の価値が試されている」という感覚と、「この場で決着をつけねばならない」という感覚から来る。この二つが弱まると、観察の精度も上がる。</p>
-<h3 id="sec8-2">8.2 禁じずに、気づく</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span>禁じずに、気づく</h3>
 <p>「相手のレベルが低い」という考えや、「自分は上か、下か」という問いが浮かぶのを、止める必要はない。第 5 章で見たとおり、この考えは、仕組みが自動で作る。止めようとすれば、止められなかった自分への苛立ちが、負担に加わる。この習性を自覚する人には、さらに、比較をした自分を責める層が加わる（第 7 章）。</p>
 <p>代わりに、浮かんだことを、出来事として記録する。「いま、自分は、相手を下に置く考えを持った」と、心の中で言う。考えの内容を、真偽の判断から、観察の対象に移す手順である。マインドフルネスや、受容とコミットメント・セラピー (ACT) にも、似た考え方があるが、怒りへの効果は、研究により幅がある。ここでは、個別の出典を確かめていない。</p>
-<h3 id="sec8-3">8.3 怒りと見下しへの向き合い方を変える</h3>
+<h3 id="sec8-3"><span class="ntag">8.3</span>怒りと見下しへの向き合い方を変える</h3>
 <p>実験で確かめられた方策が、いくつかある。第一に、感情に名前をつける。「いま、馬鹿にされたと感じて、腹が立っている」と、言葉にする。リーバーマンらの研究では、感情の言語化で、脳の情動反応が弱まった <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup> 。第二に、自分を第三者として見る。自分の名前や「あなた」を主語にして、状況を考える。グロスマンとクロスの実験では、自分の対立では他人の対立より賢明さが落ちる傾向が、この距離のとり方で縮んだ <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 。第三に、反対側を考える。「自分が間違っているなら、どこか」を書き出す。ロードらの実験では、反対の可能性を考えるよう求める指示が、偏った判断を弱めた <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> 。</p>
 <p>第四に、発散で怒りを抜こうとしない。ブッシュマンの実験では、相手を思い浮かべながら発散した群が、最も怒りと攻撃が強かった <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup> 。愚痴を重ねるより、別のことに注意を移すほうがよい。</p>
 <p>実務の技法としては、相手の主張を言い直す方法がある。相手が「その言い方は、うまい」と言う水準まで言い直し、一致点と学んだ点を先に述べ、反論はそのあとに回す。哲学者デネットが紹介して知られる <sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> 。ただし、効果を測った実験は、確認していない。</p>
 <p>これらは、実験室の結果であり、実際の口論で同じ大きさの効果が出るとは限らない。</p>
-<h3 id="sec8-4">8.4 比較への向き合い方を変える</h3>
+<h3 id="sec8-4"><span class="ntag">8.4</span>比較への向き合い方を変える</h3>
 <p>ネフは、セルフ・コンパッション（自分に対する思いやり）を、自分への優しさ、人間としての共通性、マインドフルネスの三つの要素から成るものとして概念化し、自尊心の追求に代わる、健康な自己への態度として提案した <sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup> 。失敗や弱点に直面したときに、自分を責めすぎず、人間として誰もが抱える困難として受け止める態度である。</p>
 <p>ブラインズとチェンは、四つの実験で、セルフ・コンパッションが自己改善の動機を強めることを報告した <sup id="fnref-42-1"><a href="#ref-42">[42]</a></sup> 。第 4 の実験では、自分の弱点を振り返ったあと、セルフ・コンパッションの条件に置かれた参加者が、自尊心を高める条件や統制条件の参加者に比べて、上方の比較を好み、弱点を変えようとする動機も高かった。自分を責めずに受け止めることが、比較を否定的な方向だけに使わせない可能性を示唆すると、筆者は解釈する。</p>
 <p>より直接的に比較に働きかけた研究もある。ヴィマラカンタンは、女性を対象に、外見の比較の相手に対して、競争ではなく配慮（ケア）の姿勢で向き合う条件を、競争的な姿勢の条件や、気をそらす統制条件と比べた（三つの実験）。配慮の姿勢は、その場では、穏やかさを高め、苦痛を和らげ、さらに外見を比べようとする動機を下げた。数日間の実践を求めた第 3 の研究では、外見を比べる傾向が下がり、社会的な安心感が高まったものの、時間を追った結果は、競争的な姿勢の条件と有意には違わなかった <sup id="fnref-43-1"><a href="#ref-43">[43]</a></sup> 。</p>
 <p>探索的な無作為化比較試験も確認できた。健康な青年を対象に、三回のセルフ・コンパッションの心理教育を受けた群は、セルフ・コンパッションと社会的比較の一部で改善が見られた。一方、イメージの課題を加えた群では、改善が見られなかった <sup id="fnref-44-1"><a href="#ref-44">[44]</a></sup> 。若い女性 126 人を対象にした日誌研究では、上方の外見比較とセルフ・コンパッションが身体イメージに与える影響に、交互作用は見られなかった <sup id="fnref-45-1"><a href="#ref-45">[45]</a></sup> 。この結果は、方策の効果を支持しない方向の材料として併記する。</p>
 <p>以上から、この方策は、有望な結果が一部にあるものの、根拠として確立したとは言えない。日常の比較の習性そのものを対象にした無作為化比較試験は、確認できなかった。なお、この方策は、第 7 章で見た「自覚が新しい苦痛を生む」層に、直接働きかける可能性がある。比較する自分を責める代わりに、人間に共通の傾向として受け止める態度は、その層の恥を和らげる方向にあるからである。ただし、これも本稿の推測である。</p>
-<h3 id="sec8-5">8.5 食い違いを種類で分け、場と相手を選ぶ</h3>
+<h3 id="sec8-5"><span class="ntag">8.5</span>食い違いを種類で分け、場と相手を選ぶ</h3>
 <p>「噛み合わない」という感覚は、複数の食い違いが、一つに絡まった結果であることが多い。分けると、見下す理由が減る。分け方の骨格は、交渉学の古典から借りられる。フィッシャーとユーリーは、「人と問題を分ける」ことを説いた。ストーン、パットン、ヒーンは、難しい会話が、何が起きたかをめぐる会話、感情をめぐる会話、「自分は、どういう人間か」をめぐる会話の、三つの重なりだと論じた。三つ目の会話は、口に出されないまま、他の二つの下で動いている。「相手のレベルが低い」という感覚は、この三つ目の会話の、最も目立つ現れだと考えられ、順位の物差しの作動と重なる。書名は、周知の事項で、個別の出典を確かめていない。</p>
 <p>実用の分け方は、四つで足りる。事実の食い違い（何が起きたか）、解釈の食い違い（それが何を意味するか）、価値の食い違い（何を優先するか）、感情の食い違い（傷ついたか、軽んじられたか）である。事実なら、確かめれば決着がつく。解釈と価値は、決着がつかなくてよい。感情は、聞かれるだけで、扱いが変わる。</p>
 <p>場と相手を選ぶ方策もある。 3.2 で見たとおり、比較の相手と自分が似ているという意識を喚起すると、対比ではなく弱い同化が見られた <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 。この知見から、比較が起きやすい場や相手を意識的に減らす、比較の軸を自分にとって意味のある次元に絞る、といった方向が考えられる。ただし、これは実験の知見から示唆される方向であり、日常の生活で効果を確認した研究は、見つからなかった。</p>
 <p>自分の管轄を分けることも、方策になる。自分が決められるのは、自分の判断と言動で、相手の考えや評価は管轄外だと整理する。ストア派の考え方であり、効果の検証は別の問題である <sup id="fnref-34-2"><a href="#ref-34">[34]</a></sup> 。また、「この場では、結論を出さない」と、勝負を降りる、あるいは保留するという選択もある。理由は、相手の低さではなく、場の条件に置く。これは実務上の判断であり、根拠となる研究は、確認していない。</p>
-<h3 id="sec8-6">8.6 自己価値を優位と勝敗から切り離す</h3>
+<h3 id="sec8-6"><span class="ntag">8.6</span>自己価値を優位と勝敗から切り離す</h3>
 <p>第 4 章の成因論から導かれる、もう一つの方向がある。自己価値が順位に懸かっていることが問題の核心であるなら、その条件を緩めることが、論理的には習性の根に働きかける方策になる。</p>
 <p>実験で確かめられたものに、自己肯定がある。勝ち負けと無関係な、自分の大切な価値（家族、仕事、好きなこと）を、先に思い出す。コーエンとシャーマンの総説は、この種の介入が、防衛的な反応を弱めるとされることを整理している <sup id="fnref-46-1"><a href="#ref-46">[46]</a></sup> 。 5.3 のフェインとスペンサーの実験でも、自己肯定の機会を先に与えると、他者を低く評価する傾向が弱まった <sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup> 。ただし、効果の大きさは、状況で幅がある。</p>
 <p>より根本的な、自己価値の随伴性そのものを緩める方向は、検証が乏しい。クロッカーとパークの論文は、自尊心の追求の代償だけでなく、その代替についても論じているが <sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup> 、代替の具体的な内容は、原著で確認していない。補助的な材料は、二つある。第一に、ルソーの教育論は、 amour propre が「非競争的な基礎」の上に立つことを教育の目標としている、と百科事典に整理されている <sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup> 。第二に、アドラーの「共同体感覚」は、優越性への努力の対極にある傾向として挙げられている <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup> 。これらは、比較の習性を、競争的でない基礎の上に置き直す方向を示唆するが、いずれも理論や哲学上の議論であり、介入として検証されたものではない。</p>
 <p>見下しの側からは、カントの区別 (6.3) が手がかりになる。誤りの指摘は、主張や行為の評価で足りる。「その人は下だ」という人の評価を足すと、指摘は、議論から序列の争いに変わる。評価の対象を、人から行為へ戻すことは、自己価値を勝敗から離す、言葉の水準での実践である。</p>
 <p>これらの方策が負担を減らす経路は、二つに集約できると、筆者は考える。一つ目は、賭け金を下げることである。自分の価値が、この議論の勝敗で決まると感じるとき、負担は最大になる。自己価値を勝敗から離し、決められる範囲を自分の言動に限り、決着を急がない。三つは、いずれも賭け金を下げる。二つ目は、情報を増やすことである。相手の筋を言い直し、反対側を考え、自分を外から見ると、見える範囲が広がる。広がるほど、「あの人は、そういう人だ」という一行の説明では、足りなくなる。一行の説明が足りなくなると、見下しは使われなくなる。ただし、この整理は本稿の解釈であり、検証されたものではない。</p>
-<h3 id="sec8-7">8.7 各方策の根拠の区分</h3>
+<h3 id="sec8-7"><span class="ntag">8.7</span>各方策の根拠の区分</h3>
 <p>各方策の根拠を、三つの区分で示す。「実験で確認」は、実験室の範囲で効果が報告されたもの、「実務・古典」は、実務の技法や古典の知恵で、効果の検証を伴わないもの、「未確定の仮説」は、効果を示す研究はあるものの、数が少ない、対象が限られる、結果が割れている、あるいは論理的な帰結にとどまるものである。比較の傾向そのもの（上方を選びやすい、対比として現れやすい）は、 60 年以上の研究を整理したメタ分析で確認されており、これだけは、実験研究の範囲で確立した事実と言える <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup> 。</p>
 <table class="cardrow">
 <thead>
@@ -504,7 +572,7 @@
 </tbody>
 </table>
 <p>この区分は、研究の強さの見立てであり、方策が個々の人にとって効果があるかどうかを保証するものではない。試してみる価値の判断材料にはなりうるが、効果が確かめられたものとして扱うことはできない。実際に試す場合には、その効果を自分の生活の中で確かめる必要がある。</p>
-<h3 id="sec8-8">8.8 点検表</h3>
+<h3 id="sec8-8"><span class="ntag">8.8</span>点検表</h3>
 <p>口論になりかけたとき、あるいは終わったあとに、使える点検の項目を、次に示す。</p>
 <div class="checklist">
 <span class="cl-title">対立の場面の点検</span>
@@ -520,20 +588,20 @@
 </div>
 <p>最近の、話が噛み合わなかった場面を、一つ選ぶ。次の三つの問いに、書いて答える。第一に、そのとき自分は、何を守ろうとしていたか。第二に、相手は、何を守ろうとしていたと考えられるか。第三に、事実と解釈を分けると、残った食い違いは何か。書き終えたとき、「レベル」という語を使わずに、場面を説明できるかを、確かめる。</p>
 
-<h2 id="sec9">9. 反対説の検討</h2>
+<h2 id="sec9"><span class="gtag">9</span>反対説の検討</h2>
 <p>ここまでの議論には、四つの反論が考えられる。</p>
-<h3 id="sec9-1">9.1 比較と優位への欲求には、利点がある</h3>
+<h3 id="sec9-1"><span class="ntag">9.1</span>比較と優位への欲求には、利点がある</h3>
 <p>比較の習性を修正するべきだという立場に対しては、反対の見方がありうる。比較は、自分が目指すべき水準を知らせ、努力や成長の動機になりうる。前述の実験では、弱点を振り返ったあとにセルフ・コンパッションの条件に置かれた参加者が、上方の比較を好んでおり、上方比較が自己改善の手段として使われうることを示唆する <sup id="fnref-42-2"><a href="#ref-42">[42]</a></sup> 。優位への欲求も、動機づけとして働く側面を持つ。クロッカーとパークが、自尊心の追求について、動機づけと感情面の脆さのトレードオフを論じていることも、この点と重なる <sup id="fnref-7-5"><a href="#ref-7">[7]</a></sup> 。</p>
 <p>より強い形の反対論もある。比較は、自分の能力や位置を知るために必要な情報を得る働きであり、それを修正の対象とすること自体が問題だという立場である。この立場の根拠を、本稿は十分に確認していない。</p>
 <p>一方で、メタ分析では、上方比較の後に自己評価が下がる対比が、主な反応として示されている。どちらの方向に働くかは、比較の相手、場面、そして比較する人の受け止め方によって変わると考えられる。比較が努力や成長の動機になりうるという立場には、一定の根拠があり、本稿もその可能性を退けるものではない。比較が動機になっているのか、苦しさを生んでいるのかは、研究ではなく、その人自身が確かめるべき問題である。この習性を自覚する人が、自ら「不幸にしている」と評価している場合、その評価は尊重される。</p>
-<h3 id="sec9-2">9.2 実際に、相手が誤っているとき</h3>
+<h3 id="sec9-2"><span class="ntag">9.2</span>実際に、相手が誤っているとき</h3>
 <p>相手が、事実を知らず、論理が通らず、誤った主張をしている場合は、実際にある。「どちらにも言い分がある」とは限らない。この反論は正しい。ただし、「主張が誤っている」ことと、「その人が下である」ことは、別の判断である。「レベル」という言葉は、この二つを一つに束ねる。誤りを指摘するには、前者だけで足りる。後者を足すと、指摘は、議論から序列の争いに変わる。誤りの指摘を、人の序列に変えない言葉づかいは、可能である。</p>
-<h3 id="sec9-3">9.3 怒りには、役割がある</h3>
+<h3 id="sec9-3"><span class="ntag">9.3</span>怒りには、役割がある</h3>
 <p>怒りは、境界を侵されたことを知らせる信号でもある。鎮めることを、目的にしてよいのか。この反論も正しい。不当な扱いを受けたときの怒りは、行動を促す働きをもつ。本稿が問題にするのは、怒りそのものではなく、怒りを鎮めるために、相手の人としての価値を引き下げる手段である。怒りが示した「不当な扱い」は、相手の価値を下げなくても、具体的な言動の問題として伝えられる。</p>
-<h3 id="sec9-4">9.4 相手が不誠実なとき</h3>
+<h3 id="sec9-4"><span class="ntag">9.4</span>相手が不誠実なとき</h3>
 <p>相手が、わざと話をねじ曲げ、嘘をつく場合は、離れる判断が正当になる。その通りである。ただし、離れる理由は、「相手が低い」ではなく、「この場では、実のある話ができない」と、場の条件に置くことができる。理由を行為と場の水準に置いておくと、状況が変わったとき、関係を戻す余地が残る。</p>
 
-<h2 id="sec10">10. 結論</h2>
+<h2 id="sec10"><span class="gtag">10</span>結論</h2>
 <p>本稿は、「自分は上か、下か」を測り続ける習性と、対立のなかで相手を「下」に置く反応を、同じ仕組みの平時の姿と非常時の姿として検討した。</p>
 <p>課題 1 について、研究は、相手と比べて上か下かを考える働きを社会的比較と呼び、上方と下方の二つから選ぶ場面では人は上方の相手を選びやすく、比較の結果は対比として現れやすいことを示している。これは、特殊な癖というより、広く見られる働きと考えられる。「優位でありたい」という思いは、優越感（感情）、優越への欲求（動機）、虚栄心（提示）、見下し（他者評価）に分けて整理できるが、この区別は、本稿が置いた作業上のものである。</p>
 <p>課題 2 について、「常に優位でありたい」という欲求が強まる原因をめぐって、六つの系統の説明が見いだされた。自己価値の随伴性、社会的ランクの感受性、条件付きの関心を受けた経験、劣等感の補償、脆弱な自己愛の自己調整、承認の比較的な構造である。六つは証拠の種類が異なり、単独で決定的な説明はない。ただし、六つには、自己価値の足場が他者との相対的な位置に置かれるとき、比較が絶えず作動し、感情が揺れる、という共通の構図が読み取れる。本稿は、これを「順位の物差し」と呼んだ。</p>
@@ -542,14 +610,13 @@
 <p>課題 4 について、比較する心そのものを消す方策は、確認できなかった。向き合い方を変える方策のうち、感情の言語化、自己距離化、反対側の想定、自己肯定は、実験で確認されている。セルフ・コンパッションや、自己価値を優位から切り離す方向は、有望だが、日常の場面での検証は確認できず、未確定の仮説にとどまる。どの方策も、効果が確立したとは言えない。そのうえで、方策は、三つの動詞に集約できる。気づく、分ける、離す。浮かんだ比較や見下しに気づき、食い違いを事実・解釈・価値・感情に分け、自分の価値を順位と勝敗から離す。次に「レベルが低い」と思ったときは、相手の頭を確かめる前に、その思いが、どの層から来たのかを、一度だけ確かめる。</p>
 <p>本稿の貢献は、新しい知見の提示にはなく、別々に論じられがちな二つの現象を、一つの見取り図にまとめ、各説と各方策の根拠の強さを区別して示した点にある。今後の課題として、日常の場面での比較の習性の研究、幼少期の経験と比較志向の関連を追う縦断的な研究、「第三者の一言」の効果の直接検証、そして自己価値の随伴性を緩める介入の検証が挙げられる。</p>
 
-<h2 id="sec11">11. この論考の限界</h2>
+<h2 id="sec11"><span class="gtag">11</span>この論考の限界</h2>
 <p>本稿には、いくつかの限界がある。第一に、調査は文献の検索と、要約・抄録・百科事典に基づいており、網羅的なものではない。検索したデータベース、検索語、検索日、文献の採否の基準は記していないため、検索を再現することも、網羅性を評価することもできない。「確認できなかった」と書いた事項は、この検索の範囲で確認できなかったという意味であり、該当する研究が存在しないことを意味しない。第二に、想定する人物像は、議論のために置いた類型であり、特定の個人の調査や測定に基づくものではない。成因を特定することも、実在の人々に一般化することもできない。第三に、日常の場面で比較や見下しへの方策を検証した研究は乏しく、挙げた方策の多くは、学生・青年などを対象にした実験から類推している。第四に、「順位の物差し」と、二つの現象を同じ仕組みの平時と非常時とみなす見立ては、筆者の整理であり、検証された理論ではない。第五に、原典や原典の要旨を確認できていない文献があり、その確認の程度は参考文献欄に記した。</p>
 <p>読者が誤解しやすい点を、あらかじめ挙げておく。第一に、本稿の方策は、比較の習性を消すための手順ではない。第二に、研究で「効果があった」とされた結果は、その研究の対象や条件の中での話であり、同じ結果が誰にでも得られるとは限らない。第三に、本稿は、この習性を自覚する人の感情の正しさを判断するものではない。第四に、参照した精神医学の概念は、成因を考える枠組みであり、特定の個人や読者への診断ではない。</p>
 <p>さらに、この論考は、医療や心理療法の代わりになるものではない。強い苦しさが続く場合や、日常生活に支障が出ている場合は、専門の相談先に相談することが望ましい。ただし、本稿では、相談先の具体的な情報を、公式ページで確認できていないため、挙げていない。</p>
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> Festinger, L. (1954) . A theory of social comparison processes. <em>Human Relations</em>, 7 (2) , 117–140. 原典の本文は未確認で、本文の記述は二次情報による。 <a href="https://doi.org/10.1177/001872675400700202">論文の DOI</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> Gerber, J. P., Wheeler, L. &amp; Suls, J. (2018) . A social comparison theory meta-analysis 60+ years on. <em>Psychological Bulletin</em>, 144 (2) , 177–197. 種類はメタ分析。要旨による。 <a href="https://www.apa.org/pubs/highlights/spotlight/issue-115.aspx">APA 解説ページ</a></li>
@@ -601,5 +668,60 @@
 <p class="endnote">本稿の研究結果は、検索で得た要約と抄録に基づく部分を含む。原著の確認が済んでいない項目には、「未確認」または「確かめていない」と記した。基本的帰属の誤りと、フィッシャーとユーリー、ストーンらの書名は、周知の事項として書いたもので、個別の出典を確かめていない。第三者の一言が怒りを鎮める過程を、直接検証した研究は、確認できていない。研究の解釈は本稿の整理であり、研究者の結論そのものではない。関連する記事として、本稿の<strong>前に</strong>読む<a href="from-mismatch-to-superiority.html">「レベルの低い人たち」という説明の成立</a>と、<a href="social-comparison-theory.html">社会的比較の理論と構造</a>と、<a href="self-esteem-self-efficacy.html">「自己肯定感」と「自己効力感」</a>がある。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

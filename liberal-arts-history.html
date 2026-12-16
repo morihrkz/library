@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>教養教育の理念史――リベラルアーツの語源と米国モデルの展開</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -242,7 +290,7 @@
 <li><a href="#sec9">用語集</a></li>
 </ol>
 </nav>
-<h2 id="sec1">1. はじめに</h2>
+<h2 id="sec1"><span class="gtag">1</span>はじめに</h2>
 <p>「リベラルアーツ」という言葉は、日本でも大学案内やニュースで頻繁に目にするようになった。しかしその内実は、単に「教養がある」「幅広く物知りである」という漠然としたイメージにとどまっている。そのため、なぜ特定の専門分野を早期に選ばせないことに価値があるのか、それが米国でどのような制度として結実してきたのかは、あまり整理されていないように思われる。
 本稿は、この「リベラルアーツ、あるいは教養学とは何か」という定義そのものを出発点に据え、その理念と制度を丁寧に辿り直すことを目的とする。</p>
 <p>本稿でいう「リベラルアーツ」とは、特定の専門分野に偏らない教養教育を指す。人文科学・社会科学・自然科学などの幅広い知識を横断的に学び、柔軟で多角的な思考力や批判的判断力（クリティカル・シンキング）を養うことを目的とする。これは職業に直結する技能を教える「専門教育」「職業教育」と対をなす概念であり、後述するように古代ギリシア・ローマの「自由人にふさわしい学芸」にまで起源をさかのぼる、きわめて息の長い理念である。</p>
@@ -251,21 +299,21 @@
 さらに（五）リベラルアーツをめぐる実利主義・エリート主義批判・ STEM 重視との緊張関係といった論争を概観したうえで、（六）日本におけるリベラルアーツ教育の受容を概観する。最後に（七）全体のまとめと筆者の所感を記す。</p>
 <p>なお、事実関係の記述には可能な限り出典を付し、複数の情報を統合して筆者が下した評価・解釈には見解のラベルを付けて区別する。これは本稿自体が「リベラルアーツ的な批判的思考」を実践する試みでもあるためである。
 すなわち、ある通念（たとえば「幅広く学べば自然と批判的思考力が身につく」）を鵜呑みにしない。その根拠となる一次資料や歴史的経緯に立ち返り、複数の立場・情報源を照らし合わせたうえで自分の判断を下す。こうした作法そのものが、本稿が論じようとしているリベラルアーツの精神に他ならない。</p>
-<h2 id="sec2">2. リベラルアーツとは何か</h2>
+<h2 id="sec2"><span class="gtag">2</span>リベラルアーツとは何か</h2>
 <p>リベラルアーツという語の由来、専門教育との対比、そして「なぜ幅広く学ぶことが批判的思考力につながるのか」という現代的意義を整理する部である。</p>
-<h3 id="sec2-1">2.1 語源と定義</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>語源と定義</h3>
 <p>「リベラルアーツ (liberal arts) 」という語は、ラテン語の「アルテス・リベラレス (artes liberales) 」に由来する。ここでの「リベラル（自由な）」とは、現代日本語の「自由主義」のような政治的含意ではなく、「自由人 (liber) にふさわしい」という意味である。
 古代ローマでは、奴隷ではない自由な身分の市民が、生計のための労働（職業技能）から離れて、知性そのものを陶冶するために学ぶべき学芸を指してこの語が用いられた（出典 : <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> ）。</p>
 <p>現代における標準的な定義としては、たとえば <em>Encyclopaedia Britannica</em> が「専門的・職業的・技術的なカリキュラムとは対照的に、一般的な知識を授け、一般的な知的能力を養うことを目的とした大学カリキュラム」と説明している。現代の大学におけるリベラルアーツは、文学・言語・哲学・歴史・数学・自然科学の研究を一般教養教育の基礎として含む、とされる（出典 : <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> ）。日本語版 Wikipedia も同様に、リベラルアーツを「自由な知的探究のためのディシプリン（学問領域）の総称」であり、人文学・芸術・自然科学・社会科学などの分野の基礎知識を横断的に学ぶプログラムであると定義している（出典 : <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> ）。</p>
 <p>ここで注意すべきは、「アーツ (arts) 」が現代日本語の「美術」や「芸術」を意味するのではない点である。ラテン語の「アルス (ars) 」、すなわちギリシア語の「テクネー (techne) 」に相当する「技芸・学芸・知的技術一般」を指す。したがって「リベラルアーツ」は逐語訳すれば「自由人のための諸学芸」である。日本語の定訳としては「教養（教育）」「一般教養」があてられることが多い。しかし後述のように、単なる雑学的知識の集積ではなく、特定の「型」を伴う知的訓練の体系である点に本来の含意がある。</p>
-<h3 id="sec2-2">2.2 専門教育・職業教育との対比</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>専門教育・職業教育との対比</h3>
 <p>リベラルアーツの理念を理解するうえで最も分かりやすい補助線は、専門教育・職業教育との対比である。
 専門教育は、特定の職業（医師、法律家、エンジニア、会計士等）に必要な知識・技能を体系的に授けることを目的とし、カリキュラムは早期から当該分野に特化する。これに対しリベラルアーツは、入学時点で専門を確定させず、複数の分野を横断的に学んだうえで、学生自身が主体的に専攻を選び取っていくことを重視する。</p>
 <p>この対比は、単に「専門か教養か」という二者択一ではなく、「いつ・どの段階で専門化するか」という時間軸の違いとして理解するとより正確である。
 米国の大学制度、とりわけ伝統的なリベラルアーツの理念においては、学部 (undergraduate) 段階ではまず幅広い教育を行う。法律家・医師・経営専門職などの職業訓練は、法科大学院（ロースクール）・医科大学院（メディカルスクール）・経営大学院（ビジネススクール）といった大学院段階に委ねる。この「二段階構造」が重視されてきた。これは、大学に入学したばかりの 18 歳前後の学生が、限られた知識と経験にもとづいて将来を確定的に選択することの危うさを避けるための設計思想である。幅広い学びを経たうえで、より主体的な専攻選択・進路選択を行わせる。
 もっとも、これはあくまで理念型である。実際の米国の大学には、工学部・看護学部・教育学部・建築学部のほか、学部段階のビジネススクールもある。入学当初から専門教育を行う学部・プログラムも数多く存在する。この点には注意が必要である。米国の大学制度全体が一様にこの二段階構造をとっているというより、この構造をとりわけ純粋な形で体現しているのが、次章（三）で扱うリベラル・アーツ・カレッジである、と理解するのがより正確であろう。</p>
 <p>後述する東京大学教養学部が採用する「レイト・スペシャライゼーション（遅い専門化）」という方針も、まさにこの発想を体現したものである。すなわち、入学時点の限られた判断力にもとづいて専門分野を早期に確定するのではなく、教養教育を十分に受けたうえで、学生自身が主体的に進学先を選ぶことを尊重するという考え方である（出典 : <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> ）。</p>
-<h3 id="sec2-3">2.3 現代的意義――なぜ横断性が批判的思考につながるのか</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>現代的意義――なぜ横断性が批判的思考につながるのか</h3>
 <p>Q. 一つの分野を深く究めるほうが、社会的にも本人にとっても有益ではないか。なぜわざわざ複数分野を横断する必要があるのか。</p>
 <p>A. 深い専門性そのものを否定する理念ではない。
 むしろリベラルアーツは、専門性を身につける「前提」として、複数の思考の型（自然科学の実証的手法、人文学の解釈学的手法、社会科学の統計的・制度的分析、数学の論理的演繹など）を経験させる。それにより、一つの分野の作法だけでは見えない前提や限界に気づく力を養おうとする。単一の専門分野の内部だけで思考していると、その分野固有の前提を「当然のこと」として疑わなくなりやすい、という問題意識がある。</p>
@@ -275,28 +323,28 @@
 特定の職業技能だけを身につけた人材は、その技能が陳腐化すると対応が難しくなる。これに対し、複数の分野にまたがる思考の枠組みそのものを身につけた人材は、新しい状況に対して既存の知識を組み替えて対応しやすい。後述する米国の雇用主調査でも、批判的思考力・データの分析解釈力・チームでの協働力といった、特定の職種に縛られない汎用的能力が高く評価されている点は、この見方と整合的である。</p>
 <p>もっとも、こうした「変化に強い」という実利的な正当化は、リベラルアーツの理念の一側面にすぎない。伝統的な理念においては、幅広い教養を通じて自らの思考の限界や先入観に気づき、独立した判断主体として物事を考えられるようになること自体が目的とされてきた。
 実利性（職業上の有用性）と、それ自体としての知的陶冶（人格形成）という二つの正当化は、後述する（五）の論争の中でもたびたび対立軸として現れる。</p>
-<h2 id="sec3">3. 歴史的展開</h2>
+<h2 id="sec3"><span class="gtag">3</span>歴史的展開</h2>
 <p>古代ギリシア・ローマの「パイデイア」に始まり、中世の「自由七科」として制度化された。さらに近代を経て、20 世紀米国のカレッジ制度に結実するまでの流れを辿る。この部では、日本語の「教養」概念が持つ、これとは別の独自の系譜にも触れる。</p>
-<h3 id="sec3-1">3.1 古代ギリシア・ローマ――パイデイアとアルテス・リベラレス</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>古代ギリシア・ローマ――パイデイアとアルテス・リベラレス</h3>
 <p>リベラルアーツという概念そのものは中世の造語であるが、その理念の起源は古代ギリシアにさかのぼる。
 紀元前 500 年頃から、ギリシアでは「パイデイア（ paideia 、教養・人間形成のための教育）」という考え方が形成され始めた。ピタゴラスが宇宙・世界に数学的・幾何学的な調和があると論じたことに象徴されるように、当時から数学・音楽・体育・修辞学など複数の学芸を通じて理想的な人間（市民）を育てるという発想が存在した（出典 : <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> ）。</p>
 <p>古代ギリシアの自由人は、さまざまな「アーツ（学芸）」を学んでこの「パイデイア（教養）」を身につけようとした。これが古代ローマに受け継がれる過程で、「自由人にふさわしい諸学芸」を意味する「アルテス・リベラレス (artes liberales) 」という呼称が定着していく（出典 : <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> ）。
 ここで重要なのは、この語がはじめから「奴隷の労働・職人の手仕事（アルテス・イリベラレス、非自由人の技芸）」との対比で用いられていたことである。すなわち、生計のための実用技術と、知性そのものの陶冶を目的とする学芸とを区別する発想は、この時代からすでに明確に存在していた。</p>
-<h3 id="sec3-2">3.2 中世――自由七科（トリビウムとクアドリビウム）</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>中世――自由七科（トリビウムとクアドリビウム）</h3>
 <p>「リベラルアーツ」という用語自体、そしてそれを「トリビウム (trivium) 」と「クアドリビウム (quadrivium) 」に区分する体系立ては、中世に確立したものである。概念自体は古典古代に由来するが、この用語と区分は中世に由来し、 9 世紀のカロリング朝ルネサンス期に、先行するクアドリビウムに倣って「トリビウム」という語が造られたとされる（出典 : <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> ）。</p>
 <p>トリビウム（「三つの道」の意）は、文法学・論理学（弁証法）・修辞学の三科からなり、これらは「精神（ことば・思考の運用能力）」に関わる基礎的な学芸とされた。一方クアドリビウム（「四つの道」の意）は、算術・幾何学・音楽・天文学の四科からなり、こちらは「物質（数量的秩序）」の理解に関わる、より高度な学芸と位置づけられた。
 中世のカリキュラムは、まずトリビウムを学び、続いてクアドリビウムに進むという順序で構成されており、合わせて「自由七科（セブン・リベラル・アーツ）」と呼ばれる（出典 : <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 、 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> ）。</p>
 <p>この自由七科は、中世に成立したボローニャ大学・パリ大学・オックスフォード大学などの初期の大学において、神学・法学・医学といった専門的な上級学部に進む前段階として置かれる「学芸学部 (Faculty of Arts) 」の基礎カリキュラムとなった。現代の英語圏の大学で学士号を「バチェラー・オブ・アーツ（ Bachelor of Arts 、文学士）」と呼ぶ慣習は、この学芸学部の伝統に直接由来している。</p>
-<h3 id="sec3-3">3.3 ルネサンス以降――近代への継承</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>ルネサンス以降――近代への継承</h3>
 <p>ルネサンス期には、中世の自由七科に加えて、古典古代のギリシア語・ラテン語の文献研究を重視する「人文学（ストゥディア・フマニタティス、 studia humanitatis ）」の運動が興る。これは今日の「ヒューマニティーズ（人文学）」という語の直接の起源であり、修辞学・詩学・歴史学・道徳哲学・古典語文法を中心とする教育プログラムとして、中世の自由七科の枠組みを実質的に更新するものであった。</p>
 <p>近代に入ると、自然科学の急速な発展にともない、リベラルアーツの内容も数学・自然哲学（のちの物理学）を中心に拡張されていく。
 19 世紀の英国では、ジョン・ヘンリー・ニューマン枢機卿が『大学の理念 (The Idea of a University) 』を著した。同書において、大学教育の目的は特定の職業技能の習得ではなく、知性そのものを陶冶すること (liberal knowledge) にあると論じた。これが英語圏における「リベラル・エデュケーション」の理念の古典的な典拠の一つとなった。この系譜が、後述する米国のカレッジ制度における教養教育の理念的支柱として受け継がれていくことになる。</p>
-<h3 id="sec3-4">3.4 20 世紀米国における制度化</h3>
+<h3 id="sec3-4"><span class="ntag">3.4</span>20 世紀米国における制度化</h3>
 <p>米国では、独立以前の植民地時代から、英国の伝統を受け継いだ小規模な「カレッジ」が数多く設立された。後述する Williams College （ 1793 年設立）、 Amherst College （ 1821 年に Williams College の学長らが移設して創立）などはその代表例である（出典 : <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> ）。
 これらのカレッジは当初、聖職者の養成を主目的の一つとしていた。 19 世紀後半以降、ドイツ流の大学院研究モデルを導入したジョンズ・ホプキンス大学（ 1876 年設立）を嚆矢として、大学院での専門的研究を主軸とする「研究型大学」が米国に本格的に根づき始める。</p>
 <p>この結果、 20 世紀の米国高等教育は、二つの類型が並存する構造として整理されるようになった。一つは大学院研究を主軸とする「研究型大学」であり、もう一つは学部教育に特化した「リベラル・アーツ・カレッジ」である。両者は性格の異なる機関類型である。この分化は、 1970 年代にカーネギー教育振興財団が高等教育機関を体系的に分類する「カーネギー分類 (Carnegie Classification) 」を整備したことで、統計的にも明確に可視化されることになる。
 次章（三）・（四）では、この二類型の特徴を、それぞれ現代の姿に即して詳しく検討する。</p>
-<h3 id="sec3-5">3.5 日本語の「教養」概念――大正教養主義という系譜</h3>
+<h3 id="sec3-5"><span class="ntag">3.5</span>日本語の「教養」概念――大正教養主義という系譜</h3>
 <p>ここまで見てきた米国リベラルアーツの系譜とは別に、日本語の「教養」という言葉自体には、もう一つ別の知的系譜が存在する点にも触れておきたい。近代日本における「教養」概念は、単純に英語の liberal arts の翻訳語として輸入されたものではない。大正期（ 1910 年代〜 1920 年代）に、ドイツ語圏の思想を摂取する形で独自に形成された「教養主義」という思潮に、より直接の起源を持つ。</p>
 <p>大正教養主義の代表的論客とされるのが、『三太郎の日記』（初版 1914 年、合本 1918 年）で知られる阿部次郎であり、和辻哲郎・安倍能成・倉田百三・土田杏村らがこれに連なるとされる。その思想的基盤は、カント・ショーペンハウアー・ニーチェらドイツ観念論の哲学にあった。さらに、ゲーテの教養小説（ビルドゥングスロマン、 Bildungsroman ）に体現されたような、読書と内省を通じた人格の自己陶冶（ビルドゥング、 Bildung ）の理念もあった（出典 : <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> ）。
 この時期、旧制高等学校ではドイツ語学習が盛んであり、哲学・文学の古典を読み込むことを通じて「教養」を身につけることが、エリート学生文化の中心を占めた。昭和期に入ると、河合栄治郎（『学生に与う』 1940 年ほか）らが理論的にこれを継承し、「昭和教養主義」と呼ばれる潮流を形成したとされる（出典 : <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> ）。</p>
@@ -305,22 +353,22 @@
 すなわち「制度か気風か」という二者択一ではなく、「制度よりも学生文化・読書文化としての性格が強く現れた」という程度に理解するのが適切であろう。また、自然科学分野を含む学際的なカリキュラムを体系的に伴うものでもなかった。両者はドイツ観念論に由来する人格陶冶の理念（ビルドゥング）を遠い共通の源流としながらも、前者は大学制度に、後者は学生文化に、それぞれ異なる重心を置いて結実したと整理できる。</p>
 <p>戦後、高度経済成長期を経て大学進学率が上昇し大学教育が大衆化する中で、旧制高校的な教養主義の気風は次第に力を失っていったとされる（出典 : <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> ）。後述する（六）の通り、これと入れ替わるようにして、米国型リベラルアーツの理念が戦後の学制改革を通じて日本の大学制度に新たに導入されていく。
 すなわち日本語の「教養」という言葉は、複層的な概念であると言える。一つは、①大正・昭和期の内発的な教養主義という系譜である。もう一つは、②戦後に米国から移植されたリベラルアーツという系譜であり、起源の異なる二つの潮流が合流している。</p>
-<h2 id="sec4">4. 米国のリベラル・アーツ・カレッジ (LAC)</h2>
+<h2 id="sec4"><span class="gtag">4</span>米国のリベラル・アーツ・カレッジ (LAC)</h2>
 <p>米国のリベラル・アーツ・カレッジの制度上の定義、教育モデルの特徴、代表的な大学の沿革、そして 2020 年代に多くの LAC が直面している経営上の苦境を整理する部である。</p>
-<h3 id="sec4-1">4.1 定義と制度上の位置づけ</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>定義と制度上の位置づけ</h3>
 <p>日本語版 Wikipedia の定義によれば、リベラル・アーツ・カレッジとは「リベラル・アーツ教育に焦点をあてた教育を学部課程で行なう四年制大学」であり、米国の大学は大きく「研究型大学」「リベラル・アーツ・カレッジ」「コミュニティ・カレッジ（二年制の地域短期大学）」の三種類に大別されるという（出典 : <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> ）。</p>
 <p>この分類をより厳密に裏づけるのが、米国の高等教育機関を実証的に分類する「カーネギー分類」である。同分類における「学士課程カレッジ――リベラルアーツ型 (Baccalaureate Colleges: Arts &amp; Sciences Focus) 」は、授与する学士号の半数以上をリベラルアーツ分野（英語・外国語・人文学・生命科学・数学・哲学・宗教学・自然科学・心理学・社会科学・芸術・地域 / 民族研究・学際研究等）で占める、学部教育中心の機関と定義される（出典 : <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 、 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> ）。
 裏返せば、リベラルアーツ分野の学位が半数に満たない学部中心校は「学士課程カレッジ――総合型 (General) 」に分類され、同じ「学部中心の小規模大学」であっても統計上明確に区別される。</p>
 <p>現在、米国にはこの意味での LAC がおよそ 600 〜 700 校程度存在するとされ、その多くは学生数が数百人から数千人程度の小規模私立大学である。この規模感は、独立系リベラルアーツ大学の連合組織である Council of Independent Colleges (CIC) が自らを「 650 校を超える独立系リベラルアーツ・カレッジおよび大学」の連合体と説明していることとも整合する（出典 : <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 、 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> ）。
 大学院を持たないか、持っていても修士課程どまりで、博士課程を中心とする大学院研究機能をほぼ持たない点が、次章で扱う研究型大学との最大の制度的差異である。</p>
-<h3 id="sec4-2">4.2 教育モデルの特徴――少人数・全寮制・学際性</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>教育モデルの特徴――少人数・全寮制・学際性</h3>
 <p>LAC の教育モデルの核心は、徹底した少人数教育にある。
 多くの LAC では 1 クラスあたりの学生数が平均して 10 〜 20 人程度とされ、大学院生のティーチング・アシスタント (TA) ではなく、テニュア（終身在職権）を持つ専任教員自身が学部生の授業を直接担当することが一般的である（出典 : <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> ）。米国の教育系メディアの整理でも、 LAC は 8 〜 15 人程度の小規模クラスと、テニュア教員による全授業の担当を重視するとされる。研究型大学が大規模講義と TA によるセクション運営を組み合わせるのとは対照的な構造にある（出典 : <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> ）。</p>
 <p>多くの LAC は郊外や地方の小規模な町（タウン）にキャンパスを構え、学生の大半がキャンパス内の寮に居住する「全寮制（レジデンシャル）」を基本とする。これは、授業外の日常生活そのものを教育の一部と位置づけ、学生同士・教員と学生の緊密な共同体を形成する狙いによるものである。
 加えて、専攻を固定せず複数分野を横断する「ディストリビューション要件（分野別履修要件）」がカリキュラムの根幹に置かれる。学生は 1 〜 2 年次に、人文・社会・自然科学の複数分野にまたがる科目を幅広く履修する。そのうえで 2 年次末から 3 年次にかけて、専攻（メジャー）を確定させる仕組みが一般的である。</p>
 <p>また、多くの LAC は、学部生自身が教員と密接に共同研究を行う「学部生研究（アンダーグラジュエート・リサーチ）」の機会を重視している。大学院生中心の研究チームに学部生が補助的に参加する研究型大学とは異なり、学部生自身が研究プロジェクトの主体となる経験を積みやすいとされる（出典 : <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> ）。</p>
 <p>ただし、ここまで述べた特徴は、あくまで LAC という類型に典型的に見られる傾向であり、すべての LAC が同一の姿をしているわけではない点には注意したい。都市部に立地し通学生が中心の LAC 、修士課程を併設する LAC 、全寮制を必須としない LAC なども現に存在する。（三 -1 ）で見たカーネギー分類上の「 LAC 」という括り自体は、学位構成に着目した統計上の分類である。少人数・全寮制・学部生研究といった特徴の有無を直接の要件とするものではない。</p>
-<h3 id="sec4-3">4.3 代表的な大学とその沿革</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>代表的な大学とその沿革</h3>
 <p>米国を代表する LAC の多くは、独立戦争前後から南北戦争期にかけて設立された歴史の長い私立大学である。代表例として以下が挙げられる。</p>
 <table class="cards">
 <thead>
@@ -355,30 +403,30 @@
 </table>
 <p>これらに加え、 Amherst ・ Williams ・ Swarthmore と並び称される Pomona College のほか、女子教育の伝統を持つ Wellesley College がある。さらに、独自の評価制度（数値による成績評価を行わない）で知られる前述の Reed College など、米国には多様な建学の理念を持つ LAC が存在する。共通するのは、いずれも学生数が数千人以下の小規模校でありながら、卒業生の博士号取得率や大学院進学率が、しばしば大規模な研究型大学を上回る水準にあるとされる点である。
 これは、少人数・学部生研究中心の教育モデルが、その後の学問的キャリアへの接続において一定の実績を上げてきたことを示す一つの傍証と言える。</p>
-<h3 id="sec4-4">4.4 2020 年代の経営危機――閉校の連鎖</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>2020 年代の経営危機――閉校の連鎖</h3>
 <p>長い伝統を持つ LAC モデルであるが、 2020 年代に入りその経営基盤は大きく揺らいでいる。
 報道の集計によれば、 2020 年 3 月以降、少なくとも 64 校の大学――その大半が小規模な私立リベラル・アーツ・カレッジ――が閉校または閉校を発表している。影響を受けた学生数は、合計で約 4 万 6,000 人にのぼるという。 2024 年だけでも、セント・キャサリン大学、ウェルズ・カレッジ、聖ローズ大学、バーミンガム・サザン大学など少なくとも 10 校が閉校した（出典 : <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 、 2024 年 4 月 13 日）。</p>
 <p>この背景には複数の構造的要因が指摘される。
 第一に、多くの LAC が地方や郊外に立地している一方、進学希望者が雇用機会の多い都市部の大学を志向する傾向が強まっていること。第二に、特に米国北東部・中西部で 18 歳人口そのものが減少しており、この地域に伝統的な LAC が集中していること。第三に、学費に対する投資対効果 (ROI) への意識が強まる中、専門技能をより短期間で習得できる職業訓練校（トレードスクール）への関心が高まっていること、である（出典 : <sup id="fnref-20-2"><a href="#ref-20">[20]</a></sup> 、 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> ）。</p>
 <p>見解この経営危機は、リベラルアーツの理念そのものの妥当性が失われたことを直ちに意味するものではないと考えられる。
 むしろ、①高い学費を必要とする小規模私立校という「経営モデル」の持続可能性の問題と、②幅広い教養教育という「教育理念」の妥当性の問題は、分けて検討する必要がある。両者が同時に論じられがちな点が、後述する（五）の論争を複雑にしている一因であると筆者は見る。</p>
-<h2 id="sec5">5. 研究型大学 (Research University) との比較</h2>
+<h2 id="sec5"><span class="gtag">5</span>研究型大学 (Research University) との比較</h2>
 <p>大学院での研究活動を主軸とする研究型大学の定義・特徴を確認し、教育と研究のトレードオフ、両者の連携形態、そして LAC との比較表を示す部である。</p>
-<h3 id="sec5-1">5.1 定義――「 R1 」大学院研究中心モデル</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>定義――「 R1 」大学院研究中心モデル</h3>
 <p>研究型大学とは、学部教育に加えて大学院（修士・博士課程）での研究活動を組織の中核に据える大学類型である。カーネギー分類では、博士号を授与し、かつ研究活動の規模・多様性がきわめて高い機関を「博士課程大学 : 研究活動が非常に高い (Doctoral Universities: Very High Research Activity) 」と呼ぶ。その通称は「 R1 」大学であり、この類型に分類される。
 ハーバード大学、スタンフォード大学、カリフォルニア大学バークレー校、マサチューセッツ工科大学 (MIT) など、いわゆる「名門大学」として広く知られる大学の多くはこの R1 に分類される（出典 : <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> ）。</p>
 <p>研究型大学は学生数も数万人規模に及ぶことが多く、学部・大学院合わせて 4 万人前後の学生を抱える大学も珍しくない。学部・大学院の複数の専門職大学院（法科・医科・経営大学院等）を擁し、学部教育も含めて非常に幅広い学問分野・学位プログラムを提供する点が特徴である（出典 : <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> ）。</p>
-<h3 id="sec5-2">5.2 教育と研究のトレードオフ</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>教育と研究のトレードオフ</h3>
 <p>日本語版 Wikipedia の整理によれば、研究型大学では「大学院での研究に最も重きが置かれ、学部学生に対する教育がやや軽視される傾向」があるとされる（出典 : <sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup> ）。
 これは教員個人の資質の問題というより、大学という組織の評価・報酬構造に起因する構造的な傾向であると考えられる。高等教育研究の分野でも、教員の昇進・テニュア審査は主に論文発表実績によって決まるとされる。教育負荷の増加を求める制度変更が導入されても、その昇進基準自体は変わらない。そのため教員は、研究と教育の相反する要求の板挟みになりやすいことが指摘されている（出典 : <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> ）。
 この種の評価構造のもとでは、教員の労力配分が研究活動に傾きやすい。学部の大規模講義は、教員自身ではなく大学院生の TA が担当することも多い。そのため、学生と教員の距離は LAC に比べて相対的に遠くなりやすい。こうした傾向が生まれると考えられる。</p>
 <p>他方で研究型大学には、 LAC にはない明確な利点も存在する。
 最先端の研究設備・実験施設、多様な分野の大学院プログラムとの接続、著名な研究者による最新の専門知識への直接的なアクセス、大規模な研究センターでの実地の研究参加機会などである（出典 : <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> ）。したがって「 LAC が優れ、研究型大学が劣る」という単純な優劣関係ではなく、どのような学習環境・学生生活を求めるかによって、両者の適合性が異なると理解するのが適切である。</p>
-<h3 id="sec5-3">5.3 両者の連携――「 3+2 」プログラム等</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>両者の連携――「 3+2 」プログラム等</h3>
 <p>LAC と研究型大学は、必ずしも対立・競合する関係にあるわけではなく、制度的に補完し合う仕組みも発達している。代表例が、工学分野などで見られる「 3+2 プログラム（デュアル・ディグリー・プログラム）」である。
 これは、学生が LAC で 3 年間リベラルアーツ教育を受けたのち、提携する工科大学等の研究型大学に編入して 2 年間専門教育を受け、 5 年間で二つの大学の学位（たとえば文学士と工学士）を取得する仕組みである。多くの LAC は工学部を持たないため、こうした提携プログラムを通じて、リベラルアーツの理念を保ちながら実務的な専門教育への接続を確保している。</p>
 <p>また、 LAC の卒業生が大学院段階で研究型大学に進学し、そこで初めて専門的な研究者としての訓練を受けるというキャリアパスも一般的である。すなわち米国の高等教育システム全体としては、学部段階（ LAC が得意とする幅広い知的基盤の形成）と大学院段階（研究型大学が得意とする高度な専門研究）とが、時間軸上で分業する構造になっていると整理できる。</p>
-<h3 id="sec5-4">5.4 比較表</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>比較表</h3>
 <table class="cards">
 <thead>
 <tr>
@@ -431,53 +479,53 @@
 </tbody>
 </table>
 <p>出典 : <a href="https://www.kingseducation.com/kings-life/us-liberal-arts-colleges-vs-research-universities-key-differences">Kings Education</a> 、 <a href="https://galined.com/blog/6-key-differences-liberal-arts-colleges-vs-research-universities/">Galin Education</a> 、 <a href="https://www.grinnell.edu/admission/apply/tips/liberal-arts">Grinnell College</a> の各記述を筆者が整理した。</p>
-<h2 id="sec6">6. リベラルアーツをめぐる論争</h2>
+<h2 id="sec6"><span class="gtag">6</span>リベラルアーツをめぐる論争</h2>
 <p>実利主義・ ROI （投資対効果）論争、コストとエリート主義への批判、 STEM 重視の潮流との緊張関係、そして擁護論という四つの側面から、現代におけるリベラルアーツの位置づけを検討する部である。</p>
-<h3 id="sec6-1">6.1 実利主義との緊張――「就職に役立つのか」という問い</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>実利主義との緊張――「就職に役立つのか」という問い</h3>
 <p>リベラルアーツに対する最も根強い批判は、「特定の職業技能に直結しないため、学費に見合う経済的リターンが得にくいのではないか」という実利主義的な問いである。米国では学費（特に私立 LAC の学費）が高騰し続けており、卒業後の初任給や学生ローン返済の負担を基準に大学の投資対効果を測る議論が一般化している。
 これは前章で見た LAC の経営危機の一因でもある。</p>
 <p>一方で、雇用主側の視点から見ると、必ずしも「リベラルアーツは役に立たない」という単純な評価にはなっていない。米国大学協会 (AAC&amp;U) が実施した雇用主調査では、リベラルアーツ教育が涵養しようとする汎用的能力を「非常に重要」と回答した雇用主が多数を占めた。その内訳は、批判的思考力 (60%) ・チームでの協働力 (62%) ・データの分析・解釈力 (57%) である（出典 : <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> ）。</p>
 <p>もっとも同調査は同時に、雇用主が求める水準と新卒者の実際の能力との間に「準備不足のギャップ (preparedness gap) 」が存在することも指摘しており、特に批判的思考力については 21 ポイントの差（雇用主の期待と実感の乖離）が見られたという。新卒者が「批判的思考力を十分に備えている」と評価する雇用主は 39% にとどまる（出典 : <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> ）。
 すなわち、リベラルアーツが涵養しようとする能力自体は雇用市場で評価されているものの、それが実際に十分身についているかどうかについては懐疑的な見方も根強い、というのが現状に近い理解であろう。</p>
-<h3 id="sec6-2">6.2 コストとエリート主義への批判</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>コストとエリート主義への批判</h3>
 <p>米国の私立 LAC の多くは学費が高額であり、返済不要の奨学金（給付型）を潤沢に用意できる大学とそうでない大学との間で、経済的な入学しやすさに大きな差がある。歴史的に見ても、全寮制で少人数・高コストの教育モデルは、もともと比較的裕福な家庭の子弟を主な対象として発展してきた側面がある。「リベラルアーツはエリートのための贅沢な教育である」という批判は、今日でも根強く存在する。</p>
 <p>この批判に対して LAC 側は、近年、給付型奨学金の拡充や、低所得家庭出身の学生・第一世代大学生（家族で初めて大学に進学する学生）の受け入れ拡大に力を入れる大学が増えていると説明することが多い。もっとも、こうした施策の実効性や、それでもなお残る経済的障壁の大きさについては、大学ごとに差が大きく、一般化して評価することは難しい。</p>
-<h3 id="sec6-3">6.3 STEM 重視の潮流との緊張関係</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>STEM 重視の潮流との緊張関係</h3>
 <p>米国の大学全体で見ても、人文学（ヒューマニティーズ）分野の学位取得者の割合は近年低下し続けている。
 米国四年制大学における学士号のうち、人文学分野が占める割合は 2015 年の 10.9% から 2024 年には 8.5% へと 2.4 ポイント低下した一方、 STEM （科学・技術・工学・数学）分野の割合は同期間に 17.4% から 21.9% へ上昇したとされる（出典 : <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> ）。より伝統的な英文学・歴史学・哲学・外国語といった分野に限れば、 2020 年時点で学士号全体の 4% 程度にまで縮小している。 2009 年から 2020 年の間に、英文学専攻者は 3 分の 1 、歴史学専攻者は 35% それぞれ減少したとの分析もある。</p>
 <p>この傾向は、リベラルアーツの理念そのものを掲げる LAC 自身の内部でも進行している。たとえば、伝統的に人文学に強みを持つとされてきた名門大学の一つであるイェール大学でも、統計を取り始めて以来初めて STEM 分野の卒業生数が人文学・芸術分野の卒業生数を上回ったと報じられている（出典 : <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> ）。</p>
 <p>見解この現象は、「リベラルアーツか STEM か」という二者択一ではない。むしろ、リベラルアーツという教育の「型」の内部で扱われる専攻の重心が、人文学から自然科学・データサイエンス等へシフトしていると捉えるほうが実態に近いように思われる。
 LAC の多くは今なお学際的な分野横断のカリキュラムを維持している。一方で、学生が選ぶ専攻（メジャー）では STEM 系の人気が高まっている。つまり、リベラルアーツという教育モデル自体が STEM 分野と本質的に対立するものではない。むしろ数学・自然科学は、中世の自由七科（クアドリビウム）以来、リベラルアーツの伝統的な構成要素そのものであったことは（二）で見た通りである。</p>
-<h3 id="sec6-4">6.4 擁護論――長期的価値と汎用スキル</h3>
+<h3 id="sec6-4"><span class="ntag">6.4</span>擁護論――長期的価値と汎用スキル</h3>
 <p>擁護論の骨子は、初任給や卒業直後の就職率のみでリベラルアーツ教育の価値を測ることの限界にある。
 AAC&amp;U の調査分析でも、幅広い学び・批判的探究・市民的責任感に根ざしたリベラル教育が、長期的なキャリア形成の成功にとって引き続き中心的な役割を果たしているとされる（出典 : <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> ）。すなわち、卒業直後の職種との一致度ではなく、キャリアを通じた昇進・転職・分野転換への適応力といった、より長い時間軸で評価すべきだという立場である。</p>
 <p>また、前述の雇用主調査が示すように、批判的思考力・コミュニケーション能力・チームでの協働力といった汎用的能力（トランスファラブル・スキル）は、特定の職種を問わず高く評価され続けている。技術革新のスピードが速い産業ほど、特定の技能そのものより、新しい状況に応じて学び直す力（ラーニング・アジリティ）の重要性が増すとされる。この点で、リベラルアーツ教育の理念と現代の労働市場の要請は、少なくとも部分的には整合していると論じられることが多い。</p>
 <p>見解結局のところ、この論争の核心は「リベラルアーツに価値があるかどうか」ではなく、「その価値をどの時間軸・どの指標で測るか」という点にあるように思われる。
 卒業後 1 〜 2 年の初任給という短期指標で見れば、専門職に直結する STEM 系・実学系の学位が有利に見えやすい一方、 10 年・ 20 年という長期的なキャリアの適応力という指標で見れば、評価は変わりうる。どちらの指標も「正しい」測り方であり、論争が平行線をたどりやすいのは、この時間軸の違いが十分に意識されないまま議論されることが多いためだと考えられる。</p>
-<h2 id="sec7">7. 日本におけるリベラルアーツ教育</h2>
+<h2 id="sec7"><span class="gtag">7</span>日本におけるリベラルアーツ教育</h2>
 <p>戦後日本にリベラルアーツの理念がどのように導入されたか、代表的な事例、そして米国モデルとの構造的な違いを整理する部である。</p>
-<h3 id="sec7-1">7.1 戦後日本への導入経緯</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>戦後日本への導入経緯</h3>
 <p>日本の大学制度は、戦前は帝国大学を中心とするドイツ流の専門教育モデルの影響が強かった。第二次世界大戦後の学制改革（ 1947 〜 1949 年）により、米国型の「一般教育（ジェネラル・エデュケーション）」の理念が新制大学に導入された。すべての新制大学に、専門教育に先立って人文・社会・自然科学にまたがる「一般教養科目」の履修を求める制度が設けられたのは、この米国モデルの影響による。
 もっとも、多くの大学ではこの一般教育課程が「専門科目の準備段階」として形骸化しやすく、米国の LAC のように一般教育そのものを大学教育の中核に据える大学は、むしろ例外的な存在であり続けた。</p>
 <p>この理念を大学教育の中核に据え続けてきた代表例が、東京大学教養学部である。
 旧制第一高等学校以来の教養教育の系譜を引き継ぎ、 1949 年の新制大学発足時に教養学部が新設された。入学者全員がまず教養学部前期課程（駒場キャンパス）に所属し、専門学部へ進学する前に人文・社会・自然科学を横断する教育を受ける。この制度は今日まで維持されている。多くの新制大学で一般教育課程が「専門科目の準備段階」として次第に形骸化していく中、比較的例外的に一般教育そのものを組織の中核に据え続けてきた事例と言える。
 以後、 2000 年代以降には国際教養系学部・学群が各地の大学に新設され、複数の系譜が併存する形で日本のリベラルアーツ教育は展開してきた。</p>
-<h3 id="sec7-2">7.2 主な事例</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>主な事例</h3>
 <p><strong>東京大学教養学部</strong><br>東京大学では、入学者全員がまず教養学部前期課程（駒場キャンパス）に所属する。人文・社会・自然科学にまたがるリベラルアーツ教育を受けたのち、学生自身が主体的に進学先の学部（後期課程）を選ぶ。この進学方式は「レイト・スペシャライゼーション（遅い専門化）」と呼ばれ、教育の基本方針とされている。これは、入学時点の限られた知識・経験にもとづく判断から学生を解放し、真に独立した思考の持ち主を育てることを狙いとする、旧制第一高等学校以来の教養教育の系譜を引く制度である（出典 : <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> ）。</p>
 <p><strong>国際教養大学（ AIU 、秋田県）</strong><br>2004 年に秋田県が設立した公立大学で、特定の専門分野に偏らないリベラルアーツ教育を掲げる。 1 クラス平均 18 名という少人数教育を行う。入学直後からの留学生との寮生活や、全員参加の 1 年間の海外留学（ 3 年次）も特徴である。授業は原則として英語で行われる。こうした点から、米国型 LAC の制度的特徴を色濃く取り入れていると言える（出典 : <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> ）。</p>
 <p><strong>その他の事例</strong><br>京都大学総合人間学部、広島大学総合科学部、九州大学共創学部など、旧来の学部の枠を超えた学際教育を掲げる学部が国立大学にも設けられているほか、桜美林大学リベラルアーツ学群のように学部名に直接「リベラルアーツ」を冠する私立大学も存在する。早稲田大学国際教養学部のように、英語での授業比率の高さと留学必須化を特徴とする学部も、 2000 年代以降各地の大学に広がっている（出典 : <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> ）。</p>
-<h3 id="sec7-3">7.3 米国モデルとの構造的差異</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>米国モデルとの構造的差異</h3>
 <p>日本語版 Wikipedia の「リベラル・アーツ・カレッジ」の項目は、日本の関連大学について興味深い留保を付している。すなわち、日本の大学は米国モデルとは異なり、「全寮制少人数教育を実施せず、専任教員 1 人あたりの学生数が少なくない」という課題を抱えている、という指摘である（出典 : <sup id="fnref-11-5"><a href="#ref-11">[11]</a></sup> ）。</p>
 <p>これは、日本のリベラルアーツ系学部・大学の多くが、米国 LAC の三本柱である「①徹底した少人数教育」「②全寮制による共同体形成」「③大学院を持たない（または小規模な）独立した学部教育中心機関」のすべてを同時に満たしているわけではないことを意味する。国際教養大学 (AIU) のように、寮生活・少人数・海外留学必須を制度化している例がある。東京大学教養学部では、理念としてレイト・スペシャライゼーションを徹底しつつ、母体が大規模な研究型総合大学（東京大学全体）であり、全寮制でもない。
 日本のリベラルアーツ教育を評価する際には、こうした「理念の一致」と「制度上の一致」を区別して捉える視点が重要になる。</p>
-<h2 id="sec8">8. まとめ・所感</h2>
+<h2 id="sec8"><span class="gtag">8</span>まとめ・所感</h2>
 <p>リベラルアーツとは、古代ギリシア・ローマの「自由人にふさわしい学芸（アルテス・リベラレス）」に起源を持つ。中世には自由七科（トリビウムとクアドリビウム）として体系化された。 20 世紀の米国では、「リベラル・アーツ・カレッジ」という具体的な大学制度に結実した。これは、長い歴史を持つ教養教育の理念である。その核心は、特定の専門分野を早期に確定させず、人文・社会・自然科学を横断して学ぶことを通じて、単一分野の作法だけでは気づきにくい前提や限界を相対化する、柔軟で批判的な思考力を養う点にある。</p>
 <p>米国の LAC は、少人数教育・全寮制・学部生研究といった具体的な制度を通じて、この理念を体現してきた。しかし 2020 年代に入り、地方立地・少子化・ ROI 重視の風潮といった構造的要因により、多くの LAC が経営上の苦境に直面している。
 もっとも、これは「小規模私立校という経営モデル」の持続可能性の問題であり、教養教育という「理念」自体の妥当性が失われたことを直ちに意味するものではないと筆者は考える。研究型大学との比較や、実利主義・エリート主義批判・ STEM 重視との緊張関係といった論争を通じて見えてくるのは、次のことである。リベラルアーツの価値を「どの時間軸・どの指標で測るか」という論点は、必ずしも十分に整理されないまま論じられがちだ。</p>
 <p>日本においては、戦後の学制改革で一般教育の理念が制度上は全大学に導入されたものの、それを大学教育の中核に据え続けてきた事例は限られる。東京大学教養学部のレイト・スペシャライゼーションや、国際教養大学 (AIU) に代表される 2000 年代以降の国際教養系学部・学群の広がりは、理念の受容の仕方も制度としての徹底度も一様ではないことを示している。
 米国モデルをどこまで忠実に移植するかではなく、幅広い分野を横断し批判的に思考する力を養うという理念そのものをどう根づかせるかが、日本における今後の課題であろう。</p>
 <p>筆者の所感を付け加えるなら、リベラルアーツという理念の最大の価値は、特定の大学制度や国の枠組みに縛られない点にある。それは、「複数の分野を横断し、一つの前提を疑い、複数の情報源を照らし合わせて自分なりの判断を下す」という思考の作法そのものにあるように思われる。本稿自体、ささやかながらリベラルアーツ的な試みの一つであったと言えるかもしれない。</p>
-<h2 id="sec9">9. 用語集</h2>
+<h2 id="sec9"><span class="gtag">9</span>用語集</h2>
 <table class="cards">
 <thead>
 <tr>
@@ -542,7 +590,6 @@ AAC&amp;U の調査分析でも、幅広い学び・批判的探究・市民的�
 </table>
 <div class="refs">
 <h2>参考文献・出典一覧</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <a href="https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%99%E3%83%A9%E3%83%AB%E3%83%BB%E3%82%A2%E3%83%BC%E3%83%84">Wikipedia 「リベラル・アーツ」</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> <a href="https://www.britannica.com/topic/liberal-arts">Encyclopaedia Britannica 「 Liberal arts 」</a></li>
@@ -578,5 +625,60 @@ AAC&amp;U の調査分析でも、幅広い学び・批判的探究・市民的�
 </ol>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

@@ -4,173 +4,233 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>人文学の「正しさ」の基準――反証可能性・間主観性・美の問い</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
+  @media (max-width: 640px) {
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
     table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
     table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
     table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
@@ -230,13 +290,13 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 説明できすぎる理論から始める</h2>
+<h2 id="sec1"><span class="gtag">1</span>説明できすぎる理論から始める</h2>
 <p>川に子どもを突き落とす男がいる。もう一人、その子を助けようと、自分から川へ飛び込む男がいる。二人の行動は、正反対である。</p>
 <p>哲学者カール・ポパーは、この二人を例に、ある種の理論を批判した。フロイトの精神分析は、前者を「抑圧された衝動」の表れ、後者を「衝動の昇華」と読み解くことができる。アドラーの個人心理学は、どちらも「劣等感を補い、自分にその力があると証明したい欲求」で説明できる。どちらの理論も、正反対の二つの行動を、きれいに説明してしまう。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
 <p>説明できることは、理論の長所に見える。ポパーは、そこに欠陥を見た。どのような行動が起きても辻褄を合わせられる理論には、「こう観察されたら、この理論は間違いだ」と言える場面が、そもそもない。説明できすぎることが、弱さなのである。</p>
 <p>では、その物差しを、哲学や文学、芸術学にも当ててよいのか。当てれば、これらの学問は「科学ではない」ことになる。それは、これらの学問の価値が低いという意味なのか。本稿は、この問いを順にほぐす。道筋は、科学の強さの確認（ 2 章）、人文学は科学かという問い（ 3 章）、人文学の正しさの基準（ 4 章）、境界に立つ心理学（ 5 章）、美の問いという具体例（ 6 ・ 7 章）である。</p>
 
-<h2 id="sec2">2. 科学の強さは、どこにあるのか</h2>
+<h2 id="sec2"><span class="gtag">2</span>科学の強さは、どこにあるのか</h2>
 <p>科学における「検証可能」とは、仮説や理論の正誤を、実験・観察・データによって、第三者が確かめられる性質を指す。ただし、「確かめる」には二つの向きがある。「正しいと示す」向きと、「誤りだと示す」向きである。前者を重んじたのが検証主義、後者を重んじたのが反証可能性の立場である。</p>
 <table class="cardrow">
 <thead><tr><th>比較項目</th><th>検証主義</th><th>反証主義</th></tr></thead>
@@ -253,8 +313,8 @@
 <p>科学の強さは、「当たること」だけにあるのではない。「外れうる」形で主張していることにある。冒頭の二人の男に戻れば、フロイトとアドラーの理論は、外れる場面を用意していない。この基準に照らすかぎり、強い科学とは呼べない。</p>
 <p>ただし、反証可能性は、科学と非科学を一発で分ける万能の基準とは、現在は見なされていない。実験は理論を単独では試せず、予測が外れても、どこが誤りなのかは一意に決まらないからである。測定の誤差や分類の揺れもあり、反例一つで理論を棄却する判断は、現実には単純ではない。人文学にこの物差しを当てる前に、物差し自体の限界を覚えておきたい。では、観察や実験で外れようのない問いを扱う学問は、どう位置づけられるのか。</p>
 
-<h2 id="sec3">3. 哲学や文学は、科学なのか</h2>
-<h3 id="sec3-1">3.1 狭い意味では、科学ではない</h3>
+<h2 id="sec3"><span class="gtag">3</span>哲学や文学は、科学なのか</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>狭い意味では、科学ではない</h3>
 <p>現代で「科学（サイエンス）」といえば、観察・実験・データに基づいて、客観的な法則を見いだす営みを指す。この狭い意味では、哲学・文学・芸術学の多くの問いは、科学と性質が異なる。理由は三つある。ただし、これは分野ごとの線引きではなく、問いごとの傾向の違いである。</p>
 <ul>
 <li><strong>反証可能性の欠如</strong><br>「善とは何か」「存在とは何か」という問いや、作品の解釈は、実験で「誤りだ」と否定できない。</li>
@@ -264,14 +324,14 @@
 <p>したがって、「これらは科学とは言えない」という感覚は、現代の標準的な基準に照らして妥当である。ただし、人文学のすべての命題が外れようのないものというわけではない。資料によって覆される命題も多い。これは 4.3 で見る。</p>
 <p>また、境界は、分野の間よりも、個々の研究課題の中に引かれる。歴史学には統計的・数量的な研究があり、言語学には実験研究があり、哲学には、論理学や形式認識論のように形式化を重んじる分野がある。逆に、自然科学にも、過去の復元や個別事例の解釈に頼る研究がある。分野の名前で「科学か否か」を決めるより、その課題がどの種類の証拠を要求するかで見るほうが、正確である。</p>
 
-<h3 id="sec3-2">3.2 広い意味では、学問である</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>広い意味では、学問である</h3>
 <p>ところが、「科学」という言葉の範囲は、一つに決まっていない。ドイツ語の Wissenschaft （ヴィッセンシャフト）は、体系立てられた知識、つまり学問全般を指す。英語の science が自然科学を強く連想させるのと、対照的である。ドイツ語圏では、哲学や文学研究が「精神科学」 (Geisteswissenschaften) と呼ばれ、自然科学と並ぶ厳密な学問に数えられてきた。 19 世紀の哲学者ヴィルヘルム・ディルタイは、精神科学の基礎づけを試み、 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 自然は「説明」し、人間の精神の営みは「理解」する、という対比で、二つの学問の方法の違いを論じた。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> ただし、この対比を、科学と人文学を隔てる壁と見るのは単純にすぎる。精神科学には社会科学も含まれ、説明と理解は、一つの研究の中で併用されることも多い。</p>
 <p>歴史を見ても、物理学や心理学の多くは、もとは「自然哲学」などとして、哲学の枝から独立した。科学の土台である論理や認識の枠組みを問い直すのも、哲学の仕事である。</p>
 <div class="note">論理実証主義の全盛期には、検証できない形而上学や価値の命題を、認識としては「無意味」とする動きがあった。ただし、芸術そのものが無意味とされたわけではない。カルナップは、形而上学を、人生への態度を理論の形で表したものと見て、詩のような表現に近いと位置づけた。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 問題にされたのは、態度の表現を、認識の主張として語ることである。現在は、科学は人間の知のすべてを覆えない、という見方が一般的である。「科学ではない」ことと、「価値が低い」ことは、別の事柄である。</div>
 <p>科学が「客観的な事実を解明する道具」だとすれば、哲学・文学・芸術学は、人間にとっての意味や価値を掘り下げ、問い続ける営みである。そう整理できる。だが、それは「別のルールで厳密さを追求している」という主張でもある。そのルールとは、具体的に何なのか。</p>
 
-<h2 id="sec4">4. 人文学は、何をもって「正しい」とするのか</h2>
-<h3 id="sec4-1">4.1 間主観性は、科学にも人文学にもある</h3>
+<h2 id="sec4"><span class="gtag">4</span>人文学は、何をもって「正しい」とするのか</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>間主観性は、科学にも人文学にもある</h3>
 <p>人文学の正しさを支えるものとして、間主観性（共同主観性）がしばしば挙げられる。他の研究者が、同じ資料と同じ論理をたどったとき、その解釈に妥当性があると認められるか。これが問われる。</p>
 <p>ここで注意したいのは、間主観性が人文学だけの代用品ではないことである。ポパーも、科学の言明が誰にでも検査できること、つまり間主観的に検査可能であることを、客観性の条件に挙げた。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup><sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 科学も人文学も、他者の検討にさらされることで正しさを担保する。違いは、検査の相手にある。自然科学では、実験や観測で得られる自然界のデータが、最後の審判になる。人文学では、研究者の間で共有された資料（テキスト・史料・作品）と、論理の筋道が、その役を担う。</p>
 <p>ただし、間主観性は、単なる意見の一致ではない。次の三つは、区別する必要がある。</p>
@@ -282,7 +342,7 @@
 </ul>
 <p>複数の研究者が同じ資料を読み、同じ解釈に達しても、その解釈が正しいとは限らない。研究者の共同体が、同じ時代の偏見や、先行研究の権威を共有している可能性があるからである。そこで、間主観性は、一致という結果ではなく、他者が主張の根拠・手続き・推論を検討し、批判できる状態にあることとして捉えたい。この状態は、共同体の誤りを、あとから別の誰かが正す道を残す。共同体そのものが誤っているとき、誰がそれを決めるのか、という問いに、完全な答えはない。ただ、通説が、新しい史料や別の読みによって覆された例は、この開かれた状態が、実際に働くことを示している。</p>
 
-<h3 id="sec4-2">4.2 正しさの四つの基準</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>正しさの四つの基準</h3>
 <ul>
 <li><strong>一次資料への忠実さ</strong><br>草稿・手紙・公文書・作品の初版など、元の情報に近い資料を、正確に読み解いているか。思い込みや誤読は、厳しく排除される。</li>
 <li><strong>論理の一貫性</strong><br>前提から結論までに矛盾や飛躍がないか。概念の定義が曖昧になっていないか。</li>
@@ -292,12 +352,12 @@
 <p>四つ目は、反証可能性と響き合っている。自説を崩しうる材料を、自分から机に載せる姿勢だからである。人文学の事実の問いは、実験室ではなく、資料と論証の上で、「外れうる」状態を作っているといえる。</p>
 <p>ただし、解釈の問いは、反証可能性だけでは評価できない。同じ資料から複数の読みが並び立つとき、その優劣は、説明力（どれだけ多くの資料を、無理なく説明できるか）、網羅性（都合の悪い資料まで扱えているか）、文脈への適合性（その時代と場所の条件に合うか）などで論じられる。反証可能性を、人文学全体の基準にまで広げる必要はない。</p>
 
-<h3 id="sec4-3">4.3 資料によって外れる例――ヴァッラの論証</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>資料によって外れる例――ヴァッラの論証</h3>
 <p>人文学の命題が、実際に「外れる」例を挙げる。中世には、ローマ皇帝コンスタンティヌスが教皇に西方の統治権を与えた、とする「コンスタンティヌスの寄進状」が、教皇権の根拠として用いられていた。 1440 年ごろ、人文主義者のロレンツォ・ヴァッラは、この文書の言語と歴史的な記述を検討し、 4 世紀の文書としては成り立たないと論じた。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 寄進状を疑う声はそれ以前にもあったが、ヴァッラの論証は、言語の面から文書の信頼を崩した代表例として知られる。</p>
 <p>この論証は、実験ではなく、文献の吟味で行われた。「この文書は 4 世紀に書かれた」という命題が、資料の言語と史実によって、誤りだと示されたのである。人文学が扱う命題のうち、資料の真偽・成立年代・史実の確定のような「事実の問い」は、このように、資料によって外れうる。</p>
 <p>これに対して、「この作品はなぜ心を打つのか」のような解釈の問いでは、同じ資料から複数の読みが並び立つことが多い。ここで効いてくるのが、 4.2 の基準と、次に見る査読である。</p>
 
-<h3 id="sec4-4">4.4 査読の流れ</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>査読の流れ</h3>
 <p>他者の検討にさらす姿勢を制度にしたものが、論文の査読（ピアレビュー）である。流れは自然科学と大きく変わらないが、チェックの中身に人文学らしさがある。以下は一般的な流れであり、学術誌によって細部は異なる。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
 <ol>
 <li><strong>投稿と一次審査</strong><br>編集委員会が、学術誌の主題に合うか、引用規則などの体裁を満たすかを確かめる。</li>
@@ -306,7 +366,7 @@
 <li><strong>判定と修正の往復</strong><br>「採択」「条件付き採択」「不採択」のいずれかが下る。「論理の飛躍を埋めよ」「この先行研究に言及せよ」といった長い査読コメントが付くことも珍しくなく、著者は応答して再提出する。</li>
 </ol>
 
-<h3 id="sec4-5">4.5 自然科学との比較</h3>
+<h3 id="sec4-5"><span class="ntag">4.5</span>自然科学との比較</h3>
 <table class="cardrow">
 <thead><tr><th>比較項目</th><th>自然科学</th><th>哲学・人文学</th></tr></thead>
 <tbody>
@@ -317,8 +377,8 @@
 </table>
 <p>この表は、傾向の違いを示すもので、実際には、歴史学の数量研究のように、両者にまたがる研究も多い。人文学は、何でもありの主観的な感想ではない。資料批判と論理の検証という、公開されたルールの上に成り立っている。ただし、そのルールは、自然科学の「検証」とは別物である。この二つのルールが、同じ一つの学問の中で衝突することがある。その典型が、心理学である。</p>
 
-<h2 id="sec5">5. 境界に立つ心理学</h2>
-<h3 id="sec5-1">5.1 二つの物差しがぶつかる場所</h3>
+<h2 id="sec5"><span class="gtag">5</span>境界に立つ心理学</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>二つの物差しがぶつかる場所</h3>
 <p>「ユング心理学は、客観的なデータ検証が済まないまま一分野として存在しており、心理学といえるか怪しい」。このような言説を、しばしば目にする。これは、前の章で見た二つの物差しが、真正面からぶつかる例である。</p>
 <p>実験心理学・認知科学・脳科学といった現代の主流の基準に照らせば、この批判は、科学哲学的に筋が通っている。ユングの「集合的無意識」「元型（アーキタイプ）」「シンクロニシティ（共時性）」は、物理的に観測できない。どんな実験結果が出ても、理論の側で後から解釈を付けられる。冒頭の二人の男と、同じ構図である。また、夢分析や箱庭療法は、治療者と相談者の「一回限りの内面的な体験」を重んじる。これは、誰がいつ実験しても同じ数値が出る、という再現性のルールになじまない。</p>
 <p>それでもユング心理学が、オカルトとして排除されず、学術と臨床で一定の地位を保つのは、別のルールで評価されているからである。ユングは、世界各地の神話・宗教・錬金術・文学という膨大な文献を比較し、心の普遍的なパターンを抽出した。この手法は、実験科学より、宗教学・文化人類学・哲学の手法に近い。臨床の現場でも、脳内物質の数値だけでは救えない「個人の人生の意味や苦悩」を扱う必要がある。患者が混乱に「物語」を与えて回復する助けとして、ユングの理論は働いてきた。</p>
@@ -326,13 +386,13 @@
 <p>両者の論争は、学問としての優劣の争いというより、どの土俵に乗っているかのずれから生じていると考えられる。フロイトやアドラーの場合も、単純ではない。精神分析は反証できないから科学ではない、という理解は、論争の一方の立場にすぎない。哲学者アドルフ・グリュンバウムは、精神分析の主張は臨床データによって反証されうるものであり、問題は、反証できないことではなく、臨床データが暗示に汚染されていて、支持する証拠として弱いことにある、と論じた。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
 <p>また、認知行動療法を、精神分析の発展形として位置づけるのは正確ではない。認知療法の創始者アーロン・ベックは、もともとフロイトの精神分析に傾倒していた精神科医である。うつ病についての精神分析の仮説を自ら検証し、それを支持する結果が得られなかったことから、独自の認知療法へ進んだ。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 精神分析の「反動」として、あるいは検証の結果として生まれた療法と見るほうが、実情に近い。</p>
 
-<h3 id="sec5-2">5.2 物語の設計図になった元型</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>物語の設計図になった元型</h3>
 <p>科学の基準を外れた理論が、文化の側で、強い力を持つこともある。ユングの元型論がそうである。</p>
 <p>神話学者ジョゼフ・キャンベルは、ユングの元型論などを土台に、世界の神話に共通する構造を、『千の顔をもつ英雄』で「単一神話」として体系化した。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 映画監督のジョージ・ルーカスは、この著作から影響を受けたことを語っており、『スター・ウォーズ』の物語づくりに生かした。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> さらに、脚本家クリストファー・ヴォグラーが、キャンベルの図式を脚本術として解説したことで、この構造は「ヒーローズ・ジャーニー」の名でハリウッドの定番になった。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup></p>
 <p>「老賢者」「シャドウ（影）」「トリックスター」「グレートマザー」といった元型は、ファンタジーや RPG 、アニメのキャラクター造形の型としても使われる。批評の側にも、神話や象徴の繰り返しに注目する「元型批評」が生まれた。ただし、その中身は一様ではない。モード・ボドキンのように、ユングの理論を使って詩を読んだ人がいる一方、 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> ノースロップ・フライは、元型を、文学の中で繰り返し現れる象徴や型として、文学の内側だけで論じた。フライは、文学の研究に、集合的無意識という仮説を必要としなかった。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 元型という言葉が広がっても、それがユングの理論の検証を意味するわけではない。</p>
 <p>この影響力は、「なぜ人は物語に惹かれるのか」という問いに、人文学が応えてきた実績といえる。ただし、影響力が大きいことは、理論が正しいことの証拠ではない。創作や批評の道具として元型を使うことと、元型が人間の心の構造として実在するという主張が検証に耐えることは、別の事柄である。学問としての厳密さと、創作や批評にとっての有用さは、独立した評価軸である。では、同じ問いを、脳の側から攻めたらどうなるのか。話を、造形の美に移す。</p>
 
-<h2 id="sec6">6. 「なぜ美しいか」という問いの居場所</h2>
+<h2 id="sec6"><span class="gtag">6</span>「なぜ美しいか」という問いの居場所</h2>
 <p>ある造形を見て、人はなぜ美しいと感じるのか。デザインに関心のある人なら、一度は抱く問いである。この問いは、学問になるのか。結論を先に述べれば、学問であり、科学としても活発に研究されている。しかも、ここまで見てきた二つのルールの、両方から攻められている。</p>
 <p>ただし、「なぜ美しいと感じるのか」は、一つの問いではない。少なくとも、四つの側面がある。</p>
 <ul>
@@ -356,10 +416,10 @@
 </table>
 <p>この中で、最も「科学らしい」顔をしているのが神経美学である。その実験は、どこまで美の問いに届いているのか。</p>
 
-<h2 id="sec7">7. 脳は、美しさをどう測られたか</h2>
+<h2 id="sec7"><span class="gtag">7</span>脳は、美しさをどう測られたか</h2>
 <p>神経美学 (Neuroaesthetics) は、 2000 年前後に、英国の神経生物学者セミール・ゼキらが提唱した新しい分野である。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 主観的とされてきた「美しさ」を、 fMRI （機能的磁気共鳴画像法。脳の血流の変化から、活動している部位を調べる方法）で、脳の活動として測る。</p>
 
-<h3 id="sec7-1">7.1 三つの実験</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>三つの実験</h3>
 <ul>
 <li><strong>共通の領域の発見（石津智大とゼキの実験）</strong><br>被験者 21 人に、絵画や音楽の抜粋を見聞きさせ、美しさを評価させながら、脳の血流を測った。視覚芸術でも聴覚芸術でも、美しさの評価が強いときには、前頭葉の内側眼窩前頭皮質の活動が強まり、その強さは、申告された美しさの強さに比例した。この部位は、報酬や快に関わる領域の一部である。この特定の実験条件で、視覚と聴覚の美の評価に、この領域の活動の重なりが報告された。これを、人間に普遍的な美の知覚機能があるという結論にまで広げるには、追加の研究が要る。著者ら自身も、この理論を暫定的なものと断っている。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup></li>
 <li><strong>文脈が評価を変える実験（カークらの実験）</strong><br>同じ作品でも、作品の出どころについての説明を変えると、評価が変わり、その変化は、内側眼窩前頭皮質や前頭前皮質の活動の変化と対応して報告された。作品の出どころという文脈が、評価に影響することを、脳活動の面から示す知見である。ブランドや物語が造形の印象を変える現象に、脳科学の側から手がかりを与える。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup></li>
@@ -374,13 +434,13 @@
 </tbody>
 </table>
 
-<h3 id="sec7-2">7.2 測れたことと、測れていないこと</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>測れたことと、測れていないこと</h3>
 <p>これらの実験は、美の問いを反証可能な形に落とした点で、重要である。「美しいと感じたときに、この部位が活動する」という主張は、活動しない事例が見つかれば、誤りだと示せる。</p>
 <div class="note">ただし、慎重な読みが要る。 fMRI は、血流の変化から脳活動を間接的に推定する方法であり、美そのものを直接測るわけではない。また、脳の部位が活動したことから、その部位が「美」を作っていると結論するのは、「逆向きの推論」と呼ばれる、誤りやすい論法である。同じ部位は、美以外の快や感情にも働くからである。 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> また、一つの実験が、そのまま確立した事実になるわけでもない。再現の検討を重ねて初めて、頑健な知見になる。神経美学の内部からも、「美」という概念を、単一の脳反応に絞り込むことの難しさが指摘されている。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup></div>
 <p>さらに重要なのは、脳の画像が答えない問いが残ることである。「なぜルネサンスの比率が、あの時代に美しいとされたのか」は、脳の反応だけでは説明できない。この部分は、歴史と文化を読む人文学の仕事である。神経美学が美学やデザイン学と連携して進められているのは、このためと考えられる。</p>
 <p>もう一つ、区別したいことがある。美的評価に伴う神経活動の特徴を明らかにすることと、美的価値の本質や、美の意味を解明することは、別の仕事である。脳が美を「説明した」ときに解明されたのは、美の経験の仕組みであって、その造形を美しいと判断することの正当性ではない。</p>
 
-<h2 id="sec8">8. 結び――問いを分けるという作法</h2>
+<h2 id="sec8"><span class="gtag">8</span>結び――問いを分けるという作法</h2>
 <p>冒頭の問いに戻る。どんな行動でも説明できる理論は、強いのか、弱いのか。弱い。外れうる形で語らない理論は、科学の土俵では、検討の材料にならないからである。</p>
 <p>では、人文学は科学なのか。答えは、「科学」の意味による。観察と実験で反証可能な命題を積み上げる狭い意味では、科学ではない。体系的で、他者の検討にさらされる知という広い意味では、厳密な学問である。そして、人文学が公開された資料と論理のルールで正しさを担保していることは、「科学ではない」ことが「何でもあり」を意味しない根拠である。</p>
 <p>美の問いは、この整理の有用性を示している。「なぜ人はこの造形を美しいと感じるのか」という一つの問いは、実は複数の問いの束だった。脳はどう反応するのか。その反応は、文脈でどう変わるのか。この比率は、なぜあの時代に尊ばれたのか。前の二つは実験で検証でき、最後の一つは資料と解釈で論じる。問いを分ければ、それぞれに合った方法が見える。さらに、「その造形は、本当に美しいのか」という価値の問いは、実験でも資料でも片づかず、哲学的な議論に残る。</p>
@@ -388,7 +448,7 @@
 <p>学問の厳密さとは、すべての主張が同じ方法で検証できることではない。それぞれの主張が、その性質に応じた適切な批判にさらされ、根拠のある主張と根拠のない主張を区別できることである。他者と結論が一致しなくても、ある解釈が別の解釈より優れていると論じることはできる。そこに、人文学の面白さがある。</p>
 <div class="box"><strong>演習</strong><br>気になる造形を一つ選び、「なぜ美しいか」を三つ以上の問いに分けてみる。それぞれの問いに、実験で確かめられるのか、資料と解釈で論じるのかを書き添える。分け方に迷う箇所が、自分の関心の核である可能性が高い。</div>
 
-<h2 id="sec9">9. ことば集</h2>
+<h2 id="sec9"><span class="gtag">9</span>ことば集</h2>
 <table class="cards">
 <thead><tr><th>用語</th><th>意味</th></tr></thead>
 <tbody>
@@ -405,7 +465,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> Karl R. Popper, <em>Conjectures and Refutations: The Growth of Scientific Knowledge</em>(London: Routledge and Kegan Paul, 1963) , ch. 1.</li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Karl R. Popper, <em>Logik der Forschung</em>(Wien: Julius Springer, 1934) 。英訳は <em>The Logic of Scientific Discovery</em>(London: Hutchinson, 1959) 。</li>
@@ -439,5 +498,60 @@
 </div>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

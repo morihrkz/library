@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>AI は労働をどう書き換え、その果実は誰が受け取るのか――タスクベース理論から再分配政策まで</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -237,29 +285,29 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 序論――問いの立て方を組み直す</h2>
-<h3 id="sec1-1">1.1 悲観論と楽観論の対立</h3>
+<h2 id="sec1"><span class="gtag">1</span>序論――問いの立て方を組み直す</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span>悲観論と楽観論の対立</h3>
 <p>生成 AI をめぐる労働市場論は、おおむね二つの陣営に分かれてきた。一方は、 AI が人間の認知タスクを広範囲に代替し、大規模な失業を招くと予測する悲観論である。もう一方は、蒸気機関からコンピュータまで、過去の技術革新も「仕事を奪う」と恐れられながら、結局は新しい仕事を生み出し、総雇用は増え続けてきたという歴史的パターンを根拠に、過度な悲観を退ける楽観論である。</p>
 <p>両陣営はいずれも十分に説得力のある論拠を持っており、だからこそこの対立は決着することなく繰り返されている。しかし、この対立の立て方そのものに疑いを向けることもできる。「仕事はなくなるか、なくならないか」という設問そのものが、労働という複雑な制度を、あるかないかの一次元の変数へ過度に単純化しているのではないか、という疑いである。</p>
-<h3 id="sec1-2">1.2 交換条件への問い直し</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>交換条件への問い直し</h3>
 <p>同種の単純化は、キャリア選択の場面にもしばしば見られる。「好きな仕事か、稼げる仕事か」という二択は、収入・興味・自律性・持続可能性・将来価値という五つの軸から成る、より多次元の意思決定問題を覆い隠している。同じ構造が、 AI と労働市場をめぐる議論にも存在するのではないか。<strong>ある仕事が「なくなる」か「残る」かではなく、その仕事を構成する個々のタスクの交換条件が、誰にとって、どの軸で、どれだけ変化するのか</strong>を問う方が、生産的である。</p>
-<h3 id="sec1-3">1.3 本稿の構成</h3>
+<h3 id="sec1-3"><span class="ntag">1.3</span>本稿の構成</h3>
 <p>しかし、交換条件が書き換えられるところまでを明らかにしても、まだ問いは終わらない。書き換えの結果として生まれる生産性の向上が、誰の手に渡るのかという分配の問題が残るからである。この問題は、個人がどう働き方を調整するかという水準を超えて、国家がどう制度を設計するかという水準に及ぶ。本稿では、まず労働をタスクの束として捉える視点から何が実際に変わりつつあるのかを確認し（第 2 章）、この五軸モデルを AI 時代に当てはめ直したうえで（第 3 章）、この変化が資本と労働のどちらに有利に働くのかを検討する（第 4 章）。続いて、生産性の分配を国家がどう設計し直せるかという再分配政策の選択肢を類型化し、なぜ国によって選ばれる政策が異なるのかを検討し（第 5 章）、最後に、政策の執行可能性と、個人・国家それぞれが取りうる構えを論じる（第 6 章）。</p>
 
-<h2 id="sec2">2. 労働をタスクの束として見る――代替・補完・エージェント化</h2>
-<h3 id="sec2-1">2.1 タスクベース理論の基礎</h3>
+<h2 id="sec2"><span class="gtag">2</span>労働をタスクの束として見る――代替・補完・エージェント化</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>タスクベース理論の基礎</h3>
 <p>労働経済学において、職業を分析する際の重要な視点の転換は、 Autor, Levy &amp; Murnane (2003) に始まる「タスクベース理論」である。この理論では、職業を単一の塊としてではなく、複数の個別タスクの束として捉える。会計士という職業には、伝票の入力、仕訳の確認、決算書の作成、クライアントへの説明、税務戦略の助言など、性質の異なる複数のタスクが含まれている。技術革新は、職業全体を消滅させるのではなく、その内部のタスク構成を組み替える形で作用する。</p>
 <p>Acemoglu &amp; Restrepo (2019) は、この組み替えを二つの効果に分けて定式化した。第一は<strong>置換効果 (displacement effect)</strong>であり、これまで人間が担っていたタスクを機械やソフトウェアが代替することで、その分の労働需要が失われる。第二は<strong>復元効果 (reinstatement effect)</strong>であり、新しい技術がそれまで存在しなかった新規のタスク――技術の運用、保守、監督、新技術を前提にした新しい業務――を生み出し、そこに新たな労働需要が生まれる。総雇用がどうなるかは、この二つの効果のどちらが速く進むかにかかっている。</p>
 <p>この枠組みを裏づける事例として、しばしば銀行の ATM 導入が引き合いに出される (Bessen, 2015) 。 ATM は窓口担当者が担っていた定型的な現金出納タスクを明確に代替した。しかし、 ATM 導入によって一支店あたりの運営コストが下がったことで銀行は出店数を増やし、窓口担当者の総数はむしろ増加した。ただし、その役割は現金出納から、金融商品の販売や顧客との関係構築へと組み替えられている。ここで注意すべきなのは、復元効果が常に置換効果に追いつくとは限らない点である。 Acemoglu &amp; Restrepo (2019) は、コスト削減効果はわずかだが労働者を置き換えてしまう「ほどほどの自動化 (so-so automation) 」という概念を提示している。この種の技術は、生産性をさほど押し上げないまま雇用と賃金を圧迫しうる。歴史的に総雇用が増え続けてきたという事実は、復元効果が常に十分だったことの証明にはならない。</p>
-<h3 id="sec2-2">2.2 生成 AI に固有の曝露</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>生成 AI に固有の曝露</h3>
 <p>生成 AI が従来の自動化技術と異なる点は、代替の対象が定型的な肉体労働や単純な事務処理ではなく、文章作成、要約、コード生成、意思決定の下準備といった、これまで「ルーティンではない認知タスク」として自動化を免れてきた領域にまで及ぶ点にある。 Eloundou, Manning, Mishkin &amp; Rock (2023) の分析では、米国の労働者の約 80% について、大規模言語モデルによって業務の少なくとも 1 割のタスクが影響を受け、約 19% については業務の半分以上が影響対象になりうるとされる。ただし、こうした「曝露 (exposure) 」の推定は、あるタスクに AI が技術的に到達しうるかを示すものであり、実際に経済的な代替が起きるかどうかとは別問題である点に注意が必要である。 Acemoglu (2024) は、生成 AI の経済全体への影響について既存の推定の多くが誇張されている可能性を指摘し、今後十年間で見込める全要素生産性への押し上げ効果は最大でも 0.66% 程度にとどまるとの試算を示している。技術的な曝露と実際の労働代替のあいだには、コスト、規制、組織の意思決定など、複数の摩擦が介在する。</p>
-<h3 id="sec2-3">2.3 道具からエージェントへ</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>道具からエージェントへ</h3>
 <p>注目すべきは、 AI が単に人間の作業を補助する「道具」から、複数の工程を自律的に遂行する「エージェント」へと重心を移しつつある点である。テストの実行や Git 操作、プルリクエストの作成までを長時間にわたって自律的にこなすコーディングエージェントや、ブラウザ・ファイルシステム・ターミナルを備えた専用環境上でアプリへのサインインから長時間タスクの遂行までを自律的に行う常時稼働型エージェントは、単一のタスクを代替する従来型の自動化とは性質が異なる。個々のタスクを個別に自動化するのではなく、タスクの連鎖そのものを引き受ける主体が現れつつある、という変化である。</p>
 <p>言い換えれば、道具としての AI が人間のタスク遂行を補助するにとどまるのに対し、エージェントとしての AI はタスクの連鎖そのものを引き受けるため、人間の役割は「遂行者」から「検証者」へと移っていく。</p>
 <p>この変化は、タスクベース理論の枠組みに新しい論点を加える。エージェント型 AI が一連のタスクを自律的に遂行する場合、人間に残る役割は、当初のタスクの遂行そのものではなく、その出力を検証し、責任を持って承認するという、より上流の監督タスクへと移行しやすい。これは復元効果の一種と見なせるが、遂行タスクに比べて必要な人数が少なく、求められる技能の性質も異なる点には留意が必要である。</p>
 
-<h2 id="sec3">3. 交換条件の再設計――五軸モデルを AI 時代に当てはめる</h2>
-<h3 id="sec3-1">3.1 五軸モデルの対応表</h3>
+<h2 id="sec3"><span class="gtag">3</span>交換条件の再設計――五軸モデルを AI 時代に当てはめる</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>五軸モデルの対応表</h3>
 <p>ここで、序論で示した五軸モデル――収入・興味・自律性・持続可能性・将来価値――を、 AI によるタスク再編という文脈に具体的に当てはめてみたい <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。五軸それぞれについて、 AI 以前から存在した論点と、 AI 時代に新たに加わる論点を整理すると、次のようになる。</p>
 <table class="cards">
 <thead>
@@ -297,18 +345,18 @@
 </tr>
 </tbody>
 </table>
-<h3 id="sec3-2">3.2 興味の軸への作用</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>興味の軸への作用</h3>
 <p>この整理から見えてくるのは、 AI が労働市場に与える影響が、五軸に対して均等に作用するわけではないという点である。特に<strong>興味</strong>の軸への作用は、従来の自動化論があまり扱ってこなかった論点である。過去の自動化は、主に定型的な肉体労働や単純な事務処理を代替し、中間技能職を空洞化させる「雇用の二極化」を引き起こしてきた (Goos &amp; Manning, 2007) 。しかし、これらの代替対象は、「作業内容そのものへの選好」の対象になりにくいタスクだった。生成 AI が代替しうる文章作成やコード生成といったタスクは、しばしば当人が最も「好き」だと感じる作業そのものと重なる。「好きな活動を仕事として成立させ、そこから収入も得る」統合型の働き方を選んでいる人ほど、この変化の影響を強く受けうるという逆説がここにある。</p>
-<h3 id="sec3-3">3.3 将来価値の軸の重み</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>将来価値の軸の重み</h3>
 <p>もう一つ重要なのは、<strong>将来価値</strong>の軸が持つ相対的な重みの増大である。「まず稼ぐ」ことを優先し、後に別の働き方へ移行する系列型の戦略には、時間的非整合性の罠――「後でやる」という留保が実行されない傾向――が伴う。 AI によるタスク再編は、この罠に加えて別の問題を持ち込む。系列型戦略が「稼ぐ」段階で蓄積する技能や資産そのものが、「移行する」段階に到達する前に陳腐化する可能性である。将来価値の見積もりが不確実になればなるほど、長期の時間軸を前提にした計画は、リスクの高い賭けへと変わる。</p>
 
-<h2 id="sec4">4. 生産性の分配問題――資本と労働、そして再分配政策の四類型</h2>
-<h3 id="sec4-1">4.1 生産性分配と労働分配率</h3>
+<h2 id="sec4"><span class="gtag">4</span>生産性の分配問題――資本と労働、そして再分配政策の四類型</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>生産性分配と労働分配率</h3>
 <p>タスクベース理論は、置換効果と復元効果の綱引きによって総雇用がどう動くかを説明するが、それとは別に、 AI による生産性向上の果実が誰に分配されるのかという問題がある。 Autor &amp; Salomons (2018) は、自動化が必ずしも雇用そのものを減らすわけではないが、生産性の伸びに比べて雇用の伸びが鈍化する傾向――労働分配率の低下――を複数国のデータから示している。</p>
-<h3 id="sec4-2">4.2 資本偏向的技術変化</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>資本偏向的技術変化</h3>
 <p>この論点は、生成 AI をめぐる産業構造とも直結する。 AI 関連の設備投資は、計算資源を保有する少数の大手クラウド事業者に極めて集中している。 AI モデルの開発・提供に不可欠な計算資源そのものが、少数の企業に集約される構造になっている。 Acemoglu &amp; Restrepo (2018) が論じるように、自動化技術は、労働と資本の相対的な生産性を変化させることを通じて、所得の分配そのものを資本側に傾ける「資本偏向的技術変化 (capital-biased technical change) 」として作用しうる。生成 AI による生産性向上が実現したとしても、その果実が計算資源を保有する企業の利益として計上され、賃金という形で労働側に還元される比率が低ければ、総雇用の水準とは独立に、労働分配率は低下しうる。</p>
 <p>ただし、この見立てには留保が必要である。前章で確認したように、 Acemoglu (2024) は生成 AI の生産性への寄与自体を慎重に見積もっており、巨額の設備投資が、確定した需要ではなく競争上の地位を失うことへの恐れによって駆動されている可能性も指摘されている。 AI による価値の再配分は、労働と資本のあいだだけでなく、 UI ・ロジック・データという事業の層のあいだでも同時に進行しており、現時点での巨額投資が将来の収益によって正当化されるかどうかは、なお不確実な賭けの段階にある。</p>
-<h3 id="sec4-3">4.3 再分配政策の四類型</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>再分配政策の四類型</h3>
 <p>この分配問題への処方箋として、しばしば個別の政策――ベーシックインカム (UBI) か、ロボット税か――が二者択一のように提示される。しかし、この提示の仕方は、ここまで繰り返し指摘してきた誤りと同型である。複数の軸を持つ問題を、単一の正解を選ぶ二択に縮約してしまっているのである。実際の政策手段は、大きく四つに整理できる。</p>
 <table class="cards">
 <thead>
@@ -343,31 +391,30 @@
 </table>
 <p>この四類型は互いに排他的ではない。現実の政策論争では、財源調達の手段（ロボット税・ AI 課税）と給付の設計（ UBI ・社会保険再設計）を組み合わせる形で議論されることが多い。<strong>どの再分配政策が「正しい」かではなく、どの政策がどの国の既存の制度・政治連合と整合するか</strong>を問う方が、実際に実現可能な処方箋にたどり着きやすい。この問いを、次章で検討する。</p>
 
-<h2 id="sec5">5. なぜ国によって選択が割れ、誰が推進し誰が抵抗するか</h2>
-<h3 id="sec5-1">5.1 福祉レジームの三類型</h3>
+<h2 id="sec5"><span class="gtag">5</span>なぜ国によって選択が割れ、誰が推進し誰が抵抗するか</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>福祉レジームの三類型</h3>
 <p>福祉国家論の古典である Esping-Andersen (1990) は、先進諸国の福祉制度を、自由主義レジーム（市場中心・選別的給付、米英型）、保守主義レジーム（職域ごとの社会保険中心、大陸欧州・日本型）、社会民主主義レジーム（普遍主義的給付、北欧型）の三類型に整理した。この類型論が示唆するのは、 AI による再分配政策の選択が、白紙の状態から最適な制度を選ぶ問題ではなく、既存の福祉制度の骨格に新しい要素を接ぎ木する問題だという点である。</p>
 <p>社会民主主義レジームの国（たとえばデンマーク）は、失業給付の水準を高く保ちながら再訓練・転職支援を積極的に行う「フレキシキュリティ」モデルをすでに備えている。この国にとって、 AI によるタスク代替への対応は、既存制度の対象範囲とスピードを拡張する漸進的な改革として設計しやすく、前章の四類型でいえば社会保険制度の再設計との親和性が高い。これに対し、保守主義レジームの国――日本はその典型である――は、社会保険が雇用形態（正規雇用としての継続的な就労）に強く紐づいている。この設計は終身雇用を前提にした時代には整合的だったが、 AI によるタスク代替が非正規雇用・フリーランス・ギグワーカーといった雇用形態の労働者に不均等に及んだ場合、既存の社会保険制度そのものが対象から漏れ落ちる労働者を構造的に生み出す。この国では、社会保険制度の再設計は、単なる対象拡張ではなく、雇用形態と給付資格を切り離すという、制度の設計思想そのものの転換を要求する、より困難な改革になる。自由主義レジームの国（たとえば米国）は、選別的給付の伝統が強く、普遍主義的な UBI の導入は既存の制度文化との断絶が大きい。<strong>同じ AI というショックに直面しても、既存制度の骨格が異なれば、政治的に選びやすい処方箋も異なる。</strong>制度は白紙に描かれるのではなく、既存の制度的遺産の上に積み増される。</p>
-<h3 id="sec5-2">5.2 連合政治と技能の資産効果</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>連合政治と技能の資産効果</h3>
 <p>制度の経路依存性は、政策選択の必要条件を示すが、十分条件ではない。既存制度と整合的な政策であっても、それを推進する政治連合が組めなければ実現しない。政策の実現可能性は、政策の内容の妥当性だけでなく、それを支持する勢力が閣僚ポストの配分・政策的距離・コミットメントの信頼性という条件のもとで安定した連合を組めるかどうかに依存する。 AI 再分配政策をめぐる連合政治には、単純な労働対資本という対立軸だけでは捉えきれない複雑さがある。 Iversen &amp; Soskice (2001) が指摘するように、社会保険への選好は、保有する技能がどれだけ職務特殊的か（他の職に転用しにくいか）によって分かれる。 AI によるタスク代替に強く曝露される中間技能層は手厚い再分配を支持する動機を持つ一方、代替されにくい高度専門職や、代替効果よりも資産効果の方が大きい層は、再分配拡充への支持を持ちにくい。</p>
 <p>したがって、再分配政策をめぐる対立は、単純な労働対資本の構図には収まりにくい。むしろ、 AI に曝露される技能や資産を持つ層と、代替されにくいか、資産効果で利益を得る層とのあいだに、対立の線が引かれやすくなる。</p>
-<h3 id="sec5-3">5.3 資本の抵抗と敵意動員</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>資本の抵抗と敵意動員</h3>
 <p>資本側、とりわけ計算資源を保有する大手 AI 企業は、 AI 課税やロボット税の導入に対して強い抵抗勢力になりうる。この抵抗は、単なるロビイングだけでなく、法域を選んで事業拠点を配置するという構造的な交渉力に支えられている。各国・各地方自治体は、データセンター誘致による雇用・税収を求めて優遇措置を競い合っており、この構図は AI 課税の導入局面でも同様に働きうる <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。課税を強化しようとする法域から、より緩やかな法域へ計算資源と利益計上を移すという選択肢が資本側に残る限り、単独の国による AI 課税は、意図した税収を確保できないまま、国内の投資誘致競争力だけを損なうリスクを負う。もう一つの構造的な力学として、「正統性の調達」という論点がある。再分配政策の設計・実行には、増税や給付制度の再編という政治的コストが伴う。このコストを引き受ける代わりに、為政者が特定集団への敵意動員によって不満のはけ口を作り、コストの高い再分配を回避するという選択肢も存在する <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。 AI による雇用不安が広がる局面で、その不安の原因を移民や外国企業といった外部集団に帰属させる言説が政治的に有利になりやすいことは、ポピュリズム政治の分析が示す通りである。</p>
 
-<h2 id="sec6">6. 結論――執行の壁を越えて、個人と国家は何を選べるか</h2>
-<h3 id="sec6-1">6.1 執行段階の三つの壁</h3>
+<h2 id="sec6"><span class="gtag">6</span>結論――執行の壁を越えて、個人と国家は何を選べるか</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span>執行段階の三つの壁</h3>
 <p>連合政治を乗り越えて政策が導入されたとしても、執行段階には別の壁がある。第一に、線引きの問題である。ロボット税は、どの資本財を「労働を代替する」ものとして課税対象にするかという定義の困難を抱える。「ほどほどの自動化」に絞って課税することが理論的には望ましいが、この区別を税務執行の現場で運用可能な基準に落とし込むことは容易ではない。第二に、国際的な租税競争の問題である。資本移動性の高い課税対象に対する一国単独の課税強化は、他国との競争のなかで税収を確保できないまま自国の投資誘致力だけを損なう「底辺への競争 (race to the bottom) 」を招きやすい (Genschel &amp; Schwarz, 2011) 。法人税の引き下げ競争に対して 2021 年に OECD で合意された国際最低税率のような多国間協調の枠組みが参考になるが、 AI 課税についてこの水準の国際合意を形成するには相当の時間を要すると見込まれる。第三に、財源規模の問題である。 UBI のように給付対象を全成員とする設計は、必要な財源規模が既存の社会保障予算の水準を大きく超えうる。<strong>執行可能性という観点からは、野心的な制度ほど実現の困難さが増すというトレードオフが、政策選択の背後に常に存在する。</strong></p>
 <div class="box">
 <p style="margin:0"><strong>保守主義レジームの国（日本を含む）にとって現実的な優先順位は、雇用形態から切り離した社会保険制度の再設計を近い将来の課題として先行させ、 AI 課税による財源調達は、国際的な協調の枠組みが整うことを条件とした中期的な課題として位置づけることだろう。 UBI のような普遍主義的な現金給付は、既存制度との断絶が大きく、当面は理念型としての参照点にとどまる可能性が高い。</strong></p>
 </div>
-<h3 id="sec6-2">6.2 正統性という条件</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>正統性という条件</h3>
 <p>ただし、この漸進的な処方箋にも留保が必要である。再分配政策には常に、敵意動員という政治的により安価な代替肢が存在する。技術的に妥当な政策を設計するだけでは、その政策が実際に選ばれる保証にはならない。制度の存続を最終的に支えるのは、統治される側がその制度を受け入れるだけの正統性を認めるかどうかである <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。 AI による生産性向上の果実がどう分配されるかについて、負担を負う側（資本、あるいは代替されにくい高技能層）が、その分配ルールを不当な収奪ではなく、社会全体の持続可能性のための合理的な取り決めとして受け入れられるかどうかが、どの政策手段を選ぶか以前に問われる条件になる。</p>
-<h3 id="sec6-3">6.3 個人が取りうる構え</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>個人が取りうる構え</h3>
 <p>それでは、個人はどのような構えを取りうるか。第一に、代替が起きにくいのは、定型的な遂行そのものではなく、判断の説明責任を引き受けるタスク、初めて遭遇する状況での意思決定、対面での信頼構築を要するタスクである。技能を選ぶ際には、これらのタスクへの近接性を一つの基準にできる。第二に、「将来価値」の不確実性が高まっている以上、技能への投資は、単一の長期計画としてではなく、複数の選択肢を保持する短期の連鎖として設計する方が合理的である。時間的非整合性の罠――「後で」という留保に期限と実行条件を設定する必要性――は、 AI 時代にはより短い周期で繰り返し適用しなければならない。第三に、 AI による代替は、遂行者としての役割を縮小させる一方で、検証者・監督者としての役割を新設する。この新しい役割に必要な技能――出力の妥当性を評価する専門知識、誤りの責任を引き受ける判断力――を軽視しないことが、復元効果の側に立つための条件になる。</p>
 <p>労働を「時間と能力を何らかの対象と交換する行為」として捉えれば <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 、問われるべきは「何を差し出し、何を得ようとしているのか」という交換条件の明確化である。本稿が個人の水準で示す問いは「自分は AI と何を分担し、その分担条件に、五年後の自分もなお納得できるか」であり、国家の水準で示す問いはその裏返しである。<strong>再分配のルールを、負担を負う側もなお納得できる形で設計できるか</strong>――技術的に精緻な政策設計と、政治的な正統性の調達は、切り離せない一つの課題である。</p>
 
 <div class="refs">
 <h2>注</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> 五軸モデルおよび労働の交換理論としての定式化について、より立ち入った検討は<a href="vocational-choice-structure.html" target="_blank" rel="noopener">「職業選択における動機の二元論を超えて」</a>を参照。</li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> データセンター誘致をめぐる法域間の優遇競争については、<a href="ai-datacenter-politics.html" target="_blank" rel="noopener">「 AI データセンター政治化」</a>を参照。</li>
@@ -401,5 +448,60 @@
 </div>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

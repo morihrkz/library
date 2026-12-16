@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>自由意志は決定論と両立できるか――ラプラスの悪魔からリベット実験まで</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -244,107 +292,107 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 決定論とは何か――ラプラスの悪魔と因果的閉包性</h2>
-<h3 id="sec1-1">1.1 決定論の定義とラプラスの悪魔</h3>
+<h2 id="sec1"><span class="gtag">1</span>決定論とは何か――ラプラスの悪魔と因果的閉包性</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span>決定論の定義とラプラスの悪魔</h3>
 <p>
 議論の出発点として、まず「決定論」という言葉の中身を厳密にしておく必要がある。決定論とは、ある時点の宇宙の完全な物理的状態と、宇宙を支配する自然法則が与えられれば、それ以降のあらゆる出来事の状態が一意に定まる、という主張である。この考えを最も鮮やかに定式化したのが、フランスの数学者ピエール = シモン・ラプラスである。ラプラスは 1814 年の『確率の哲学的試論』の序文で、ある瞬間の宇宙を構成するすべての力と、すべての物体の位置を知る知性が存在すれば、その知性にとって未来は過去と同様に、目の前にすべて見えているはずだと論じた <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。この仮想的な知性は、後に「ラプラスの悪魔」と呼ばれるようになった。
 </p>
 <p>
 決定論という主張それ自体は、経験的に最終決着のついた物理理論ではない。古典力学の枠組みでは決定論はきわめて自然な帰結だったが、 20 世紀に登場した量子力学は、少なくとも標準的な解釈のもとでは、根源的な非決定性を物理法則そのものに組み込んでいるように見える。この論点は本稿の第 4 節で改めて扱うが、ここで押さえておくべきなのは、決定論をめぐる議論の核心は、物理学が最終的に決定論的か非決定論的かという未決着の経験的問題そのものではなく、「もし決定論が真であったなら、自由意志や道徳的責任はどうなるのか」という条件文の形で立てられた哲学的問題だという点である。以下の議論の多くは、この条件文の形式――仮に決定論が正しいとして、という仮定のもとで――進められる。
 </p>
-<h3 id="sec1-2">1.2 宿命論との区別</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>宿命論との区別</h3>
 <p>
 もう一点、あらかじめ区別しておきたい概念がある。決定論と、しばしば混同される「宿命論」の違いである。宿命論とは、個人の行為や選択とは無関係に、ある結果が必然的に生じるという主張であり、そこでは行為者の熟慮や選択そのものが結果に対して無力だとされる。これに対して決定論は、行為者の熟慮・意図・選択もまた、先行する物理的・心理的原因の連鎖の一部として、結果を生み出す因果的な役割を担っている。決定論のもとでも、人が何を熟慮し、何を選ぶかということ自体が、結果を左右する現実の因果的な環である点は変わらない。この区別を怠ると、決定論の主張を実際よりも強く――「何をしても結果は同じだ」という無力感を伴う主張として――誤読してしまう。
 </p>
-<h3 id="sec1-3">1.3 因果的閉包性</h3>
+<h3 id="sec1-3"><span class="ntag">1.3</span>因果的閉包性</h3>
 <p>
 決定論を支える哲学的な背景には、物理的領域の因果的閉包性という考え方がある。これは、あらゆる物理的な出来事の原因は、それに先立つ物理的な出来事の中に十分に見出される、という原則である。人間の意思決定が脳という物理系の中で生じる出来事である以上、この原則のもとでは、意思決定もまた先行する神経活動によって因果的に説明され尽くすことになる。因果関係そのものをどう定義すべきかという問題――規則性説、反実仮想理論、介入主義といった諸理論の対立――は、本サイトの因果推論の哲学に関する既稿で検討した通りであり <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 、本稿はその議論を前提として、因果的閉包性という一つの仮定の帰結を自由意志論の文脈でたどっていく。
 </p>
 
-<h2 id="sec2">2. 決定論と自由意志は両立しないという主張――帰結論法と究極的責任論</h2>
-<h3 id="sec2-1">2.1 帰結論法</h3>
+<h2 id="sec2"><span class="gtag">2</span>決定論と自由意志は両立しないという主張――帰結論法と究極的責任論</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>帰結論法</h3>
 <p>
 決定論が真であれば自由意志は存在しない、と主張する立場を非両立論と呼ぶ。この立場を最も厳密に定式化したのが、アメリカの哲学者ピーター・ヴァン・インワーゲンが 1983 年の著書で提示した「帰結論法」である <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。その骨子はこうである。もし決定論が真であれば、現在のあらゆる出来事は、遠い過去の状態と自然法則から論理的に導出できる。しかし、遠い過去の状態（自分が生まれるよりずっと前の宇宙の状態）を私たちがどうにかする力はなく、自然法則を私たちがどうにかする力もない。したがって、その二つから論理的に導出される現在のあらゆる出来事――自分の行為も含めて――についても、私たちはそれを他のようにする力を持たない。ヴァン・インワーゲンはこの論証を、過去や法則についての事実を変える力がないという直観から出発し、それを一歩ずつ現在の行為にまで及ぼしていく、論理的に閉じた連鎖として組み立てた。
 </p>
-<h3 id="sec2-2">2.2 基本論証</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>基本論証</h3>
 <p>
 帰結論法とは別の角度から非両立論を支えるのが、イギリスの哲学者ゴールウェン・ストローソンが提示した「基本論証」である <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。ストローソンの論証は、決定論の真偽そのものにすら依存しない、より根源的な形を取る。ある行為について道徳的に責任を負うためには、その行為者は自分がどのような性格・欲求・価値観を持つ人物であるかについても、究極的には自分自身の選択によって、その源になっていなければならない。しかし、ある人物が今どのような性格を持つに至ったかは、その人物が生まれつき持っていた気質と、その後の環境によって形成されたのであって、その形成過程そのものを、その人物が形成される以前の自分自身が選び取ることはできない。この点を無限に遡っていけば、誰も自分自身の性格の「第一原因」ではあり得ないという結論に至る。ストローソンはこれを「究極的な自己原因性は不可能である」という命題として要約し、それゆえ誰も、道徳的に非難や称賛に値するという意味での究極的責任を負うことはできないと結論づけた。この立場は決定論を前提としないため、非両立論の中でも「ハード非両立論」と呼ばれ、量子力学が非決定論的であったとしても解消されない難問として提示されている。
 </p>
 <div class="box">
 <strong>自己形成という観察</strong><br>ストローソンの基本論証の出発点は、自分を構成する性格や価値観が、生まれ持った気質と環境の相互作用によって形成されたもので、本人が選び取ったものではない、という観察である。基本論証は、そこから「だから今の自分は、自分の性格の作者ではあり得ない」という主張まで踏み込む。
 </div>
-<h3 id="sec2-3">2.3 ペレブームの応答</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>ペレブームの応答</h3>
 <p>
 アメリカの哲学者デレク・ペレブームは、こうしたハード非両立論の立場に立ちながらも、道徳的責任の概念を完全に放棄するのではなく、応報的な非難や称賛とは異なる形の道徳的実践――たとえば将来の行動を改善するための働きかけ――は決定論のもとでも十分に成立しうると論じている <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。非両立論は、しばしば「自由意志の全面的な否定」と単純化されがちだが、実際にはヴァン・インワーゲンのように自由意志の不在を認めつつも別の形で選択の重みを説明しようとする立場、ペレブームのように道徳的実践の一部を再構築しようとする立場など、内部にかなりの幅がある。
 </p>
 
-<h2 id="sec3">3. 両立論の反撃――「できたかもしれない」の中身を問い直す</h2>
-<h3 id="sec3-1">3.1 他行為可能性の原理への反例</h3>
+<h2 id="sec3"><span class="gtag">3</span>両立論の反撃――「できたかもしれない」の中身を問い直す</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>他行為可能性の原理への反例</h3>
 <p>
 非両立論に対して、決定論と自由意志は矛盾しないと主張する立場が両立論である。両立論の急所は、非両立論が前提としている「自由であるためには、実際に行った行為とは別の行為を行う力（他行為可能性）がなければならない」という原則――これを他行為可能性の原理 (PAP) と呼ぶ――そのものを疑うところにある。
 </p>
 <p>
 この原理への最も鋭い反例を提示したのが、先ほど基本論証を扱ったのとは別の文脈で、アメリカの哲学者ハリー・フランクファートが 1969 年に発表した思考実験である <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。ある人物ジョーンズが、ある行為をしようとしているとする。そこに、ジョーンズの脳を監視している神経科学者ブラックがいる。ブラックは、もしジョーンズが別の行為を選びそうになったら、装置を作動させてジョーンズに元々の行為を強制的に選ばせるつもりでいる。ただし、ジョーンズ自身は結局、誰にも強制されることなく、自分の意志でその行為を選ぶ。このときブラックの装置は一度も作動せず、いわば舞台裏に潜んでいるだけだった。この場合、ジョーンズには「別の行為をする力」は実はなかった（装置がそれを阻止しただろうから）。しかし、それでもジョーンズは自分の意志でその行為を選び、私たちの道徳的直観としても、彼はその行為について責任を負っていると感じられる。フランクファートはここから、道徳的責任は他行為可能性を必要としないと結論づけた。
 </p>
-<h3 id="sec3-2">3.2 階層的欲求論</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>階層的欲求論</h3>
 <p>
 フランクファートは 1971 年の別の論文で、この考えをさらに積極的な理論へと発展させた <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。彼が提示したのは、欲求の階層構造という発想である。人間には、単に何かをしたいという一次的な欲求だけでなく、「その欲求に従って行動したい」「その欲求を持ち続けたい」という、欲求についての欲求（二次的欲求）を持つ能力がある。自由な行為とは、その行為を生んだ一次的欲求が、本人が是認する二次的欲求と一致している（整合している）ときに成立する、という考え方である。喫煙をやめたいと願いながら、その願いに反してタバコに手が伸びてしまう依存症の人物は、一次的欲求と二次的欲求が食い違っている点で、フランクファートの意味では自由に行為していない。決定論が真か偽かということとは独立に、この整合性の有無によって自由の有無を判定できる、というのがフランクファートの両立論の核心である。
 </p>
-<h3 id="sec3-3">3.3 理由応答性</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>理由応答性</h3>
 <p>
 アメリカの哲学者ダニエル・デネットは、この方向をさらに推し進め、進化の過程で獲得された自己制御能力――将来を予測し、複数の選択肢を内的にシミュレートし、衝動を抑制し、理由に応じて行動を修正する能力――こそが、私たちが実際に「自由」と呼ぶに値する能力の中身であると論じた <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。デネットの立場を精密化したのが、ジョン・マーティン・フィッシャーとマーク・ラヴィッツァが提示した「理由応答性」という基準である <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。この基準によれば、ある人物が自由に行為したと言えるのは、実際に別の行為が可能だったからではなく、もし十分な理由が与えられていれば、その理由に応じて行動を変えられたはずだ、という反実仮想的な感受性を、行為を生み出す仕組みそのものが備えているからである。この発想は、因果推論の哲学において検討した介入主義――ある変数に理想的な介入を加えたときに結果がどう変化するかによって因果関係を判定する立場――と、構造的によく似ている <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。両立論者にとっての自由とは、決定論的な因果の鎖から逃れることではなく、その鎖の中に、理由に反応して行動を書き換えられるという特定の構造が組み込まれていることを指している。
 </p>
 
-<h2 id="sec4">4. 非決定論は自由意志を救うのか――リバタリアニズムと運の問題</h2>
-<h3 id="sec4-1">4.1 リバタリアニズムの主張</h3>
+<h2 id="sec4"><span class="gtag">4</span>非決定論は自由意志を救うのか――リバタリアニズムと運の問題</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>リバタリアニズムの主張</h3>
 <p>
 両立論とは別の方向から非両立論に応答するのが、リバタリアニズム（自由意志論、政治哲学上の同名の立場とは無関係）である。この立場は、決定論と自由意志は両立しないという非両立論の診断そのものには同意しつつ、実際の世界は決定論的ではなく、人間には真の意味での他行為可能性があると主張する。
 </p>
-<h3 id="sec4-2">4.2 運の問題</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>運の問題</h3>
 <p>
 リバタリアニズムが直面する最大の難問は、非決定性を持ち込むだけでは自由の説明にならない、という点にある。もし私の決断が非決定論的な過程――たとえば脳内の量子的なゆらぎ――によって左右されているのだとしたら、その決断は私の意志によって導かれたものではなく、単なる偶然によって転がった結果にすぎないのではないか。この批判は「運の問題」と呼ばれ、リバタリアニズムに対する最も強力な反論として位置づけられている <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。決定論が自由を奪うのだとすれば、非決定論もまた、選択を単なるサイコロの目にしてしまうことで、別の仕方で自由を奪っているように見える。
 </p>
-<h3 id="sec4-3">4.3 ケインの応答</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>ケインの応答</h3>
 <p>
 この運の問題に正面から取り組んだのが、アメリカの哲学者ロバート・ケインである <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。ケインは、人間の意思決定のすべてが非決定論的である必要はなく、人生における一部の重大な岐路――複数の価値観や欲求が拮抗し、本人自身どちらに転ぶか予測できないような「自己形成的行為」の瞬間――においてのみ、脳内の非決定論的な過程が意思決定に関与すればよいと論じた。この瞬間には、複数の選択肢のそれぞれについて、本人はその選択を望む十分な理由を持っている（たとえば、目の前の仕事を優先するか、困っている友人を助けるか、という葛藤において、双方に理由がある）。したがってどちらに転んでも、それは単なる偶然ではなく、本人自身が抱えていた複数の理由のいずれかが結実した結果だ、というのがケインの応答である。ただし、この応答が運の問題を完全に解消できているかについては、決着がついていない。批判者は、それでもなお「なぜ他方の理由ではなく、こちらの理由が結実したのか」という問いに対して、非決定論的な過程そのものが答えを与えられない以上、最終的な分岐点は依然として運に委ねられていると指摘する。
 </p>
-<h3 id="sec4-4">4.4 行為者因果説</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>行為者因果説</h3>
 <p>
 別の系統のリバタリアニズムとして、行為者因果説がある。ロデリック・チザムらが提唱したこの立場は、行為の原因を先行する出来事の連鎖に求めるのではなく、行為者そのものが、それ以前の出来事によって決定されない仕方で、新たな因果の連鎖を始動させる特別な能力（行為者因果）を持つと考える。この立場は運の問題を出来事のレベルでは回避できるが、その代償として、出来事の因果によっては説明できない「行為者による始動」という、通常の自然科学が扱う因果概念とは異質な形而上学的装置を導入せざるを得なくなる。因果推論の哲学で検討した通り、介入主義や潜在的結果モデルといった現代の因果理論はいずれも、原因を先行する出来事や変数として扱うことを前提としており <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 、行為者因果説はこの前提そのものを離れる点で、科学的な因果推論の枠組みとの接続が難しい立場だと言える。
 </p>
 
-<h2 id="sec5">5. 脳はいつ「決める」のか――リベット実験とその後の再検討</h2>
-<h3 id="sec5-1">5.1 リベット実験</h3>
+<h2 id="sec5"><span class="gtag">5</span>脳はいつ「決める」のか――リベット実験とその後の再検討</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>リベット実験</h3>
 <p>
 ここまでの議論は主として哲学的な概念分析の領域だったが、 1980 年代以降、神経科学がこの問題に実証的な角度から参入した。その出発点となったのが、アメリカの神経科学者ベンジャミン・リベットが 1983 年に発表した一連の実験である <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。リベットは被験者に、好きなタイミングで手首を動かすよう求め、そのあいだの脳波を計測した。すると、被験者が「今、動かそうと思った」と自己申告する意識的な意図の時点よりも、平均でおよそ 0.35 秒ほど早く、運動の準備に関わるとされる脳波の緩やかな立ち上がり（準備電位）が観測された。この結果は、「意識的な意志が行為を引き起こす」という常識的な順序を逆転させるものとして、大きな注目を集めた。行為を始動させているのは意識的な意志ではなく、無意識の脳内過程であり、意識はその過程が始まった後になって「自分が決めた」という感覚を後追いで生成しているにすぎないのではないか、という解釈である。
 </p>
-<h3 id="sec5-2">5.2 自由否定という余地</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>自由否定という余地</h3>
 <p>
 ただし、リベット自身は、この結果から自由意志の全面的な否定を導くことには慎重だった。リベットが強調したのは、意識的な意図が生じてから実際に動作が始まるまでのごく短い時間の窓の中で、被験者はその動作を「拒否する」自由（いわゆる「自由否定 (free won't) 」）を保持しているという点である <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。無意識の過程が行為の「原案」を用意し、意識がそれを最終的に承認するか拒否するかを判断する、という二段階のモデルであれば、少なくとも拒否権としての自由の余地は残る、というのがリベット自身の立場だった。
 </p>
 <div class="box">
 <strong>解釈上の留意点</strong><br>リベット実験は、被験者に「動かそうと思った瞬間」を時計の文字盤上で内観的に報告させるという手続きに依拠している。この内観報告の精度そのものに疑義を呈する研究者は多く、準備電位の開始時点と意識的意図の報告時点のどちらが「真の決定の瞬間」を表しているかという問いは、実験デザインだけでは完全には決着しない。
 </div>
-<h3 id="sec5-3">5.3 確率的蓄積モデルによる再解釈</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>確率的蓄積モデルによる再解釈</h3>
 <p>
 さらに、準備電位そのものの解釈をめぐって、後年重要な再検討が加えられた。フランスの神経科学者アーロン・シュルガーらは 2012 年、準備電位が「行為の意図を符号化した信号」ではなく、脳内で常に生じているランダムな神経活動のゆらぎが、たまたま一定の閾値を超えたタイミングで運動が引き起こされる、という確率的な蓄積過程のモデルによっても再現できることを示した <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。このモデルが正しければ、準備電位は「これから動く」という決定をあらかじめ体現した信号ではなく、単に神経活動のノイズがたまたま閾値に達したという、決定そのものとは別種の現象である可能性がある。この再解釈は、リベット実験が突きつけたはずの脅威――意識に先立って決定が下されているという主張――そのものを大きく弱めるものとして受け止められている。
 </p>
-<h3 id="sec5-4">5.4 メレによる哲学的批判</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>メレによる哲学的批判</h3>
 <p>
 哲学者の側からも、リベット実験を自由意志否定の証拠として用いることへの批判が重ねられてきた。アメリカの哲学者アルフレッド・メレは、リベットの実験課題（「好きなタイミングで手首を動かす」という、あらかじめ決まっている単純な動作をいつ実行するかという判断）が、私たちが日常的に「自由な選択」と呼ぶ、複数の行為の中から一つを選び取るという、より豊かな意思決定を代表していない点を指摘している <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。メレはまた、準備電位が表しているのは、行為への漠然とした「衝動・傾向」の発生であって、まだ取り消し可能な「決定」そのものではないという区別を導入し、両者を混同することがリベット実験の哲学的な解釈を誤らせてきたと論じている。神経科学の実験結果そのものと、それに対する哲学的な解釈の間には、しばしば見過ごされがちな距離があるという点は、因果推論の哲学で検討した、統計的に有意な相関と因果構造の仮定との関係にも通じる教訓である。
 </p>
 
-<h2 id="sec6">6. 自由意志という信念が持つ実際の効果――道徳心理学からの視点</h2>
-<h3 id="sec6-1">6.1 信念と不正行為</h3>
+<h2 id="sec6"><span class="gtag">6</span>自由意志という信念が持つ実際の効果――道徳心理学からの視点</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span>信念と不正行為</h3>
 <p>
 自由意志が形而上学的に実在するかどうかという問いとは独立に、人々が自由意志の存在を信じているかどうかという事実そのものが、行動に測定可能な影響を与えることを示す研究群がある。アメリカの心理学者キャスリーン・ヴォースとジョナサン・スクーラーは 2008 年、決定論を支持する文章を読ませて被験者の自由意志への信念を実験的に弱めると、その後の課題で不正行為（ずる）をする割合が有意に上昇することを報告した <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。この結果は、自由意志への信念が単なる哲学的な立場ではなく、自己制御や道徳的な行動を支える実践的な足場として機能している可能性を示している。
 </p>
-<h3 id="sec6-2">6.2 実験哲学の知見</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>実験哲学の知見</h3>
 <p>
 一方で、一般の人々（専門的な哲学教育を受けていない人々）が、決定論と自由意志についてどのような直観を実際に抱いているのかを調べる実験哲学という分野も発展してきた。アメリカの哲学者エディ・ナーミアスらの調査研究は、決定論的な宇宙を抽象的に記述して問うと、人々は非両立論的な直観（決定論のもとでは道徳的責任はない）を示しやすい一方、具体的な人物が具体的な悪事を働く場面を描いて問うと、同じ決定論的な設定のもとでも両立論的な直観（それでも責任がある）を示しやすいという、一貫しない結果を報告している <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。この知見が示唆するのは、「自由意志についての素朴な直観」というもの自体が、実は単一の一貫した立場ではなく、問いの提示の仕方によって大きく揺れ動く、複数の心理的な反応の束だという可能性である。これは、非両立論と両立論のどちらが「常識により忠実か」という形で決着をつけようとする議論そのものに、慎重さを求める結果でもある。
 </p>
 
-<h2 id="sec7">7. 結論――何が「自由」の中身として残るのか</h2>
+<h2 id="sec7"><span class="gtag">7</span>結論――何が「自由」の中身として残るのか</h2>
 <p>
 ここまでの議論を、証拠の性質によって層に分けて整理すると、次のようになる。
 </p>
@@ -372,7 +420,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> Laplace, P.-S.(1814). <em>Essai philosophique sur les probabilités</em>. Paris: Courcier. （決定論の古典的定式化、いわゆる「ラプラスの悪魔」）</li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> 本サイト内既稿「「これが原因だ」とどうして言えるのか――因果推論の哲学、ヒュームから統計的因果推論まで」。規則性説・反実仮想理論・介入主義・潜在的結果モデルの検討を参照。</li>
@@ -399,5 +446,60 @@
 </p>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

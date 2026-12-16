@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>部分改革への「水準不満型」反対――方向性への同意と法案否決の学際的検討</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -248,13 +296,13 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 序論――問題の所在と研究課題</h2>
+<h2 id="sec1"><span class="gtag">1</span>序論――問題の所在と研究課題</h2>
 
-<h3 id="sec1-1">1.1 想定例と作業用語</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span>想定例と作業用語</h3>
 <p>政権与党の A 党が、困窮家庭に 10 万円を支給する法案を提出したとする。野党の B 党は、支給の方向そのものには同意しながら、「 20 万円にすべきだ」という理由で反対する。その結果、 10 万円の支給すら実現しない。本稿が扱うのは、この種の反対である。</p>
 <p>この反対は、政策の方向への反対とも、審議の手続への反対とも異なる。反対者は、法案が示す方向を自らの目標と共有している。反対の根拠は、水準（給付額、規制の強度、対象の範囲など）が目標に届かない点に置かれる。本稿では、この構図を指す作業用語として「水準不満型反対」 (level-based opposition) を用いる。これは本稿が便宜上置く分析用語であり、学界で定着した名称ではない。</p>
 
-<h3 id="sec1-2">1.2 研究課題</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>研究課題</h3>
 <p>本稿は次の三つの課題を設定する。</p>
 <ul>
 <li><strong>課題 1</strong><br>この現象に、学術上の定着した名称はあるか。なければ、どの分野のどの概念が近いか。</li>
@@ -262,19 +310,19 @@
 <li><strong>課題 3</strong><br>水準不満型反対は、どのような条件のもとで合理的であり、どのような条件のもとで不合理と評価されるか。</li>
 </ul>
 
-<h3 id="sec1-3">1.3 本稿の構成</h3>
+<h3 id="sec1-3"><span class="ntag">1.3</span>本稿の構成</h3>
 <p>第 2 節で、空間モデルを用いて現象を形式化し、反対が帰結を左右する制度的条件を整理する。第 3 節で、名称と近接概念を分野別に検討する（課題 1 ）。第 4 節で、反対の動機を類型化し、動機を識別するための観察含意を仮説として提示する（課題 2 ）。第 5 節で、三つの事例を検討する。第 6 節で、合理性の条件と規範的評価を論じ（課題 3 ）、第 7 節で結論と課題を述べる。</p>
 
-<h2 id="sec2">2. 分析枠組み――空間モデルによる形式化</h2>
+<h2 id="sec2"><span class="gtag">2</span>分析枠組み――空間モデルによる形式化</h2>
 
-<h3 id="sec2-1">2.1 一次元政策空間での設定</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>一次元政策空間での設定</h3>
 <p>政策を一次元の数直線で表す。ここでは給付額（万円）を取り、現状 q を 0 、 A 党の提案 p を 10 、 B 党の理想点 x を 20 とする。 B 党の効用を、理想点からの距離が大きいほど低くなる u (y) = −|y − x| と置く（ユークリッド型選好）。この設定は、中位投票者定理や空間競争モデルの標準的な出発点である <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。</p>
 
-<h3 id="sec2-2">2.2 素朴な投票の予測</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>素朴な投票の予測</h3>
 <p>この設定で、 B 党が提案 p に賛成する条件は |p − x| &lt; |q − x| である。 q = 0 、 x = 20 のとき、 p は 0 より大きく 40 より小さければよい。 10 万円はこの範囲に入る。したがって、素朴投票 (sincere voting) の想定では、 B 党は賛成するはずである。</p>
 <p>それでも反対が観察されるなら、その理由は基本モデルの外にある。以上を踏まえると、水準不満型反対は「基本モデルでは説明できない行動」であり、政治学はその説明を追加の仮定として置いてきたと整理できる。第 4 節の類型は、この追加の仮定の一覧に当たる。</p>
 
-<h3 id="sec2-3">2.3 反対が帰結を左右する条件</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>反対が帰結を左右する条件</h3>
 <p>B 党の反対で 10 万円案が成立しなくなるのは、 B 党が拒否権者、または採決の鍵を握る少数派である場合に限られる。拒否権者の理論は、同意が必要な主体の数と立場の距離が政策変更の難しさを決めると論じる <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。米国議会を対象とした鍵となる投票者 (pivotal politics) の理論も、フィリバスター阻止に 60 票を要する制度のもとでは少数派が帰結を左右することを示している <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。具体的には、次のような状況が考えられる。</p>
 <ul>
 <li>与党が過半数に届かない少数与党である。</li>
@@ -284,23 +332,23 @@
 </ul>
 <p>B 党が鍵を握らないなら、その反対は法案の成否を変えない。この場合の反対は、立場表明としての意味が中心になる（第 4.4 節）。したがって、「反対の結果として法案が成立しない」という現象と、「水準を理由に反対する」という現象は、別々の条件で成り立つ。両者が重なったときにだけ、想定例の事態が生じる。</p>
 
-<h2 id="sec3">3. 先行研究――名称と近接概念</h2>
+<h2 id="sec3"><span class="gtag">3</span>先行研究――名称と近接概念</h2>
 
-<h3 id="sec3-1">3.1 俗称と推論の誤り</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>俗称と推論の誤り</h3>
 <p>最も近い俗称は、「完璧は善の敵」 (Perfect is the enemy of the good) である。ヴォルテールに帰されることが多い格言であり、完全な解を求めるあまり実現可能な改善を逃す事態を指す <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。ただし学術概念ではなく、反対者の動機の分析を含まない。</p>
 <p>学術上の対応物として近いのは、ニルヴァーナ誤謬 (nirvana fallacy) である。 Demsetz は 1969 年の論文で、現実の制度を理想像と比べて欠陥を指摘し、「だから現実の案は駄目だ」と結論する思考法を批判した <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。代わりに、実在する選択肢どうしを比べる比較制度アプローチを勧める <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。想定例では、「 10 万円は 20 万円に及ばない」という比較が理想との比較に当たる。ただし、この概念は推論の誤りの類型であり、政党の行動を説明する理論ではない。</p>
 
-<h3 id="sec3-2">3.2 政治理論における妥協の議論</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>政治理論における妥協の議論</h3>
 <p>Margalit は、妥協を「協力としては肯定的、高い原則への裏切りとしては否定的」な両義的概念とし、受け入れてはならない妥協を「腐った妥協」 (rotten compromise) と呼んだ <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。この議論の主題は、ミュンヘン協定やヤルタ会談のような、はるかに重い道徳的争点である <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。倫理面で近いが、給付額の水準のような争点にそのまま当てはまるわけではない。</p>
 <p>Gutmann と Thompson は、民主政治は妥協なしには統治できないと論じ、原則を調整し相手を尊重する「妥協の精神」 (compromising mindset) が米国政治で失われていることを問題にした <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup><sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。水準不満型反対を反対側から見た対概念であり、「なぜ妥協しなくなったか」を問う枠組みを提供する。政治理論における妥協論の整理としては <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> もある。</p>
 
-<h3 id="sec3-3">3.3 立法過程論における戦略的投票</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>立法過程論における戦略的投票</h3>
 <p>立法過程論には、ポイズンピル／キラー修正案 (poison pill / killer amendment) の研究がある。元の法案より多数に好まれる修正案が、現状との比較では否決され、結果として法案全体を潰す仕組みで、戦略的投票 (sophisticated voting) の古典的題材である <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup><sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。構造は近いが、修正案の提出を前提とする点で、単純な否決である想定例とは異なる。</p>
 
-<h3 id="sec3-4">3.4 紛争研究におけるスポイラー</h3>
+<h3 id="sec3-4"><span class="ntag">3.4</span>紛争研究におけるスポイラー</h3>
 <p>国際関係論では、 Stedman が、和平合意を自らの権力や利益への脅威とみなして妨害する勢力を「スポイラー」として類型化した。完全型、貪欲型、限定型に分けられる <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup><sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。部分的な合意を壊す主体という点で類比として有用だが、暴力による妨害を前提としており、議会の採決とは様相が異なる。</p>
 
-<h3 id="sec3-5">3.5 小括――名称は分野ごとに分散している</h3>
+<h3 id="sec3-5"><span class="ntag">3.5</span>小括――名称は分野ごとに分散している</h3>
 <p>以上の検討から、課題 1 に対しては次のように答える。本稿の検索の範囲では、水準不満型反対を主題とする、学界で定着した単一の用語は見つからなかった。ただし、これは「無い」ことの断定ではなく、調査範囲内の結論である。分野ごとに近い概念が分散して存在すると言うのが正確である。</p>
 
 <table class="cards">
@@ -317,33 +365,33 @@
 </tbody>
 </table>
 
-<h2 id="sec4">4. 反対の動機の類型と観察含意</h2>
+<h2 id="sec4"><span class="gtag">4</span>反対の動機の類型と観察含意</h2>
 <p>課題 2 に答えるため、水準不満型反対を説明する議論を動機ごとに整理する。実際の反対は、複数の動機が重なっていることが多い。以下は排他的な分類ではなく、分析上の類型である。</p>
 
-<h3 id="sec4-1">4.1 待機の価値</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>待機の価値</h3>
 <p>今の案を受け入れず、交渉を続ければ後でより良い案が通ると見込む動機である。立法交渉の動学モデルは、提案が繰り返される状況で、各主体が現在の提案と将来の見込みを比べて投票することを示した <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。</p>
 <p>第 2 節の設定で簡単に示す。 B 党が反対した場合、確率 π で A 党が 20 万円まで譲り、確率 1 − π で現状 0 に留まるとする。反対による遅れの費用を c （効用の単位）とすると、反対の期待効用は −20 + 20π − c であり、賛成の効用 −10 を上回る条件は π &gt; 1/2 + c/20 である。つまり、譲歩の確率が半分を超え、遅れの費用が小さいほど、反対は合理的になる。これは本稿が説明のために置いた簡易な計算であり、実証的な推定ではない。見込みが外れれば、 10 万円も 20 万円も実現しない共倒れになる。</p>
 
-<h3 id="sec4-2">4.2 固定化（ロックイン）</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>固定化（ロックイン）</h3>
 <p>弱い案が通ると「対策済み」とみなされ、より強い改革の機会が閉じるという動機である。政策は一度制度化されると定着し、後の変更が難しくなる。この性質は、経路依存や収穫逓増の議論で説明される <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。想定例では、「一度 10 万円を配ったから十分だ」という世論が生じ、 20 万円への増額が当分できなくなる、という筋書きが該当する。</p>
 
-<h3 id="sec4-3">4.3 功績と責めの争い</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>功績と責めの争い</h3>
 <p>野党は、与党に功績を与えない方が次の選挙に有利になる場合がある。 Groseclose と McCarty は、議会が大統領の拒否を見込んだ法案をあえて出し、拒否の責めを負わせる均衡を示した <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup><sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。 Lee は、議会多数派の座を競う状況が、党派間の膠着の構造的原因になると論じた <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup><sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。この動機のもとでは、 B 党は政策の中身とは別に、「 A 党の成果にしない」ことを目的に反対する。</p>
 
-<h3 id="sec4-4">4.4 立場表明と表現的投票</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>立場表明と表現的投票</h3>
 <p>投票を結果を変える手段ではなく、支持層への意思表示として使う動機である。 Mayhew は、議員が実績の主張や広告とともに「立場表明」 (position-taking) を再選のための基本的活動に数えた <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。表現的投票の理論も、自分の一票が結果を左右する確率が極めて小さいとき、投票が表現の行為になりうることを論じる <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。想定例では、 B 党が賛成すると 10 万円で十分だと認めたように見えるため、反対の記録を残すこと自体に意味が生じる。</p>
 
-<h3 id="sec4-5">4.5 原則の聖域化</h3>
+<h3 id="sec4-5"><span class="ntag">4.5</span>原則の聖域化</h3>
 <p>特定の水準や理念を、取引できない価値とみなす動機である。 Margalit が区別する「宗教としての政治」と「経済としての政治」のうち、前者の発想に近い <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 。「困窮家庭への支援は 20 万円が最低限」という線を交渉の対象にしないのが、その例である。</p>
 
-<h3 id="sec4-6">4.6 心理的要因</h3>
+<h3 id="sec4-6"><span class="ntag">4.6</span>心理的要因</h3>
 <p>反応的低評価 (reactive devaluation) は、敵対する相手から出た提案だという理由だけで、その価値を低く見積もる傾向である <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 。同じ和平案でも、提案者がイスラエル側かパレスチナ側かで評価が変わるという実験が代表例とされる <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。この概念自体は Ross と Stillinger によって提唱された <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。この知見は、同じ中身の法案でも、提案者が誰かで賛否が変わりうることを示唆する。ただし個人の心理についての知見であり、政党という集団の意思決定にそのまま当てはまるとは限らない。</p>
 <p>そのほか、最善を求める最大化型と、一定の基準で満足する満足化型の対比 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup><sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 、不公平と感じた申し出を自分が損をしても拒む最後通牒ゲームの結果 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> も、関連する心理的要因として挙げられる。</p>
 
-<h3 id="sec4-7">4.7 反対論――漸進主義の擁護</h3>
+<h3 id="sec4-7"><span class="ntag">4.7</span>反対論――漸進主義の擁護</h3>
 <p>弱い改革を受け入れる側の理論的根拠として、 Lindblom の漸進主義がある。大きな変化を一度に求めず、小さな改善を積み重ねる方が政策決定の現実に合うという主張である <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。「 10 万円でも先に成立させる」側の後ろ盾となる議論であり、 4.2 の固定化の懸念とは対立する。</p>
 
-<h3 id="sec4-8">4.8 動機を識別するための観察含意</h3>
+<h3 id="sec4-8"><span class="ntag">4.8</span>動機を識別するための観察含意</h3>
 <p>類型を並べるだけでは、実際の反対がどの動機に基づくかは分からない。そこで、動機ごとに異なる観察上の手がかりを仮説として示す。以下は本稿の仮説であり、検証されたものではない。</p>
 <table class="cards">
 <thead>
@@ -360,26 +408,26 @@
 </table>
 <p>この表の含意は、動機を一つに決めつけず、複数の手がかりを組み合わせて判断する必要がある、という点にある。</p>
 
-<h2 id="sec5">5. 事例の検討</h2>
+<h2 id="sec5"><span class="gtag">5</span>事例の検討</h2>
 <div class="box">
 <strong>確認状況の注記</strong><br>以下の事例には、本稿が二次資料で確認できた記述と、確認できていない記述が混在する。各項の末尾に確認状況を記す。
 </div>
 
-<h3 id="sec5-1">5.1 1974 年、ケネディ上院議員とニクソン大統領の医療保険案（米国）</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>1974 年、ケネディ上院議員とニクソン大統領の医療保険案（米国）</h3>
 <p>ニクソン政権は、民間保険を残しつつ事業主に従業員の保険加入を義務づける案を出した。ケネディ議員は、より包括的な制度が実現可能だと考えてこの案に反対した。その後、ウォーターゲート事件によるニクソンの辞任などで機会は失われ、ケネディは後にこの拒否を悔やんだとされる <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup><sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 。動機の類型では、待機の価値が中心にあったと解釈できる。</p>
 <p><strong>確認状況</strong><br>後悔したとする記述は、ニクソン財団のブログで確認した。ただし同財団はニクソン側に立つ組織であり、記述は一方的である可能性がある。当時の交渉は水面下で進み、ケネディとミルズの案が成立に近づいていたという関係者の証言もある <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> 。したがって、「拒否が全てを潰した」という単純な理解は避けるべきである。</p>
 
-<h3 id="sec5-2">5.2 2009 年、オバマ医療保険改革と公的選択肢（米国）</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>2009 年、オバマ医療保険改革と公的選択肢（米国）</h3>
 <p>下院の進歩派は、強い公的保険の選択肢（パブリック・オプション）がない法案には反対すると宣言していた。実際には、強い公的選択肢を含まない法案に反対票を投じた進歩派はごく少数にとどまったという分析がある <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> 。宣言された反対と実際の反対の落差を示す例であり、立場表明としての反対表明と、鍵を握る場面での投票行動が別物でありうることを示唆する。</p>
 <p><strong>確認状況</strong><br>確認できたのは分析記事の要約であり、票数は未検証である。</p>
 
-<h3 id="sec5-3">5.3 1919 年から 1920 年、ヴェルサイユ条約の上院批准（米国）</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>1919 年から 1920 年、ヴェルサイユ条約の上院批准（米国）</h3>
 <p>ウィルソン大統領は、ロッジ上院議員らが付けた留保条件付きの条約批准を拒み、支持派の議員に反対票を投じさせた。その結果、反対派と合流して批准が否決され、米国は国際連盟に加わらなかった <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup> 。向きは本稿の想定例と逆（留保で薄まった条約を拒む）だが、満足できない案を拒んで何も得られなかった構造の古典例として参照できる。</p>
 <p><strong>確認状況</strong><br>本稿は検索で確認しておらず、通説的な理解に基づく。引用前に原典で確かめる必要がある。</p>
 
-<h2 id="sec6">6. 考察――合理性の条件と規範的評価</h2>
+<h2 id="sec6"><span class="gtag">6</span>考察――合理性の条件と規範的評価</h2>
 
-<h3 id="sec6-1">6.1 合理的な場合と不合理な場合</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>合理的な場合と不合理な場合</h3>
 <p>課題 3 に対して、論点ごとに整理すると次のようになる。</p>
 <table class="cards">
 <thead>
@@ -393,10 +441,10 @@
 </tbody>
 </table>
 
-<h3 id="sec6-2">6.2 費用の帰属と規範的評価</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>費用の帰属と規範的評価</h3>
 <p>表の最後の行が、この現象の倫理面の難しさである。想定例で 10 万円案が潰れて困るのは政党ではなく、支給を待つ家庭である。ニルヴァーナ誤謬という批判が力を持つのは、この点による。反対に、ロックインの危険が現実のものなら、弱い案の拒否は被害を減らすための選択になりうる。どちらに当たるかは、個別の事例で証拠を見て判断するしかない。</p>
 
-<h3 id="sec6-3">6.3 暫定的な命題</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>暫定的な命題</h3>
 <p>以上の検討から、次の暫定的な命題を導く。いずれも検証を要する仮説である。</p>
 <div class="box">
 <ul>
@@ -406,14 +454,13 @@
 </ul>
 </div>
 
-<h2 id="sec7">7. 結論と今後の課題</h2>
+<h2 id="sec7"><span class="gtag">7</span>結論と今後の課題</h2>
 <p>本稿は、方向への同意と水準への不満を理由とする反対を「水準不満型反対」と呼び、三つの課題に取り組んだ。課題 1 については、定着した単一の名称は見つからず、完璧は善の敵、ニルヴァーナ誤謬、腐った妥協、キラー修正案、スポイラーなど、分野ごとの近接概念に分散していることを示した。課題 2 については、待機の価値、固定化、功績と責め、立場表明、原則の聖域化、心理的要因の六類型を整理し、識別のための観察含意を仮説として提示した。課題 3 については、反対が合理的となる条件と、費用が誰に帰属するかによる規範的評価の違いを論じた。</p>
 <p>本稿には次の限界がある。第一に、検索は日本語と英語に限られ、日本の国会における「対案路線」「ねじれ国会」の先行研究は調べていない。第二に、純粋主義と戦略的反対を実際の事例で見分ける実証研究は、今回は見つからなかった。第三に、 Baron と Ferejohn 、 Pierson 、 Mayhew 、 Lindblom 、 Güth 、 Simon 、 Schwartz 、 Krehbiel 、 Tsebelis らの文献は、原典を本稿の作成過程で参照しておらず、書誌情報と要約は既存の知識に基づく。引用の前に原典で確かめる必要がある。今後の課題は、観察含意の仮説を、議会の記名投票や発言記録を用いて検証することである。</p>
 
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> Downs, A. (1957) . <em>An Economic Theory of Democracy</em>. New York: Harper &amp; Row. <a href="https://en.wikipedia.org/wiki/Median_voter_theorem">Wikipedia （中位投票者定理）</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> Tsebelis, G. (2002) . <em>Veto Players: How Political Institutions Work</em>. Princeton: Princeton University Press. <a href="https://en.wikipedia.org/wiki/Veto_player">Wikipedia （拒否権者）</a></li>
@@ -454,5 +501,60 @@
 <p class="endnote">本稿の整理は、学界の合意を示すものではなく、近接する概念を横断的に並べた試みである。観察含意と命題は検証前の仮説であり、事例の解釈は二次資料の範囲にとどまる。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

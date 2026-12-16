@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>「と思う」の機能分析</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -246,9 +294,9 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 問題の設定と方法</h2>
+<h2 id="sec1"><span class="gtag">1</span>問題の設定と方法</h2>
 
-<h3 id="sec1-1">1.1 一つの形式と複数の働き</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span>一つの形式と複数の働き</h3>
 <p>本稿で「と思う」と呼ぶのは、動詞「思う」に引用の格助詞「と」が付いた形式、およびその活用形・接続形（「と思います」「と思って」「と思われる」など）の総称である。日本語のモダリティ研究では、話し手の判断や態度を示す形式の一つとして扱われてきた。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 文末の「と思う」には複数の形態と用法があることも、用例の記述研究で示されている。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
 <p>形式が一つであるのに対し、働きは一様ではない。次の五つの文は、いずれも「と思う」で終わっているが、していることが異なる。</p>
 <table class="cards">
@@ -261,7 +309,7 @@
 </table>
 <p>これらを同一の枠組みで説明できるのか、できないとすればどのような枠組みが必要になるのかが、本稿の問いである。論理学は「と思う」を命題態度の述語として、言語哲学・語用論は発話行為上の標識として、心理言語学は習得と使用における定型として、それぞれ捉える傾向がある。三つの観点は、同じ現象の異なる側面を照らしており、どれか一つが正解というものではない。本稿は、各観点がどの機能をよく説明し、どの機能を取りこぼすのかを検討する。</p>
 
-<h3 id="sec1-2">1.2 英訳を物差しとする方法</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>英訳を物差しとする方法</h3>
 <p>機能を区別する基準を、日本語の内部だけで立てることは難しい。同じ形式の働きの差は、その形式自身には現れにくいからである。そこで本稿は、各用法を英語に訳したときに、「思う」の担っていた働きが英語のどの要素に移るかを観察する。英語には、確信の度合いを副詞や法助動詞で、行為の種類を動詞や文型で、それぞれ別の形式に分けて表す手段が豊富にあり、本稿の例では機能の差が形に出やすい。英訳の形を、機能の差を探るための発見的な物差しとして用いる所以である。</p>
 <p>観察の便宜のため、英訳での現れ方を次の三つの型に分ける。</p>
 <table class="cards">
@@ -273,9 +321,9 @@
 <p>この表は、「と思う」の機能の差が、英訳の形の割れ方に現れうることを示唆する。ただし、この型分けには、次の留保が付く。第一に、一つの日本語文に自然な英訳が複数あることは普通であり、型は文脈によって変わる。表では代表的な訳を一つ挙げて型を付すが、これは傾向を示すものであって、機能と型が一対一に対応するという主張ではない。第二に、英訳の形が分かれることは、日本語側の機能が分かれていることの傍証にとどまり、証明にはならない。英語の語彙の豊かさや慣用の偏りが、差を生んでいる可能性があるからである。第三に、例文は筆者が内省に基づいて作成したものであり、コーパスや母語話者の判断で確認したものではない。したがって、以下の型分けから言えるのは、本稿の例文と訳例においてそのような差が見える、という範囲にとどまる。日英一般についての頻度や傾向は、比較コーパスや訳者間の一致度などの証拠を別に要する。</p>
 <p>あわせて、本文の記述を三つに区別する。「〜とされる」「〜と論じられている」は出典の知見を、「本稿は〜と解釈する」は筆者による日本語への適用・類推を、「仮説である」は未検証の見立てを指す。英語についての理論や習得研究は、日本語の「と思う」を直接に調べたものではなく、比較・理論背景として用いる。文献が実在し主題が関連することは、隣接する日本語の主張を実証することとは同じではない。</p>
 
-<h2 id="sec2">2. 論理学の観点――命題態度と信念論理</h2>
+<h2 id="sec2"><span class="gtag">2</span>論理学の観点――命題態度と信念論理</h2>
 
-<h3 id="sec2-1">2.1 命題態度としての「と思う」</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>命題態度としての「と思う」</h3>
 <p>「雨が降ると思う」は、話し手が、雨が降るという命題 p を信じている、という命題態度の構造として分析できる。ヤッコ・ヒンティッカ (Jaakko Hintikka) 以来の信念論理では、「 a は p を信じている」は、 a が受け入れている可能世界のすべてで p が成り立つこととして形式化される。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> この分析では、「と思う」は補文 p を項にとる述語であり、「と」は補文を導く標識に当たる。</p>
 <p>この見方が最もよく当てはまるのは、他者や過去の自分の信念を記述する文である。「明日が締め切りだと思っていた」は、過去の自分が p を信じていたという記述であり、 p が偽であっても文全体は真でありうる。また、命題態度の文脈では、同じ対象を指す別の表現に置き換えると、真偽が変わることがある（指示的不透明性）。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 「彼は、昨日会った人が犯人だと思っている」の「昨日会った人」を、同じ人物を指す別の記述に替えると、彼の信念の記述としては正しくなくなる場合がある。</p>
 <div class="box">
@@ -298,17 +346,17 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 </div>
 <p>これらの用法は、英訳でも <em>I thought the deadline was tomorrow</em> のように、 <em>think</em> と補文の構造を保つ。保存型である。命題態度の記述としての「と思う」は、英語との対応が最も素直である。</p>
 
-<h3 id="sec2-2">2.2 第一人称の非対称性とムーア的パラドクス</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>第一人称の非対称性とムーア的パラドクス</h3>
 <p>第一人称現在の「と思う」には、他の人称にない非対称性がある。「雨が降っているが、私はそうは思わない」は、命題内容に矛盾がないにもかかわらず、不自然に響く。ジョージ・エドワード・ムーア (George Edward Moore) が取り上げた、「雨が降っているが、私はそれを信じていない」という型の文（ムーア的パラドクス）である。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> ルートヴィヒ・ウィトゲンシュタイン (Ludwig Wittgenstein) は、この問題を、第一人称現在の信念の表明が自分の心の観察報告ではなく、判断の表明に近い働きをすることと関連づけて論じた。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> ただし、これらの英語圏の議論は、日本語の「と思う」を直接に扱ったものではない。本稿は、第一人称現在の「と思う」を「話し手が p を信じている」という記述としてのみ読むと、説明しきれない面が残る、と解釈する。</p>
 <p>日本語には、さらに人称についての制約があると指摘されてきた。筆者の内省では、「彼は雨が降ると思う」は、第三者の信念を述べる文として単独では座りが悪く、「思っている」「思うようだ」などの形をとる。感情や感覚を表す私的述語の人称制約として論じられてきた現象と並行的であり、「思う」にも同種の制約があるのではないかと考える。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup><sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 英語の <em>think</em> では、 <em>He thinks it will rain</em> は自然な文である。ただし、終止形と進行形の違い、報告か推量か、談話文脈など、複数の条件が絡みうるため、この対照は談話条件を揃えた比較ではない。</p>
 <p>この対照から、日本語の終止形「と思う」は、構造上、話し手自身の態度の表明に偏っているように見える。この偏りが、「と思う」を信念の記述から話し手の態度標識へと転用しやすくしている、というのが本稿の解釈である。これは実証的に検証した結論ではなく、仮説である。自然さの判断実験やコーパス用例による確認が、今後の課題となる。</p>
 
-<h3 id="sec2-3">2.3 否定辞上昇と作用域</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>否定辞上昇と作用域</h3>
 <p>否定の位置も、論理的な観点から整理できる。「雨は降らないと思う」では、否定は従属節「降らない」の内側にあり、論理形式としては、 p の否定を信じている (B¬p) と読める。これに対して英語では、 <em>I don't think it will rain</em> のように、否定を主節に置く形が、同じ内容を述べる形として広く用いられるとされる。形式上は「 p を信じていない」（¬Bp ）であるが、しばしば B¬p に近い意味で解釈される。この現象は否定辞上昇として知られ、 <em>think</em> 、 <em>believe</em> 、 <em>suppose</em> などの動詞に特徴的だとされる。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
 <p>¬Bp と B¬p は、論理的には別の命題であり、同値ではない。否定辞上昇の意味論的な分析も一枚岩ではない。ジョン・ガジェフスキ (Jon Gajewski) は、否定辞上昇と否定極性表現のデータをもとに、特定の述語に結びついた前提（「 p か ¬p のいずれかを信じている」という含み）に基づく分析を論じている。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 本稿は、この論争には立ち入らない。</p>
 <p>日本語にも、「降るとは思わない」のような主節否定の形があり、筆者の内省では、「降らないと思う」とは読みや文脈条件が異なる。ただし、この差の実証は本稿の範囲外である。ここで確認できるのは、本稿の例では、日本語の「降らないと思う」が英訳で主節否定に移ることがある、という点にとどまる。この場合、心的動詞と補文の構造は英訳でも保たれるので保存型に分類するが、否定の位置だけは組み替えられている。</p>
 
-<h3 id="sec2-4">2.4 真理条件的分析の限界</h3>
+<h3 id="sec2-4"><span class="ntag">2.4</span>真理条件的分析の限界</h3>
 <p>信念の記述としての分析は、推量や過去の思い込み、あるいは「喜ぶと思って買ってきた」のような理由の表明には適合する。しかし、次の三つの用法では、「話し手が p を信じている」と読んでも、文の働きを捉え損なう。</p>
 <div class="box">
 <ul>
@@ -319,46 +367,46 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 </div>
 <p>これらの用法は、真理条件的な分析の外にあり、その意味で、論理学的分析は「と思う」には信念の記述に還元できない働きがあることを示す反例の提供者として機能する。この残余を扱うのが、次節の言語哲学・語用論である。</p>
 
-<h2 id="sec3">3. 言語哲学・語用論の観点</h2>
+<h2 id="sec3"><span class="gtag">3</span>言語哲学・語用論の観点</h2>
 
-<h3 id="sec3-1">3.1 括弧的動詞と断定の信頼度表示</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>括弧的動詞と断定の信頼度表示</h3>
 <p>言語哲学において、 <em>I think</em> のような表現は、命題態度を述べる主節としてではなく、括弧的 (parenthetical) に働くことがあると指摘されてきた。ジェームズ・オピー・アームソン (J. O. Urmson) は、 <em>I think</em> や <em>I know</em> のような括弧的動詞が、文中や文末に挿入され、話し手の心的状態の記述ではなく、命題の受け取り方を示す標識として働く場合があることを論じた。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> ジョーン・フーパー (Joan B. Hooper) は、主張的述語 (assertive predicates) の類を論じ、補文に主張の主眼がある用法があることを、統語的な証拠とともに示した。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> マンディ・サイモンズ (Mandy Simons) は、この見方を、埋め込み動詞と証拠性・前提の関係の中で整理し直しており、 <em>I think it's raining</em> のような発話の主眼が補文にある場合を論じている。ただし、文頭・文末のすべての <em>I think</em> が同じ働きをするとまでは主張していない。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 英語では、このような <em>I think</em> は文頭にも文末にも置かれ、定型化の度合いも高い。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></p>
 <p>日本語の文末の「と思う」を、この括弧的用法と同じ位置づけで捉えるのは、本稿による比較上の仮説である。「彼はもう出たと思う」の主眼は、「彼がもう出た」にあり、「と思う」はその断定の確からしさを調整している、と本稿は解釈する。この用法は英訳でも <em>I think</em> として保たれる（保存型）。ただし、日本語の引用節構文と英語の括弧的 <em>I think</em> は、統語的位置、形態、談話上の条件が異なる。したがって、ここで言えるのは機能の類似であり、構文の同一視ではない。英語会話の <em>I think</em> の相互行為上の機能と定型性は、エリーゼ・ケルカイネン (Elise Kärkkäinen) の研究に詳しいが、その対象は英語である。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 一方、確信度の調整は、 <em>probably</em> や <em>must</em> のような副詞・助動詞でも担われる。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 同じ働きに複数の形式が使えるので、このときの英訳は、保存型にも転移型にもなる。</p>
 
-<h3 id="sec3-2">3.2 発話内の力と間接発話行為</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>発話内の力と間接発話行為</h3>
 <p>断定の強さの調整は、会話の協調原理とも関わる。ポール・グライス (H. Paul Grice) の質の格率は、確証のないことを言うなと要請する、協調原理の一部である。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 「と思う」を、話し手が p を断定するだけの証拠をもたないことを明示し、この格率を守っていることを示す標識として働くものと見ることは可能だが、これは本稿による解釈の一つであり、グライス自身の分析ではない。ジョン・サール (John Searle) の分析では、断定の誠実性条件は、話し手が p を信じていることである。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 「 p と思う」は、この誠実性条件（信念）をあえて明示することで、 p の真理への責任を弱める、と解釈できる。 p を直接断定する場合に比べ、断定の力が弱まるという対照は、文脈によって変わりうる語用論的な読みである。</p>
 <p>この弱化は、さらに、発話内の力そのものを置き換えることもある。「早めに相談したほうがいいと思う」は、字義上は意見の陳述であるが、実質的には助言、すなわち聞き手への指示的な行為である。サールが間接発話行為として論じた型にあたると見られる。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> ただし、一般理論だけでこの例の解釈が確定するわけではなく、文脈によっては、単なる意見や提案として読まれることもある。 英訳では、 <em>You might want to talk to someone sooner</em> のように、慣習化された間接的な指示表現が選ばれることが多く、働きが「思う」の動詞から法助動詞と文型へ移る（転移型）。 <em>I think you should ...</em> も可能であるが、この場合は、意見の陳述としての性格が残る（保存型）。</p>
 
-<h3 id="sec3-3">3.3 丁寧さとヘッジ</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>丁寧さとヘッジ</h3>
 <p>「と思う」は、丁寧さの標識としても働く。ペネロピ・ブラウン (Penelope Brown) とスティーヴン・レヴィンソン (Stephen Levinson) のポライトネス理論では、相手の領域に踏み込まないための、断定の回避や緩和が、消極的ポライトネスの方策に位置づけられる。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> ジョージ・レイコフ (George Lakoff) は、語の範疇の境界をぼかす表現をヘッジとして論じた。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 「と思う」や <em>I think</em> をこれらの枠組みで扱うのは、本稿による適用であり、両理論が「と思う」を直接検証したわけではない。 「お時間があれば、ご一緒したいと思います」は、願望の「たい」に「と思います」を重ね、二重に緩和している。英訳の <em>If you have time, I'd love to join you</em> では、緩和は、条件節と、仮定法の <em>would</em> に移る（転移型）。</p>
 <p>この観点からは、「と思う」の働きは、命題の確からしさの調整と、対人関係の調整との二つに分けられる。前者は認識的、後者は対人的な機能であり、同じ形式が、状況に応じて両方を同時に担う。両者を独立に検討できることは、機能を分ける実益の一つである。</p>
 
-<h3 id="sec3-4">3.4 意志の表明と遂行的用法</h3>
+<h3 id="sec3-4"><span class="ntag">3.4</span>意志の表明と遂行的用法</h3>
 <p>意志を表す「と思う」は、予測でも、心的状態の観察報告でもない。エリザベス・アンスコム (G. E. M. Anscombe) は、意図の表明が、未来の予測とも、自分の心の観察とも異なる、実践的な知の表現であることを論じた。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 「来月、転職しようと思う」は、話し手が将来の行為を引き受ける表明であり、サールの分類では、約束に近い、世界を言葉に合わせる向きの力をもつ。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> しかし、この文は、すでに決めたことから、まだ迷っていることまで、決意の度合いを区別しない。英訳では、 <em>I've decided to ...</em> 、 <em>I'm going to ...</em> 、 <em>I'm thinking about ...ing</em> のように、決意の度合いごとに別の形式が選ばれ、日本語がその度合いを明示していないことが、英訳の際の選択の必要として表面化する（転移型）。</p>
 <p>儀礼的な宣言の「と思います」は、ジョン・ラングショー・オースティン (J. L. Austin) の遂行的発話の考え方を参照すると整理しやすい。 <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 「それでは始めたいと思います」は、場面により、開始の意向表明、開始の予告、儀礼的な前置きのいずれとしても働きうる。実際の開始は発話後の行動で成立することもあり、発話自体が行為を成立させる典型的な遂行文と同一視はできない。ここでの「と思います」は、命題的内容が乏しく、発話を丁寧にする文体的な標識としての性格が強い、と本稿は解釈する。英訳では、 <em>Let's get started</em> のように、「思う」に対応する要素が現れず、呼びかけや勧誘の形で行為が述べられる（消去型）。この消去は形式上の観察であり、原文に意味がないことの証明にはならない。「発表させていただきたいと思います」のような表現は、 <em>I'd like to present ...</em> と訳せ、婉曲化された遂行表現 (hedged performative) との類比が考えられるが、 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 当該の日本語構文との対応は別に論じる必要がある。</p>
 
-<h3 id="sec3-5">3.5 情報のなわ張りと証拠性</h3>
+<h3 id="sec3-5"><span class="ntag">3.5</span>情報のなわ張りと証拠性</h3>
 <p>日本語の文末形式の選択は、情報が話し手のなわ張りにあるか、聞き手のなわ張りにあるかによって左右される、という「情報のなわ張り理論」が提案されている。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 日英の文形の選択基準の違いを「と思う」を中心に論じた研究もあり、その分析資料が書き言葉であることや、地域差が課題であることは、著者自身が述べている。 <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> したがって、この観点の知見は、一般的な法則としてではなく、示唆的な仮説として扱うのが適切である。</p>
 <p>また、情報の入手経路を示す証拠性の観点からも、「と思う」は位置づけられる。日本語には、「らしい」「ようだ」「そうだ」など、推論や伝聞を区別する形式がある。 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 英語でも、 <em>apparently</em> 、 <em>it seems</em> 、 <em>must be</em> などが、証拠の種類に応じて使い分けられる。 <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 「と思う」は、これらに比べると、証拠の種類を特定しない、中立的な形式であるように見える。これは筆者の見立てであり、「らしい」「ようだ」「そうだ」との対照や、情報源別の用法については、個別の資料による確認が要る。この見立てが当たっているなら、英訳では、文脈から証拠の種類を読み取って別の形式を選ぶ必要が生じ、転移型となりうる。</p>
 
-<h2 id="sec4">4. 心理言語学の観点</h2>
+<h2 id="sec4"><span class="gtag">4</span>心理言語学の観点</h2>
 
-<h3 id="sec4-1">4.1 習得――形式としての <em>I think</em></h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>習得――形式としての <em>I think</em></h3>
 <p>心理言語学の観点からは、心的動詞の習得研究が示唆的である。英語を母語とする幼児の自然発話を調べた研究では、一人の子どもの継続的な記録と、多数の二歳児の短い発話標本をもとに、 <em>think</em> や <em>know</em> のような心的動詞の初期の用法では、心的状態への言及よりも会話上の機能が先行することが報告されている。 <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 補文をとる構文の習得を調べたコーパス研究は、英語を話す七人の子どもの発話を対象に、初期の複雑に見える発話で、主節が完全な命題を表さず、認識標識、注意喚起、発話内の力の標識として働く場合があると報告している。 <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> これらは英語児の発達研究であり、成人の日本語の「と思う」が心理的に記述と標識に分かれることを示すものではない。括弧的な標識としての用法と、心的状態の記述としての用法が、心理的にも分離可能ではないかというのは、本稿の推論であり、前節までの論理学的な読みと語用論的な読みの区別と整合的であるにとどまる。</p>
 <p>日本語の「と思う」の習得については、本稿は先行研究を検討していない。英語についての知見を、日本語へ直接あてはめることはできず、この点は、今後の課題として残る。</p>
 
-<h3 id="sec4-2">4.2 使用と定型化</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>使用と定型化</h3>
 <p>会話における <em>I think</em> の分布を記述した研究は、この形式が、認識的な用法（確からしさの調整）と対人的な用法（不一致の緩和など）の両方で使われることを示している。 <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup> 英語では、 <em>I think</em> が高頻度で用いられ、補文標識 <em>that</em> が脱落することで、一つの定型へ近づいてきたと論じられている。 <sup id="fnref-15-2"><a href="#ref-15">[15]</a></sup> 同様の定型化は、日本語の文末の「と思う」「と思います」にも想定できるが、本稿は、頻度や定型化の程度を実測していない。</p>
 <p>定型化が進めば、話し手は、発話のたびに「思う」の意味を組み立て直さず、まとまりとして使用する可能性がある。この場合、「と思う」の意味は、動詞「思う」の語彙的な意味の総和からは予測しにくい。これは、 3.3 節と 3.4 節で見た、儀礼的な用法や緩和の用法が、命題的な内容をほとんどもたないことと整合する。ただし、これは仮説であり、心理言語学的な実験で確かめたものではない。</p>
 
-<h3 id="sec4-3">4.3 私的自己と「と思う」</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>私的自己と「と思う」</h3>
 <p>日本語の話し手は、「思う」を、自分の内面の表出として使う。廣瀬幸生 (Yukio Hirose) は、直接話法・間接話法を、公的表現と私的表現の引用として捉える仮説を提示し、日本語の報告表現を論じた。 <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> この枠組みを借りれば、第一人称の「と思う」を私的自己の表出として、第三者の記述に別の形式（「思っている」）が要ることを、その側面から解釈できるかもしれない。ただし、これは廣瀬の対象を越える本稿の推論であり、個別の形式と談話条件を示す日本語データによる検討が要る。</p>
 <p>この解釈からは、日本語の「と思う」が、内面を表すという建前のまま、実際には、断定の緩和、対人的な配慮、儀礼的な標識として使われるという、形式と機能のずれが生じる。英語の <em>I think</em> にも、同様のずれはあるが、英語は、このずれを別の形式（副詞、法助動詞、文型）で補いやすいため、英訳の際には、機能ごとに別の形式が選ばれる。</p>
 
-<h2 id="sec5">5. 機能別の分析と英訳による対照</h2>
+<h2 id="sec5"><span class="gtag">5</span>機能別の分析と英訳による対照</h2>
 <p>以上の三つの観点を踏まえ、「と思う」の機能を五つの群に分け、各群の代表例と英訳を対照する。ここでの分類は、英訳との対応を見やすくするための暫定的な整理であり、確立した言語学上の分類ではない。</p>
 
-<h3 id="sec5-1">5.1 認識的機能</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>認識的機能</h3>
 <p>確からしさの調整に関わる群で、推量、記憶や知識の限定、否定的な推量が含まれる。</p>
 <table class="cards">
 <tr><th style="width:30%">日本語</th><th style="width:14%">下位の働き</th><th>英訳の一例</th><th style="width:12%">英訳の型</th></tr>
@@ -369,7 +417,7 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 </table>
 <p>推量は、保存型と転移型の両方で訳せる。確信度の表示が、心的動詞でも副詞でも担えるからである（ 3.1 節）。記憶の「と思う」では、興味深いずれがある。「十時からだった」の過去形は、会議の時刻が過去であることを示すのではなく、記憶に基づく判断であることの標識として働いている。英訳では、時制が現在形の <em>starts</em> になり、記憶に基づくという情報は、 <em>If I remember correctly</em> という別の形式へ移る。時制という文法範疇が、認識的な標識として使われていることが、英訳との対照で見えてくる。否定的な推量は、 2.3 節で見たとおり、否定辞上昇を伴う。</p>
 
-<h3 id="sec5-2">5.2 評価的機能</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>評価的機能</h3>
 <p>話し手の見解や感想を述べる群で、意見、体験の感想、直感が含まれる。</p>
 <table class="cards">
 <tr><th style="width:30%">日本語</th><th style="width:14%">下位の働き</th><th>英訳の一例</th><th style="width:12%">英訳の型</th></tr>
@@ -379,7 +427,7 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 </table>
 <p>この群では、保存型が少ない。意見は、視点を明示する句(<em>In my opinion</em> 、 <em>As I see it</em>)へ移り、感想は、経験を述べる述語(<em>I enjoyed</em> 、 <em>I found it ...</em>)へ移る。感想の場合、「面白かった」という評価述語が、すでに話し手の視点に相対化された判断を表す。個人的な好みや趣味を表す述語についての相対主義的な分析は、この性質を説明する枠組みとして知られる。 <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> 「と思う」は、その主観性を重ねて明示するが、英語は、経験の述語そのものにその主観性を担わせるため、心的動詞が不要になる。この枠組みは、評価文の視点性を考える手がかりにはなるが、「と思う」が冗長な緩和標識であることを直接示す研究ではない。ここでの「と思う」を、論理的には冗長だが、語用論的には断定の緩和として働いていると見るのは、仮説である。</p>
 
-<h3 id="sec5-3">5.3 対人的機能</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>対人的機能</h3>
 <p>相手との関係の調整に関わる群で、助言、同意、反対、理由の表明が含まれる。</p>
 <table class="cards">
 <tr><th style="width:30%">日本語</th><th style="width:14%">下位の働き</th><th>英訳の一例</th><th style="width:12%">英訳の型</th></tr>
@@ -391,7 +439,7 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 </table>
 <p>助言は、 3.2 節で見た間接発話行為である。同意と反対は、英訳で <em>I agree</em> 、 <em>I disagree</em> のように、行為の種類を名指す動詞に移ることが多い。日本語の「そう思う」「そうは思わない」が、信念の有無の形で同意や反対を行うのに対して、英語は、同意や反対という行為を直接述べる傾向がある。これは、オースティンの言う明示的な遂行動詞への転移とも見られる。理由の「と思って」は、予想が動機になる場合（「喜ぶと思って」）は <em>I thought</em> で保存されるが、配慮が動機になる場合（「ご迷惑かと思って」）は、 <em>didn't want to</em> のような意志の表現へ移る。同じ「と思って」でも、働きが予想の記述か、配慮の表明かで、英訳の型が分かれる。</p>
 
-<h3 id="sec5-4">5.4 意志的機能</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>意志的機能</h3>
 <p>話し手の将来の行為についての群で、意志、予定、願望が含まれる。</p>
 <table class="cards">
 <tr><th style="width:30%">日本語</th><th style="width:14%">下位の働き</th><th>英訳の一例</th><th style="width:12%">英訳の型</th></tr>
@@ -402,7 +450,7 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 </table>
 <p>この群はすべて転移型である。日本語は、「しようと思う」という一つの形式で、決定済みから未決定までを覆う一方、英語は、決意の度合いごとに別の形式を選ばせる。 3.4 節で述べた、日本語が決意の度合いを明示しないことが、英訳での形式選択の必要として現れる典型例である。意志の「と思う」が、信念の記述では説明できないことを、英訳の側から確かめることができる。</p>
 
-<h3 id="sec5-5">5.5 儀礼的・文体的機能</h3>
+<h3 id="sec5-5"><span class="ntag">5.5</span>儀礼的・文体的機能</h3>
 <p>発話の内容よりも、場面や文体の調整に関わる群で、儀礼的な宣言、学術的な文体での客観化が含まれる。</p>
 <table class="cards">
 <tr><th style="width:30%">日本語</th><th style="width:14%">下位の働き</th><th>英訳の一例</th><th style="width:12%">英訳の型</th></tr>
@@ -413,7 +461,7 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 </table>
 <p>宣言と決意表明では、「思う」に対応する要素が英訳から消える（消去型）。この観察は、この用法の「と思います」が、命題的な内容に乏しく、丁寧さと場面の儀礼性を示す標識としての性格が強いことと整合的だが、それを証明するものではない。学術的な文体の「と思われる」「と考えられる」は、「思う」の自発形・受身形であり、動作主が消える。英訳でも、 <em>it appears that</em> のような非人称構文や、 <em>the results suggest</em> のような無生物主語へ移り、判断の主体が話し手から、観察や証拠へと置き換わる。これは、主体を消すことで判断を客観化する文体上の技法が、英語にも並行的にあることを示す。</p>
 
-<h2 id="sec6">6. 観点と機能の対応</h2>
+<h2 id="sec6"><span class="gtag">6</span>観点と機能の対応</h2>
 <p>前節までの分析を、観点ごとの説明力の観点から整理して表にまとめる。「○」は、その観点が、機能の主要な側面を説明できること、「△」は一部の側面しか説明できないことを示す。この評価は、本稿の分析に基づく筆者の判断であり、定量的な基準によるものではない。</p>
 <table class="cards">
 <tr><th style="width:18%">機能の群</th><th style="width:16%">論理学</th><th style="width:20%">言語哲学・語用論</th><th style="width:16%">心理言語学</th><th>英訳の型の傾向</th></tr>
@@ -425,17 +473,17 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 </table>
 <p>表から読み取れるのは、論理学的な分析が有効なのは認識的機能に限られ、他の機能では、言語哲学・語用論の道具立てが必要になることである。心理言語学の知見は、機能を直接分類するというよりも、機能の分離可能性や定型化という、機能の存在を支える背景を提供する。本稿の例と訳例の範囲では、英訳の型は、観点の有効範囲とおおむね対応している。保存型は認識的機能に偏り、転移型は評価・対人・意志に広がり、消去型は儀礼的機能に現れる。</p>
 
-<h2 id="sec7">7. 考察</h2>
+<h2 id="sec7"><span class="gtag">7</span>考察</h2>
 
-<h3 id="sec7-1">7.1 三つの観点の関係</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>三つの観点の関係</h3>
 <p>三つの観点は競合するものではなく、機能ごとに説明力が異なる。命題態度の記述に近い用法（推量、過去の思い込み、理由の予想）は論理学が、発話行為に関わる用法（助言、同意、反対、宣言）は語用論が、それぞれ主たる説明を与える。心理言語学は、第一人称現在の用法が、記述から標識へ転じる過程や、定型化の様相を問う。同じ形式が、記述、標識、定型という性質の異なる三つの層を同時にもつとき、そのどの層を前面に出すかが、機能の違いとして観察される、と整理できる。</p>
 <p>この整理に従えば、「と思う」の多義性は、語彙的な多義というよりも、構文的な、あるいは用法上の多機能性として捉えるのが適切ではないかと、本稿は考える。動詞「思う」の意味が複数あるのではなく、一つの構文が、文脈と位置に応じて、異なる層で働く、という見立てである。</p>
 
-<h3 id="sec7-2">7.2 英訳という物差しの有効性と限界</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>英訳という物差しの有効性と限界</h3>
 <p>英訳を物差しとする方法は、機能の差を可視化する点で有効であった。特に、記憶の「と思う」における時制の転移（ 5.1 節）、同意・反対における行為動詞への転移（ 5.3 節）、意志における決意の度合いの分化（ 5.4 節）は、日本語の内部だけを観察していては気づきにくい差であった。</p>
 <p>他方で、この方法には限界がある。第一に、英訳の型は、機能の存在を証明するものではなく、傍証にとどまる。第二に、英語は法表現の語彙が豊富であり、その偏りが、型の分布に反映されている可能性がある。第三に、英語を基準にすることは、英語で区別される機能を優先して見る偏りを生み、英語で区別されない日本語独自の機能を見落とす危険がある。たとえば、 2.2 節の人称制約は、英訳の観察だけでは見えにくい。物差しは、他の言語や、日本語内部の証拠と組み合わせて使う必要がある。</p>
 
-<h3 id="sec7-3">7.3 今後の課題</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>今後の課題</h3>
 <p>本稿は、内省に基づく例文と、先行研究の整理にとどまっており、実証的な検証を欠く。今後の課題として、次の点が挙げられる。</p>
 <ul>
 <li>書き言葉・話し言葉のコーパスを用いた、機能別の使用頻度と、英訳の型の分布の定量的な調査。</li>
@@ -444,13 +492,12 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 <li>日本語の「と思う」の習得についての研究との接続（ 4.1 節）。</li>
 </ul>
 
-<h2 id="sec8">8. 結論</h2>
+<h2 id="sec8"><span class="gtag">8</span>結論</h2>
 <p>本稿は、日本語の「と思う」の機能を、論理学、言語哲学・語用論、心理言語学の観点から分析し、英訳での現れ方を物差しとして対照した。分析の結果、本稿の例の範囲では、次のことが言える。第一に、命題態度としての分析は、推量や過去の思い込みなどの認識的機能に有効であるが、助言、意志、宣言などの用法には適合しない。第二に、これらの用法は、間接発話行為、意図の表明、遂行的発話などの語用論の概念によって説明される。第三に、心理言語学の知見は、記述と標識という二つの用法が分離可能であり、定型化が進みうることを示唆する。第四に、本稿の例と訳例では、機能ごとに、保存型、転移型、消去型という異なる現れ方が見られ、機能の区別を考える手がかりとなる。総じて、「と思う」は、信念を述べる形式であると同時に、信念を述べない働きを多くもつと言える。ただし、これは機能の区別の証明ではなく、発見的な対照にとどまる。</p>
 <p>これらの結論は、内省に基づく例文と先行研究の整理による暫定的なものであり、実証的な検証を要する。それでもなお、「と思う」を一つの意味をもつ動詞として扱うのではなく、複数の層で働く構文として扱う視点は、この形式の研究と、日英の対照研究の双方に、一定の見通しを与えると考える。</p>
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> 益岡隆志『モダリティの文法』くろしお出版、 1991 年。</li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> 仁田義雄『日本語のモダリティと人称』ひつじ書房、 1991 年。</li>
@@ -491,5 +538,60 @@ A 氏の考えをそのまま言っているので、正しい。</li>
 <p class="note">※ 本稿は、先行研究の整理と筆者の内省に基づく試論である。参考文献の書誌情報は、公刊された文献の標準的な書式に従って記したが、引用にあたっては原典で確認されたい。英語例文は、論述のために作成したものである。</p>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

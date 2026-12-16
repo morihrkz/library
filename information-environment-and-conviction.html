@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>誤情報はなぜ広がるのか――知識不足の物語を超えて</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -231,43 +279,43 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 導入――「知らないから信じる」という説明の限界</h2>
+<h2 id="sec1"><span class="gtag">1</span>導入――「知らないから信じる」という説明の限界</h2>
 <p>誤情報がなぜ広まり、訂正になぜ抵抗するのかという問いに対して、もっとも直感に訴える答えは「受け手の知識不足」である。本稿では、正しい情報を追加しさえすれば誤信念が解消するとみなすこの種の説明を、便宜上「知識不足への還元」と呼ぶ。この説明に従えば、対策は単純になる。正しい情報を届ければよい。訂正を出せばよい。事実確認機関を増やせばよい。</p>
 <p>ところが、この想定には二つの弱点がある。第一に、知識量の多い人が誤情報に抵抗力を持つとは限らない。ファツィオらの実験では、参加者が正誤を知っている主張であっても、繰り返し提示されるだけで真実らしさの評定が上がることが確認された <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。知識は反復の効果を完全には打ち消さない。第二に、誤情報が広まる過程には、個人が何を知っているかとは独立に働く要因が関与する。同じ主張に何度触れたか(<mark>反復接触</mark>)、どの集団に属する情報として届いたか(<mark>集団への帰属</mark>)、誰が発信したか(<mark>発信者への信頼</mark>)、そしてどのような順序で目に触れたか(<mark>プラットフォームの推薦設計</mark>)である。これらは知識の量を増やすだけでは変えられない。</p>
 <p>本稿は、誤情報の強さを、受け手の無知よりも、情報が届く経路の構造から説明できると考える。そのため、この四つの経路――<mark>反復接触</mark>、<mark>集団への帰属</mark>、<mark>発信者への信頼</mark>、<mark>プラットフォームの推薦設計</mark>――を順に検討し、最後にそれらがどのように重なり合って一つの情報環境を形づくるかを論じる。</p>
 
-<h2 id="sec2">2. <mark>反復接触</mark>と真実性の錯覚</h2>
-<h3 id="sec2-1">2.1 なじみが確からしさに読み替えられる仕組み</h3>
+<h2 id="sec2"><span class="gtag">2</span><mark>反復接触</mark>と真実性の錯覚</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>なじみが確からしさに読み替えられる仕組み</h3>
 <p>同じ主張に繰り返し触れると、その主張の処理が流暢になる。この処理の流暢さが、無関係のはずの真偽判断に流用される現象を、心理学では真実性の錯覚 (illusory truth effect) と呼ぶ <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。ペニークックらの実験では、フェイクニュースの見出しに一度触れただけの参加者が、その後の正確さの評定課題で有意に高い評定をつけた <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。ここで確認されたのは評定課題上の変化であり、実験参加者がその主張を実生活で信じ続けたか、他者に共有したかまでを直接測定したものではない。それでも、一度の接触で評定が動く点は、誤情報の拡散が「大量に何度も見た人」だけの問題ではない可能性を示唆する。</p>
 <p>前述のファツィオらの実験が指摘するように、この効果は参加者が反対の知識を持っている場合にも部分的に働く <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。つまり、正しい知識を持つことと、繰り返し提示された主張に流暢さを感じてしまうことは、別の心的過程である。前者が信念の内容を扱うのに対し、後者は主張の処理のしやすさという、いわば感覚に近い手がかりを扱う。両者が競合したとき、後者が判断に漏れ出すことがある。ただし、いずれの実験も評定課題という限られた測定に基づいており、実際の共有行動や長期的な信念への効果を同じ精度で示したものではない。</p>
 
-<h3 id="sec2-2">2.2 反復への対処と訂正設計への含意</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>反復への対処と訂正設計への含意</h3>
 <p>この知見は、訂正記事の設計に直接跳ね返る。訂正が誤情報の文言をそのまま引用して掲載すれば、その訂正自体が誤情報への接触回数を一回増やすことになる。ルワンドウスキーらの整理によれば、誤情報は撤回された後も推論や記憶に影響を及ぼし続ける「継続的影響」を持ち、訂正は誤りを否定するだけでなく、事実に基づく代替の説明を積極的に提示する必要がある <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。誤りの引用を最小限にし、正しい情報を前面に置く構成は、<mark>反復接触</mark>が生む効果を訂正の側に取り込む工夫だと理解できる。</p>
 
-<h2 id="sec3">3. <mark>集団への帰属</mark>と社会的アイデンティティ</h2>
+<h2 id="sec3"><span class="gtag">3</span><mark>集団への帰属</mark>と社会的アイデンティティ</h2>
 <p><mark>反復接触</mark>が生む真実性の錯覚は、主張の内容そのものとは無関係に働く。しかし、それだけでは、ある誤情報が特定の集団のあいだでとりわけ広まりやすい理由は説明できない。ここでは、主張の評価が、発信者や受け手の<mark>集団への帰属</mark>によってどう変わるかを検討する。</p>
-<h3 id="sec3-1">3.1 情報は「誰の言葉か」の合図でもある</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>情報は「誰の言葉か」の合図でもある</h3>
 <p>タジフェルとターナーの社会的アイデンティティ理論は、人が自己の評価の一部を、自分が所属する集団の評価から得ることを示した <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。この理論自体は誤情報の訂正を直接検証したものではないが、その枠組みを情報の受容に当てはめると、次のように予想できる。ある主張の評価は、その主張が真か偽かという次元だけでなく、「私たちの側の主張か、相手側の主張か」という次元でも行われうる。政治的に対立する話題では、内集団を非難する訂正は、事実の訂正であると同時に、集団への攻撃として受け取られることがある。</p>
 <p>この現象は特定の政治的立場に固有のものではない。カハンの実験研究は、認知反省テストの成績が高い参加者ほど、党派的・文化的立場に沿った方向に科学的リスク認識を解釈する傾向を示した <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。この結果は、分析的思考力の高さが常に事実認識の党派差を縮めるとは限らないことを示すが、対象は特定の争点・特定の参加者集団であり、あらゆる立場・あらゆる争点で同程度の効果が生じることまで実証したものではない。知識や思考力は、誤情報への抵抗力にも、集団に有利な結論を精緻化する能力にもなりうる。</p>
 
-<h3 id="sec3-2">3.2 動機づけられた推論を非対称に使わない</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>動機づけられた推論を非対称に使わない</h3>
 <p>ここで注意すべきは、「動機づけられた推論」という語を、相手陣営の頑固さを説明するラベルとして一方的に使わないことである。カハンの研究が示すのは、党派的な立場を守るために証拠評価が歪む傾向が、少なくとも一部の争点では特定の政治的立場に限らず観察されるという点であり、この非対称でない可能性を、片方の陣営にだけ都合よく適用しないことが重要である <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 。自陣営の主張の出典を検証する頻度と、相手陣営の主張の出典を検証する頻度に差がないかを、分析者自身も点検する必要がある。</p>
 
-<h2 id="sec4">4. <mark>発信者への信頼</mark>と認識的依存</h2>
+<h2 id="sec4"><span class="gtag">4</span><mark>発信者への信頼</mark>と認識的依存</h2>
 <p><mark>集団への帰属</mark>は、主張の評価を「正誤」以外の軸――「味方の言葉か、相手の言葉か」――に動かす要因だった。この軸は、より一般的に言えば、受け手が発信者をどれだけ信頼しているかという問題の一部でもある。ここでは、<mark>発信者への信頼</mark>が判断の手がかりとして働く仕組みと、その限界を検討する。</p>
-<h3 id="sec4-1">4.1 専門知への依存という前提</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>専門知への依存という前提</h3>
 <p>私たちは、接する情報のほとんどを自分自身で検証することができない。哲学者ハードウィグが論じたように、現代の知識の大部分は、他者の証言への依存――認識的依存――なしには成立しない <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。この前提に立てば、ある主張を評価する際に、その発信者が過去にどれだけ正確であったか、誤りをどう訂正してきたかという実績を手がかりにすることは、非合理な近道ではなく、検証能力に限りのある人間にとって現実的な判断基準である。</p>
 
-<h3 id="sec4-2">4.2 信頼が情報の受け取りを左右するとき</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>信頼が情報の受け取りを左右するとき</h3>
 <p>しかし、この基準は諸刃の剣でもある。ある発信者や機関がひとたび読者の不信を買えば、その後にどれほど妥当な根拠を示しても、説明そのものが届きにくくなりうる。訂正の内容が正しいかどうかという問題と、訂正が信頼されるかどうかという問題は、独立して検討する必要がある。ハードウィグの議論は認識的依存という前提を示すものであり、信頼の毀損がどの程度回復しにくいかを実証的に測定したものではないが、本稿はこの前提から次のように提案する。信頼を支えるのは肩書きの誇示ではなく、どのデータをどう確認し、どこに不確実さが残るかを開示し、誤りが見つかった際に訂正履歴を残す過程そのものである。</p>
 
-<h2 id="sec5">5. <mark>プラットフォームの推薦設計</mark></h2>
+<h2 id="sec5"><span class="gtag">5</span><mark>プラットフォームの推薦設計</mark></h2>
 <p><mark>反復接触</mark>、<mark>集団への帰属</mark>、<mark>発信者への信頼</mark>は、いずれも受け手が情報をどう解釈するかに関わる要因である。しかし、そもそも何を・何度・どの順序で目にするかは、受け手個人の解釈より前の段階で、情報を配信する仕組みによって左右されている。ここでは、この配信の仕組み、すなわち<mark>プラットフォームの推薦設計</mark>を検討する。</p>
-<h3 id="sec5-1">5.1 推薦設計が情報への注意をどう配分するか</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>推薦設計が情報への注意をどう配分するか</h3>
 <p>ヴォソギ、ロイ、アラルがツイッター（現 X ）上の情報拡散を大規模に分析した研究では、ファクトチェック機関が真偽を判定した 2006 年から 2017 年のニュースを対象に、虚偽の情報が真実の情報よりも速く、広く、深く拡散していたことが報告された。虚偽ニュースはより新奇に見え、それへの返信には恐怖・嫌悪・驚きの表現が多かったという分析も示されている <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。ただし、この研究はニュース拡散の観察データを扱ったものであり、推薦アルゴリズムの因果効果や滞在時間の最適化がこの拡散差を生んだことを検証したものではない。多くの推薦・ランキング機能は、利用者の反応など複数の信号を最適化の材料として用いるが、真偽や公共的価値が常に主要な最適化目標になっているとは限らない、という一般的な仮説として理解するのが妥当である。</p>
 <p>この過程を「アルゴリズムが利用者を思想的な泡に閉じ込める」という単純な図式に還元することもできない。バクシー、メッシング、アダミックは、政治的立場を自己申告した米国の利用者約 1,000 万人を対象に、 2015 年当時のフェイスブック上でのニュース接触を分析し、友人ネットワークの構成、ニュースフィードの順位付け、利用者自身のクリック選択のすべてが、立場の異なるニュースへの接触量を形づくっており、その寄与の大きさは立場や指標によって異なることを示した <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。この研究は誤情報の拡散や真偽判断そのものを対象にしたものではないが、実際の情報接触が、フォロー関係、検索行動、報道機関の取捨選択、個人の選好、プラットフォームの設計が重なり合って生じる複合的な過程であることを示す一例として参照できる。</p>
 
-<h3 id="sec5-2">5.2 責任の所在を単純化しない</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>責任の所在を単純化しない</h3>
 <p>リベイロらは、ユーチューブ上の視聴・コメントの長期データと、 2019 年に収集した大量のチャンネル推薦を対象に、特定の政治的傾向を持つチャンネル群を結ぶ経路が推薦ネットワーク上に見られるかを監査した <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。この監査は経路の存在を確かめたものであり、著者ら自身が指摘するとおり、推薦が利用者の信念や政治的態度を実際に変えたことを直接示す研究ではない。利用者の自己選択、事前の関心、外部サイトからの流入といった代替的な説明も排除されていない。他方でゲス、ネイグラー、タッカーの調査は、フェイクニュースの共有が利用者全体に一様に広がっているのではなく、一部の年齢層に偏って集中していたことを報告している <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。これらの知見を総合すると、拡散の説明を「アルゴリズムの設計」か「利用者の選好」かの二者択一に単純化することはできない。推薦を設計する企業、運用方針を定める組織、投稿を共有する個人、情報を検証して伝える報道機関のそれぞれに、異なる種類と範囲の責任があると考えるほうが、現時点の実証研究が示す像に近い。</p>
 
 <div class="box"><strong>四つの経路の要点</strong><br>
@@ -276,17 +324,16 @@
 <mark>発信者への信頼</mark>は、検証能力に限りのある人間にとって現実的な判断基準であるが、一度失われると根拠が届きにくくなりうる資源でもある。<br>
 <mark>プラットフォームの推薦設計</mark>は、利用者の反応など複数の信号を最適化の材料として用いており、真偽や公共的価値が常に主要な最適化目標になっているとは限らない。</div>
 
-<h2 id="sec6">6. 四つの経路の相互作用</h2>
+<h2 id="sec6"><span class="gtag">6</span>四つの経路の相互作用</h2>
 <p>ここまで見てきた四つの経路は、それぞれ別の研究が個別に検討してきたものであり、四つの因果連鎖を単一のデータで実証した研究があるわけではない。以下は、個別研究をつなぎ合わせた統合仮説として、四つの経路がどう連鎖しうるかを考えるものである。強い感情的反応を呼ぶ主張は、プラットフォーム上で拡散されやすい傾向が観察されており <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 、拡散の機会が増えるほど<mark>反復接触</mark>の機会も増え、真実性の錯覚が働きやすくなると考えられる <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 。また、フォロー関係や共有の連鎖が思想的に近い人々のネットワークを介して情報を運ぶ場合、反復して目にする主張は自分と同じ集団に属する発信者から届きやすくなる。この経路が働くとき、<mark>集団への帰属</mark>という評価軸と、<mark>発信者への信頼</mark>という評価軸が重なり、主張の検証が甘くなる条件がそろう。</p>
 <p>この相互作用を踏まえると、訂正や情報リテラシー教育を個人の注意力にのみ委ねる対策は限界を持つ。見出しだけで結論を決めない、発信者の実績を確かめる、感情的な反応の強さと証拠の強さを混同しないといった個人レベルの心がけは有効であるが、それだけで四つの経路すべてに対処できるわけではない。訂正記事の構成、報道機関の訂正慣行、プラットフォームの表示設計、公的機関の説明責任を組み合わせて、検証しやすい情報環境そのものを設計する必要がある。</p>
 
-<h2 id="sec7">7. 結論――個人の性格から社会の情報環境へ</h2>
+<h2 id="sec7"><span class="gtag">7</span>結論――個人の性格から社会の情報環境へ</h2>
 <p>誤情報への信念とその訂正への抵抗が、認知・社会・感情にまたがる複数の要因から生じることは、近年のレビューでも整理されている <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。本稿はこれを、受け手の知識不足や頑固さという単一の原因に還元せず、<mark>反復接触</mark>、<mark>集団への帰属</mark>、<mark>発信者への信頼</mark>、<mark>プラットフォームの推薦設計</mark>という四つの経路に分けて検討してきた。<mark>反復接触</mark>は主張の流暢さを確からしさの手がかりに変え、<mark>集団への帰属</mark>は評価の軸を正誤から味方・敵へと動かし、<mark>発信者への信頼</mark>は検証コストを引き受ける現実的だが脆くなりうる基準として働き、<mark>プラットフォームの推薦設計</mark>は真偽とは別の信号を基準に接触機会を配分しうる。これらは互いに独立した現象ではなく、一つの主張が広まっていく過程で連鎖的に作用しうる。</p>
 <p>したがって、誤情報への対策を「もっと事実を知らせる」という一手に集約することはできない。反復の設計、集団間の対話の場、発信者の説明責任、プラットフォームの表示設計という複数の水準に働きかけて初めて、訂正が届き、記憶に残り、判断に反映される条件が整う。確信の強さを個人の性格の問題として語るのではなく、その確信を支えている社会の情報環境の構造として捉え直すことが、この問題を扱う出発点になる。</p>
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Lisa K. Fazio, Nadia M. Brashier, B. Keith Payne, and Elizabeth J. Marsh, "Knowledge Does Not Protect Against Illusory Truth," <em>Journal of Experimental Psychology: General</em>, vol. 144, 2015. 正しい知識を持つ参加者にも反復による真実性の錯覚が生じることを示した研究。 <a href="https://doi.org/10.1037/xge0000098">論文 DOI</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> Gordon Pennycook, Tyrone D. Cannon, and David G. Rand, "Prior exposure increases perceived accuracy of fake news," <em>Journal of Experimental Psychology: General</em>, vol. 147, 2018. 一度の接触が正確さの評定を高めることを示した実験研究。 <a href="https://doi.org/10.1037/xge0000465">論文 DOI</a></li>
@@ -304,5 +351,60 @@
 </div>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

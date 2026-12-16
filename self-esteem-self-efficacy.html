@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>「自己肯定感」と「自己効力感」――二つの語はどこで重なり、どこで分かれるのか</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -240,7 +288,7 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 発端――テレビでの一言を整理する</h2>
+<h2 id="sec1"><span class="gtag">1</span>発端――テレビでの一言を整理する</h2>
 <p>番組で山口氏は、「これからの日本で変えてほしいもの」として、「自己肯定感礼賛文化　ありのまま絶賛文化」を挙げた。記事から読み取れる主張は、次の三点に整理できる。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></p>
 <ul>
 <li>自己効力感とは、挑戦し、成功し、小さな段階（スモールステップ）を積み重ねることで、自分自身を信頼できるようになることだ。これが基本である。</li>
@@ -249,13 +297,13 @@
 </ul>
 <p>見出しは「猛批判」だが、中身をよく読むと、山口氏は自己肯定感を全否定してはいない。「セーフティネットとしての自己肯定感」の存在は認めており、批判の標的は、その肥大化と、「ありのまま」の絶賛である。冒頭の「自己効力感の間違い」という言い方も、語の定義の誤りを指摘したというより、本来は効力感を育てるべき場面で肯定感ばかりが語られている、という趣旨だと読める。</p>
 <p>この読みを前提に、本稿は三つの問いを立てる。第一に、二つの語は学術的にどう定義され、どこまで区別できるのか。第二に、成功が先か、肯定が先か。実証研究は何を示すのか。第三に、「ありのまま」を肯定するとは、哲学的に何を意味し、何を意味しないのか。</p>
-<h2 id="sec2">2. 二つの概念の定義</h2>
+<h2 id="sec2"><span class="gtag">2</span>二つの概念の定義</h2>
 <p>議論の出発点は定義である。「自己肯定感」は日常語として広く使われるが、「自己効力感」は心理学の術語である。まず、それぞれの来歴と意味を確かめる。</p>
-<h3 id="sec2-1">2.1 自己効力感――「できる」という見込み</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>自己効力感――「できる」という見込み</h3>
 <p>自己効力感 (self-efficacy) は、アルバート・バンデューラが 1977 年に提唱した概念である。ある結果を得るために必要な行動を、自分がうまく遂行できるという確信を指す。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> この確信は、課題や状況ごとに異なる（領域特異的である）。人は、英語の試験には自信があっても、人前での講演には自信がない、ということがありうる。</p>
 <p>効力感は、行動の選択、投じる努力の量、困難に直面したときの持続を左右する。バンデューラは、効力感の源泉を四つに整理した。すなわち、成功体験（遂行の達成）、代理経験（他者の成功の観察）、言語的説得（励まし）、生理的・情動的な状態である。なかでも成功体験は、自分自身の実績に基づくため、最も強い源泉とされる。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></p>
 <p>山口氏の言う「挑戦して、成功して、スモールステップを積み重ねる」は、この第一の源泉をほぼそのまま述べたものである。この点で、氏の説明は心理学の標準的な理解に忠実だといえる。</p>
-<h3 id="sec2-2">2.2 自己肯定感――「いてよい」という感覚</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>自己肯定感――「いてよい」という感覚</h3>
 <p>日本語の「自己肯定感」は、英語の self-esteem （日本の心理学では「自尊感情」「自尊心」と訳されることが多い）に重ねて使われることが多い。ただし、一対一に対応する術語ではない。ローゼンバーグは、 self-esteem を、自己に対する全般的な肯定的または否定的な態度と定義し、 10 項目の尺度を作った。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 項目は「自分は価値のある人間だと思う」といった、自己の価値への全般的な評価である。</p>
 <p>効力感が「何ができるか」を問うのに対し、肯定感（自尊感情）は「自分はどういう存在か」を問う。この問いの違いが、両者を分ける最も基本的な線である。</p>
 <div class="box">
@@ -268,16 +316,16 @@
 <li>自己有用感：教育行政の文脈で用いられる語で、他者の役に立っているという感覚を指す。</li>
 </ul>
 </div>
-<h3 id="sec2-3">2.3 ジェームズの分数式――二つを結ぶ最初の補助線</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>ジェームズの分数式――二つを結ぶ最初の補助線</h3>
 <p>両者の関係を考えるとき、 19 世紀の心理学者ウィリアム・ジェームズの定式が役に立つ。ジェームズは、自尊心を「成功を、願望（要求水準）で割ったもの」と表した。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> この式では、自尊心を上げる道が二つある。分子の成功を増やすか、分母の要求水準を下げるかである。</p>
 <p>山口氏の言う「成功の積み重ね」は分子を増やす道であり、「ありのまま」は、見方によっては分母を調整する道だと読める。ジェームズ自身も、自分が賭けていない領域の失敗には傷つかない、と書いた。心理学者であろうとする自分は他人のほうが心理学に詳しいと悔しいが、ギリシア語の無知には平気だ、という例である。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> つまり、自尊心は能力の総量ではなく、「何に賭けているか」との比で決まる。この着想は、次章の区別につながる。</p>
-<h2 id="sec3">3. 「間違い」と言えるか――重なりと区別</h2>
+<h2 id="sec3"><span class="gtag">3</span>「間違い」と言えるか――重なりと区別</h2>
 
-<h3 id="sec3-1">3.1 学術上の近さと遠さ</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>学術上の近さと遠さ</h3>
 <p>バンデューラ自身は、二つを明確に区別した。自尊心は自己の価値についての判断であり、効力感は自己の能力についての判断である。両者の間に固定的な関係はない。自分がある領域で無能だと判断しても、その領域に価値を置かなければ、自己の価値は傷つかないからである。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> これはジェームズの例と同型である。</p>
 <p>他方で、重なりを重くみる立場も古くからある。ブランデンは、自尊心を、自己効力と自己尊重という二つの要素からなるものと定義した。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> タファロディとスワンも、自尊心を「自己有能感」と「自己愛好 (self-liking) 」の二次元で捉えた。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> さらに、ジャッジとボノのメタ分析は、自尊感情、全般的な自己効力感、統制の所在、情緒安定性の四つが、いずれも職務満足や職務成績と関連することを示した。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> ジャッジらは別の研究で、この四つが互いに強く関連し、「中核的自己評価」という一つの高次の因子にまとまることを示している。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
 <p>以上を踏まえると、二つの語は「同じもの」ではないが、「近い親戚」である。したがって、「自己肯定感は自己効力感の間違い」という断定は強すぎる。他方、区別を意識せよという提案は有効である。</p>
-<h3 id="sec3-2">3.2 日本語の事情――一語が多くを吸収している</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>日本語の事情――一語が多くを吸収している</h3>
 <p>山口氏の苛立ちには、日本語に固有の事情が関係していると考えられる。「自己肯定感」は、育児、教育、職場、自己啓発の各領域で、「高めるべきもの」として頻繁に語られる。その過程で、自信、自尊心、自己受容、自己効力感、さらには単なる前向きさまでが、この一語に吸収されてきた。日本の若者の自己評価が国際比較で低いという調査結果が繰り返し報じられてきたことも、関心を押し上げた背景だろう。</p>
 <p>吸収が進むと、何を高めたいのかが曖昧になる。挑戦への見込みを高めたい場面でも、「自己肯定感を高めよう」と言われる。山口氏の「あれは『自己効力感』の間違いなんですよ」は、この曖昧さへの異議申し立てとして読めば、的を射ている。</p>
 <table class="cards">
@@ -295,35 +343,35 @@
 <tr><td data-label="観点">代表的な尺度</td><td data-label="自己効力感">課題ごとに作る効力感尺度。全般的な傾向を測るものに、一般性セルフ・エフィカシー尺度がある</td><td data-label="自己肯定感（自尊感情）">ローゼンバーグ自尊感情尺度（ 10 項目）</td></tr>
 </tbody>
 </table>
-<h2 id="sec4">4. 因果の向きをめぐる実証研究</h2>
+<h2 id="sec4"><span class="gtag">4</span>因果の向きをめぐる実証研究</h2>
 <p>成功が先か、肯定が先か。この問いに、実証研究は単純な答えを与えていない。ただし、大づかみな傾向は読み取れる。</p>
 <p>バウマイスターらの総説は、高い自尊心が成績を引き上げるという通俗的な前提を支持しなかった。自尊心と成績には相関があるが弱く、因果の向きはむしろ、成績が自尊心を押し上げる側に目立つ。一方で、高い自尊心は、主導性や快い感情の増加に結び付いていた。著者らは、 1980 年代の米国で広がった自尊心向上の取り組みにも懐疑的で、自尊心を無差別に持ち上げるのではなく、努力と達成に結び付けて称賛するよう提案した。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> これは山口氏の主張に近い。</p>
 <p>マーシュとクレイヴンの総説も、学業の領域では、自己概念（領域特異的な自己評価）と成績が互いを押し上げる相互効果を示した。しかも、成績との結び付きは、全般的な自尊心よりも、領域特異的な自己概念のほうが強い。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 効力感に近い、領域に密着した自己評価のほうが、成果に近いということである。</p>
 <p>反対側の証拠もある。オルスらの縦断研究は、自尊心が、その後の人間関係の満足、仕事の満足、健康、抑うつの低さを予測することを示した。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> ソウィスロとオルスのメタ分析は、低い自尊心が、その後の抑うつや不安を予測することを示した。ただし、向きの強さは、抑うつと不安で異なる。抑うつでは、低い自尊心が後の抑うつを予測する効果（脆弱性効果）が、抑うつが後の自尊心を下げる効果（傷跡効果）より明らかに大きかった。不安では、両方向の効果がほぼ同程度だった。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 少なくとも抑うつについては、自尊心が脆弱性の要因として働く側面を無視できない。</p>
 <p>以上を整理すると、全体像は二本立てである。成果の領域では「成果が自己評価を押し上げる」向きが目立ち、心の健康の領域では「自己の価値の感覚が、後の不調を左右する」向きが確認される。言い換えれば、効力感は成果と、肯定感は心の健康と、それぞれ結び付きが強い。山口氏の「効力感が挑戦の基本、肯定感は安全網」という役割分担は、この大づかみな傾向と整合する。ただし、これらの効果の大きさは、いずれも中程度以下にとどまる。</p>
 <p>では、その安全網は、失敗のあとの再挑戦を、実際に支えるのか。この問いは第 6 章で扱う。先に、効力感の側、つまり「小さな成功の積み重ね」を検討する。</p>
-<h2 id="sec5">5. 小さな成功の積み重ね――効力感の形成と臨床</h2>
+<h2 id="sec5"><span class="gtag">5</span>小さな成功の積み重ね――効力感の形成と臨床</h2>
 
-<h3 id="sec5-1">5.1 臨床にみる「行動が先」という原則</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>臨床にみる「行動が先」という原則</h3>
 <p>精神医学・臨床心理学には、スモールステップの考え方を、治療の中心に据えた技法がある。行動活性化である。抑うつ状態の人は、気分が上向くのを待つと、いつまでも動けない。そこで、ごく小さな活動の課題（起きて顔を洗う、 10 分だけ散歩する）から始め、達成と快の経験を積み、気分と自己評価の改善につなげる。ジェイコブソンらの研究では、行動活性化だけの条件が、認知的な技法を加えた条件とほぼ同等の成績を示した。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></p>
 <p>バンデューラが 1977 年の論文で扱った恐怖症の治療も、同じ構造である。恐怖の対象に、易しい段階から順に近づく（段階的な曝露）と、遂行の成功体験が積み上がり、効力感が高まる。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 山口氏の言うスモールステップは、こうした臨床技法の、日常語での言い換えだといえる。</p>
-<h3 id="sec5-2">5.2 刻み方の条件――「小さい」ことが肝である</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>刻み方の条件――「小さい」ことが肝である</h3>
 <p>ただし、スモールステップは、「小さい」ことに意味がある。セリグマンとマイヤーの古典的な実験は、避けられない電撃を経験した動物が、のちに避けられる状況でも逃げようとしなくなることを示した（学習性無力感）。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 人間への適用には慎重さが要るが、「何をしても結果が変わらない」という経験が、効力感を損なうという骨子は、臨床でも広く参照されている。</p>
 <p>したがって、効力感を育てる支援では、課題を、確実に達成できる大きさに刻む設計が要る。精神医学の臨床では、症状が重い時期には休養と安全の確保を優先し、回復に合わせて活動を広げるのが一般的である。重い抑うつの人に「挑戦せよ」とだけ伝えることは、逆効果になりうる。「いまのままで、まず休んでよい」という受容が、小さな挑戦の入り口になる場面は多い。この点は、次章に続く。</p>
-<h2 id="sec6">6. 失敗のあとに必要なもの――安全網としての肯定</h2>
+<h2 id="sec6"><span class="gtag">6</span>失敗のあとに必要なもの――安全網としての肯定</h2>
 <p>山口氏の安全網論の要点は、「挑戦しなきゃよかった」と思う人のために、肯定感がある、ということだった。心理学の問いに直せば、失敗のあとの再挑戦を可能にする資源は何か、になる。</p>
-<h3 id="sec6-1">6.1 価値が条件付きのとき</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>価値が条件付きのとき</h3>
 <p>クロッカーとウルフは、自己の価値が特定の領域（成績、外見、他者の承認など）の成否に条件付けられている場合（随伴的自己価値）、成功では高揚し、失敗では急落し、学習や人間関係に代償が生じることを論じた。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> カーニスは、望ましい自尊心を「高く、安定していて、脆くないもの」と概念化した。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup></p>
 <p>この知見が示すのは、効力感の積み上げだけでは、安全網にならないということである。成功体験で価値を得る仕組みは、失敗体験で価値を失う仕組みと表裏だからだ。失敗の痛みを吸収する役割は、効力感ではなく、成果に条件付けられない別の資源が担う必要がある。</p>
-<h3 id="sec6-2">6.2 セルフ・コンパッションの知見</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>セルフ・コンパッションの知見</h3>
 <p>ネフは、自分への思いやり（セルフ・コンパッション）を、自分への優しさ、人間としての共通性の認識、マインドフルネスの三つからなるものと整理した。自尊心と異なり、他者との比較や外的な評価に依存しない点が特徴である。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> ブリーンズとチェンの実験は、自分への思いやりを促すと、失敗や弱点に直面した後に、むしろ自己改善への動機が高まることを示した。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup></p>
 <p>これは、「大丈夫」が再挑戦を妨げず、支えうることの実証的な根拠である。ただし条件がある。「大丈夫」の中身が、「何もしなくてよい」ではなく、「失敗しても自分は見捨てない」であることだ。前者は現状の追認であり、後者は改善の土台である。</p>
-<h3 id="sec6-3">6.3 精神療法における「受容と変化」</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>精神療法における「受容と変化」</h3>
 <p>臨床の側にも、同型の考え方がある。リネハンの弁証法的行動療法は、受容と変化を、対立させずに両立させることを、治療の中核に置く。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> ヘイズらの ACT （アクセプタンス＆コミットメント・セラピー）も、苦痛な思考や感情を取り除こうとせず受け入れたうえで、自分の価値に沿った行動を取ることを促す。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> ロジャーズの「無条件の肯定的関心」は、相手を評価や条件で裁かずに受け止めることが、成長の条件だとする。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup></p>
 <p>これらに共通するのは、受容が、行動の是認ではなく、変化の前提だという理解である。山口氏の二分、すなわち挑戦の局面では効力感、失敗の局面では肯定感、という整理は、臨床の「受容と変化」の組み合わせと、構造が似ている。</p>
-<h2 id="sec7">7. 「ありのまま」の哲学――尊厳・受容・是認</h2>
+<h2 id="sec7"><span class="gtag">7</span>「ありのまま」の哲学――尊厳・受容・是認</h2>
 
-<h3 id="sec7-1">7.1 「ありのまま」の三つの意味</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>「ありのまま」の三つの意味</h3>
 <p>「ありのまま」という語は、少なくとも三つの意味で使われる。</p>
 <ul>
 <li>事実の認識：欠点も含め、現実の自分を正確に見ること。</li>
@@ -332,25 +380,25 @@
 </ul>
 <p>山口氏が「あれは絶対に間違っている」と退けるのは、主に第三の意味、つまり、靴下を探して 3 時間もタンスを探る自分を追認することだと読める。第一と第二は、むしろ効力感の土台である。現実の自分を正確に見ることなしに、達成可能な課題は設定できない。受容がなければ、失敗の事実を直視する余裕が生まれない。</p>
 <p>靴下の例に、この区別を当てはめてみる。「 3 時間探してしまう自分にも、価値がある」という受容と、「靴下の置き場所を決めよう」という改善は、両立する。むしろ、前者があるから、後者に取り組める。後者の小さな実行こそが、効力感を積む一歩になる。</p>
-<h3 id="sec7-2">7.2 尊厳と価格――無条件の価値という発想</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>尊厳と価格――無条件の価値という発想</h3>
 <p>哲学には、人格の価値は能力や成果で決まらない、という古い系譜がある。カントは、あらゆるものには「価格」か「尊厳」のどちらかがあると述べた。価格は等価な他のものと取り替えられるが、尊厳はいかなる等価物も許さない。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 人格は後者にあたる。「ありのまま」の肯定が守ろうとしているものは、ここにある。靴下探しが下手でも、人の価値は減らない。</p>
 <p>ただし、カントは同時に、自己に対する義務として、自分の才能を伸ばすことを挙げた（不完全義務）。 <sup id="fnref-24-2"><a href="#ref-24">[24]</a></sup> 価値が無条件であることと、伸ばす責任がないこととは、別の話である。「ありのまま」を、現状の是認へ滑らせないための歯止めは、哲学の内部にもある。</p>
-<h3 id="sec7-3">7.3 自己尊重の二面と、承認の社会性</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>自己尊重の二面と、承認の社会性</h3>
 <p>ロールズは、自尊 (self-respect) を、おそらく最も重要な基本財とみなし、その内容を二つの側面で説明した。自分の価値についての感覚と、自分の意図を実現する能力への確信である。 <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 前者は肯定感に、後者は効力感に対応する。つまり政治哲学では、二つの語が、一つの自尊の二面として、最初から組み合わされている。</p>
 <p>ホネットは、承認の三つの形態を区別した。愛の承認は自己信頼を、法的な承認は自己尊重を、連帯による評価は自己評価を、それぞれ支える。 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> ここから導かれるのは、肯定感の根が、本質的には他者との関係にあるということである。効力感も、代理経験や励ましという形で、他者から養分を得る (2.1) 。それでも、本人の挑戦と成功を主な源泉とする効力感に比べ、肯定感は、他者に受け止められた経験に負うところがはるかに大きい。「自分のことは自分で信頼せよ」という自助のモデルには、社会的な補足が要る。</p>
-<h2 id="sec8">8. 肥大化は市場の都合か――称賛・文化・承認</h2>
+<h2 id="sec8"><span class="gtag">8</span>肥大化は市場の都合か――称賛・文化・承認</h2>
 
-<h3 id="sec8-1">8.1 称賛の質――肯定と絶賛は別物である</h3>
+<h3 id="sec8-1"><span class="ntag">8.1</span>称賛の質――肯定と絶賛は別物である</h3>
 <p>山口氏は、肯定感が「肥大化」したと述べた。その懸念に近い知見がある。ブラマンらの縦断研究は、親が子を過大に評価することが、子のナルシシズムを予測し、親の温かさが、子の自尊心を予測することを示した。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> つまり、温かい受容と、誇大な賛美は、別の効果を持つ。前者は肯定感を育て、後者は自己愛を育てる傾向がある。</p>
 <p>称賛の中身についても、ミューラーとドゥエックの実験は、知能を褒めると、失敗後の粘りと成績が低下し、努力や過程を褒めると、それが保たれることを示した。 <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 前述のバウマイスターらの総説も、米国の自尊心向上の取り組みに、効果の乏しさを指摘していた。 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 山口氏の懸念は、こうした海外の経験と重なる。</p>
 <p>ただし、「肥大化の原因がマーケット上の理由にある」という因果は、これらの研究では検証されていない。育児や自己啓発の領域で同語が頻繁に使われていることは確かだが、市場が原因かどうかは、本稿では判断できない。</p>
-<h3 id="sec8-2">8.2 文化差――「引き上げるべき数値」とは限らない</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span>文化差――「引き上げるべき数値」とは限らない</h3>
 <p>ハイネらは、北米では、自己を肯定的にみる動機（自己高揚）が強い一方、日本では、自己を批判的にみて、改善を目指す傾向が強いことを論じ、自尊心への欲求が普遍的だという前提に疑問を投げかけた。 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> この見方に立つと、日本で自己肯定感が低いとされる現象の一部は、測定の枠組みの文化差であり、単純に「引き上げるべき数値」とは言えない。</p>
 <p>自己批判と改善の志向は、効力感を育てる営みと親和的である。他方で、失敗した後の脆さにもつながりうる。ここに、効力感に偏った社会が、安全網を必要とする理由の一端がある。山口氏の指摘する「挑戦を重んじる文化」と「大丈夫と言える文化」は、片方だけでは足りない。</p>
-<h3 id="sec8-3">8.3 「かわいい自分を見て」の問いかけ</h3>
+<h3 id="sec8-3"><span class="ntag">8.3</span>「かわいい自分を見て」の問いかけ</h3>
 <p>番組では、ぺこぱの松陰寺太勇氏が、「かわいい自分を見て！」と訴えるグループへの意見を求め、山口氏は「バカなんじゃない？」と即答した。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> これはバラエティー番組での応酬であり、学術的な判断として読むべきではない。アイドル文化そのものの評価も、本稿の射程の外にある。</p>
 <p>とはいえ、問いは残る。他者に見てもらうことで得る肯定は、どう位置づければよいのか。クロッカーらの理論では、外見や他者の承認に条件付けられた自己価値は、不安定になりやすい。 <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> 他方、ホネットの理論では、他者からの承認は、自己関係の成立に欠かせない。 <sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup> 両義的である。承認を求めること自体は、病理ではない。問題は、承認の条件が、外見や反応の数のような、外的な指標に固定されることにある。</p>
-<h2 id="sec9">9. 結び――二つの語をどう使い分けるか</h2>
+<h2 id="sec9"><span class="gtag">9</span>結び――二つの語をどう使い分けるか</h2>
 <p>本稿の検討を、四点にまとめる。</p>
 <ul>
 <li>区別：自己効力感は「できる」という見込み、自己肯定感は「いてよい」という感覚である。問いが違うので、混同すれば、処方も違ってくる。</li>
@@ -370,7 +418,6 @@
 </div>
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> 東スポ WEB 「山口真由氏〝自己肯定感礼賛〟ムードを猛批判…昨今のアイドル文化にも毒舌「バカなんじゃない？」」 2026 年 11 月 1 日。 <a href="https://www.tokyo-sports.co.jp/articles/-/408493">東スポ WEB</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> Bandura, A. (1977) . Self-efficacy: Toward a unifying theory of behavioral change. <em>Psychological Review</em>, 84 (2) , 191–215.</li>
@@ -405,5 +452,60 @@
 </div>
 <p class="endnote">本稿が引く実証研究の知見は、集団の平均的な傾向であり、個々の人に当てはまるとは限らない。哲学上の主張は、経験的に検証される性質のものではなく、解釈の一つである。臨床の記述は一般的な説明にとどまり、個別の診断や治療の代わりにはならない。心身の不調が続く場合は、医療・相談機関に相談されたい。参考文献は書誌情報を中心に掲げ、リンクは確認できたものに限った。</p>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

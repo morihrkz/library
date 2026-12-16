@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>推論の類型学――演繹・帰納・アブダクション・類推</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -281,14 +329,14 @@
 </li>
 </ol>
 </nav>
-<h2 id="sec1">1. はじめに――同じ建物の中で、死亡率だけが違った</h2>
+<h2 id="sec1"><span class="gtag">1</span>はじめに――同じ建物の中で、死亡率だけが違った</h2>
 <p>1847 年、ウィーン総合病院。同じ建物の中に、同じように妊婦を受け入れる二つの産科クリニックがあった。</p>
 <p>片方は医師と医学生が担当し、もう片方は助産師が担当する。設備も、患者の階層も、ほとんど変わらない。ところが、医師が担当するクリニックでは、出産後に高熱を出して命を落とす女性の割合が、助産師のクリニックの数倍に達していた。</p>
 <p>患者たちはこの違いに気づいていた。医師のクリニックに割り当てられた日に運ばれてきた妊婦が、廊下で泣きながら助産師のクリニックへ移してほしいと懇願したという記録さえ残っている。
 なぜ、より高度な訓練を受けた医師が担当する側で、より多くの母親が死んでいくのか。</p>
 <p>この謎を解いたのは、ハンガリー出身の若い医師イグナーツ・ゼンメルワイスだった。彼がたどり着いた答えは、当時の医学の常識からすると突飛なものだった。
 そして、その答えにたどり着くまでの思考の道筋こそが、この記事が扱う「推論」という営みの一つの見本になっている。ゼンメルワイスが実際に何を観察し、何を疑い、何を確かめたのかは、アブダクションの章で詳しく見ることにする。</p>
-<h3 id="sec1-1">1.1 推論という、目に見えない道具</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span>推論という、目に見えない道具</h3>
 <p>人間は、見えているものだけを知って生きているわけではない。目の前の事実からまだ見ていない事実を予測し、意外な現象を説明する仮説をつくり、別の分野に見つけた構造を未知の問題へ持ち込む。そのたびに、私たちは推論している。
 ゼンメルワイスが二つの病棟の死亡率の違いから病原の伝わり方を疑ったときも、天文学者が惑星の観測データから軌道の形を割り出したときも、技術者が鳥の姿から乗り物の形を考えたときも、働いていたのは同じ「推論」という営みの、しかし性質の異なる型だった。</p>
 <p>ところが「推論」という一語の中には、性質の異なる仕事が折り重なっている。前提から必然的な結論を出す演繹。観察から一般化や予測へ進む帰納。驚くべき事実から説明候補を生み出すアブダクション。そして、既知の対象に見つかった関係を未知の対象へ移す類推。
@@ -296,70 +344,70 @@
 <p><strong>分類についての注意</strong></p>
 <p>演繹・帰納・アブダクションの三分法は、とりわけ C ・ S ・パースの仕事を理解するうえで重要である。一方、類推をそこへ「第四の正式分類」として加えることには議論がある。類推的推論を広義の帰納に含める立場もあれば、独自の推論様式として分析する立場もある。この記事はこの違いを隠さない。</p>
 <p>推論とは、既知の地点から未知の地点へ進むための橋である。ただし、橋の種類によって、渡るときの注意点は違う。</p>
-<h2 id="sec2">2. 推論とは何か――既知から未知へ渡る</h2>
-<h3 id="sec2-1">2.1 「考える」と「推論する」は同じではない</h3>
+<h2 id="sec2"><span class="gtag">2</span>推論とは何か――既知から未知へ渡る</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>「考える」と「推論する」は同じではない</h3>
 <p>頭の中に浮かんだことが、そのまま推論なのではない。推論には、少なくとも「何を根拠として、何を結論としているのか」という構造がある。</p>
 <p>たとえば、窓の外が暗いことに気づき、「雨が降りそうだ」と考えたとする。これは単なる連想かもしれないし、気圧、雲、季節、過去の経験などを踏まえた推測かもしれない。
 後者なら、観察された情報を根拠として、まだ観察していない未来の状態へ進んでいる。</p>
 <p>論理学では、こうした関係を「前提」と「結論」の関係として分析する。重要なのは、結論が真か偽かだけではない。その結論を、どのような根拠から、どの程度の強さで導いたのかが問題になる。</p>
-<h3 id="sec2-2">2.2 確実性と新規性は別の軸である</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>確実性と新規性は別の軸である</h3>
 <p>推論を理解するとき、「確実な推論」と「新しいことを教えてくれる推論」という二つの性質を分けると見通しがよくなる。演繹は、妥当な形式と真なる前提があれば結論の真を保証できる。しかし、経験的世界についての新しい情報を前提に追加するわけではない。
 帰納やアブダクション、類推は結論を必然的には保証しない。その代わり、観察済みの情報を超えて予測、説明、着想を広げる。</p>
 <p>ここから重要な原則が見えてくる。「確実だから優れている」「不確実だから劣っている」と単純には言えない。何をしたいのかによって必要な推論が違うからである。</p>
 <p><strong>この記事の見取り図</strong></p>
 <p>演繹は「何が必然的に言えるか」。帰納は「何がまだ見ていない世界にも成り立ちそうか」。アブダクションは「何がこの事実を説明しうるか」。類推は「別の場所に、この問題を考えるための構造がないか」。</p>
-<h3 id="sec2-3">2.3 「四つ」は自然法則ではない</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>「四つ」は自然法則ではない</h3>
 <p>最初に、この点をはっきりさせておきたい。この記事は「論理学には四種類の推論しかない」と主張するものではない。実際、推論には確率的推論、統計的推論、類推的推論、反事実的推論、意思決定に関わる推論など、さまざまな分類と細分化がある。</p>
 <p>さらに、類推を独立した第四類型とすることにも議論がある。 Stanford Encyclopedia of Philosophy が指摘するように、類推的議論は広義の帰納的・拡張的推論として扱われることもある <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。
 したがって、ここでいう「四つ」は、パースの三分法に類推を機械的に追加した学説上の完成図ではなく、一般読者が思考の違いを見分けるための実用的な枠組みと考えるのが適切である。</p>
-<h2 id="sec3">3. 演繹――前提が真なら、結論を逃がさない</h2>
-<h3 id="sec3-1">3.1 必然性を扱う推論</h3>
+<h2 id="sec3"><span class="gtag">3</span>演繹――前提が真なら、結論を逃がさない</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>必然性を扱う推論</h3>
 <p>演繹の力は、結論を「もっともらしくする」ことではなく、一定の前提を受け入れたなら、その結論を拒否できない形にすることにある。</p>
 <p>すべての M は P である。
 S は M である。
 したがって、 S は P である。</p>
 <p>これは古典的な三段論法の基本形である。具体的には「すべての人間は死すべきものである」「ソクラテスは人間である」「ゆえにソクラテスは死すべきものである」といった形になる。</p>
 <p>現代論理学では、ここで「妥当性 (validity) 」と「健全性 (soundness) 」を区別する。妥当な議論とは、前提がすべて真である場合に結論が偽になることがない議論である。健全な議論とは、妥当であり、しかも実際に前提が真である議論である。</p>
-<h3 id="sec3-2">3.2 「演繹は新しい知識を生まない」の正しい意味</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>「演繹は新しい知識を生まない」の正しい意味</h3>
 <p>演繹について「新しい知識を生まない」という説明は、論理的にはある意味で正しい。しかし日常語としては誤解を招く。
 前提に論理的に含まれていた帰結を人間がまだ知らなかった場合、その帰結を明示することには大きな知的価値がある。</p>
 <p>したがって、より正確には、演繹は前提に含まれる情報を論理的に展開するのであり、前提を超える経験的情報を保証する推論ではない、と考えるべきである。</p>
-<h3 id="sec3-3">3.3 数学だけの道具ではない</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>数学だけの道具ではない</h3>
 <p>演繹は数学や論理学だけで使われるものではない。法律では、一般的な規則と具体的な事実を組み合わせて法的帰結を導く。プログラムの仕様から必然的な帰結を確認する場面にも形式的推論が関わる。
 科学でも、仮説から「もし仮説が正しければ何が観察されるはずか」を導くとき、演繹的な段階が現れる。</p>
 <p>17 世紀の天文学者ヨハネス・ケプラーが火星の軌道を調べたときにも、まずこの演繹の段階があった。当時の標準的な前提は「惑星の軌道は円である」というものだった。もしこの前提が正しいなら、観測できるはずの位置が計算によって必然的に導かれる。
 ケプラーはこの演繹的な予測を、恩師ティコ・ブラーエが遺した精密な観測データと突き合わせた。次章で見るように、この照合こそが、演繹だけでは閉じない探究の入り口になった。</p>
 <p><strong>演繹の問い</strong></p>
 <p>私はいま、前提から必然的に導いているのか。それとも、経験や確率を使って推測しているのか。</p>
-<h2 id="sec4">4. 帰納――観察の列から、まだ見ていない世界へ</h2>
-<h3 id="sec4-1">4.1 未来を保証できなくても、予測する</h3>
+<h2 id="sec4"><span class="gtag">4</span>帰納――観察の列から、まだ見ていない世界へ</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>未来を保証できなくても、予測する</h3>
 <p>帰納は、すでに観察したものから、まだ観察していないものへ進む。だからこそ便利であり、だからこそ演繹のような確実性を持たない。</p>
 <p>これまで観察した同種の白鳥は、すべて白かった。
 したがって、まだ観察していない一羽も白いだろう。</p>
 <p>この推論は、どれほど多くの白鳥を観察しても、論理的には次の一羽が白いことを保証しない。
 この問題は、単なる「観察数が少ない」という話ではない。有限の過去の観察から、未来や未観察の事例についてどこまで正当化できるのかという、より根本的な問題である。</p>
-<h3 id="sec4-2">4.2 ヒュームと「帰納の問題」</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>ヒュームと「帰納の問題」</h3>
 <p>デイヴィッド・ヒュームは、経験から未来について推論する際に、自然がこれまでと同じように振る舞うという前提が必要になることを指摘した <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。しかし、その前提を過去の経験から正当化しようとすると、再び帰納に頼ることになる。この問題が、近代哲学における「帰納の問題」の核心である。</p>
 <p>この問題があるからといって、帰納が無価値になるわけではない。むしろ科学、日常生活、統計的判断では、未来について何らかの期待を形成せずには行動できない。
 問題は「帰納は確実か」ではなく、どのような帰納が、どの程度の支持を与えるのかへ移る。</p>
-<h3 id="sec4-3">4.3 「たくさん見た」は「正しく見た」と同じではない</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>「たくさん見た」は「正しく見た」と同じではない</h3>
 <p>帰納的推論の強さは観察数だけでは決まらない。標本の取り方、代表性、測定誤差、観察条件、選択バイアスなどが関わる。
 たとえば、ある都市の住民を調査したつもりで、実際には特定の年齢層だけを集めていたなら、回答者が一万人いても一般人口についての推論は弱い。</p>
 <p>19 世紀のロンドンでは、コレラの原因について「不衛生な空気そのものが病気を運ぶ」という説が広く信じられていた。悪臭のある場所で流行が多いという観察は、確かに繰り返し得られていた。しかし、この一般化は結果として的外れだった。
 数多く観察したことと、正しく観察したことは別だという教訓は、次のアブダクションの章で扱う医師ジョン・スノウの仕事によって、より具体的な形をとる。</p>
-<h3 id="sec4-4">4.4 科学は帰納だけでは動かない</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>科学は帰納だけでは動かない</h3>
 <p>科学的探究には、観察、仮説形成、演繹的予測、実験、統計的評価、モデル比較など複数の推論が関わる。パース自身も成熟期には、アブダクション、演繹、帰納を科学的探究の異なる局面として結びつけて考えた。</p>
 <p><strong>帰納の問い</strong></p>
 <p>観察した事例を超えて、どこまで一般化してよいのか。その一般化を支えるデータは、どのように集められたのか。</p>
-<h2 id="sec5">5. アブダクション――意外な事実から説明を探す</h2>
-<h3 id="sec5-1">5.1 「何が起きたなら、この事実は自然に見えるか」</h3>
+<h2 id="sec5"><span class="gtag">5</span>アブダクション――意外な事実から説明を探す</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>「何が起きたなら、この事実は自然に見えるか」</h3>
 <p>アブダクションは、観察された現象を説明する仮説を生み出す推論である。パースはこの推論を、科学的探究における重要な働きとして位置づけた。</p>
 <p>意外な事実 C が観察された。
 しかし、 A が真なら C は当然のこととして説明できる。
 したがって、 A を仮説として検討する理由がある。</p>
 <p>ここで「したがって A は真である」と言い切ってはいけない。アブダクションの結論は仮説であり、調査すべき候補である。
 現代の哲学では、 abduction という語が「最良の説明への推論 (Inference to the Best Explanation) 」という意味で使われる場合もあるが、パース自身の概念は現代のこの用法と完全には一致しない <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。</p>
-<h3 id="sec5-2">5.2 冒頭の謎――ゼンメルワイスが疑ったもの</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>冒頭の謎――ゼンメルワイスが疑ったもの</h3>
 <p>冒頭で触れたウィーン総合病院の謎に戻ろう。 1847 年当時、二つの産科クリニックの死亡率の差は誰の目にも明らかだった。同時代の記録によれば、医師と医学生が担当する第一クリニックの産褥熱による死亡率は、助産師だけが担当する第二クリニックの数倍に達し、一部の年では一割前後にのぼっていたという。
 設備も患者層もほぼ同じ環境で、なぜこれほどの差が生まれるのか。この意外な事実こそが、アブダクションの出発点である「驚くべき事実 C 」にあたる。</p>
 <p>ゼンメルワイスは、当時信じられていた「悪い空気（瘴気）が病気を運ぶ」という説明では、二つのクリニックの差を説明できないことに気づいていた。空気は同じ建物の中を流れているからである。
@@ -368,42 +416,42 @@ S は M である。
 1847 年にこの手洗いを義務づけたところ、死亡率は数か月のうちに大きく下がったと記録されている。ある集計では、彼が受け持った病棟の死亡率は導入前の 18.27 パーセントから、導入後の 1848 年には 1.27 パーセントにまで下がったとされる <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。</p>
 <p>ここで注意したいのは、この結果が仮説を「証明した」わけではないという点である。死亡率の低下は、仮説と矛盾しない強い証拠にはなるが、当時のゼンメルワイス自身、なぜ手洗いが効くのかを微生物学的に説明することはできなかった。
 彼の主張は、細菌説が確立する以前の医学界で長く受け入れられず、彼自身は晩年に不遇のうちに世を去っている。仮説が事実によって支持されることと、仮説が学界に受け入れられることは、また別の問題なのである。</p>
-<h3 id="sec5-3">5.3 もう一つの実例――ジョン・スノウとポンプの取っ手</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>もう一つの実例――ジョン・スノウとポンプの取っ手</h3>
 <p>もう一つ、意外な事実から仮説を立てた実例を見ておきたい。 1854 年、ロンドンのソーホー地区でコレラが猛威をふるい、十日足らずで数百人が命を落とした。
 医師ジョン・スノウは、亡くなった人々の住所を地図上に一つずつ書き込んでいった。できあがった地図は、死者が街の一角に集中して分布していることを示していた。その中心には、ブロード街の共同水道ポンプがあった。</p>
 <p>「不衛生な空気が原因」という当時の常識では、この地理的な集中は説明しにくい。しかし「このポンプの水が汚染されているとすれば、この分布は当然のこととして説明できる」と考えれば、意外な事実は筋の通った仮説に置き換わる。スノウは 1854 年 9 月 7 日、この分析を町の当局に示し、ポンプの取っ手を外させた <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。</p>
 <p>ただし、ここでも慎重でありたい。流行はその時点ですでに下火になりつつあったとする研究もあり、「取っ手を外したことが流行を止めた」と単純に言い切ることには注意が必要である。
 それでも、地図という形で空間的な偏りを可視化し、そこから汚染源という仮説を引き出したスノウの推論の運び方そのものは、その後の疫学という分野の基礎になった。</p>
-<h3 id="sec5-4">5.4 パースの「新しいアイデア」</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>パースの「新しいアイデア」</h3>
 <p>パースの後期の説明では、アブダクションは説明的仮説を形成する論理的操作とされる。彼は、演繹が仮説からテスト可能な帰結を導き、帰納が実験や観察を通じて仮説を評価する一方、アブダクションがそもそも「何を試すべきか」という候補を生み出す段階を担うと考えた。
 ゼンメルワイスの仮説形成、そこから導かれた「手洗いをすれば死亡率が下がるはずだ」という予測、そして実際の死亡率という観察による評価は、まさにこの三つの段階に対応している。</p>
 <p>ただし、パースはこの概念を 50 年以上にわたって改訂した。 1878 年には「仮説」という語を中心に論じ <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 、後年に abduction という用語を明確に展開している。したがって、「パースが最初から完成した三段階モデルを持っていた」と描くのは適切ではない。</p>
-<h3 id="sec5-5">5.5 医師の診断は、アブダクションだけではない</h3>
+<h3 id="sec5-5"><span class="ntag">5.5</span>医師の診断は、アブダクションだけではない</h3>
 <p>患者に発熱、咳、呼吸困難などの症状があるとする。医師はそれらを観察し、感染症、炎症、心肺系の問題など複数の可能性を考える。
 症状を説明する候補をつくる点ではアブダクションが働く。そこから「この病気なら検査値はこうなるはずだ」と予測する場面では演繹的な構造が現れる。検査結果を蓄積し、どの仮説がどの程度支持されるかを考える際には確率的推論が関わる。</p>
-<h3 id="sec5-6">5.6 探偵小説がわかりやすい理由</h3>
+<h3 id="sec5-6"><span class="ntag">5.6</span>探偵小説がわかりやすい理由</h3>
 <p>探偵小説では、読者は「誰が犯人か」を知らない。現場に残された奇妙な痕跡から、「もしこの人物が関与していたなら、この痕跡が存在する理由を説明できる」と考える。これはアブダクションを直感的に理解するのに適している。
 ただし、これはあくまで虚構の中の思考実験である。ゼンメルワイスやスノウの例が示すように、現実の探究では、同じ事実を説明する仮説が複数存在する。だから「説明できた」だけで終わらず、競合する仮説を比較し、追加の証拠を集める必要がある。</p>
 <p><strong>アブダクションの問い</strong></p>
 <p>この現象を説明するために、どんな仮説を立てられるか。そして、その仮説が正しければ、次に何が観察されるはずか。</p>
-<h2 id="sec6">6. 類推――別の世界で見つけた構造を、こちらへ持ち込む</h2>
-<h3 id="sec6-1">6.1 「似ている」から一歩進んで、「同じ関係があるか」を考える</h3>
+<h2 id="sec6"><span class="gtag">6</span>類推――別の世界で見つけた構造を、こちらへ持ち込む</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span>「似ている」から一歩進んで、「同じ関係があるか」を考える</h3>
 <p>類推は、二つの対象や状況の間に重要な類似を見つけ、既知の側で成立している関係を未知の側について考える手がかりにする。</p>
 <p>既知の領域 (source / base) : A と B の間には関係 R がある。</p>
 <p>未知の領域 (target) : C と D は、重要な構造で A と B に対応する。
 したがって、 C と D にも、 R に対応する関係があるかもしれない。</p>
 <p>類推的議論は一般に、結論を必然的には保証しない。二つの対象にいくつかの共通点があったとしても、別の点まで共通しているとは限らない。だから類推は「証明」というより、しばしば推論の方向を与える道具として働く。</p>
-<h3 id="sec6-2">6.2 表面ではなく構造を見る</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>表面ではなく構造を見る</h3>
 <p>認知科学者ダドリー・ジェントナーの 1983 年の構造写像理論は、類推を考えるうえで重要である <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。この理論では、対象そのものの表面的属性よりも、対象間の関係を対応づけることが重視される。また、高次の関係が組み上がる「 systematicity 」が、どの対応を採用するかに関係する。</p>
 <p>「 A は赤く、 B も赤い」という類似と、「 A が B を押すと B が C を動かし、その結果 C が変化する。別の領域でも同じ因果的な関係が組み上がっている」という類似では、思考上の価値が違う。
 後者では、色や形ではなく関係構造が移されているからである。</p>
-<h3 id="sec6-3">6.3 太陽系という借り物のかたち</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>太陽系という借り物のかたち</h3>
 <p>科学史には、既知の領域の構造を別の領域の理解に利用する例が多い。 1909 年、物理学者アーネスト・ラザフォードの研究室で、ガイガーとマースデンが金の薄膜にアルファ粒子を撃ち込む実験を行った。大半の粒子はそのまま通り抜けたが、ごく一部が大きく跳ね返ってきた。
 この意外な結果から、ラザフォードは原子の質量のほとんどが中心の小さな核に集中しているという仮説にたどり着き、 1911 年、電子がその核の周りを回るという原子模型を発表した。このとき彼が借りてきた構造が、太陽の周りを惑星が回るという、当時すでによく知られていた太陽系の姿だった。</p>
 <p>しかし、この類推には早くから限界が見えていた。古典物理学の法則をそのまま当てはめると、軌道を回る電子はエネルギーを失って徐々に核へ落ち込み、原子はすぐに崩壊してしまうはずである。
 1913 年、ニールス・ボーアはこの問題に取り組み、電子が特定のとびとびの軌道だけを取りうるという量子論的な条件を付け加えることで、原子の安定性を説明した <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。太陽系モデルは、原子の構造を理解するための最初の足がかりとしては有効だったが、どこまでが本当に「同じ」で、どこからが借り物にすぎないのかを見極める作業を経て、初めて次の理解へつながったのである。</p>
 <p>もちろん、類推には限界がある。電気回路を水の流れにたとえるモデルも、水流のすべてが電気の性質と対応するわけではない。何が対応し、何が対応しないかを切り分けることが類推の品質を決める。</p>
-<h3 id="sec6-4">6.4 カワセミと 500 系新幹線――着想を移すということ</h3>
+<h3 id="sec6-4"><span class="ntag">6.4</span>カワセミと 500 系新幹線――着想を移すということ</h3>
 <p>日本の 500 系新幹線の先頭形状は、カワセミのくちばしを着想源とした設計例として広く紹介されている。 JR 西日本の技術者だった仲津英治は、趣味の野鳥観察を通じてカワセミに親しんでいた。カワセミは水面へ飛び込む瞬間、ほとんど水しぶきを立てない。
 この姿から着想を得たのが、高速走行時に新幹線がトンネルに突入すると発生する「トンネル微気圧波」という騒音問題への対応だった。</p>
 <p>開発チームは、さまざまな形状の弾丸を細いパイプに撃ち込んで生じる圧力波を測定する実験や、スーパーコンピューターによるトンネル内走行のシミュレーションを重ねた。そうして解析から浮かび上がった理想的な形状は、カワセミのくちばしの輪郭にきわめて近いものだったという。
@@ -413,70 +461,70 @@ S は M である。
 なお、この逸話は公開されているインタビュー記事 <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> で確認できる範囲に限定して紹介しており、設計プロセスの細部までは踏み込んでいない。</p>
 <p><strong>類推の問い</strong></p>
 <p>この問題と構造的に似ているものは、別の分野にないか。そして、その類似から移してよい関係は何か。</p>
-<h2 id="sec7">7. アリストテレスからパースへ――推論を分類する歴史</h2>
-<h3 id="sec7-1">7.1 「推論の種類」は、時代とともに姿を変えてきた</h3>
+<h2 id="sec7"><span class="gtag">7</span>アリストテレスからパースへ――推論を分類する歴史</h2>
+<h3 id="sec7-1"><span class="ntag">7.1</span>「推論の種類」は、時代とともに姿を変えてきた</h3>
 <p>四つの推論を一枚の表に並べると、最初から人類がそのように分類してきたように見える。しかし実際には、推論の分類そのものが長い歴史を持つ。</p>
-<h3 id="sec7-2">7.2 アリストテレス――形式を捉える</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>アリストテレス――形式を捉える</h3>
 <p>アリストテレスの論理学は、推論を形式として分析する伝統の出発点の一つである <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。三段論法は、前提の内容を変えても成立する形式を取り出すことで、「なぜこの結論が導かれるのか」を明示した。</p>
 <p>この伝統の強みは、個々の議論を離れて形式そのものを検査できる点にある。「すべての M は P 、 S は M 、ゆえに S は P 」という構造を取り出せば、個々の固有名詞や話題に左右されず妥当性を調べられる。</p>
-<h3 id="sec7-3">7.3 近代哲学――経験から一般化できるのか</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>近代哲学――経験から一般化できるのか</h3>
 <p>近代になると、経験科学の発展とともに、観察された事例から一般的法則へ進む推論が大きな問題になる。 1620 年、フランシス・ベーコンは著書『新機関（ノヴム・オルガヌム）』で、個別の観察を積み重ねて一般的な法則へ登っていく方法を論じ、アリストテレス的な三段論法とは別の道筋を示した <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。
 ヒュームはさらに進んで、その積み重ねの正当化そのものに鋭い問題を提起した。</p>
 <p>ここで「論理的に必然な推論」と「経験からもっともらしく進む推論」の違いが鮮明になる。後者をどう評価するかは、現在に至るまで哲学の重要なテーマである。</p>
-<h3 id="sec7-4">7.4 ポパー――「確かめる」から「反証する」へ</h3>
+<h3 id="sec7-4"><span class="ntag">7.4</span>ポパー――「確かめる」から「反証する」へ</h3>
 <p>ヒュームが投げかけた問題に、 20 世紀に別の角度から応答したのが哲学者カール・ポパーである。 1934 年の著書『研究の論理』で、ポパーは、科学の仮説は観察を積み重ねて確かめられるのではなく、反証されうる形で大胆に提示され、実際に反証を試みられることで鍛えられるのだと論じた <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。</p>
 <p>この見方に立つと、ケプラーが円軌道の仮説を捨てた場面は、単に「観測によって帰納的に確かめそこねた」というより、「反証にさらされて、より良い仮説に置き換わった」という形で理解できる。
 帰納の問題そのものが解決したかどうかは今も議論があるが、少なくとも科学的探究を「仮説を大胆に立て、それを壊せるかどうか試す」という運動として見る視点は、アブダクションと演繹と帰納の連携を考えるうえで、もう一つの補助線になる。</p>
-<h3 id="sec7-5">7.5 ケプラーの「火星との戦争」――三つの推論が組み合わさった探究</h3>
+<h3 id="sec7-5"><span class="ntag">7.5</span>ケプラーの「火星との戦争」――三つの推論が組み合わさった探究</h3>
 <p>パースが三分法を論じるよりも二世紀以上前、天文学者ヨハネス・ケプラーは、まさにこの三つの推論を実地で組み合わせていた。彼は 1600 年頃から、恩師ティコ・ブラーエが遺した膨大な観測記録をもとに火星の軌道を割り出す作業に取りかかり、後年これを自ら「火星との戦争」と呼んでいる。</p>
 <p>ケプラーは当時の標準的な前提である「軌道は円である」から出発し、円軌道が正しければ観測されるはずの位置を演繹的に導いた。ところが、その予測はティコの観測データと最大で 8 分角ほど食い違った。
 ティコの観測誤差はふだん 2 分角以内に収まっていたから、この食い違いは測定の誤差では片づけられない大きさだった。ここでケプラーは「軌道は円ではなく、別の形なのではないか」という仮説に踏み出す。これがアブダクションにあたる段階である。</p>
 <p>1605 年までに、ケプラーは軌道が太陽を一つの焦点とする楕円であるという仮説にたどり着いた。この仮説から演繹される位置は、円軌道の場合よりもはるかに精度よくティコのデータと一致した。予測と観測を繰り返し突き合わせるこの過程は帰納的な検証にあたる。 1609 年、ケプラーはこの成果を『新天文学』として発表した <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。
 演繹によって予測を立て、意外な食い違いからアブダクションで新しい仮説を立て、その仮説を再び演繹と観測の突き合わせで確かめる。この一連の流れは、パースが後に理論として整理することになる探究の循環を、実地で先取りしていたと見ることができる。</p>
-<h3 id="sec7-6">7.6 パース――科学的探究そのものを推論として見る</h3>
+<h3 id="sec7-6"><span class="ntag">7.6</span>パース――科学的探究そのものを推論として見る</h3>
 <p>19 世紀後半のパースは、演繹と帰納だけでは科学者が実際に行っていることを十分に説明できないと考えた <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。未知の現象に直面して仮説を考え出すという働きを独立した問題として取り上げ、アブダクションを論じた。</p>
 <p>成熟期のパースにとって、アブダクションは仮説形成、演繹は仮説からテスト可能な帰結を導く段階、帰納は実験や観察によって仮説を評価する段階という、科学的探究の循環と結びついていった。
 ただし、これは現在のすべての科学研究を一枚の公式にしたものではない。パース自身の思想も生涯にわたって変化した。</p>
-<h3 id="sec7-7">7.7 類推はどこに入るのか</h3>
+<h3 id="sec7-7"><span class="ntag">7.7</span>類推はどこに入るのか</h3>
 <p>ここで四分類の核心的な注意点に戻る。類推は重要な推論である。しかし、パースの三分法に「第四番目」として単純に追加すればよいわけではない。 Stanford Encyclopedia of Philosophy は、パース自身が類推を帰納に含めるのかアブダクションに近づけるのかについて揺れを見せたことを紹介している。</p>
 <p>したがって、この記事では類推を「パースが確立した第四の形式」とは呼ばない。類推を独立した思考様式として詳しく扱うことで、パースの三分法と現代の認知科学的研究を橋渡ししているのである。</p>
-<h3 id="sec7-8">7.8 認知科学へ――推論を「実際の思考」として研究する</h3>
+<h3 id="sec7-8"><span class="ntag">7.8</span>認知科学へ――推論を「実際の思考」として研究する</h3>
 <p>20 世紀後半になると、心理学や認知科学は、人間が実際にどのように類推し、カテゴリー化し、仮説を形成し、問題を解決するのかを実験的に研究するようになる。 Gentner の構造写像理論もその流れに位置づけられる。</p>
 <p>ここでは「論理的に正しい推論」と「人間が実際に行う推論」が同じ問題ではないことが見えてくる。
 論理学が規範的な問い――どう推論すべきか――を扱う一方、認知科学は記述的な問い――人間は実際にはどう推論しているか――を扱う。両者は関係するが、同一ではない。</p>
-<h2 id="sec8">8. 医学・裁判・科学・探偵――四つの推論を実戦で使う</h2>
-<h3 id="sec8-1">8.1 現実の問題では、推論は一種類では終わらない</h3>
+<h2 id="sec8"><span class="gtag">8</span>医学・裁判・科学・探偵――四つの推論を実戦で使う</h2>
+<h3 id="sec8-1"><span class="ntag">8.1</span>現実の問題では、推論は一種類では終わらない</h3>
 <p>四つの推論を本当に理解するには、現実の問題に置いてみるのが早い。
 重要なのは、どの場面にも「四種類が一つずつ割り当てられる」のではなく、一つの問題の中で役割が切り替わることだ。ゼンメルワイスやスノウの物語は、まさにこの切り替えの実例だった。</p>
-<h3 id="sec8-2">8.2 医学診断――症状から仮説へ</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span>医学診断――症状から仮説へ</h3>
 <p>医師が症状を見るとき、症状そのものが病名を直接示すとは限らない。観察された事実を説明する候補をつくる点ではアブダクションが働く。
 仮説から検査結果の予測を導く場面では演繹的な構造が現れる。検査結果や既往歴などを踏まえて仮説の確率を更新する場面では確率的推論が関わる。</p>
-<h3 id="sec8-3">8.3 裁判――証拠、規則、類似事例</h3>
+<h3 id="sec8-3"><span class="ntag">8.3</span>裁判――証拠、規則、類似事例</h3>
 <p>法的推論も一つの形式に還元できない。法規範を事案に適用する場面には演繹的な構造が現れる。証拠から何が起きたかを推定する場面には説明的推論が現れる。過去の判例と現在の事案の重要な共通点を探す場面では類推が役立つ。
 実際、英米法系の国々では「先例拘束の原則」として、過去の判決が類似の事案を拘束するしくみそのものが制度化されている。ここで問われるのは、二つの事案が表面的に似ているかではなく、判決の理由づけを支えた事実関係のどこが共通しているかである。これは、ジェントナーが強調した「表面ではなく構造」という論点が、法廷という現実の場でそのまま働く例でもある。</p>
-<h3 id="sec8-4">8.4 科学研究――仮説をつくり、予測し、調べる</h3>
+<h3 id="sec8-4"><span class="ntag">8.4</span>科学研究――仮説をつくり、予測し、調べる</h3>
 <p>科学者が予想外の観察に出会い、「この現象を説明するには何を仮定すればよいか」と考えるとき、アブダクションが働く。仮説から観察可能な帰結を導くときには演繹が使われる。データを集め、仮説がどの程度支持されるかを評価するときには統計的推論が関わる。別分野の理論やモデルから新しい見方を得る場面では類推が働く。
 ケプラーの火星研究は、この四つがひとつの探究の中でどう連携するかを示す好例である。</p>
-<h3 id="sec8-5">8.5 探偵――一つの痕跡をどう読むか</h3>
+<h3 id="sec8-5"><span class="ntag">8.5</span>探偵――一つの痕跡をどう読むか</h3>
 <p>探偵が現場に落ちた泥の跡を見る。「雨でできたのか」「誰かが外から入ったのか」「以前の靴跡が残っていたのか」。説明候補を並べること自体がアブダクション的である。
 候補から「もし A なら、廊下にも同じ泥があるはずだ」と考えれば演繹的な予測になる。過去の事件との類似から手がかりを得れば類推が働く。</p>
 <p>現実の思考は「四択問題」ではない。一つの問題の中で推論の役割が切り替わる。優れた思考とは、常に一つの方法だけを使うことではなく、いま必要な仕事に合った推論へ切り替えることである。</p>
-<h2 id="sec9">9. 誤推論の地図――もっともらしさに騙されないために</h2>
-<h3 id="sec9-1">9.1 推論の弱点を知ることは、推論を疑うことではない</h3>
+<h2 id="sec9"><span class="gtag">9</span>誤推論の地図――もっともらしさに騙されないために</h2>
+<h3 id="sec9-1"><span class="ntag">9.1</span>推論の弱点を知ることは、推論を疑うことではない</h3>
 <p>論理を学ぶ目的は、何でも疑うことではない。むしろ、自分がどこで飛躍しているかを知ることにある。</p>
-<h3 id="sec9-2">9.2 演繹――前提が正しいとは限らない</h3>
+<h3 id="sec9-2"><span class="ntag">9.2</span>演繹――前提が正しいとは限らない</h3>
 <p>妥当な形式でも、前提が誤っていれば健全な議論にはならない。「もし A なら B 」「 A である」「したがって B 」という形式が正しくても、最初の「 A である」が現実に正しいかどうかは別問題である。
 ケプラーが最初に置いた「軌道は円である」という前提も、形式そのものは正しく使われていたが、前提自体が誤っていた。</p>
-<h3 id="sec9-3">9.3 帰納――代表性のないデータ</h3>
+<h3 id="sec9-3"><span class="ntag">9.3</span>帰納――代表性のないデータ</h3>
 <p>「十人中八人がそうだった」からといって、社会全体の八割がそうだとは限らない。どの十人なのかが問題になる。
 オンライン投票、顧客アンケート、検索データなど、観察可能なデータがそのまま母集団の縮図とは限らない。</p>
-<h3 id="sec9-4">9.4 アブダクション――説明可能性を真理と取り違える</h3>
+<h3 id="sec9-4"><span class="ntag">9.4</span>アブダクション――説明可能性を真理と取り違える</h3>
 <p>「 A ならこの現象を説明できる」は、「 A が真である」の証明ではない。しかも B という別仮説でも同じ現象を説明できるかもしれない。現実の探究では、説明力だけでなく、独立した証拠、予測、既存知識との整合性など、多くの要素を比較する必要がある。
 ゼンメルワイスの仮説が長く受け入れられなかったのも、病原体という当時の医学が持ち合わせていなかった概念を必要としたためだった。説明として筋が通っていることと、既存の知識体系にすんなり収まることは、別の話なのである。</p>
-<h3 id="sec9-5">9.5 類推――似ているところだけを見つける</h3>
+<h3 id="sec9-5"><span class="ntag">9.5</span>類推――似ているところだけを見つける</h3>
 <p>人間は類似を見つけるのが得意である。しかし、似ている点が結論に関係しているとは限らない。良い類推では、何が対応しているのかを明示し、その対応が結論を支える理由を説明する必要がある。
 ラザフォードの太陽系モデルが電子の崩壊という問題を抱えていたように、優れた類推であっても、どこかで対応が破綻する地点を見極める作業は避けられない。</p>
-<h3 id="sec9-6">9.6 相関から因果へ飛ばない</h3>
+<h3 id="sec9-6"><span class="ntag">9.6</span>相関から因果へ飛ばない</h3>
 <p>二つの変数が一緒に変化していても、片方がもう片方を引き起こしているとは限らない。第三の要因、逆方向の因果、選択効果など、複数の説明がありうる。これは帰納的推論の評価で特に重要である。
 悪臭のある場所でコレラが多いという 19 世紀の観察が導いた「瘴気説」も、相関を因果と取り違えた例として読むことができる。</p>
 <p><strong>推論を点検する五つの質問</strong></p>
@@ -487,8 +535,8 @@ S は M である。
 <li>別の説明や反例はないか。</li>
 <li>どの追加情報があれば判断を更新できるか。</li>
 </ol>
-<h2 id="sec10">10. AI 時代の推論――「答え」を受け取る前に、推論の種類を見る</h2>
-<h3 id="sec10-1">10.1 AI の文章は、どの推論として読むべきか</h3>
+<h2 id="sec10"><span class="gtag">10</span>AI 時代の推論――「答え」を受け取る前に、推論の種類を見る</h2>
+<h3 id="sec10-1"><span class="ntag">10.1</span>AI の文章は、どの推論として読むべきか</h3>
 <p>AI は推論について語るだけでなく、推論らしく見える出力を大量に生成できる。しかし、もっともらしい文章が、そのまま正しい推論であるとは限らない。</p>
 <p>ここでは「 AI は帰納する」「 AI はアブダクションする」といった単純な断定を避けたい。機械学習には統計的学習、最適化、確率モデル、検索、論理的推論など多様な仕組みがあり、「推論」という言葉も文脈によって意味が異なるからである。</p>
 <p><strong>AI の出力を読む四つのフィルター</strong></p>
@@ -498,18 +546,18 @@ S は M である。
 <li><strong>アブダクション</strong><br>これは確認された事実なのか、それとも説明候補なのか。</li>
 <li><strong>類推</strong><br>二つの対象は、表面的に似ているだけではなく、重要な関係構造を共有しているか。</li>
 </ol>
-<h3 id="sec10-2">10.2 AI に仮説を出させることは、必ずしも悪くない</h3>
+<h3 id="sec10-2"><span class="ntag">10.2</span>AI に仮説を出させることは、必ずしも悪くない</h3>
 <p>アブダクションの価値は、仮説が正しいと保証することではなく、探究すべき候補を生み出すことにある。したがって、 AI を「仮説候補の発生器」として使うことには合理的な場面がある。</p>
 <p>しかし、その次の段階が重要である。 AI が生成した仮説を事実として採用してはいけない。仮説から検証可能な予測を導き、一次資料、実験、信頼できるデータによって確かめる必要がある。
 ゼンメルワイスが仮説を思いついただけで満足せず、手洗いという検証可能な一手を導いたように、仮説と検証は常に対になっている。</p>
 <p>いわゆる「ハルシネーション」と呼ばれる現象も、この段階を飛ばしたときに起きると理解すると見通しがよい。もっともらしい説明候補を生み出す働き自体は、アブダクションの一種として理解できる。
 しかし、そこで生まれた候補を検証もせずに確定した事実として提示してしまえば、それはもはや推論ではなく、単なる断定である。読み手の側も、 AI の出力を「仮説の提示」として受け取るのか「事実の報告」として受け取るのかを、常に見分ける必要がある。</p>
-<h3 id="sec10-3">10.3 AI 時代にこそ類推力が重要になる</h3>
+<h3 id="sec10-3"><span class="ntag">10.3</span>AI 時代にこそ類推力が重要になる</h3>
 <p>AI は異なる分野の概念を結びつける候補を大量に生成できる。しかし、関連が見つかったことと、意味のある構造的類似があることは別である。 Gentner が重視したように、重要なのは「何が何に対応するのか」である。
 ラザフォードの太陽系モデルやカワセミと新幹線の例が示すように、良い類推は表面的な形の一致ではなく、関係の対応から生まれる。 AI が提示する「似ている事例」も、この基準で吟味する必要がある。</p>
 <p>結局のところ、 AI 時代のリテラシーは「 AI を信じるか、信じないか」という二択ではない。 AI が出したもののうち、事実、演繹的帰結、経験的推測、説明仮説、類推的着想を区別する能力が重要になる。</p>
-<h2 id="sec11">11. エピローグ――推論とは、未知へ向かうための道具箱である</h2>
-<h3 id="sec11-1">11.1 四つの推論を「使い分ける」</h3>
+<h2 id="sec11"><span class="gtag">11</span>エピローグ――推論とは、未知へ向かうための道具箱である</h2>
+<h3 id="sec11-1"><span class="ntag">11.1</span>四つの推論を「使い分ける」</h3>
 <p>推論を学ぶことは、論理用語を暗記することではない。自分がいま、どの種類の飛躍をしているのかを自覚することである。</p>
 <p>演繹を使っているなら、前提を受け入れた以上、何を拒否できないのかを見る。帰納を使っているなら、観察を超えてどこまで一般化してよいのかを見る。アブダクションなら、説明候補を生み出しているだけなのか、それとも証拠によって評価されつつあるのかを見る。類推なら、表面ではなく、どの構造を別の領域へ移そうとしているのかを見る。</p>
 <p>そして、実際の探究ではこれらが連携する。ケプラーが火星との戦争を戦ったときも、ゼンメルワイスが病棟の謎を追ったときも、この連携は同じ形をとっていた。</p>
@@ -527,7 +575,7 @@ S は M である。
 <strong>新しい問題</strong> → 再び仮説へ</p>
 <p>これは一つの固定された「科学的方法」を定義する図ではない。実際の科学研究はもっと複雑で、観察と理論、モデルと実験、計算と議論が相互に影響する。
 それでも、この循環は、四つの推論が互いに競合するものではなく、異なる役割を持つことを示している。</p>
-<h3 id="sec11-2">11.2 「正しさ」と「発見」は同じ仕事ではない</h3>
+<h3 id="sec11-2"><span class="ntag">11.2</span>「正しさ」と「発見」は同じ仕事ではない</h3>
 <p>演繹は、前提から何が必然的に出るかを明確にする。帰納は、観察を超えて期待を形成する。アブダクションは、まだ知られていない説明候補を生み出す。類推は、別の領域に眠っている構造をこちらへ持ち込む。</p>
 <p>この違いを知ると、「論理的であること」と「創造的であること」を対立させる必要がなくなる。創造的な仮説は、演繹によって予測可能な形にされ、経験によって試される。経験的に得られた結果は、さらに新しい仮説を促す。類推は、既存の問題設定そのものを変えることさえある。</p>
 <p>推論とは、既知の地点から未知の地点へ進むための橋である。しかし、橋の種類によって、渡るときの注意点は違う。
@@ -547,7 +595,6 @@ S は M である。
 それが、推論を学ぶ最大の効用なのかもしれない。</p>
 <div class="refs">
 <h2>主要参考文献・出典</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> Stanford Encyclopedia of Philosophy, “Analogy and Analogical Reasoning.”
    <a href="https://plato.stanford.edu/entries/reasoning-analogy/">Stanford Encyclopedia of Philosophy</a></li>
@@ -576,5 +623,60 @@ S は M である。
 </ol>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

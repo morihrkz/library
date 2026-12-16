@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>厳罰化を望む気持ちはポピュリズムか――日本の世論・刑罰・証拠をたどる</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -209,13 +257,13 @@
 <li><a href="#sec7">この記事の限界</a></li>
 </ol>
 </nav>
-<h2 id="sec1">1. 問いと用語</h2>
+<h2 id="sec1"><span class="gtag">1</span>問いと用語</h2>
 <p>凶悪な事件の後で、「刑が軽すぎる」と感じた経験は、多くの人にあるだろう。その感情は、非難されるべき「ポピュリズム」なのか。それとも、被害に対する当然の応答なのか。答えを急ぐ前に、まず二つの言葉を定めなければならない。</p>
 <p>本稿でいう「厳罰化」は、法定刑の引上げ、量刑を重くする運用、および重い刑（死刑を含む）の維持を求める動きをいう。具体例を挙げると、 2004 年の刑法改正は、有期の刑の上限を 15 年から 20 年に、加重する場合の上限を 20 年から 30 年に引き上げた。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 現行の刑法も、有期拘禁刑を 1 月以上 20 年以下とし（ 12 条）、加重の上限を 30 年とする（ 14 条）。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
 <p>次に「ポピュリズム」である。この語には複数の定義がある。政治学者カス・ミュデ (Cas Mudde) は、社会が「人民」と「エリート」という、同質的で互いに敵対する二つの集団に分かれていると見なし、政治は人民の一般意志の表現であるべきだと考える思想として定義した。ミュデは、この語が公の議論では二通りの解釈のどちらでも強い否定の響きを帯びて使われる、とも指摘している。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
 <p>刑事政策に特化した概念もある。犯罪学者ジョン・プラット (John Pratt) は「刑罰のポピュリズム」 (penal populism) を、犯罪者や受刑者が被害者や法を守る市民より優遇されているという感覚に訴え、刑事司法の当局への怒りや幻滅に支えられる動きとして描いた。プラットによれば、それは数量的な指標よりも「感情や直観」の形をとりやすく、世論そのものを超えた何かでありながら、世論調査の結果を自説の補強に使うことをいとわない。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
 <p><strong>筆者の解釈</strong><br>本稿は、プラットの用法を採る。理由は二つある。第一に、ミュデの定義は人民とエリートの対立を要件とするので、「刑が軽すぎる」という個々の市民の感情には当てはめにくい。第二に、プラットの用法は、感情ではなく政策の決まり方を問うので、証拠で検討できる。この記事では、「ポピュリズム的である」とは、刑事政策が専門的な知見よりも、世論の怒りや不安に直結して動く状態を指すものとして読む。</p>
-<h2 id="sec2">2. 置いた仮定</h2>
+<h2 id="sec2"><span class="gtag">2</span>置いた仮定</h2>
 <div class="box">
 <ul>
 <li><strong>仮定 1</strong><br>対象は日本の刑事司法とし、主に 2000 年代以降の動きを見る。海外の研究は、日本に該当する研究がない論点の補いとしてだけ使い、使うときは条件の違いを書く。</li>
@@ -223,31 +271,31 @@
 </ul>
 </div>
 <p>この仮定を変えると、結論はどう動くか。仮に、ミュデ流に人民とエリートの対立を核とする狭い意味で読めば、日本の刑罰をめぐる議論のうち当てはまる部分は小さくなるだろう。ただし、これは筆者の推測であり、裏付けとなる日本の調査は確認できていない。逆に、世論が厳罰を求めること自体をポピュリズムと呼ぶ広い意味で読めば、問いは定義によって自動的に「はい」となり、検討の余地が消える。結論は、この定義の選び方に強く左右される。</p>
-<h2 id="sec3">3. 厳罰化を望む立場の最も強い論拠</h2>
+<h2 id="sec3"><span class="gtag">3</span>厳罰化を望む立場の最も強い論拠</h2>
 <p>この立場の最も強い形は、「厳罰化は犯罪を減らす」という主張ではない。抑止の証拠は、後で見るとおり、この立場に有利とは言いがたい。最も強いのは、刑罰の正当性を応報と、法への信頼に置く議論である。</p>
 <p>法学者ポール・ロビンソン (Paul Robinson) と心理学者ジョン・ダーリー (John Darley) は、重大な不正に対する非難や刑罰の判断が、理屈よりも直観によることが多いと論じた。その直観は人々の間でよく一致しており、制度の力では変えにくい。そのうえで、刑罰の配分が人々の共有する正義の直観からずれた制度は、道徳的な信頼を失い、犯罪を統制する力も弱める、と主張する。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> この論文は先行研究の総説であり、筆者が読んだ範囲では、日本での調査を主な根拠にしたものではない。</p>
 <p>この議論は、「重ければよい」という主張ではない。同論文は、刑が犯人の非難に値する度合いに見合うことを求めており、ずれの方向を軽重のどちらかに限っていない。さらに、立法が人々の直観からしばしば外れていることも、同論文は指摘している。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></p>
 <p>抑止研究の第一人者の側からも、この論拠を補う発言がある。ダニエル・ナギン (Daniel Nagin) は、抑止の証拠を整理したうえで、長期の刑は抑止の便益では正当化できず、無害化（刑務所に入れている間は犯罪ができないこと）の便益でも正当化しにくいから、長い刑を支持する議論は応報の考慮に拠るほかない、と述べている。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
 <p>日本では、被害者の声がこの立場を支えている。内閣府の「基本的法制度に関する世論調査」（ 2024 年）では、死刑について「やむを得ない」と答えた人が 83.1% 、「廃止すべきである」が 16.5% だった。法務大臣は、調査方法が変わったため、結果の単純な経年比較は困難だと述べている。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 容認の理由として、「被害者感情」を挙げた人は 62.2% 、「命をもって償うべきだ」は 55.5% だったと報じられている（二次情報）。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> なお、死刑は厳罰化の一部にすぎない。</p>
 <p><strong>筆者の解釈</strong><br>応報として重い刑を求めることは、価値の問題である。抑止の証拠が乏しいという事実は、その立場を直ちには退けない。</p>
-<h2 id="sec4">4. 「ポピュリズムだ」とする見方の最も強い論拠</h2>
+<h2 id="sec4"><span class="gtag">4</span>「ポピュリズムだ」とする見方の最も強い論拠</h2>
 <p>この見方の最も強い形は、厳罰化を望む感情が誤りだというものではない。問題にするのは、感情の出どころと、それが政策に流れ込む経路である。プラットによれば、刑罰のポピュリズムとは、政府が自らの官僚機構ではなく一般市民の感情や願いに沿って刑事政策を作り、公務員や研究者の専門知への依存が減る現象である。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> プラットは、選挙のために世論の厳罰志向を利用して、用が済めば手放す「権威主義的ポピュリズム」と、世論に直結して政策が動き、政治家が世論の成り行きの人質になる刑罰のポピュリズムとを区別している。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup></p>
 <p>日本で、この見方を支える材料は二つある。第一は、犯罪の実態と実感のずれである。刑法犯の認知件数は、平成 8 年から 14 年にかけて増え続け、 14 年に約 285 万件に達した。その後は減り、平成 27 年には 109 万 8,969 件と戦後最少になった。 14 年から 27 年にかけての減少数の 89.5% は、窃盗の減少で占められている。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 一方、「ここ 10 年で日本の治安はよくなったと思う」とした人は、平成 24 年の調査で 15.8% 、平成 29 年の調査で 35.5% だった。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 二つの調査は、対象年齢（ 20 歳以上と 18 歳以上）と実施月が異なる。</p>
 <p>第二は、認知件数の増加そのものに、統計上の事情が絡むという指摘である。トム・エリス (Tom Ellis) は 2008 年の論文で、 1990 年代末の警察不祥事の報道が警察の対応方針を変え、軽微な事件の届出が増えて認知件数が急増した、と論じる。また、「治安の崩壊」という神話が、不正確な報道と被害者運動の影響力の高まりのなかで作られ、維持された、とも論じる。同論文の要旨には、犯罪が悪化していると考える人が 1998 年には 19% 、 2005 年には 48% だったとある。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 筆者が確認できたのは要旨だけである。</p>
 <p>公平のために付け加えると、プラット自身は、刑罰のポピュリズムが避けられない現象ではなく、強い中央官僚制をもつ社会ではそれが阻まれてきたこと、市民が刑罰を際限なく求めるわけではないことも述べている。 <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup></p>
-<h2 id="sec5">5. 証拠の検討</h2>
-<h3 id="sec5-1">5.1 犯罪の実態と実感</h3>
+<h2 id="sec5"><span class="gtag">5</span>証拠の検討</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>犯罪の実態と実感</h3>
 <p>刑法犯の認知件数が平成 14 年に約 285 万件でピークを迎え、その後に減ったことは、警察白書で確認されている。令和 3 年に戦後最少となったが、令和 6 年まで 3 年連続で前年を上回った。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> したがって、「犯罪は減り続けている」とも言えない。なお、認知件数は警察が把握した件数であり、エリスは、警察の対応方針の変更がこの数字を動かしたと論じている。 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup></p>
 <p>実感についても、治安が「よくなった」と答える人の割合が平成 24 年に 15.8% と低かったことは、確認されている。ただし、この実感のずれが厳罰志向を生んだのかどうかは、別の問いである。エリスはそう論じるが、筆者は要旨しか確認できていない。この因果は、未確定の仮説にとどまる。</p>
-<h3 id="sec5-2">5.2 厳罰化は犯罪を抑止するか</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>厳罰化は犯罪を抑止するか</h3>
 <p>米国を中心とする研究では、捕まる確率が、刑の重さより一貫して強い抑止力をもつことが確認されている。ナギンは、確実性の抑止効果に関する証拠は、重さに関するものよりずっと説得的で一貫していると結論している。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 米国司法省の研究所 (NIJ) の資料も、同じ趣旨をまとめている。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> すでに長い刑をさらに伸ばしても、抑止の上積みは小さく、ゼロかもしれない。一方、罰金の支払いを促す無作為化実験では、短い収監の見込みでも支払いが促された（犯罪の抑止そのものを測った研究ではない）。 <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup></p>
 <p>これらは米国の制度と時期を主な対象にした知見であり、日本の刑罰変更を対象に抑止効果を測った実証研究は、検索の範囲では見つからなかった。日本でも同じことが言えるかどうかは、未確定の仮説にとどまる。単一の研究にとどまる結果、例えばカリフォルニア州の「三振法」の抑止効果が小さいという分析も、同様に扱う。 <sup id="fnref-6-4"><a href="#ref-6">[6]</a></sup></p>
 <p>無害化の効果は、否定されていない。 NIJ の資料によれば、犯罪者のうち 2 〜 5% が犯罪の半数以上に関わっている。ただし、その人々を事前に見分けることはできないという。 <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 厳罰化の支持者にとって、これは弱みであると同時に、無害化の効果そのものが否定されていない点では、拠り所でもある。</p>
-<h3 id="sec5-3">5.3 世論は立法を動かしたか</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>世論は立法を動かしたか</h3>
 <p>2004 年の刑法改正について、犯罪白書（ 2007 年版）は、改正が「重大凶悪犯罪に対処するため」のものだったと記している。筆者が読んだ範囲では、その記述に世論や犯罪動向への言及はない。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 世論が立法を動かしたことを示す材料も、否定する材料も、この白書からは得られない。立法過程の一次資料（審議会の議事録や国会会議録）は、読めていない。</p>
 <p>立法が世論一色で動くとは限らない例もある。法務省は、平成 29 年の刑法改正法の附則に基づき「性犯罪に関する刑事法検討会」を置き、令和 2 年 6 月から令和 3 年 5 月まで 16 回の会議を開いた。構成員は、被害者心理・被害者支援等の関係者、刑事法研究者、実務家である。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 現行の刑法は、不同意性交等の罪（ 177 条）に 5 年以上の有期拘禁刑を科す。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> この検討会の報告書と現行規定との対応は、報告書本文を取得できなかったため確認していない。</p>
 <p><strong>筆者の解釈</strong><br>専門家を含む検討の段階を挟んだ立法の例があることは、世論に直結するだけの立法ばかりではないことを示唆する。ただし、一例にすぎず、日本の厳罰化立法の全体像を示すものではない。</p>
-<h3 id="sec5-4">5.4 主張ごとの確度</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>主張ごとの確度</h3>
 <table class="cards">
 <tr><th>主張</th><th>区分</th><th>主な根拠と条件</th></tr>
 <tr><td data-label="主張">認知件数は平成 14 年に約 285 万件で頂点に達し、その後減った。令和 3 年以降は増えている。</td><td data-label="区分">確立した事実</td><td data-label="主な根拠と条件">警察白書（統計として確定）。ただし警察が認知した件数である。</td></tr>
@@ -258,18 +306,17 @@
 <tr><td data-label="主張">刑が人々の正義の直観からずれると、法の信頼と統制力が落ちる。</td><td data-label="区分">未確定の仮説</td><td data-label="主な根拠と条件">総説の主張。日本での長期の検証は確認できない。</td></tr>
 <tr><td data-label="主張">厳罰化への賛意は、エリート不信から生じるポピュリズムの産物である。</td><td data-label="区分">投機的な理論</td><td data-label="主な根拠と条件">日本で観察や実験による裏付けを確認できない。</td></tr>
 </table>
-<h2 id="sec6">6. 結論</h2>
+<h2 id="sec6"><span class="gtag">6</span>結論</h2>
 <p>以上から、問いに三つの層で答える。</p>
 <p>第一に、厳罰化を望む気持ちそのものを、ポピュリズムと呼ぶことは妥当でない。これは経験的な主張ではなく、本稿の採る定義から導かれる論理的な帰結である。プラットの用法が問うのは、感情ではなく、政策の決まり方だからである。</p>
 <p>第二に、厳罰化を抑止の手段として掲げる主張は、現在の証拠に支持されにくい。米国を中心とする研究では、確立した事実に近い。日本で同じことが言えるかどうかは、未確定の仮説にとどまる。</p>
 <p>第三に、日本の個別の厳罰化立法が世論に直結して決まったかどうか、つまり刑罰のポピュリズムに当たるかどうかは、未確定の仮説にとどまる。「分からない」理由は明らかである。実感のずれは確認されているが、そのずれが立法を動かしたことを示す直接の証拠は、見つからなかった。立法過程の一次資料を、読めていないからである。</p>
 <p>応報として重い刑を求める立場は、証拠の真偽を問う議論の外にある。この立場を「ポピュリズムだ」と呼んで退けることは、検討の代わりにならない。同じく、「被害者の声だから正しい」と言って検討を止めることもできない。厳罰化の話題に接したときは、気持ちと、理由と、決まり方を分けて問うのがよい。</p>
-<h2 id="sec7">7. この記事の限界</h2>
+<h2 id="sec7"><span class="gtag">7</span>この記事の限界</h2>
 <p>この記事には、確認できなかった点が多い。内閣府の世論調査は原資料を取得できず、報道と法務省の会見録で補った。エリスの論文は要旨しか読めていない。ナギンの原論考（ 2013 年）、ロバーツらの『刑罰のポピュリズムと世論』（ 2003 年）、ハマイとエリスの 2006 年の論文は、原文を確認していない。日本の抑止効果に関する実証研究は、検索の範囲では見つからなかった。</p>
 <p>さらに、結論は、仮定に依存している。「ポピュリズム」の定義を変えれば、答えは変わる。また、本稿は日本を主たる対象としたため、海外の事例との比較は、ほとんどしていない。</p>
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。閲覧日はいずれも 2026 年 10 月 12 日。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> 法務省法務総合研究所『犯罪白書』 2007 年版（英語版 <em>White Paper on Crime 2007</em> ）第 7 編第 5 章第 1 節 2 「 Recent legislations 」。 2004 年の刑法一部改正（平成 16 年法律第 156 号）の記述を確認した。 <a href="https://hakusyo1.moj.go.jp/en/56/nfm/n_56_2_7_5_1_2.html">法務総合研究所 犯罪白書（英語版）</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> 刑法（明治 40 年法律第 45 号）第 12 条・第 14 条・第 177 条。 e-Gov 法令検索の API で現行条文を取得して確認した（ 2026 年 10 月 12 日取得）。 <a href="https://laws.e-gov.go.jp/law/140AC0000000045">e-Gov 法令検索</a></li>
@@ -289,5 +336,60 @@
 </div>
 <p class="endnote">※ 本稿は、公開資料に基づく検討であり、個別の事件や立法の是非を判定するものではない。実証研究の知見は、対象とした国・時期・犯罪の種類に依存する。</p>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

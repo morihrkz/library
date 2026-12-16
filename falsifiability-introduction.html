@@ -3,97 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>反証可能性入門――「間違いうること」が主張に力を与える理由</title>
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
+<title>反証可能性入門――「間違いうること」が主張に力を与える理由</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
      f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
   figure { margin: 1.2rem 0; }
@@ -125,52 +260,8 @@
   .checklist li:last-child { border-bottom: none; }
   .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
   .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
   @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
     table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
     table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
     table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
     table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
@@ -179,8 +270,7 @@
     table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
     table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
   }
-  /* この文書に固有の部品(contrast の色に置き換えたもの) */
-  svg .t.sm { font-size: 20px; }
+  /* この文書に固有の部品(contrast の色に置き換えたもの) */ svg .t.sm { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -239,12 +329,12 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1.  反証可能性とは何か</h2>
-<h3 id="sec1-1">1.1 一文での定義</h3>
+<h2 id="sec1"><span class="gtag">1</span>反証可能性とは何か</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span>一文での定義</h3>
 <p>反証可能性 (falsifiability) は、科学哲学者のカール・ポパーが 1934 年の著作『科学的発見の論理』（原題 <em>Logik der Forschung</em> ）で打ち出した考え方である。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 一言でいえば、ある主張について、その主張に反する観察を原理的に思い描けるかどうか、という性質を指す。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 反する観察を思い描けない主張は、反証可能でない。</p>
 <div class="box"><strong>用語の整理</strong><br>「反証可能性」は、主張が持つ論理的な性質である。「反証」は、実際に反する観察を得て、主張が誤りだと示す行為である。反証可能であることと、実際に反証されたことは別である。ポパーも両者を区別した。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></div>
 
-<h3 id="sec1-2">1.2 白鳥の例――確かめることと、覆すことの非対称</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>白鳥の例――確かめることと、覆すことの非対称</h3>
 <p>「すべての白鳥は白い」という主張で考える。</p>
 <p>この主張を、観察によって「確かめきる」ことはできない。白い白鳥を 10 羽、 1,000 羽と見つけても、まだ見ていない 1 羽が黒いかもしれないからである。ところが、黒い白鳥を 1 羽見つければ、この主張は誤りだと確定する。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 実際、オーストラリアで黒い白鳥が見つかり、この主張は覆された。確かめる側と覆す側には、このような<strong>非対称</strong>がある。</p>
 <figure>
@@ -253,8 +343,8 @@
 </figure>
 <p>論理の形でいえば、「主張が正しければ、ある観察が見られるはずだ。ところがその観察が見られなかった。ゆえに主張は誤りだ」という推論である（後件否定、ラテン語で modus tollens ）。ポパーはこの非対称に注目した。理論は、どれだけ観察に合っても証明されたことにはならないが、観察に反すれば退けられる。だから科学は、正しさの証明ではなく、誤りの除去によって進むと考えたのである。 <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup> なお、個々の観察から一般的な法則へ進む帰納の限界は、 推論の類型学の記事でも扱っている。</p>
 
-<h2 id="sec2">2.  「何を禁じるか」で見分ける</h2>
-<h3 id="sec2-1">2.1 禁じる範囲が広いほど、多くを語っている</h3>
+<h2 id="sec2"><span class="gtag">2</span>「何を禁じるか」で見分ける</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>禁じる範囲が広いほど、多くを語っている</h3>
 <p>反証可能かどうかを見分けるには、「その主張は、どんな観察を禁じているか」を問うのが近道である。ポパーは、科学的な理論を、起こりうる観察を二つの集まりに分けるものとして捉えた。理論が許す観察と、禁じる観察である。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 禁じる観察が一つもなければ、どんな結果が出ても理論は傷つかない。それは頑丈なのではなく、何も語っていないのである。</p>
 <figure>
 <svg viewBox="0 0 440 462" role="img" aria-label="三つの主張が禁じる観察の範囲を、帯の幅で比べた図。「明日は雨か雨でないか」は何も禁じない。「すべての白鳥は白い」は黒い白鳥を禁じる。「明日正午の気温はちょうど 20.0 度」はほぼすべての観察を禁じる。" xmlns="http://www.w3.org/2000/svg"><rect class="f-gray s-rule" x="20" y="10" width="22" height="22" rx="10"/><text class="t" x="52" y="29">許す観察</text><rect class="f-white s-red" x="190" y="10" width="22" height="22" rx="10"/><text class="t" x="222" y="29">禁じる観察</text><text class="t" x="20" y="82">「雨が降るか、降らないか」</text><rect class="f-gray s-rule" x="20" y="94" width="400" height="40" rx="4"/><text class="t" x="220" y="123" text-anchor="middle">どんな天気も許す</text><text class="t" x="20" y="166">禁じる範囲：なし → 反証できない</text><text class="t" x="20" y="220">「すべての白鳥は白い」</text><rect class="f-gray s-rule" x="20" y="232" width="400" height="40" rx="4"/><rect class="f-white s-red" x="20" y="232" width="120" height="40" rx="4"/><text class="t" x="80" y="261" text-anchor="middle">黒い白鳥</text><text class="t" x="20" y="304">禁じる：黒い白鳥など → 反証できる</text><text class="t" x="20" y="358">「明日正午の気温は 20.0 度」</text><rect class="f-gray s-rule" x="20" y="370" width="400" height="40" rx="4"/><rect class="f-white s-red" x="20" y="370" width="372" height="40" rx="4"/><text class="t" x="206" y="399" text-anchor="middle">ほぼすべてを禁じる</text><text class="t" x="20" y="442">きわめて外れやすく、多くを語る</text></svg>
@@ -262,7 +352,7 @@
 </figure>
 <p>図 2 の三つの主張を比べると、禁じる範囲が広いほど、外れるおそれは大きい。同時に、そのぶん世界について多くを語っている。「明日は雨か、雨でないか」は決して外れないが、天気について何も教えてくれない。「明日正午の気温はちょうど 20.0 度」はほぼ確実に外れるが、当たれば大きな情報になる。</p>
 
-<h3 id="sec2-2">2.2 判定の練習</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>判定の練習</h3>
 <p>次の表で、いくつかの主張が何を禁じるかを確かめる。</p>
 <table class="cardrow">
 <thead><tr><th>主張</th><th>その主張が禁じる観察</th><th>判定</th></tr></thead>
@@ -277,41 +367,41 @@
 </table>
 <p>「人間の行動はすべて利己的である」は、反証できない主張の例としてよく挙げられる。 <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 最後の行の数学は、反証できないが役に立つ。反証可能性は、経験的な世界についての主張を評価する基準であり、抽象的な構造を扱う数学には当てはめない。 <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup></p>
 
-<h2 id="sec3">3.  なぜ大切なのか――ポパーの問題意識</h2>
-<h3 id="sec3-1">3.1 何でも説明できる理論への違和感</h3>
+<h2 id="sec3"><span class="gtag">3</span>なぜ大切なのか――ポパーの問題意識</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>何でも説明できる理論への違和感</h3>
 <p>ポパーが反証可能性を重んじた背景には、当時影響力をもっていた精神分析やマルクス主義への違和感があった。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> それらの理論は、どんな事例も、自分の正しさを裏づける証拠として取り込めるように見えたのである。</p>
 <p>ポパーが挙げた例に、二人の男がいる。一人は子どもを水に突き落とし、もう一人は命がけで子どもを助ける。アドラーの理論は、どちらも劣等感で説明できる。前者は罪を犯す勇気を自分に示したい欲求、後者は子どもを救う勇気を自分に示したい欲求だ、という具合である。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> どんな行動でも説明できることは、理論の強みに見える。しかしポパーは、禁じる観察が一つもないことの表れだと見た。 <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup></p>
 
-<h3 id="sec3-2">3.2 外れる危険を引き受けた予測</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>外れる危険を引き受けた予測</h3>
 <p>対照的な例として、ポパーは 1919 年の日食の観測を挙げた。アインシュタインの一般相対性理論は、太陽のそばを通る星の光が曲がる角度を、あらかじめ具体的に予測していた。観測が予測と食い違えば、理論は退けられるはずだった。外れる危険を引き受けたうえで予測が当たったことに、ポパーは科学らしさを見た。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup></p>
 <p>反証可能性は、「間違っていてもよい」という態度ではない。間違いうる形で語ることで、主張は検査にかけられる。検査をくぐり抜けた主張だけが、暫定的に信頼に値する。</p>
 
-<h2 id="sec4">4.  反証から逃げる方法</h2>
+<h2 id="sec4"><span class="gtag">4</span>反証から逃げる方法</h2>
 <p>反証可能な理論でも、扱い方しだいで、反証を免れることができる。図 3 は、予測が外れたときの二つの道筋である。</p>
 <figure>
 <svg viewBox="0 0 440 616" role="img" aria-label="理論から予測を導き、予測に反する観察が得られたとき、理論を修正または放棄する道と、検証できない説明を足して守る道に分かれることを示す流れ図。" xmlns="http://www.w3.org/2000/svg"><rect class="f-white s-rule" x="60" y="8" width="320" height="50" rx="10"/><text class="t" x="220" y="41" text-anchor="middle">理論と前提から予測を導く</text><line class="s-ink" x1="220" y1="58" x2="220" y2="78"/><polygon class="f-ink" points="211,76 229,76 220,88"/><rect class="f-white s-rule" x="50" y="90" width="340" height="50" rx="10"/><text class="t" x="220" y="123" text-anchor="middle">予測に反する観察が得られた</text><path class="nf s-navy" d="M220 140 V160 H110 V190"/><polygon class="f-navy" points="101,180 119,180 110,192"/><path class="nf s-red" d="M220 140 V160 H330 V190"/><polygon class="f-red" points="321,180 339,180 330,192"/><text class="t" x="110" y="214" text-anchor="middle">受け入れる</text><text class="t" x="330" y="214" text-anchor="middle">言い逃れる</text><rect class="f-gray s-rule" x="10" y="226" width="200" height="96" rx="10"/><text class="t" x="110" y="262" text-anchor="middle">理論を修正する</text><text class="t" x="110" y="292" text-anchor="middle">あるいは放棄する</text><rect class="f-white s-red" x="230" y="226" width="200" height="96" rx="10"/><text class="t" x="330" y="256" text-anchor="middle">検証できない</text><text class="t" x="330" y="286" text-anchor="middle">説明を足す</text><text class="t sm" x="330" y="316" text-anchor="middle">（場当たりな修正）</text><line class="s-navy" x1="110" y1="322" x2="110" y2="342"/><polygon class="f-navy" points="101,340 119,340 110,352"/><line class="s-red" x1="330" y1="322" x2="330" y2="342"/><polygon class="f-red" points="321,340 339,340 330,352"/><rect class="f-gray s-rule" x="10" y="354" width="200" height="76" rx="10"/><text class="t" x="110" y="388" text-anchor="middle">理論は試され</text><text class="t" x="110" y="418" text-anchor="middle">続ける</text><rect class="f-white s-red" x="230" y="354" width="200" height="76" rx="10"/><text class="t" x="330" y="388" text-anchor="middle">何が起きても</text><text class="t" x="330" y="418" text-anchor="middle">傷つかない</text><rect class="f-yellow s-ink" x="10" y="450" width="420" height="150" rx="10" stroke-dasharray="6 4"/><text class="t" x="220" y="484" text-anchor="middle">例外</text><text class="t" x="220" y="516" text-anchor="middle">足した説明が別の観察で確かめられ、</text><text class="t" x="220" y="546" text-anchor="middle">新しい予測を生むなら、</text><text class="t" x="220" y="576" text-anchor="middle">正当な修正になる (4.2)</text></svg>
 <figcaption>図 3 　予測が外れたときの二つの道筋</figcaption>
 </figure>
 
-<h3 id="sec4-1">4.1 場当たりな修正</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>場当たりな修正</h3>
 <p>「祈りには病気を治す力がある」という主張を例にする。祈っても病気が治らなかったとき、「祈りが足りなかった」「信じる心が弱かった」と説明を足せば、主張は守られる。治れば主張の証拠になり、治らなくても主張は傷つかない。禁じる観察が、説明の追加によって消えたのである。このように、反証を逃れるためだけに加える修正を、<strong>場当たりな修正</strong>（ ad hoc な修正）と呼ぶ。</p>
 <p>ポパーは、マルクスの理論についても同じ点を問題にした。マルクス本人の理論には検証できる法則が含まれており、実際に誤りだと分かった。ところが後継者たちは、理論や証拠の読み方を変えて理論を生き延びさせた。ポパーが批判したのは、マルクス本人の理論というより、この後継者たちの態度である。 <sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup></p>
 
-<h3 id="sec4-2">4.2 修正がいつも悪いとは限らない</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>修正がいつも悪いとは限らない</h3>
 <p>ただし、予測が外れたあとの修正がすべて悪いわけではない。 19 世紀、天王星の軌道がニュートン力学の予測からずれた。科学者たちは力学を捨てる代わりに、未知の惑星が引力を及ぼしていると考え、その位置を計算した。 1846 年、予想された方向で海王星が見つかった。</p>
 <p>水星の軌道のずれにも、同じ発想で未知の惑星「ヴァルカン」が提案された。しかしヴァルカンは見つからず、ずれは後に一般相対性理論が説明した。</p>
 <p>海王星もヴァルカンも、探せば確かめられる予測を生んだ。結果は、前者が見つかり、後者は見つからなかった。これに対して「信心が足りなかった」は、確かめる手段を何も生まない。足した説明に、独立して検証できる予測が伴うか。これが、正当な修正と場当たりな修正の分かれ目である。</p>
 
-<h2 id="sec5">5.  反証可能性は万能ではない</h2>
-<h3 id="sec5-1">5.1 実験は理論を単独で試せない</h3>
+<h2 id="sec5"><span class="gtag">5</span>反証可能性は万能ではない</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>実験は理論を単独で試せない</h3>
 <p>4.2 の例は、反証の難しさも示している。天王星の軌道がずれたとき、原因がニュートン力学の誤りなのか、未知の惑星の見落としなのかは、ずれを見ただけでは決められない。実験や観測は、理論だけでなく、装置が正しく動いている、他に影響する要因がない、といった背景の前提と組になって行われるからである。予測が外れても、どれが誤りなのかは一意に決まらない。この指摘は、<strong>デュエム＝クワイン・テーゼ</strong>として知られている。 <sup id="fnref-2-9"><a href="#ref-2">[2]</a></sup></p>
 <p>福田純也は、クワイン、ラカトシュ、クーン、ファイヤアーベント、ラウダンらが、実際の科学では仮説を場当たりに修正して反証を逃れることがよくあると指摘し、ポパーの考えを批判し、改善したと整理している。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> この論点を学ぶ入門書として、伊勢田哲治『疑似科学と科学の哲学』が挙げられている。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
 
-<h3 id="sec5-2">5.2 ラカトシュらの応答</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>ラカトシュらの応答</h3>
 <p>イムレ・ラカトシュは、反証主義を素朴なものと洗練されたものなどに分け、ポパーには部分的に素朴な面があると評した。また、ポパーに対して、どのような場合に反証可能性の立場を放棄するのかを問うた。 <sup id="fnref-2-10"><a href="#ref-2">[2]</a></sup> そのラカトシュの方法論も、クーン、ファイヤアーベント、マスグレイヴらから、科学者の判断に頼るもので「偽装された無秩序」にあたる、という批判を受けた。 <sup id="fnref-2-11"><a href="#ref-2">[2]</a></sup></p>
 <p>ここで押さえておきたいのは、論争の細部よりも結論である。反証可能性は、科学と非科学を一発で分ける万能の線引き基準とは、現在は見なされていない。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></p>
 
-<h3 id="sec5-3">5.3 「万能ではない」と「大事ではない」は別</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>「万能ではない」と「大事ではない」は別</h3>
 <p>福田は、この結論が「反証可能性を考えることは大事ではない」という結論には結びつかないと述べる。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> 万能ではない道具は、役に立たない道具ではない。次の表に、初学者が陥りやすい誤解を整理する。</p>
 <table class="cardrow">
 <thead><tr><th>よくある誤解</th><th>実際</th></tr></thead>
@@ -323,8 +413,8 @@
 </tbody>
 </table>
 
-<h2 id="sec6">6.  日常と社会での使い方</h2>
-<h3 id="sec6-1">6.1 自分の主張を点検する問い</h3>
+<h2 id="sec6"><span class="gtag">6</span>日常と社会での使い方</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span>自分の主張を点検する問い</h3>
 <p>反証可能性は、他人の主張を裁く道具である前に、自分の主張を点検する道具として使える。次の四つを、結果を見る前に自分へ問う。</p>
 <div class="checklist">
 <span class="cl-title">主張の点検チェックリスト</span>
@@ -337,14 +427,14 @@
 </div>
 <p>三つ目が大切である。結果を見たあとで基準を決めると、どんな結果にも合わせられるからである。本ライブラリにも、反証可能性を軸に主張を検討した記事がある。 ユング心理学――骨格・河合隼雄・批判的検証の 3 節、 「老化は治療可能な疾患」は科学か、 「受け身の人は習得できない」という言明の検討の 6.1 節である。</p>
 
-<h3 id="sec6-2">6.2 言葉の定義と同語反復</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>言葉の定義と同語反復</h3>
 <p>福田は、「女子力が高い人はモテる」という仮説を例に挙げる。「女子力」も「モテる」も、人によって捉え方が違う。尺度しだいで、仮説は支持も否定もされうる。定義があいまいな言葉で語った主張は、禁じる観察もあいまいになり、反証しにくくなる。 <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup></p>
 <p>もう一つの落とし穴が、同語反復である。ある行動をとる人はモテる、という傾向に「女子力仮説」と名前を付け、なぜモテるのかと聞かれて「女子力があるから」と答えれば、事実を言い換えただけで、何も説明していない。 <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup> 対策は、概念を明示的に定義し、誤りうる形で述べて、反証可能性を高めることである。 <sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup></p>
 
-<h3 id="sec6-3">6.3 裁判の場で</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>裁判の場で</h3>
 <p>反証可能性は、学問の外でも使われてきた。 1982 年の McLean v. Arkansas 事件では、判事の William Overton が反証可能性を根拠に、「創造科学」は科学ではなく、公立学校で科学として教えてはならないと判断した。 1993 年の Daubert v. Merrell Dow 事件では、アメリカ連邦最高裁が、科学的な専門家証言を証拠として採用する基準を示す際にポパーを引いた。 <sup id="fnref-2-12"><a href="#ref-2">[2]</a></sup> ただし、この判決は反証可能性と反証を混同しているという批判もある。 <sup id="fnref-2-13"><a href="#ref-2">[2]</a></sup></p>
 
-<h2 id="sec7">7.  まとめ</h2>
+<h2 id="sec7"><span class="gtag">7</span>まとめ</h2>
 <div class="box">
 <ul>
 <li><strong>定義</strong><br>反証可能性とは、主張に反する観察を原理的に思い描ける性質である。</li>
@@ -357,7 +447,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Karl R. Popper, <em>Logik der Forschung</em>(Wien: Julius Springer, 1934) 。英訳は <em>The Logic of Scientific Discovery</em>(London: Hutchinson, 1959) 。</li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> <sup><a href="#fnref-2-8">h</a></sup> <sup><a href="#fnref-2-9">i</a></sup> <sup><a href="#fnref-2-10">j</a></sup> <sup><a href="#fnref-2-11">k</a></sup> <sup><a href="#fnref-2-12">l</a></sup> <sup><a href="#fnref-2-13">m</a></sup> Wikipedia contributors, "Falsifiability," <em>Wikipedia</em> （ 2026 年 11 月 1 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Falsifiability">Wikipedia</a></li>
@@ -368,5 +457,60 @@
 <p class="endnote">本稿は入門であり、ポパーの議論の細部や、ラカトシュ以降の論争は要点だけを紹介した。英語版 Wikipedia は、定義・論理的基礎・例・批判・法的用途の解説にあたる前半部分を参照した。ポパーと伊勢田の著作そのものは確認していないので、原典の記述としてではなく、これらの解説に基づく整理として読んでほしい。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

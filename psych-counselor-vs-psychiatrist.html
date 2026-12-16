@@ -4,96 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>心理カウンセラーと精神科医――役割分担の建前と、揺らぐ境界線</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
      f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
   figure { margin: 1.2rem 0; }
@@ -117,75 +252,7 @@
   svg .s-red { stroke: var(--must); stroke-width: 2; }
   svg .s-rule { stroke: var(--line); stroke-width: 2; }
   svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
-  @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
-  }
-/* 記事固有 */
-.figure { margin:0 0 32px; }
-.figcaption { font-size:.84375rem; color:var(--muted); text-align:center; margin-top:10px; }
-.steplabel { font-size:.8125rem; fill:#242522; font-weight:bold; }
-.stepsub { font-size:.71875rem; fill:#65695f; }
-.spectlabel { font-size:.78125rem; fill:#242522; }
-.spectsub { font-size:.6875rem; fill:#65695f; }
+  /* 記事固有 */ .figure { margin:0 0 32px; } .figcaption { font-size:.84375rem; color:var(--muted); text-align:center; margin-top:10px; } .steplabel { font-size:.8125rem; fill:#242522; font-weight:bold; } .stepsub { font-size:.71875rem; fill:#65695f; } .spectlabel { font-size:.78125rem; fill:#242522; } .spectsub { font-size:.6875rem; fill:#65695f; }
 </style>
 </head>
 <body>
@@ -227,20 +294,20 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 導入</h2>
+<h2 id="sec1"><span class="gtag">1</span>導入</h2>
 <p>「悩み相談は心理カウンセラーへ、精神疾患の疑いがあるなら精神科医へ」――多くの人が漠然と共有しているであろうこの役割分担の理解は、日本の資格制度・保険診療制度に照らせば、おおむね妥当な整理である。しかし、この理解と、現実の情報発信の様相との間には、見過ごせないズレがあるように見える。</p>
 <p>近年、 YouTube をはじめとするオンライン上のコンテンツにおいて、精神科医を名乗る人物が、必ずしも診断や投薬を前提としない、いわば「悩み相談」寄りの内容――たとえば「過去の嫌な思い出を思い出し、気持ちがふさぎ込んでしまう」といった訴え――に応答している場面が見られる。これは制度上の建前からすれば、本来は心理カウンセラーの守備範囲に近いのではないか、という疑問が生じうる。</p>
 <p>この疑問にどう答えるべきか。「精神科医が越権行為をしている」と断定するのも、「疑問自体が制度への無理解に基づく誤解である」と断定するのも、いずれも早計だろう。本稿では、公認心理師・臨床心理士・精神保健指定医の権限差、保険診療の範囲といった事実関係と、 DSM の診断境界論・医療化批判を含む、精神医学・心理学における「悩みと疾患の境界」をめぐる学術的な見解の対立を踏まえたうえで、この問いをできる限り正面から検討する。</p>
 <p>なお本稿は、特定の配信者・チャンネルを分析対象とはしない。「精神科医を名乗る人物によるオンライン上の相談対応」という一般的な現象として扱う。</p>
 
-<h2 id="sec2">2. 制度上の役割分担の整理</h2>
+<h2 id="sec2"><span class="gtag">2</span>制度上の役割分担の整理</h2>
 <p>まず、制度が実際にどのような線引きを定めているかを確認する。この節は事実の記述が中心であり、以下で述べる制度的枠組みは、いずれも法令・公的資料に基づく確立された事実である。</p>
-<h3 id="sec2-1">2.1 心理カウンセラー（公認心理師・臨床心理士）の職務範囲</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>心理カウンセラー（公認心理師・臨床心理士）の職務範囲</h3>
 <p>日本において「心理カウンセラー」と呼ばれる専門職の中核をなすのが、公認心理師と臨床心理士である。両者は制度的位置づけが大きく異なる。</p>
 <p>公認心理師は、 2015 年制定・ 2017 年施行の公認心理師法に基づく国家資格である <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。同法第 2 条は、公認心理師が業として行う行為を次の四つに限定して列挙している。すなわち、①心理に関する支援を要する者の心理状態の観察・分析、②本人への心理に関する相談・助言・指導その他の援助、③関係者への相談・助言・指導その他の援助、④心の健康に関する知識の普及のための教育・情報提供である <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。重要なのは、この列挙のなかに「診断」が含まれていない点である。心理検査等を実施し結果を分析することは公認心理師の業務だが、その結果に基づいて疾患名を確定する「診断」という行為そのものは、医師の業務として制度上区別されている。</p>
 <p>公認心理師は名称独占資格であり、業務独占資格ではない。公認心理師法第 44 条は「公認心理師でない者は、公認心理師という名称を使用してはならない」と定めるにとどまり、心理相談業務そのものを公認心理師以外が行うことを禁じているわけではない <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。加えて同法第 42 条第 2 項は、支援対象者に主治医がいる場合、公認心理師はその指示を受けなければならないと定めており、医師との関係において公認心理師の独立性は制度上限定的である <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。</p>
 <p>一方、臨床心理士は公益財団法人日本臨床心理士資格認定協会が認定する民間資格であり、国家資格ではない。 1988 年に資格制度が発足し、 5 年ごとの資格更新が義務づけられている点が公認心理師（更新制度なし）との制度的な違いである <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。医療機関や教育機関では、公認心理師と臨床心理士の両方を保有する者も多く、両資格は排他的ではないが、法的な位置づけとしては「国家資格に基づく名称独占」と「民間団体による認定」という別種のものである。</p>
-<h3 id="sec2-2">2.2 精神科医の職務範囲</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>精神科医の職務範囲</h3>
 <p>精神科医は医師免許を前提とする以上、医師法上の医療行為――診断・処方・手術等――を行うことができる。これに加えて、精神保健福祉法は「精神保健指定医」という追加的な資格を設けており、これを持つ医師のみが行いうる職務がある。具体的には、本人の同意によらない入院形態である医療保護入院・措置入院に際しての診察・判定、措置入院解除の判定、一定の行動制限の判定、定期病状報告に係る診察等である <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。医療保護入院には指定医 1 名の診断が、自傷他害のおそれを要件とする措置入院にはより厳格な指定医 2 名の診断が求められる <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。</p>
 <p>つまり、精神科医（特に精神保健指定医）は、診断・処方という医療行為に加えて、本人の意に反した入院という、人身の自由に関わる強い権限を行使しうる立場にある。これは心理カウンセラーには制度上認められていない権限である。</p>
 
@@ -277,14 +344,14 @@
 <p class="figcaption">図 : 権限は下位資格の範囲を包含しながら積み上がる構造になっており、精神保健指定医のみが人身の自由に関わる判定権限を持つ。</p>
 </div>
 
-<h3 id="sec2-3">2.3 保険診療上の建前</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>保険診療上の建前</h3>
 <p>保険診療の範囲という観点からも、両者の間には明確な線が引かれている。公認心理師・臨床心理士が行う通常のカウンセリングは、原則として健康保険の適用対象外であり、自由診療（自費）として提供されるのが一般的である <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。</p>
 <p>これには例外がある。医師（または医師の指示のもとで看護師等）がうつ病等の気分障害に対して行う認知行動療法、特定の精神疾患に対する通院・在宅精神療法、医師による標準型精神分析療法（ 45 分を超えるもの）、入院・通院集団精神療法などは、診療報酬上の要件を満たせば保険適用となりうる <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 。ただし、これらの診療報酬項目の正確な名称・点数区分の詳細な原文までは本稿の調査で確認できておらず、この段落の記述は二次資料に基づく一般的な整理にとどまることを断っておく（未確認）。</p>
 <p>ここから見えてくるのは、「相談・カウンセリング」と「保険適用される医療行為としての精神療法」との間の線引きが、資格の種類よりもむしろ「誰が、どのような形式で」行うかに依存する、やや込み入った制度設計になっているという点である。同じ「話を聞く」という行為でも、医師が診療の一環として行えば保険診療になりうるが、公認心理師が行えば原則として自費になる。この非対称性は、次節で扱う「悩みと疾患の境界」の問題と、実は無関係ではない。</p>
 
-<h2 id="sec3">3. 「悩み」と「精神疾患」の境界という問題そのものの検討</h2>
+<h2 id="sec3"><span class="gtag">3</span>「悩み」と「精神疾患」の境界という問題そのものの検討</h2>
 <p>制度上の役割分担は、「悩み相談」と「疾患の診断・治療」が明確に区別できることを前提としている。しかし、この前提そのものが、精神医学・心理学において古くから論争の対象となってきた。</p>
-<h3 id="sec3-1">3.1 臨床的な鑑別の考え方――グラデーションとしての評価</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>臨床的な鑑別の考え方――グラデーションとしての評価</h3>
 <p>まず確認しておきたいのは、「過去の嫌な思い出を思い出し、気持ちがふさぎ込んでしまう」という訴えそのものが、臨床的にどのように評価されうるかである。ここで強調しておきたいのは、この訴え単体から「これは疾患である」あるいは「これは正常範囲の悩みである」と断定することは、本稿の目的ではないし、そもそも臨床的にも適切ではないという点である。あくまで、臨床家がどのような評価軸を用いてこの種の訴えを検討するか、その考え方の枠組みを示すにとどめる。</p>
 <p>一つの手がかりは、正常な悲哀反応（グリーフ）とうつ病エピソードの鑑別という、精神医学において蓄積のある論点である。 DSM （精神疾患の診断・統計マニュアル）の旧版である DSM-IV-TR には「死別除外 (bereavement exclusion) 」という規定があり、大切な人を亡くしてから一定期間内の抑うつ症状は、原則としてうつ病エピソードの診断対象から除外されていた。 DSM-5 ではこの除外規定が撤廃され、死別後であってもうつ病エピソードの基準を満たせば診断されうることになった <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。この改訂は、「正常な悲哀に医療のラベルを貼りすぎているのではないか」という懸念から、当時大きな論争を呼んだ <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。</p>
 <p>臨床的には、正常な悲哀反応とうつ病エピソードは、いくつかの特徴によって区別されると説明されることが多い。正常な悲哀では、故人を思い出す際に悲しみと同時に、温かい記憶などの穏やかな感情も混在して経験されることが多く、自尊心は基本的に保たれる。これに対しうつ病エピソードでは、無価値感や自己嫌悪といった、より侵食的な感覚が特徴的とされる <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup><sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。もっとも、これらはあくまで臨床的な傾向としての目安であり、個別の事例に機械的に適用できる境界線ではない。</p>
@@ -321,39 +388,39 @@
 </div>
 </div>
 
-<h3 id="sec3-2">3.2 カテゴリカル診断への批判と次元モデル</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>カテゴリカル診断への批判と次元モデル</h3>
 <p>この「境界」の問題は、より根本的には、精神医学における診断のあり方そのものへの方法論的懐疑と結びついている。 DSM は伝統的に、症状の組み合わせが一定の基準を満たすか否かで「診断がつく / つかない」を判定するカテゴリカル（範疇的）な分類方式を採ってきた。この方式に対しては、複数の診断基準を同時に満たす併存疾患 (comorbidity) が多発すること、カットオフ値（基準を満たすとみなす症状数等の閾値）が本質的に恣意的であることなどの批判が、専門家の間で継続的に提起されてきた。</p>
 <p>これに対する代表的な代替案が、 HiTOP (Hierarchical Taxonomy of Psychopathology) 、（精神病理の階層分類）と呼ばれる次元モデルである。 HiTOP は、精神病理を「ある / なし」の二値ではなく連続的な次元（スペクトラム）として捉え、内在化（抑うつ・不安など）・外在化（物質使用・攻撃性など）・思考障害といった上位次元のもとに、症状群を階層的に位置づける <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。研究の蓄積により、次元的な評価の方が、従来のカテゴリカル診断よりも臨床的有用性の指標において高く評価される場合があると報告されている <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 。</p>
 <p>この対立軸は、「専門家の間で見解が分かれている、なお検証が進められている論点」として位置づけるのが適切である。 HiTOP のような次元モデルは実証研究に基づく有力な代替案として提示されているが、 DSM のカテゴリカル診断が臨床実務・保険制度・研究の互換性において果たしてきた実務的な役割も大きく、いずれか一方が完全に「正しい」と確定しているわけではない。</p>
-<h3 id="sec3-3">3.3 医療化批判と生物医学モデル――対立の最も強い形</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>医療化批判と生物医学モデル――対立の最も強い形</h3>
 <p>さらに視野を広げると、「精神疾患というカテゴリーそのものが、どこまで実在する自然種 (natural kind) であり、どこまで社会的・歴史的に構築されたものか」という、より哲学的な対立軸が存在する。</p>
 <p>医療化批判の立場を代表する論者の一人が、精神科医トーマス・サズである。サズは 1960 年の議論において、「精神疾患」という概念そのものが論理的な誤りを含んでいると主張し、これを人間関係における道徳的葛藤を医学の言葉に置き換えて扱いやすくするための「神話」であると論じた <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。この立場を最も強い形で理解するなら、精神的苦悩を「疾患」というラベルで扱うこと自体が、本来は人生の文脈で理解されるべき経験を、当人から遠ざけてしまう危険を持つ、という批判として捉えられる。</p>
 <p>社会学者アラン・ホーウィッツとジェローム・ウェイクフィールドは、共著『喪失の悲しみ (The Loss of Sadness) 』（ 2007 年）において、正常な悲哀反応が精神医学によって過度に「うつ病」として医療化されてきたと論じている <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。前節で触れた死別除外規定の撤廃は、まさにこの医療化批判が具体的に問題視してきた論点の一つである。</p>
 <p>一方、生物医学モデルの立場を代表する論者の一人が、精神科医ケネス・ケンドラーである。ケンドラーは、 DSM の診断カテゴリーが厳密な意味での自然種であるとは必ずしも主張せず、むしろ精神疾患を、症状群を一貫して生み出す何らかの因果的な機序によって統一される「機序的性質クラスター (mechanistic property cluster) 」として捉える、より穏健な形で診断の妥当性を擁護している <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。彼はまた、診断の妥当性を、先行要因（家族集積性等）・並存する検査結果・将来の経過（治療反応性等）といった複数の観点から実証的に検証する枠組みを提示しており、「精神疾患は単なる社会的構築物にすぎない」という強い社会構築主義には与しない一方、「 DSM のカテゴリーがそのまま生物学的実在を切り出している」という単純な生物医学モデルにも与しない、中間的な立場を取っていると言える <sup id="fnref-15-2"><a href="#ref-15">[15]</a></sup> 。</p>
 <p>このように、医療化批判と生物医学モデルの対立は、しばしば戯画化されて語られがちだが（前者を「精神疾患は存在しないと主張する立場」、後者を「あらゆる苦悩を脳の病気とみなす立場」と単純化するなど）、実際の学術的な議論はそれぞれもっと繊細である。本稿はこの対立のどちらか一方が正しいと断定する立場は取らない。</p>
 
-<h2 id="sec4">4. 神経科学的知見</h2>
+<h2 id="sec4"><span class="gtag">4</span>神経科学的知見</h2>
 <p>「悩みか疾患か」という境界問題に、神経科学はどこまで答えを与えるのだろうか。</p>
 <p>ストレス反応・記憶の想起・気分の調節に関わる神経基盤について、一般的に確立されている知見を確認する。扁桃体は情動処理、とりわけ恐怖・不安反応やストレス反応の惹起に関与するとされる <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。海馬は文脈的な記憶・学習に中心的な役割を持つと同時に、ストレスホルモンであるコルチゾールを介した HPA 軸（視床下部・下垂体・副腎系）へのネガティブフィードバック調節にも関与するとされる <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。前頭前皮質は情動制御や意思決定に関わり、扁桃体の活動を抑制的に調整する回路を持つとされる <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> 。 HPA 軸はストレス反応を担う内分泌系の中枢であり、慢性的な過活動は海馬・前頭前皮質に構造的な影響を及ぼしうるとする報告がある <sup id="fnref-16-3"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-3"><a href="#ref-17">[17]</a></sup> 。</p>
 <p>これらはいずれも、専門誌における神経伝達物質レベルの詳細な相互作用機序にまでは立ち入らない、比較的確立された一般的知見の水準にとどめて紹介している。</p>
 <p>問題は、これらの神経科学的知見が、「悩み」と「疾患」を明確に二分する基準を提供してくれるかどうかである。結論から言えば、現時点でそのような明確な基準は存在しないというのが、複数の総説から読み取れる一般的な含意である。扁桃体・海馬・前頭前皮質・ HPA 軸をめぐる回路は、正常範囲のストレス反応から病的な状態に至るまで、同じ神経基盤が量的な差異（活動の強度・持続時間・可塑的変化の程度など）として連続的に関与しているとする見方が有力であり、「ここから先は疾患」という質的な閾値を神経科学が単独で提供しているわけではない。この点を正面から論じた単一の決定的な総説を本稿の調査では特定できておらず（未確認）、複数の個別研究・総説から得られる一般的な含意として記述していることを断っておく。</p>
 <p>言い換えれば、神経科学は「悩みと疾患が連続的である」という立場とも、「明確な閾値がある」という立場とも、決定的な形では決着をつけていない。むしろ、この境界問題は本質的に、生物学的な事実だけでなく、診断基準・社会的機能・本人の苦痛の程度など、複数の次元を組み合わせた臨床的・社会的な判断を要する問題であり続けている。</p>
 
-<h2 id="sec5">5. オンライン上の精神科医による相談対応という現象の検討</h2>
+<h2 id="sec5"><span class="gtag">5</span>オンライン上の精神科医による相談対応という現象の検討</h2>
 <p>以上を踏まえたうえで、本稿の出発点であった疑問――精神科医を名乗る人物が、オンライン上で「悩み相談」寄りの内容に応答する場面が見られること――について検討する。</p>
-<h3 id="sec5-1">5.1 考えられる説明</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>考えられる説明</h3>
 <p>第一に、臨床的必然性という観点からの説明がある。精神科の診察は、血液検査や画像検査のような客観的な検査に依存する部分が限定的であり、問診（面接）そのものが診断の中心的な手段である <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。病歴の聴取、症状の推移、患者の反応や表情の観察などを総合して診断に至るプロセスそのものが、外形的には「相談を聞く」行為と見分けがつきにくい。この意味で、「悩みを聞く」ことと「鑑別診断のための情報収集を行う」ことは、臨床実践の構造上、連続的にならざるを得ない側面がある。オンラインでの一般向けの情報発信においても、この臨床実践の延長線上で「相談を聞く」形式が採られること自体は、ある程度説明可能である。</p>
 <p>第二に、制度上の建前と臨床実践の実態との乖離という説明がある。前節までで確認したように、「悩み」と「疾患」の境界そのものが学術的に連続的なものとして議論されている以上、実際の相談内容が、事前に「これは心理カウンセラーの領域」「これは精神科医の領域」ときれいに仕分けられるとは限らない。そうである以上、視聴者側から見た相談内容が「悩み相談寄り」に見える場合でも、応答する側（精神科医）の内部では、それを鑑別診断のプロセスの一部として位置づけている可能性がある。</p>
 <p>第三に、メディア環境・視聴者ニーズという要因も考えられる。オンラインコンテンツにおいては、視聴者が抱える具体的な悩みに即した形での情報提供が、視聴者の関心・需要に応えやすい形式である可能性がある。この要因は、臨床的な必然性というよりも、情報発信という活動が持つメディア特性に由来するものであり、他の二つの説明とは性質が異なる。</p>
 <p>いずれの説明も、他の説明を排除するものではなく、複合的に作用している可能性が高い。本稿はこれらのうちどれか一つを唯一の正しい説明として断定する立場は取らない。</p>
-<h3 id="sec5-2">5.2 批判的な視点</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>批判的な視点</h3>
 <p>他方で、この現象に対して向けられうる批判的な視点も、その論者が主張しうる最も強い形で提示しておく必要がある。</p>
 <p>一つは、資格外の分野への越境という懸念である。医療広告ガイドラインの枠組みでは、 SNS や動画等での医療機関・医師の情報発信のうち、受診等への誘引性があり医師等が特定できるものは「広告」として規制対象となりうる。この枠組みのもとでは、オンライン上での「個別の診療相談」は本来的にリスクが指摘されており、受診への誘導にとどめるべきだとする考え方が示されている <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。この観点に立てば、精神科医による個別性の強い「相談対応」的なコンテンツは、本来の医療広告規制が想定する範囲との緊張関係を持ちうる、という批判は十分に成り立つ。</p>
 <p>もう一つは、専門性の希釈化への懸念である。「相談を聞く」という行為が精神科医によっても心理カウンセラーによっても行われうるという状況が広がれば、心理カウンセラーという専門職が担ってきた固有の専門性・存在意義が見えにくくなるのではないか、という懸念は、心理職の立場から提起されうる。</p>
-<h3 id="sec5-3">5.3 心理カウンセラー側から見た職域の観点</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>心理カウンセラー側から見た職域の観点</h3>
 <p>実際、公認心理師制度そのものについても、心理職コミュニティの内部から、その独立性・専門性のあり方をめぐる議論が存在する。公認心理師は主治医がいる場合にその指示を受ける義務を負う制度設計となっており、これは「指導」よりも拘束力が強い「指示」という語が用いられている点も含め、心理職の独立した専門性がどこまで制度的に担保されているかについて、心理職側から懸念が示されてきた経緯がある <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。このような制度的背景を踏まえれば、医師が「悩み相談」的な領域にまで積極的に進出する現象は、心理職側から見て、ただでさえ限定的な自らの職域がさらに侵食されるのではないか、という懸念として受け止められうる。</p>
 
-<h2 id="sec6">6. 結論</h2>
+<h2 id="sec6"><span class="gtag">6</span>結論</h2>
 <p>本稿は「悩み相談は心理カウンセラーへ、精神疾患の疑いは精神科医へ」という問題提起から出発し、制度・学術双方の観点からこれを検討してきた。</p>
 <p>制度的な建前としては、公認心理師・臨床心理士と精神科医・精神保健指定医の役割分担は、診断権限・処方権限・非自発入院に関する権限の有無という点で、比較的明確に区別されている。保険診療の範囲も、この区別を反映した制度設計になっている。</p>
 <p>しかし、その建前が前提とする「悩み」と「疾患」の区別そのものは、精神医学・心理学の学術的な議論において、必ずしも明確な閾値を持つものとしては扱われていない。うつ病エピソードとの鑑別、 PTSD の診断基準、カテゴリカル診断への批判と次元モデル、医療化批判と生物医学モデルの対立――これらはいずれも、「悩み」と「疾患」の境界が、単純な二分法ではなく、程度・文脈・評価軸に依存するグラデーションとして扱われるべきであることを示唆している。神経科学的知見も、この境界に明確な生物学的な閾値を与えるものではない。</p>
@@ -361,7 +428,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> 公認心理師法（平成 27 年法律第 68 号）、第 2 条・第 42 条・第 44 条。 <a href="https://laws.e-gov.go.jp/law/427AC0000000068">e-Gov 法令検索</a>、<a href="https://www.mhlw.go.jp/web/t_doc?dataId=80ab4905&amp;dataType=0&amp;pageNo=1">厚生労働省法令等データベース</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> 公認心理師の職責に関する解説。<a href="https://psychologist.x0.com/terms/511.html">公認心理師用語集</a></li>
@@ -387,5 +453,60 @@
 </div>
 <p class="note">注 : 本稿は特定の配信者・チャンネルを分析対象とせず、一般的な現象として論じたものである。制度に関する記述（第 2 章）は法令・公的資料に基づく事実の整理だが、保険診療の適用範囲に関する一部の記述、および HPA 軸・神経回路に関する一部の一般的知見は、原典未確認または複数の二次資料に基づく整理であることを本文中に明記した。医療化批判と生物医学モデルの対立については、本稿はどちらか一方を正しいものとして断定していない。</p>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

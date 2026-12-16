@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>「轢かれなかったから、いま私は生きている」と言えるか――反実仮想的依存と因果的選択のあいだで</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -232,43 +280,43 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 課題の精密化――何が問われているのか</h2>
+<h2 id="sec1"><span class="gtag">1</span>課題の精密化――何が問われているのか</h2>
 <p>この問いが厄介なのは、直感が真っ二つに割れる点にある。一方で、反実仮想的に考えれば「運転手が発作を起こしていたら、自分は轢かれていた」という条件文は、ほぼ確実に真であるように思える。他方で、この条件文の真理性から「だから運転手の無事が自分の生存の原因だ」という結論を導くことには、強い違和感が伴う。もしこの推論を無制限に許すなら、「隣家の住人が今朝キッチンで火事を起こさなかったこと」も「見知らぬ誰かが橋の設計を誤らなかったこと」も、等しく自分の生存の原因として数え上げられてしまう。原因の候補は、理論上は無限に増殖する。この増殖への違和感の正体を、因果推論の哲学の道具立てで解剖することが本稿の課題である。</p>
 <div class="box">
 <strong>整理しておくべき区別</strong><br>問われているのは「反実仮想的な依存関係が成立するか」という問いと、「それを日常的な意味で『原因』と呼ぶことが妥当か」という問いの二つであり、この二つは論理的に独立である。前者への答えが「イエス」であっても、後者への答えは「ノー」でありうる。両者を混同したまま議論すると、対決は成立しない。
 </div>
 
-<h2 id="sec2">2. 立場 A ――反実仮想理論を字義通りに適用すれば「原因」である</h2>
-<h3 id="sec2-1">2.1 反実仮想的依存の成立</h3>
+<h2 id="sec2"><span class="gtag">2</span>立場 A ――反実仮想理論を字義通りに適用すれば「原因」である</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>反実仮想的依存の成立</h3>
 <p>デイヴィッド・ルイスの反実仮想理論は、「 C が A の原因である」を「 C が起こらなかったなら A も起こらなかっただろう」という反実仮想的依存関係の成立として定義する <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。この定義に忠実であるかぎり、立場 A の論拠は強固である。現実世界に最もよく似ていながら運転手が発作を起こす可能世界を考えれば、その世界で歩行者は車の直進経路上に立っており、轢かれる（あるいは重傷を負う）可能性がきわめて高い。したがって「運転手が発作を起こさなかったこと」が成り立たない世界では「歩行者が今この時点で生きて歩き続けていること」も成り立たない、という依存関係は、少なくとも一つの尤もらしい解釈のもとで真である。ルイスの枠組みは、因果を「力」や「必然性」といった形而上学的に負荷の重い概念に頼らず、可能世界間の比較という統制された手続きに還元する点に強みがあり、この手続きを機械的に適用するかぎり、運転手の心身の無事を「原因」の候補から排除する内在的な理由は見当たらない。</p>
-<h3 id="sec2-2">2.2 因果的依存の連鎖という拡張</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>因果的依存の連鎖という拡張</h3>
 <p>さらに言えば、ルイスは後年、単一の反実仮想的依存だけでなく、出来事の系列を通じた「因果的依存の連鎖」によって間接的な依存も因果関係に含める修正を導入している <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。この修正を踏まえれば、運転手の身体の状態から歩行者の生存に至る経路が一段階の直接的依存ではなく、神経系の状態、筋肉の制御、ハンドル操作、車両の軌道という複数の段階を経た連鎖であっても、各段階で反実仮想的依存が保たれているかぎり、全体として因果的依存の連鎖が成立しうる。立場 A は、この点でも理論的な後ろ盾を持つ。</p>
 
-<h2 id="sec3">3. 先取り・過剰決定との類比は成り立つか</h2>
+<h2 id="sec3"><span class="gtag">3</span>先取り・過剰決定との類比は成り立つか</h2>
 <p>反実仮想理論の議論に含まれる「先取り」（毒殺の途中で別の暗殺者に撃たれる事例）や「過剰決定」（二人の狙撃手が同時に致死的な弾を撃つ事例）は、いずれも反実仮想的依存が常識的な因果判断とずれる場面として提示されている <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。この二つの思考実験は、冒頭のシナリオとどこまで構造を共有しているだろうか。</p>
 <p>先取り事例の核心は、実際に生じた因果の経路とは別に、同じ結果を生み出したはずの「待機中の原因」が存在することにある。過剰決定事例の核心は、複数の独立した十分条件が同時に働くことにある。これに対して冒頭のシナリオには、そうした「待機中の代替原因」も「複数の独立した十分条件」も存在しない。運転手が発作を起こさなかったことは、単に一つの反実仮想的な条件が現実化しなかったというだけであり、それに取って代わる別の原因が控えていたわけではない。つまり、このシナリオは先取り・過剰決定の系列に単純に連なる事例ではない。むしろこのシナリオが提起する困難は、反実仮想理論が別の側面で抱える問題――無数の必要条件のうちどれを「原因」として選び出すかという、次節で扱う因果的選択の問題――に近い。先取り・過剰決定が示すのは「反実仮想的依存が成立しないのに原因だと感じる」ケースであるのに対し、本シナリオが示すのは「反実仮想的依存は成立するのに原因だと感じにくい」ケースであり、両者は同じ理論の綻びを裏表から照らし出している点で構造的に対照的である。</p>
 
-<h2 id="sec4">4. 立場 B ――因果的選択の理論からの懐疑</h2>
-<h3 id="sec4-1">4.1 ハートとオノレ――「原因」と「単なる条件」の区別</h3>
+<h2 id="sec4"><span class="gtag">4</span>立場 B ――因果的選択の理論からの懐疑</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>ハートとオノレ――「原因」と「単なる条件」の区別</h3>
 <p>立場 B の核心は、反実仮想的依存の成立と、それを「原因」として語る妥当性とを切り離す点にある。この切り離しを理論的に支えるのが、日常的・法的な因果語りにおける「原因」と「単なる背景条件」の区別、いわゆる因果的選択 (causal selection) の問題である。法哲学者 H. L. A. ハートとトニー・オノレは、法における因果判断を分析するなかで、私たちが無数の必要条件の中から「異常な (abnormal) 」条件だけを原因として選び出し、それ以外の常態的な条件は単なる背景として扱う傾向を指摘した <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。火災の原因を「酸素の存在」ではなく「漏電」と語るのは、酸素の存在がその状況における通常の背景条件であるのに対し、漏電が通常の状態からの逸脱（異常な条件）だからである。</p>
-<h3 id="sec4-2">4.2 異常条件焦点モデル――心理学的な裏づけ</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>異常条件焦点モデル――心理学的な裏づけ</h3>
 <p>この「異常性」を基準にした選択は、心理学的にも独立に支持されている。デニス・ヒルトンとベン・スルゴスキーは、人が原因を帰属させる際に、状況の中で統計的・規範的に「異常」と見なされる要因を優先的に選ぶという「異常条件焦点モデル」を提示した <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。さらにクリストファー・ヒッチコックとジョシュア・ノウブは、反実仮想的推論そのものが、統計的・規範的に異常な要因についてはその要因が「もし正常であったら」という代替可能性を想像しやすく、正常に機能している要因についてはその代替可能性を想像しにくい、という非対称性によって、原因の選択が説明できると論じている <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。冒頭のシナリオに当てはめれば、「運転手が発作を起こさずに正常に運転していたこと」はまさに統計的にも規範的にも標準的な状態であり、この理論に従えば、それは「異常な条件」ではなく「通常の背景条件」に分類される。したがって、反実仮想的依存が成立していても、それを「原因」として選び出す認知的・規範的な基準を満たしていない、というのが立場 B の骨子である。</p>
-<h3 id="sec4-3">4.3 ヘスロー――目的相対的な合理性としての因果的選択</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>ヘスロー――目的相対的な合理性としての因果的選択</h3>
 <p>この因果的選択の問題そのものを哲学的に定式化したゲルンド・ヘスローは、複数の必要条件の中から特定の一つを原因として選ぶ実践が、単なる恣意ではなく、説明の目的や関心に相対的な合理性を持つことを論じている <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。この観点に立てば、「なぜ生きているのか」という問いに対して運転手の健康状態を持ち出すことは、通常の説明の目的（たとえば事故の予防策を考える、という目的）にとって有益な情報を何ら提供しない――正常に機能している無数の背景条件の一つを取り出しているにすぎず、説明としての価値を持たない、と評価できる。このように、反実仮想的依存が成り立つことと、それを意味のある原因として語ることとは、別の基準に従う二つの営みである。</p>
 
-<h2 id="sec5">5. 介入主義・確率的因果論による再検討</h2>
-<h3 id="sec5-1">5.1 介入主義――操作可能性という基準</h3>
+<h2 id="sec5"><span class="gtag">5</span>介入主義・確率的因果論による再検討</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>介入主義――操作可能性という基準</h3>
 <p>ジェームズ・ウッドワードの介入主義は、「 C は A の原因である」を、 C だけに理想的な介入を加えたとき A が変化するという関係として定義する <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。この基準を冒頭のシナリオに適用すると、興味深いずれが生じる。運転手の神経系や心臓の状態は、理論上は医療的な介入の対象になりうる変数であり、その意味で「介入可能性がまったくない変数」とまでは言えない。しかし、歩行者自身の視点からは、この変数はいかなる意味でも操作可能な対象ではない。介入主義が「原因」に求めるのは操作可能性そのものというより、理想化された介入の下での反実仮想的な変化であるため、この理論だけからは立場 A を退ける決定的な根拠は出てこない。むしろ介入主義が示すのは、この事例における「原因」の語りが、実践的な意思決定（何に介入すれば結果を変えられるか）という介入主義本来の関心にとって、ほとんど無意味だという点である。歩行者にできる唯一の現実的な介入は、自分がその時刻にその歩道を歩くかどうかという選択であり、運転手の健康状態ではない。</p>
-<h3 id="sec5-2">5.2 確率的因果論――原因の希薄化という弱点</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>確率的因果論――原因の希薄化という弱点</h3>
 <p>パトリック・スッピスの確率的因果論は、原因を「結果の生起確率を引き上げるもの」として定式化する <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。運転手が健康であることは、歩行者が生存する条件付き確率を、発作を起こす場合と比べて確かに引き上げる。しかし、この基準を字義通り適用すれば、歩行者の生存確率を（わずかであれ）引き上げているすべての要因――他の車の整備状態、信号機の作動、道路の舗装状態、さらには遠い過去の無数の偶発事――のすべてが「原因」の資格を得てしまう。スッピスの理論自体が抱える弱点として、確率上昇の基準だけでは、交絡や無数の背景要因を原因から区別できないことが指摘されており <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 、この弱点はまさに、冒頭のシナリオが突きつける「原因の希薄化」の問題と同じ根を持つ。</p>
 
-<h2 id="sec6">6. 共通原因の原理と「非交差」という見方</h2>
-<h3 id="sec6-1">6.1 二つの独立した因果系列の非交差</h3>
+<h2 id="sec6"><span class="gtag">6</span>共通原因の原理と「非交差」という見方</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span>二つの独立した因果系列の非交差</h3>
 <p>ハンス・ライヘンバッハの共通原因の原理は、相関する二つの出来事の間に直接の因果関係がない場合、その相関は過去に位置する共通の原因によって説明されると論じる <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。この原理を手がかりにすると、立場 B をさらに補強する見方が可能になる。「歩行者がその時刻にその歩道にいたこと」と「運転手がその時刻に発作を起こさなかったこと」は、それぞれ独立した因果系列に属する出来事であり、両者を結びつける共通の原因も、直接の因果的連関も存在しない。両者が同じ時空間で「交差しなかった」――すなわち衝突が起こらなかった――という事実は、二つの独立した因果系列がたまたま衝突しなかったという意味での偶然の一致であり、一方の系列（運転手の健康状態）を他方の系列（歩行者の生存）の「原因」として名指すことは、因果的に無関係な二系列の非交差を、あたかも一方が他方を生み出したかのように語る誤りを犯しかねない。もっとも、これは反実仮想的依存の存在そのものを否定するものではなく、依存関係の成立と、意味のある因果的連関の成立とは別問題である、という立場 B の論点をここでも確認するにとどまる。</p>
-<h3 id="sec6-2">6.2 語用論による補強――関連性の格率</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>語用論による補強――関連性の格率</h3>
 <p>この「原因の選び方」は、語用論的な考察によっても補強できる。ポール・グライスの会話の協調の原理、とりわけ関連性の格率に従えば、私たちが会話の中で特定の原因を挙げるのは、それが聞き手にとって情報として関連性を持つからである <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。「なぜ生きているのか」という問いに対して「運転手が発作を起こさなかったから」と答えることは、文脈上ほとんどの場合、聞き手が既に知っている（そして期待している）標準的な状態を繰り返すだけであり、会話の格率が要求する情報価値をほとんど持たない。これに対し、「あの瞬間に急に信号が変わって立ち止まったから」のような、実際に起きた異常な出来事を挙げる答えは、関連性の格率を満たす。この観点は、 3 節で見た異常条件焦点モデルと同じ結論を、言語運用の側面から支持するものである。</p>
 
-<h2 id="sec7">7. 対比表――各理論はこのシナリオにどう判定を下すか</h2>
+<h2 id="sec7"><span class="gtag">7</span>対比表――各理論はこのシナリオにどう判定を下すか</h2>
 <table class="cards">
 <thead><tr><th>理論</th><th>このシナリオへの判定</th><th>判定の根拠</th></tr></thead>
 <tbody>
@@ -282,13 +330,12 @@
 </table>
 <p>この一覧が示すのは、判定の分岐が理論の優劣の問題ではなく、それぞれの理論がそもそも何を「原因」の資格として問うているかという問いの立て方の違いに由来する、という点である。反実仮想的依存の有無を問う理論（反実仮想理論・確率的因果論）は「イエス」寄りの判定を下し、原因の選択における規範性・実践性を問う理論（因果的選択・介入主義・語用論）は「ノー」寄りの判定を下す傾向にある。</p>
 
-<h2 id="sec8">8. 結び――二つの声が同時に正しいという多層性</h2>
+<h2 id="sec8"><span class="gtag">8</span>結び――二つの声が同時に正しいという多層性</h2>
 <p>ここまでの検討から言えることは、立場 A と立場 B のどちらか一方を退けることは、いずれの側についても知的に不誠実だという点である。立場 A が指摘する反実仮想的依存の成立は、ルイスの理論の枠内では否定しがたい事実である。運転手が発作を起こしていたら、歩行者は轢かれていたであろう、という条件文そのものの真理性を疑う理由はない。しかし立場 B が指摘する通り、この依存関係が成立することと、それを「生きている理由」として意味のある形で語ることとの間には、ハートとオノレ、ヒルトンとスルゴスキー、ヒッチコックとノウブが積み重ねてきた因果的選択の理論が明らかにしてきた、独立した規範的な段差が存在する。反実仮想理論は「依存関係の有無」を判定する道具として優れているが、「無数に成立しうる依存関係の中から、どれを語るに値する原因として選ぶか」という、より人間的な問いには答えない。この二つ目の問いに答えるのが、異常性・介入可能性・会話上の関連性といった、反実仮想理論の外にある規範的な基準群である。</p>
 <p>したがって、「轢かれなかったから生きている」という言明は、反実仮想理論の水準では真でありながら、日常的な因果語りの水準では的外れである、という二重の評価を同時に受け入れるべきである。これは矛盾ではなく、因果が、複数の不完全なレンズを重ね合わせることで、その都度、実務的に再構成される関係だという多層的な理解の、一つの具体的な帰結にすぎない。なお、この種の「無数の他者の身に何も起きなかったから、いま自分がある」という認識が、感謝や不安といった態度にどう結びつくかは、反実仮想的思考の心理学が別途扱ってきた論点であり <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 、本稿の因果哲学的な検討を補強する周辺的な事実として付言するにとどめ、これ以上は論じない。</p>
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> Lewis, D. (1973). Causation. <em>The Journal of Philosophy, 70</em>(17), 556–567. DOI: <a href="https://doi.org/10.2307/2025310">10.2307/2025310</a> 。</li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Lewis, D. (1986). Causation. In <em>Philosophical Papers, Vol. II</em>(Postscripts, pp. 172–213). Oxford University Press. 先取り・過剰決定の思考実験、および因果的依存の連鎖の議論を含む。</li>
@@ -309,5 +356,60 @@
 </div>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

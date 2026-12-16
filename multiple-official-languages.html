@@ -4,183 +4,232 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>公用語が複数ある国の暮らし――議場の通訳ブースから学校の教室まで</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
   }
-/* 記事固有 */
-.tablewrap { overflow-x:auto; margin:0 0 28px; }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
+  /* 記事固有 */ .tablewrap { overflow-x:auto; margin:0 0 28px; }
 </style>
 </head>
 <body>
@@ -269,7 +318,7 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 通訳ブースの並ぶ議場から</h2>
+<h2 id="sec1"><span class="gtag">1</span>通訳ブースの並ぶ議場から</h2>
 
 <p>スイス連邦議会の下院にあたる国民議会の議場には、議員席を見下ろす位置に通訳ブースが三つ並んでいる。ドイツ語用、フランス語用、イタリア語用で、各ブースには通訳者が三人ずつ入り、 45 分ごとに交代する（イタリア語ブースだけは 30 分交代）。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 議員 200 人のうちイタリア語を母語とする人は 10 人に満たず、発言の大半はドイツ語かフランス語で行われる。そのため、議場で語られる言葉のほとんどがイタリア語へ訳されることになる。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></p>
 
@@ -279,17 +328,17 @@
 
 <p>本稿では、スイス、ベルギー、カナダ、インド、南アフリカの五か国を取り上げ、さらに、公用語を一つに絞ったマレーシアを対照例として加えて、その選び方を比べる。通訳ブースの数が少ないことは、不公平なのか、それとも合理的な妥協なのか。その問いは、最後にもう一度ここへ戻ってくる。</p>
 
-<h2 id="sec2">2. 「公用語」とは何か――似た言葉との境界</h2>
+<h2 id="sec2"><span class="gtag">2</span>「公用語」とは何か――似た言葉との境界</h2>
 
 <p>最初に言葉を整理しておく。本稿でいう公用語とは、国家や地方政府が、法令・行政・司法・議会といった公的な場面で使うものとして法的に位置づけた言語を指す。ところが、この言葉は国語、共通語、地域公用語、少数言語といった近い言葉と混ざりやすい。国ごとの制度を比べる前に、境界線を引いておきたい。</p>
 
-<h3 id="sec2-1">2.1 公用語と国語は同じではない</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>公用語と国語は同じではない</h3>
 
 <p>スイスでは、国語 (national languages) と連邦の公用語が一致していない。連邦政府の資料によれば、スイスの国語はドイツ語、フランス語、イタリア語、ロマンシュ語の四つである。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 一方、憲法 70 条が連邦の公用語として挙げるのはドイツ語、フランス語、イタリア語の三つで、ロマンシュ語は話者との意思疎通の場面に限って公用語になる。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 国語という看板と、公用語という実務上の資格が、別々に与えられているのである。</p>
 
 <p>インドにも似た二重構造がある。憲法 343 条は、連邦の公用語をデーヴァナーガリー文字で書くヒンディー語と定める。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> ところが、憲法の第八附則には 22 の言語が掲げられている。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 附則に載ることと、連邦や各州の公用語になることは別の事柄で、各州の公用語は、憲法 345 条に基づいて州議会が法律で選ぶ。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
 
-<h3 id="sec2-2">2.2 共通語・地域公用語・少数言語</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>共通語・地域公用語・少数言語</h3>
 
 <p>共通語（リンガ・フランカ）は、母語の異なる人々が通じ合うために使う言語を指す。法的な地位とは別の概念で、公用語であることもあれば、ないこともある。インドの英語はその典型で、憲法 343 条 2 項は、憲法の施行から 15 年のあいだ英語を連邦の公的目的に使い続けると定めていた。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 1963 年の公用語法は、その 15 年が過ぎたあとも英語を連邦の公的目的と議会の議事に使い続けられるようにした。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 暫定措置のはずだった英語が、制度の中に居場所を得たわけである。</p>
 
@@ -297,7 +346,7 @@
 
 <p>法的な地位としての公用語と、実際に使われる言語とのあいだには、いつも距離がある。この距離をどう測り、どう縮めるのかが、以下の各国の話の主題になる。</p>
 
-<h2 id="sec3">3. 複数の公用語はなぜ生まれるのか</h2>
+<h2 id="sec3"><span class="gtag">3</span>複数の公用語はなぜ生まれるのか</h2>
 
 <p>複数の公用語が置かれる経緯は、国ごとにまったく違う。共通の筋書きを探すより、四つの典型的な動機を並べたほうが実態に近い。</p>
 
@@ -311,7 +360,7 @@
 
 <p>もちろん、現代の複数公用語国は、これらの動機が重なり合って成立している。移民の増加や英語の広がりといった新しい要因も加わる。スイスでは、英語を主要言語の一つとして挙げる人が 2023 年に約 6% に達し、 2010 年の約 4% から増えたと連邦統計局のデータは示している。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 古い妥協の上に、新しい言語が積み重なっていくのである。</p>
 
-<h2 id="sec4">4. 設計の三つの型――属地・属人・共通語併用</h2>
+<h2 id="sec4"><span class="gtag">4</span>設計の三つの型――属地・属人・共通語併用</h2>
 
 <p>制度の細部に入る前に、見取り図を示しておく。以下の三分類は、各国の制度を比べるための本稿の整理であり、現実の国はこの型を混ぜ合わせている。</p>
 
@@ -333,9 +382,9 @@
 一つの国が一つの型だけで運営されているわけではない。スイスの連邦機関は属人型に近く、誰でも三つの公用語のどれでも連邦当局に連絡でき、その言語で返事を受け取れる。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> ところが各州の運営は属地型で動く。カナダも同様で、連邦は属人型、ケベック州やニューブランズウィック州は州の事情に応じた別の設計を持つ。型は国の分類ではなく、制度の層ごとの特徴として読むのがよい。公用語を一つに絞りながら、教育では複数の言語を残しているマレーシアは、共通語併用型に近いものの、この三分類には収まりきらない。その理由は 10 章で扱う。
 </div>
 
-<h2 id="sec5">5. スイス――言語を地域に預ける国</h2>
+<h2 id="sec5"><span class="gtag">5</span>スイス――言語を地域に預ける国</h2>
 
-<h3 id="sec5-1">5.1 州に委ねる設計</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>州に委ねる設計</h3>
 
 <p>スイス憲法 70 条は、連邦の公用語を定めたうえで、州が自らの公用語を決めると規定する。その際、言語共同体の調和を保つために、州は言語の伝統的な地理的分布を尊重し、地域の言語的少数者に配慮しなければならない。 <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 連邦は、複数の言語を持つ州の特別な負担を支援し、グラウビュンデン州とティチーノ州がロマンシュ語とイタリア語を守るために講じる措置も支える。 <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup> 26 の州のうち、三つはドイツ語とフランス語の二言語州、一つはドイツ語・ロマンシュ語・イタリア語の三言語州で、残りの大半は単一言語の州である。 <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup><sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup></p>
 
@@ -343,7 +392,7 @@
 
 <p>連邦統計局の 2023 年のデータでは、主たる言語としてドイツ語を挙げた人が約 66% 、フランス語が約 23% 、イタリア語が約 8% 、ロマンシュ語が約 0.5% とされる。 <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup> 合計が 100% を超えるのは、複数の言語を挙げた人がいるためとみられる。</p>
 
-<h3 id="sec5-2">5.2 連邦行政の言語配分</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>連邦行政の言語配分</h3>
 
 <p>連邦行政は、言語の公平を数字で管理している。連邦政府の資料によれば、連邦職員は自分で選んだ公用語で働けなければならず、幹部職員には、第二の公用語についての良好な能動的知識と、第三の公用語についての受動的知識が求められる。 <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup> そのうえで、言語共同体ごとの職員構成の目標値が言語条例で定められている。</p>
 
@@ -363,35 +412,35 @@
 
 <p>政府自身の評価は率直である。全体として目標は達成されているが、省庁や部局のあいだには大きな差があり、一部の部局を除けば、イタリア語とロマンシュ語の話者が過少に代表されている。高い給与層では、言語共同体の構成にも偏りがあるという。 <sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup> 2026 年からの目標帯では、ドイツ語の幅が引き下げられ、イタリア語の下限が引き上げられた。数字を定め、実績を測り、足りなければ目標を動かす。公平を一度の宣言で終わらせず、運用の問題として扱っていることがうかがえる。</p>
 
-<h3 id="sec5-3">5.3 学校と暮らし</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>学校と暮らし</h3>
 
 <p>学校は州の管轄である。欧州委員会の教育情報網ユーリディスによれば、スイスでは初等教育の段階から二つの外国語（第二の国語と英語）が教えられ、どちらを先に教えるかは州が決める。 14 の州では英語が最初の外国語で、 12 の州では第二の国語が最初の外国語になっている。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 英語を先にする動きが一部の州で広がったときには、国語の学習が弱まることを懸念する声があり、当時の連邦内務大臣は、言語法の改正は今のところ必要ないとしつつ、国語を教えなくなる州が出た場合には状況を点検する方針を示した。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 多くの主体が言語に関わるからこそ、責任も共有される、というのがその説明だった。 <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup></p>
 
 <p>職場の言語にも、この多様さは表れている。連邦政府の資料では、職場で最も使われる言語はスイスドイツ語 (60.8%) で、ドイツ語 (35.6%) 、フランス語 (27.6%) 、英語 (23.6%) 、イタリア語 (8.0%) が続き、ロマンシュ語は 0.3% である。 <sup id="fnref-4-7"><a href="#ref-4">[4]</a></sup> 合計が 100% を大きく超えるのは、複数の言語を使う人がいるからだ。連邦統計局のデータを紹介する報道は、英語を職場で使う人がフランス語にほぼ並ぶ水準にあると伝えている。 <sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup> 解釈の一つにすぎないが、異なる言語圏の人どうしが話すときに、どの国語を選んでも角が立つなら、中立の第三の言語である英語が選ばれやすいのかもしれない。</p>
 
-<h2 id="sec6">6. ベルギー――境界線で言語を分ける国</h2>
+<h2 id="sec6"><span class="gtag">6</span>ベルギー――境界線で言語を分ける国</h2>
 
-<h3 id="sec6-1">6.1 三つの共同体、三つの地域、四つの言語地域</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>三つの共同体、三つの地域、四つの言語地域</h3>
 
 <p>ベルギーの憲法は、国を三つの共同体（フラマン語共同体、フランス語共同体、ドイツ語共同体）から成ると定め、さらに三つの地域（フラマン地域、ワロン地域、ブリュッセル首都圏地域）も置く。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 言語に関しては、オランダ語地域、フランス語地域、二言語のブリュッセル首都圏地域、ドイツ語地域という四つの言語地域がある。 <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> 共同体、地域、言語地域という三つの区切りは重なり合うが一致せず、それがこの国の複雑さの源になっている。</p>
 
 <p>言語使用の自由もまた、憲法に書かれている。憲法 30 条によれば、ベルギーで話される言語の使用は任意で、法律で規律できるのは公権力の行為と司法に関する事柄だけである。 <sup id="fnref-17-3"><a href="#ref-17">[17]</a></sup> 私人どうしの言葉づかいは自由に残し、国家が使う言葉だけを制度化するという線引きだと読める。</p>
 
-<h3 id="sec6-2">6.2 属地主義と、その例外</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>属地主義と、その例外</h3>
 
 <p>ベルギーの制度の核は、言語を地域に結びつける属地主義である。解説によれば、行政、教育、労使関係の言語使用は、共同体が規律する。 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 1962 年に四つの言語地域が確立し、 1970 年に憲法に組み込まれた。 <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> 言語は個人の選択ではなく、地域の性格で決まる。</p>
 
 <p>例外は二つある。一つは、二言語地域のブリュッセルで、住民はオランダ語またはフランス語のどちらでも当局に呼びかけられる。 <sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup> もう一つは、言語地域の境界に近い一部の自治体に認められてきた、少数言語の話者向けの言語上の配慮である。同じ解説は、利用のたびに申請を求める 1997 年のいわゆるピータース通達が論争の的になったことを記している。 <sup id="fnref-11-5"><a href="#ref-11">[11]</a></sup> 原則と例外の線引きは、条文を一度書けば終わるものではなく、運用のたびに争われる。</p>
 
-<h3 id="sec6-3">6.3 議席の分け方にまで入り込む言語</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>議席の分け方にまで入り込む言語</h3>
 
 <p>ベルギーでは、言語は議会の仕組みそのものに組み込まれている。憲法 43 条は、憲法が定める場合に備えて、下院議員をオランダ語グループとフランス語グループに分けると規定し、上院議員についても、ドイツ語共同体が指名する一人を除いて同じ区分を置く。 <sup id="fnref-17-4"><a href="#ref-17">[17]</a></sup> 言語地域の境界を変えるには、各院の言語グループごとの多数に加えて、賛成票の合計が三分の二以上に達することが求められる。 <sup id="fnref-17-5"><a href="#ref-17">[17]</a></sup> 一方の言語共同体が、もう一方に数で押し切られないための歯止めである。</p>
 
 <p>上院の議場では、各議員がフランス語かオランダ語で話し、すべての発言がもう一方の言語へ同時通訳される。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> ドイツ語も公用語だが、ドイツ語からの通訳もドイツ語への通訳も予定されておらず、ドイツ語共同体から選ばれる議員は、オランダ語かフランス語で発言する。 <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup> 公用語の資格と、議場での実際の扱いに差があることが、ここでもはっきり見える。</p>
 
-<h2 id="sec7">7. カナダ――個人の選択を守る国</h2>
+<h2 id="sec7"><span class="gtag">7</span>カナダ――個人の選択を守る国</h2>
 
-<h3 id="sec7-1">7.1 憲章が保障するもの</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>憲章が保障するもの</h3>
 
 <p>カナダの権利と自由の憲章は、英語とフランス語がカナダの公用語であり、地位・権利・特権において平等であると宣言する（ 16 条）。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 議会での審議では、誰もが英語かフランス語を使う権利を持つ（ 17 条）。議会の制定法や議事録は両言語で刊行され（ 18 条）、連邦が設ける裁判所では、どちらの言語でも使える（ 19 条）。国民は連邦機関と英語かフランス語で連絡する権利を持ち（ 20 条）、各州の言語的少数派の市民には、その言語による初等・中等教育を子どもに受けさせる権利がある（ 23 条）。 <sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup> ただし、 20 条には対象となる官署や需要に関する条件が付くため、あらゆる窓口で自由に選べるわけではない。</p>
 
@@ -399,59 +448,59 @@
 
 <p>連邦の公用語法は、より具体的な制度を定める。その構成は、議会の議事、法令などの文書、司法、国民への通信とサービス、職場の言語、英語系・フランス語系カナダ人の参加、公用語の地位と使用の促進、財務委員会の責務、公用語コミッショナー、裁判所による救済といった章立てになっている。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 権利の宣言だけでなく、苦情を受け付けて是正させる機関まで備えているのが特徴である。</p>
 
-<h3 id="sec7-2">7.2 「国民全員が二言語を話す国」ではない</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>「国民全員が二言語を話す国」ではない</h3>
 
 <p>カナダを二言語国と呼ぶと、国民の誰もが二つの言語を話すと思われがちである。 2021 年の国勢調査に基づく連邦政府の整理では、英語とフランス語の両方で会話できる人は全体の 18.0% にとどまる。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> ケベック州では 46.4% に達する一方、ケベック州以外では約 9.5% である。 <sup id="fnref-22-2"><a href="#ref-22">[22]</a></sup> 同じページは、ケベック州外のフランス語話者の割合（同ページの指標による）が、 1971 年の 6.1% から 2021 年には 3.5% まで下がったことも示している。 <sup id="fnref-22-3"><a href="#ref-22">[22]</a></sup></p>
 
 <p>つまり、二言語主義は、国民の大多数が二言語を操るという前提で成り立っているのではない。話せない人が圧倒的に多いからこそ、窓口や翻訳、通訳といった制度で個人の権利を支える必要がある、という順序で理解したほうがよい。言い換えれば、二言語国とは、全員が二言語を話す国ではなく、話せない人の権利を制度で支える国である。</p>
 
-<h3 id="sec7-3">7.3 下院で先住民の言語を使うとき</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>下院で先住民の言語を使うとき</h3>
 
 <p>下院では、 2017 年に興味深い論点が持ち上がった。議長の裁定によれば、議事規則には、英語とフランス語以外の言語を使うことを禁じる規定はない。ただし、そうした言語で話した議員は、その内容を公用語のどちらかで繰り返さなければならない。そうしないと、通訳も、公式の議事録への記載もできないからである。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 通訳サービスを広げるかどうかを決めるのは議長ではなく下院自身で、議長はこの問題を手続・下院業務常任委員会に委ねることを勧め、委員会は 2018 年 6 月に報告をまとめた。 <sup id="fnref-23-2"><a href="#ref-23">[23]</a></sup> 同じ裁定は、下院に同時通訳が導入されたのが 1958 年だったことも記している。 <sup id="fnref-23-3"><a href="#ref-23">[23]</a></sup> 英語とフランス語の同時通訳が 60 年以上前から根づいている議場でも、公用語ではない言語への対応は、まだ議論の途中にある。</p>
 
-<h2 id="sec8">8. インド――二つの共通語と 22 の言語</h2>
+<h2 id="sec8"><span class="gtag">8</span>インド――二つの共通語と 22 の言語</h2>
 
-<h3 id="sec8-1">8.1 憲法の設計</h3>
+<h3 id="sec8-1"><span class="ntag">8.1</span>憲法の設計</h3>
 
 <p>インドの設計は、ここまでの三か国とは異なる。憲法 343 条 1 項は、連邦の公用語をデーヴァナーガリー文字のヒンディー語と定める。 2 項は、憲法の施行から 15 年のあいだは英語を使い続けるとし、 3 項は、その後の英語の使用を議会が法律で定められるとした。 <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup> 1963 年の公用語法は、 15 年を過ぎても英語を連邦の公的目的と議会の議事に使い続けられるようにし、決議・一般命令・規則・通知なども、ヒンディー語と英語の両方で発することを求めた。 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup></p>
 
 <p>州の言語は、また別である。憲法 345 条は、州議会が州内で使われている言語の一つ以上か、ヒンディー語を州の公的目的の言語に採用できると定める。 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 連邦レベルでヒンディー語と英語が並び、州レベルでは各州が自分の言語を選ぶ、という二層構造になっている。</p>
 
-<h3 id="sec8-2">8.2 数字が隠すもの</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span>数字が隠すもの</h3>
 
 <p>ヒンディー語を母語とする人は、 2011 年の国勢調査で人口の 43.63% とされる。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> ただしこの数字は、単純な話者数ではない。国勢調査には 19,000 を超える母語の回答があり、整理されて 121 の言語（附則の 22 言語と、それ以外の 99 言語）にまとめられた。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> インド・フォーラム誌の論考は、ヒンディー語という大きな枠の中に、ボージプリー語（約 5,060 万人）やラージャスターン語（約 2,580 万人）といった、欧州の主要言語に匹敵する話者数を持つ言語が埋もれていると指摘する。 <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup> 公用語という枠は、その内側にも外側にも、数え切れない言語を抱えている。</p>
 
-<h3 id="sec8-3">8.3 学校の三言語方式と、拒否した州</h3>
+<h3 id="sec8-3"><span class="ntag">8.3</span>学校の三言語方式と、拒否した州</h3>
 
 <p>学校では、いわゆる三言語方式が長く論争の的になってきた。 1968 年の方式は、ヒンディー語圏の州ではヒンディー語・英語・近代インド語（できれば南部の言語）、非ヒンディー語圏の州では地域の言語・ヒンディー語・英語を学ぶという形だった。 <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> タミル・ナードゥ州は、アンナドゥライ首相のもとでこの方式を拒み、タミル語と英語の二言語だけを教える道を選んだ。アンナドゥライは、英語は外部との交流だけでなくインド国内の意思疎通にも使えると主張した。 <sup id="fnref-13-3"><a href="#ref-13">[13]</a></sup> 2020 年の国家教育政策は、言語の組み合わせの指定をやめて選択を州に委ね、特定の言語を必修にせず、三言語のうち二つはインド固有の言語とすることを求めている。 <sup id="fnref-13-4"><a href="#ref-13">[13]</a></sup> 学者の中には、この方式は実際には守られないことのほうが多く、英語が事実上の既定の言語になったと評する人もいる。 <sup id="fnref-13-5"><a href="#ref-13">[13]</a></sup></p>
 
-<h3 id="sec8-4">8.4 22 言語の議場</h3>
+<h3 id="sec8-4"><span class="ntag">8.4</span>22 言語の議場</h3>
 
 <p>議会の運用は、近年大きく動いている。報道によれば、下院（ローク・サバー）のオム・ビルラ議長は、憲法第八附則の 22 言語すべてで同時通訳を提供するようになったと述べ、これほど多くの言語に同時通訳を行う議会は世界で唯一だと語ったという。 <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> それまでは、ヒンディー語と英語以外で発言するには事前通知が必要で、 22 言語での双方向通訳は、提案の段階にあった。 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 制度が拡充されたとしても、通訳者の確保や運用の精度といった実態は、本稿の調査では確認できていない。この点は、今後の検証を待つほかない。</p>
 
-<h2 id="sec9">9. 南アフリカ―― 12 の言語と英語の引力</h2>
+<h2 id="sec9"><span class="gtag">9</span>南アフリカ―― 12 の言語と英語の引力</h2>
 
-<h3 id="sec9-1">9.1 憲法に書かれた 12 の言語</h3>
+<h3 id="sec9-1"><span class="ntag">9.1</span>憲法に書かれた 12 の言語</h3>
 
 <p>南アフリカ憲法 6 条は、国の公用語を列挙したうえで、国と州は、使用の実態、実行可能性、費用、地域の事情、住民全体の必要と希望の釣り合いを考慮して公用語を使えるが、国と各州はそれぞれ少なくとも二つの公用語を使わなければならない、と定める。自治体は住民の言語の使用と希望を考慮する。すべての公用語は「対等の尊重」を受け、公平に扱われなければならない。 <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 汎南アフリカ言語委員会は、公用語に加え、コイ語・ナマ語・サン語や手話の発展を促す役目を負う。 <sup id="fnref-12-3"><a href="#ref-12">[12]</a></sup></p>
 
 <p>公用語の数は、変化の途中にある。 2023 年の憲法第 18 次改正は、南アフリカ手話を公用語に加えるもので、国民議会は 2023 年 5 月 2 日に可決し、大統領は同年 7 月 19 日に署名した。施行は 2026 年 6 月 26 日で、告示（ 2026 年の布告 326 号）に基づくと、ウィキペディアは記している。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> なお、憲法条文を掲載する政府の公式ページは、本稿の確認時点では 11 言語の旧表記のままだった。そのため、公用語の数は施行を伝える資料に従って 12 とし、条文の更新状況には留保をつけておく。</p>
 
-<h3 id="sec9-2">9.2 多数派のいない国</h3>
+<h3 id="sec9-2"><span class="ntag">9.2</span>多数派のいない国</h3>
 
 <p>2022 年の国勢調査で、家庭で最もよく話される言語は、イシズールー語が約 24.4% 、イシコサ語が約 16.3% 、アフリカーンス語が約 10.6% と報じられている。 <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 一つの言語が過半数を占める国ではなく、英語は上位三つに入らない。それでも英語が政治・経済・メディアで強い力を持つことは、次の議会の例が示すとおりである。</p>
 
-<h3 id="sec9-3">9.3 権利としての言語と、「実行可能な範囲」</h3>
+<h3 id="sec9-3"><span class="ntag">9.3</span>権利としての言語と、「実行可能な範囲」</h3>
 
 <p>権利章典は、すべての人に、公立の教育機関で、実行可能な範囲で公用語の中から自らが選ぶ言語による教育を受ける権利を与える（ 29 条 2 項）。 30 条は、自分の選ぶ言語を使い、自分の選ぶ文化的生活に参加する権利を保障し、 31 条は、言語共同体に属する人々が共同体の中で言語を使う権利を否定されないと定める。 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 条文の中心にある「実行可能な範囲で」という限定は、権利の強さを損なうのか、それとも現実との折り合いのための知恵なのか。どちらに読むかが争点になりうるのは、まさにこの部分である。</p>
 
-<h3 id="sec9-4">9.4 議会が直面する通訳の壁</h3>
+<h3 id="sec9-4"><span class="ntag">9.4</span>議会が直面する通訳の壁</h3>
 
 <p>条文と実務の距離は、議会で最も見えやすい。 2024 年 8 月の報道によれば、議会は本会議の運営に 44 人の通訳者を必要とするが、確保できているのは 27 人にとどまる。委員会については要請があった場合にのみ通訳を付け、これを常設の体制にするには 396 人の通訳者が必要になるという。 <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 議会は多くの言語から英語への通訳には対応しているが、英語からイシコサ語やイシズールー語などへの同時通訳が難しい場合があり、イシンデベレ語には常勤の職員もいない。 <sup id="fnref-30-2"><a href="#ref-30">[30]</a></sup> こうした状況に対し、 MK 党の議員らが、英語から先住民の言語への通訳が受けられないことに抗議した。議会は人工知能による通訳の活用を検討しているが、国民議会の議長は慣用句などを含む高度な言語を扱えるのか疑問を示し、先住民の言語への悪影響や雇用の喪失を懸念する議員もいた。 <sup id="fnref-30-3"><a href="#ref-30">[30]</a></sup></p>
 
 <p>この状況は、憲法が掲げる「対等の尊重」と、人材の制約という現実のあいだの落差を端的に表している。ただし、これは 2024 年時点の報道に基づく描写で、現在の体制は確認できていない。</p>
 
-<h2 id="sec10">10. マレーシア――公用語は一つ、教室は複数</h2>
+<h2 id="sec10"><span class="gtag">10</span>マレーシア――公用語は一つ、教室は複数</h2>
 
 <p>2015 年 11 月 17 日、マレーシア下院 (Dewan Rakyat) の予算審議で、サラワク州選出の議員が、マレー語で話し始めた発言の途中から英語に切り替えた。副議長は、英語での発言には議長の許可が要ると説明した。別の議員は、サバ州とサラワク州の住民のすべてが英語を理解するわけではないと反論した。切り替えた議員は、両州の議員には英語で話す憲法上の権利があると述べ、 161 条の条文を読み上げて、持ち時間の 10 分が尽きるまで英語で話した。 <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup></p>
 
@@ -459,7 +508,7 @@
 
 <p>社会の側は多言語である。報道が伝える 2020 年の国勢調査の集計では、人口は約 3,240 万人で、うち国民が 91.7% 、非国民が 8.3% を占める。民族別の構成は、ブミプトラ（マレー人と先住民諸集団の総称）が 69.4% 、華人系が 23.2% 、インド系が 6.7% 、その他が 0.7% である。 <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 統計局の集計では、サバ州のカダザン・ドゥスン人（約 70 万人）やサラワク州のイバン人（約 75 万人）といった先住民の集団が、ブミプトラの内訳として別に数えられている。 <sup id="fnref-32-2"><a href="#ref-32">[32]</a></sup> 「多数派」と一括りにされる側にも、複数の民族と言語がある。</p>
 
-<h3 id="sec10-1">10.1 国語は一つ、他の言語は「禁じられない」</h3>
+<h3 id="sec10-1"><span class="ntag">10.1</span>国語は一つ、他の言語は「禁じられない」</h3>
 
 <p>憲法 152 条 1 項は、国語はマレー語であると定める。続く但し書きは、二つの限定を置く。 (a) は、公的な目的以外で他の言語を使うこと、教えること、学ぶことを、誰も禁じられないという規定である。 (b) は、他の共同体の言語の使用と学習を「保存し、維持する」連邦政府と州政府の権利を、この条は損なわないという規定である。 <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup></p>
 
@@ -467,7 +516,7 @@
 
 <p>国語の地位は、制度の運用だけでなく、公の議論からも守られている。憲法 10 条 4 項は、安全保障や公の秩序のために表現の自由を制限するとき、議会が、 152 条などが定め、または保護する事項、権利、地位、特権、主権、大権を疑問に付すことを禁じる法律を作れる、と規定する（実施に関する議論は、法律の定める範囲で除かれる）。 63 条 4 項は、議会での発言を理由に訴追されない免責が、この法律や 1948 年扇動法の違反で訴追された者には及ばないと定める。 <sup id="fnref-33-3"><a href="#ref-33">[33]</a></sup> こうした規定が現に運用される範囲は、本稿の調査では確認していない。それでも、他の国では言語の扱いが議会や裁判所で繰り返し見直されていたのに対し、マレーシアは、国語の地位そのものを争点から遠ざける仕掛けを、憲法に備えていると読める。</p>
 
-<h3 id="sec10-2">10.2 過渡期の英語――「 10 年」で終わらなかった規定</h3>
+<h3 id="sec10-2"><span class="ntag">10.2</span>過渡期の英語――「 10 年」で終わらなかった規定</h3>
 
 <p>152 条 2 項から 5 項は、独立（ 1957 年）から 10 年のあいだ、そしてその後は議会が別に定めるまで、英語を議会、州議会、その他の公的な目的に使え、法案や法令の正文は英語とし、裁判の手続も英語で行うと定めた。 <sup id="fnref-33-4"><a href="#ref-33">[33]</a></sup> 議会が別に定めたものが、国語法である。同法は 1963 年に成立し、 1967 年 9 月 1 日に全面施行された。 <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> 2 条は国語を公的な目的に使うと定め、 3 条は政府が公益上必要と考える場合に翻訳を使えるとし、 4 条は国家元首が英語の継続使用を許可できるとし、 5 条は両院や州議会の議長が議員に英語の使用を許可できるとする。 <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup> 3 条から 5 条は、どれも許可と裁量の形で書かれており、翻訳や英語は、権利ではなく、許される例外である。</p>
 
@@ -477,7 +526,7 @@
 
 <p>憲法上「 10 年」の過渡期とされた英語は、「議会が別に定めるまで」続く扱いになり、法令の正文と上級審に今も残っている。この英語は、公用語として承認された言語ではなく、国語の領域に許可された例外である。</p>
 
-<h3 id="sec10-3">10.3 議場の言語――許可制の英語</h3>
+<h3 id="sec10-3"><span class="ntag">10.3</span>議場の言語――許可制の英語</h3>
 
 <p>冒頭の場面に戻ると、同日の答弁で、首相府の大臣は、議会での国語の使用は国語法に服するものであり、英語その他の言語は、議長の許可があれば、議事規則 8 条により使えると説明した。 <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup> 国語法 5 条が議長に許可の権限を与え、議事規則 8 条が同じ許可の仕組みを定めている、という二重の構造である。</p>
 
@@ -487,7 +536,7 @@
 
 <p>通訳体制について、本稿の調査では、下院でマレー語と英語以外の言語を同時通訳する体制を示す資料は確認できていない。議論の焦点が、第三の言語の通訳ではなく、英語を使う許可に置かれている点は、スイスの三つのブースやインドの 22 言語の同時通訳とは大きく違う。</p>
 
-<h3 id="sec10-4">10.4 サバとサラワク――憲法 161 条が残した例外</h3>
+<h3 id="sec10-4"><span class="ntag">10.4</span>サバとサラワク――憲法 161 条が残した例外</h3>
 
 <p>国語法は、サバ州とサラワク州には自動では適用されない。同法 1 条 2 項は、両州の州議会が自ら採択することを前提にしている。 <sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> サバ州は、 1973 年に州議会が国語（適用）州法を制定して採択した。 <sup id="fnref-34-2"><a href="#ref-34">[34]</a></sup> サラワク州は、現在まで採択していない。 <sup id="fnref-34-3"><a href="#ref-34">[34]</a></sup><sup id="fnref-40-2"><a href="#ref-40">[40]</a></sup> 2021 年 11 月、法務と議会を担当する首相府の大臣は、サラワク州は公的な行事で英語とマレー語のどちらも使え、国語法が適用されていないため、他の州と違って公的な目的に国語を使う義務を負わない、と説明した。 <sup id="fnref-40-3"><a href="#ref-40">[40]</a></sup></p>
 
@@ -497,7 +546,7 @@
 
 <p>半島部、サバ州、サラワク州で、国語の扱いは違う。連邦と州で設計が重なる点は、カナダやスイスと同じである。第 4 章で述べたとおり、型は国の分類ではなく、制度の層ごとの特徴として読むのがよい。</p>
 
-<h3 id="sec10-5">10.5 学校――国語は共通、教室は別</h3>
+<h3 id="sec10-5"><span class="ntag">10.5</span>学校――国語は共通、教室は別</h3>
 
 <p>国語を共通にして、教室を分ける。この国の言語政策のうち、最も多くの人に関わるのが学校である。出発点は 1956 年のラザク報告で、各言語の学校を認めつつ、共通のカリキュラムを課す方針を示した。 <sup id="fnref-42-1"><a href="#ref-42">[42]</a></sup> 1970 年には、英語を教授言語とする学校のマレー語への切り替えが小学 1 年から始まり、 1983 年までに、公立の学校と大学で、理科を含むすべての教科がマレー語で教えられるようになった。華語とタミル語の小学校は、この切り替えから外れた。 <sup id="fnref-42-2"><a href="#ref-42">[42]</a></sup></p>
 
@@ -517,13 +566,13 @@
 
 <p>国語そのものを共通にしようとする試みも、争いになる。 2019 年、小学 4 年のマレー語の教科書に、ジャウィ文字（アラビア文字を基にしたマレー語の表記）の紹介を入れる計画が明らかになると、董総が反対した。計画は 3 ページの簡単な導入で、教えるかどうかは各校の保護者教師会が決めるとされたが、董総は、カリキュラム文書と 1996 年教育法に反すると主張した。 <sup id="fnref-56-1"><a href="#ref-56">[56]</a></sup></p>
 
-<h3 id="sec10-6">10.6 看板と呼称――国語を見せる政策</h3>
+<h3 id="sec10-6"><span class="ntag">10.6</span>看板と呼称――国語を見せる政策</h3>
 
 <p>国語の領域は、窓口や教室だけでなく、街の看板にも及ぶ。 2023 年 10 月には、首相が各官庁に、他の言語の書簡を受け付けないよう改めて注意を促したと報じられている。 <sup id="fnref-51-2"><a href="#ref-51">[51]</a></sup> クアラルンプール市庁 (DBKL) は、連邦直轄領の広告条例（ 1982 年）と地方自治法（ 1976 年）に基づき、営業用の看板に国語の使用を求め、国語の文字は他の言語の文字より大きく、優先されなければならないとする。国語庁 (DBP) の視覚的な確認書は、看板の申請に欠かせない書類である。 2024 年 11 月、 DBKL は、同年に DBP と共同で 6 か所の商業施設を取り締まり、 31 件の通知を出したと説明した。華人系のレストラン団体は、取り締まりの厳しさが営業費用を押し上げていると訴えた。会社法などに登録された社名は、マレー語に訳さなくてよい。 <sup id="fnref-57-1"><a href="#ref-57">[57]</a></sup> 同じ月には、国語の取り締まりを強めるために、国語庁法の改正を急ぐ方針が報じられた。 <sup id="fnref-58-1"><a href="#ref-58">[58]</a></sup> 改正の内容や成立の有無は、本稿の調査では確認できていない。</p>
 
 <p>呼称にも揺れがある。憲法 152 条は国語を「 Bahasa Melayu 」（マレー語）と呼ぶが、「 Bahasa Malaysia 」という呼称は、 1986 年に「 Bahasa Melayu 」へ改められ、 2007 年に内閣が戻した。当時の副首相は、その理由を、これは私たち全員に属する言語だと考えるからだと述べた。 <sup id="fnref-59-1"><a href="#ref-59">[59]</a></sup><sup id="fnref-51-3"><a href="#ref-51">[51]</a></sup> 言語学者のあいだでは、言語は国名ではなく話者の名で呼ぶべきだとして「 Bahasa Melayu 」を支持する意見と、呼称は非マレー人に影響しないとする意見が並ぶ。 <sup id="fnref-51-4"><a href="#ref-51">[51]</a></sup></p>
 
-<h3 id="sec10-7">10.7 公用語が一つでも、何が見えるか</h3>
+<h3 id="sec10-7"><span class="ntag">10.7</span>公用語が一つでも、何が見えるか</h3>
 
 <p>これまでの章と同じ物差しで、場面ごとに並べる。表中の記述は、本稿で参照した資料の範囲に限られる。</p>
 
@@ -556,7 +605,7 @@
 後の結論で述べるとおり、言語の数を数えるよりも、誰がどの場面で聞き返さずに済むのかを見るほうが、その国の姿をよく表す。マレーシアは、この物差しが、公用語の一つしかない国にも当てはまることを示す。国語を一つに絞った国でも、議場では英語の許可が争われ、法令の正文には英語が残り、教室は三つの言語に分かれ、サラワク州では英語が州行政で使われる。公用語の数は一つでも、誰がどの場面で聞き返さずに済むかを決める制度は、複数の言語を前提に組まれている。国語の呼称（ Bahasa Melayu か Bahasa Malaysia か）をめぐる揺れも、国語を民族の言語と見るか国民の言語と見るかという、「誰を、どのように含めるか」の問いが、名前の水準に現れたものと読める。
 </div>
 
-<h2 id="sec11">11. 議会では言語がどう使われているか――六つの議場を並べる</h2>
+<h2 id="sec11"><span class="gtag">11</span>議会では言語がどう使われているか――六つの議場を並べる</h2>
 
 <p>ここまで見てきた議場の運用を、表にまとめておく。表中の記述は、本稿で参照した資料の範囲に限られ、各国の議会運営の全体像を示すものではない。</p>
 
@@ -578,13 +627,13 @@
 
 <p>表を眺めると、いくつかの共通点が見えてくる。第一に、通訳は「話す自由」ではなく「聞く自由」の制度である。誰でも自分の言語で話せても、他の人に伝わらなければ審議にならない。第二に、通訳の向きが重要である。多数の言語から英語へ訳す体制と、英語から多数の言語へ訳す体制は、同じ通訳でも負担の重さが違う。南アフリカの抗議は、後者が欠けていることへの不満だった。 <sup id="fnref-30-4"><a href="#ref-30">[30]</a></sup> 第三に、通訳ブースの数は、公用語の数と一致しない。スイスの三つのブースも、ベルギーの二つの言語も、公用語の名簿より小さい。第四に、公用語を一つに絞ったマレーシアで問われたのは、通訳の体制ではなく、英語を使う許可の有無だった。 <sup id="fnref-31-2"><a href="#ref-31">[31]</a></sup></p>
 
-<h2 id="sec12">12. 複数公用語の利点と難しさ</h2>
+<h2 id="sec12"><span class="gtag">12</span>複数公用語の利点と難しさ</h2>
 
-<h3 id="sec12-1">12.1 得られるもの</h3>
+<h3 id="sec12-1"><span class="ntag">12.1</span>得られるもの</h3>
 
 <p>利点の第一は、権利の保障である。カナダの憲章 20 条・ 23 条や、南アフリカ憲法 29 条 2 項は、言語を理由に国家のサービスや教育から排除されない権利を、個人に与えるものである。 <sup id="fnref-19-4"><a href="#ref-19">[19]</a></sup><sup id="fnref-29-2"><a href="#ref-29">[29]</a></sup> 第二に、政治的な包摂がある。ベルギーの言語グループは、少数側の共同体が数の力で押し切られないための歯止めになっており、 <sup id="fnref-17-6"><a href="#ref-17">[17]</a></sup> スイスの連邦行政の職員構成の目標値は、イタリア語やロマンシュ語の話者が行政の中で姿を失わないための仕組みである。 <sup id="fnref-4-8"><a href="#ref-4">[4]</a></sup> 第三に、文化の維持がある。スイス憲法は、グラウビュンデン州とティチーノ州によるロマンシュ語とイタリア語の保護措置を、連邦が支えると定めている。 <sup id="fnref-3-6"><a href="#ref-3">[3]</a></sup> 第四に、国家の統合への効果として、スイス憲法 70 条 3 項は、連邦と州が言語共同体のあいだの理解と交流を奨励するとしている。 <sup id="fnref-3-7"><a href="#ref-3">[3]</a></sup></p>
 
-<h3 id="sec12-2">12.2 払うもの</h3>
+<h3 id="sec12-2"><span class="ntag">12.2</span>払うもの</h3>
 
 <p>難しさは、費用、人材、地域格差、力関係、形式と実質のずれの五つに整理できる。費用と人材については、南アフリカ議会の通訳者の不足が端的な例である。 <sup id="fnref-30-5"><a href="#ref-30">[30]</a></sup> 地域格差については、カナダで二言語を話す人の割合が、ケベック州の 46.4% と州外の約 9.5% で大きく違うことが挙げられる。 <sup id="fnref-22-4"><a href="#ref-22">[22]</a></sup> 力関係では、スイスで英語を職場で使う人が増え、 <sup id="fnref-14-4"><a href="#ref-14">[14]</a></sup> インドで英語が事実上の既定の言語になったと評され、 <sup id="fnref-13-6"><a href="#ref-13">[13]</a></sup> 南アフリカの議会では英語への通訳が中心になっている。 <sup id="fnref-30-6"><a href="#ref-30">[30]</a></sup> 形式と実質のずれは、ロマンシュ語の通訳が依頼制であること、 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> ベルギーの上院でドイツ語の通訳がないこと、 <sup id="fnref-18-3"><a href="#ref-18">[18]</a></sup> といった例に表れている。公用語を一つに絞る選択にも代価はある。マレーシアでは、教授言語をめぐる訴訟が 2019 年から 2024 年まで続き、 <sup id="fnref-49-3"><a href="#ref-49">[49]</a></sup><sup id="fnref-50-2"><a href="#ref-50">[50]</a></sup> 国語の習得が、承認や入学の関門として個人に課されている。 <sup id="fnref-53-3"><a href="#ref-53">[53]</a></sup></p>
 
@@ -593,7 +642,7 @@
 こうした費用や偏りは、複数公用語が「進んでいる」ことの証明でも、「非効率」であることの証明でもない。同じ事実は、二つの顔を持つ。ロマンシュ語の通訳が依頼制であることは、 0.5% 程度の話者を持つ言語への現実的な妥協とも、言語間の力関係の表れとも読める。どちらを強調するかは、何を重んじるかによって変わる。
 </div>
 
-<h2 id="sec13">13. 結論――誰を、どのように含めるか</h2>
+<h2 id="sec13"><span class="gtag">13</span>結論――誰を、どのように含めるか</h2>
 
 <p>冒頭の問いに戻ろう。スイスの議場でロマンシュ語の通訳ブースがないことは、不公平なのか、合理的な妥協なのか。ここまでの検討から言えるのは、この問いに一つの正解はない、ということである。ロマンシュ語は憲法上、話者との意思疎通の場面に限って連邦の公用語とされ、 <sup id="fnref-3-8"><a href="#ref-3">[3]</a></sup> 職場で使う人は 0.3% である。 <sup id="fnref-4-9"><a href="#ref-4">[4]</a></sup> この数字を前にすれば、依頼制は現実的な設計に見える。他方で、言語共同体の一体性を守るという憲法の目的に立てば、常設の通訳がないことは、言語の力関係をそのまま映している。</p>
 
@@ -603,7 +652,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> Swissinfo （ 2019 年 9 月 26 日） <em>The art of interpreting in Switzerland's polyglot parliament</em> 。国民議会の同時通訳体制を紹介した記事。 <a href="https://www.swissinfo.ch/eng/politics/babel-in-bern_the-art-of-interpreting-in-switzerland-s-polyglot-parliament/45257388">swissinfo の記事</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> <em>Standing Orders of the National Council of 3 October 2003</em>(SO-NC, SR 171.13) 第 37 条。 <a href="https://www.droit-bilingue.ch/en-de/1/17/171.13-37-51.html">droit-bilingue.ch 掲載の英語版</a></li>
@@ -669,5 +717,60 @@
 
 <p class="note">本稿は、六か国の制度を比較するための入門的な整理であり、各国の言語政策の全体像や最新の運用を網羅するものではない。法令の条文や統計の数値を引用する場合は、参考文献に挙げた一次資料で確認されたい。インドの議会通訳の拡充は報道に基づく記述で、運用の実態は確認できていない。マレーシアについては、下院でマレー語と英語以外の言語を通訳する体制、国語庁法の改正の成否、統一試験 (UEC) をめぐる連邦政府の最終的な位置づけを、確認できていない。憲法 161 条の読み方 (10.3) は筆者のもので、判例や学説で裏づけたものではない。</p>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

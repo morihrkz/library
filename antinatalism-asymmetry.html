@@ -4,96 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>反出生主義の非対称性論証――哲学的・論理学的・心理学的検討</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
      f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
   figure { margin: 1.2rem 0; }
@@ -117,99 +252,7 @@
   svg .s-red { stroke: var(--must); stroke-width: 2; }
   svg .s-rule { stroke: var(--line); stroke-width: 2; }
   svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
-  @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
-  }
-/* 記事固有 */
-figure.diagram { margin: 0 0 36px; padding: 20px 18px 16px; background: var(--box); border: 1px solid var(--line); }
-figure.diagram svg { display: block; width: 100%; height: auto; }
-figcaption { font-size: .9375rem; color: var(--muted); margin-top: 12px; text-align: center; line-height: 1.7; }
-figcaption .fig-label { color: var(--accent); font-weight: 700; margin-right: .3em; }
-:root { --bad:#8a4a3d; --good:#3d5a52; }
-blockquote { border-left:3px solid var(--line); color:var(--muted); margin:0 0 20px; padding-left:18px; font-style:italic; }
-blockquote p { margin-bottom:10px; }
-blockquote p:last-child { margin-bottom:0; }
-.dfn-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 28px; }
-.dfn-card { background:var(--box); border:1px solid var(--line); border-left:3px solid var(--muted); padding:16px 18px; }
-.dfn-card.on { border-left-color:var(--accent); }
-.dfn-term { font-weight:700; font-size:1.03125rem; margin-bottom:6px; }
-.dfn-card.on .dfn-term { color:var(--accent); }
-.dfn-en { font-size:.875rem; color:var(--muted); font-weight:400; }
-.dfn-body { font-size:.96875rem; color:var(--muted); line-height:1.75; }
-.stance-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); margin:0 0 28px; }
-.stance { padding:18px 20px; }
-.stance-a { border-right:1px solid var(--line); border-top:3px solid var(--bad); }
-.stance-b { border-top:3px solid var(--good); }
-.stance-title { font-weight:700; font-size:1.03125rem; margin-bottom:8px; }
-.stance-a .stance-title { color:var(--bad); }
-.stance-b .stance-title { color:var(--good); }
-.stance-body { font-size:.96875rem; color:var(--muted); line-height:1.75; margin-bottom:10px; }
-.stance-core { font-size:.90625rem; border-top:1px dashed var(--line); padding-top:8px; margin-top:8px; color:var(--text); }
-.stance-core b { font-weight:700; }
-@media (max-width:560px) {
-  .dfn-grid { grid-template-columns:1fr; }
-  .stance-grid { grid-template-columns:1fr; }
-  .stance-a { border-right:none; border-bottom:1px solid var(--line); }
-}
+  /* 記事固有 */ figure.diagram { margin: 0 0 36px; padding: 20px 18px 16px; background: var(--box); border: 1px solid var(--line); } figure.diagram svg { display: block; width: 100%; height: auto; } figcaption { font-size: .9375rem; color: var(--muted); margin-top: 12px; text-align: center; line-height: 1.7; } figcaption .fig-label { color: var(--accent); font-weight: 700; margin-right: .3em; } :root { --bad:#8a4a3d; --good:#3d5a52; } blockquote { border-left:3px solid var(--line); color:var(--muted); margin:0 0 20px; padding-left:18px; font-style:italic; } blockquote p { margin-bottom:10px; } blockquote p:last-child { margin-bottom:0; } .dfn-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 28px; } .dfn-card { background:var(--box); border:1px solid var(--line); border-left:3px solid var(--muted); padding:16px 18px; } .dfn-card.on { border-left-color:var(--accent); } .dfn-term { font-weight:700; font-size:1.03125rem; margin-bottom:6px; } .dfn-card.on .dfn-term { color:var(--accent); } .dfn-en { font-size:.875rem; color:var(--muted); font-weight:400; } .dfn-body { font-size:.96875rem; color:var(--muted); line-height:1.75; } .stance-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); margin:0 0 28px; } .stance { padding:18px 20px; } .stance-a { border-right:1px solid var(--line); border-top:3px solid var(--bad); } .stance-b { border-top:3px solid var(--good); } .stance-title { font-weight:700; font-size:1.03125rem; margin-bottom:8px; } .stance-a .stance-title { color:var(--bad); } .stance-b .stance-title { color:var(--good); } .stance-body { font-size:.96875rem; color:var(--muted); line-height:1.75; margin-bottom:10px; } .stance-core { font-size:.90625rem; border-top:1px dashed var(--line); padding-top:8px; margin-top:8px; color:var(--text); } .stance-core b { font-weight:700; } @media (max-width:560px) { .dfn-grid { grid-template-columns:1fr; } .stance-grid { grid-template-columns:1fr; } .stance-a { border-right:none; border-bottom:1px solid var(--line); } }
 </style>
 </head>
 <body>
@@ -253,7 +296,7 @@ blockquote p:last-child { margin-bottom:0; }
 <li><a href="#sec8">結論――開かれた問いとして</a></li>
 </ol>
 </nav>
-<h2 id="sec1">1. 要旨</h2>
+<h2 id="sec1"><span class="gtag">1</span>要旨</h2>
 <p>本稿は、デイヴィッド・ベネターが提示した「非対称性 (asymmetry) 」論証を軸に、反出生主義 (antinatalism) を哲学史・論理学・心理学の三つの観点から検討する。まず、シレノスの逸話からショーペンハウアーに至る思想史的系譜を整理し、次にベネターの論証を命題として定式化したうえで、非存在者への述語づけという論理学的難点と、パーフィットの非同一性問題 (non-identity problem) との関係を検討する。さらに、情動予測の誤り (affective forecasting error) 、快楽の踏み車 (hedonic treadmill) 、ポリアンナ原理、終末管理理論 (terror management theory) 、ピーク・エンド則といった心理学の知見を導入し、人間が出生や人生の価値をどのように評価しがちかという記述的な側面を補う。結論として、本稿は反出生主義を「正しい」とも「誤り」とも断定せず、出生をめぐる価値判断の構造そのものを可視化することを目的とする。</p>
 <p><strong>キーワード</strong><br>反出生主義／ベネターの非対称性／非同一性問題／情動予測の誤り／快楽の踏み車／ポリアンナ原理／終末管理理論</p>
 
@@ -297,7 +340,7 @@ blockquote p:last-child { margin-bottom:0; }
 <figcaption><span class="fig-label">図 1.</span> ベネターの非対称性論証の概念図（ Benatar, 2006, pp. 30–49 の議論を基に筆者作成）。生まれなかった場合の「苦痛の不在」は無条件に良いと評価できるのに対し、「喜びの不在」はそれを惜しむ主体が存在しない以上、悪いとは言えないとされる。この評価の非対称性が論証全体の要となる。</figcaption>
 </figure>
 
-<h2 id="sec2">2. 序論――問題の所在</h2>
+<h2 id="sec2"><span class="gtag">2</span>序論――問題の所在</h2>
 <p>「もし最初から存在しなかったら、苦しむこともなかったのではないか」という思いつきは、日常のふとした瞬間に多くの人の頭をよぎる。この直観は通常、一過性の感慨として消費され、思想としては顧みられない。しかし哲学の一分野は、この直観を放置せず、命題として定式化し、論証として検討してきた。それが<strong>反出生主義 (antinatalism)</strong>である。</p>
 <p>反出生主義の中心的な主張は、次のように要約できる。</p>
 <blockquote>
@@ -338,7 +381,7 @@ blockquote p:last-child { margin-bottom:0; }
 <figcaption><span class="fig-label">図 2.</span> 主張 P の検討に必要な三つの学問領域。本稿はこの三領域を横断して、それぞれの角度から前提を検討する構成を取る。</figcaption>
 </figure>
 
-<h2 id="sec3">3. 思想史的背景</h2>
+<h2 id="sec3"><span class="gtag">3</span>思想史的背景</h2>
 <p>反出生主義という術語自体は比較的新しいが、「生まれてこない方がよい」という発想の系譜は古代にまで遡る。</p>
 <p>古代ギリシャには「シレノスの知恵」として知られる逸話がある。伝承によれば、フリギア王ミダスが森の賢者シレノスを捕らえ、「人間にとって最善のものは何か」と問い詰めたところ、シレノスは次のように答えたとされる。</p>
 <blockquote>
@@ -375,8 +418,8 @@ blockquote p:last-child { margin-bottom:0; }
 <figcaption><span class="fig-label">図 3.</span> 「生まれない方がよい」という発想の思想史的系譜。古代の逸話的直観が、 19 世紀の体系的な厭世哲学を経て、 2006 年のベネターによる論理的な論証として定式化されるまでの流れ。</figcaption>
 </figure>
 
-<h2 id="sec4">4. ベネターの非対称性論証</h2>
-<h3 id="sec4-1">4.1 論証の定式化</h3>
+<h2 id="sec4"><span class="gtag">4</span>ベネターの非対称性論証</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>論証の定式化</h3>
 <p>ベネターの議論の核心は、次の四つの評価命題として整理できる（図 1 も参照）。</p>
 
 <div class="dfn-grid">
@@ -389,7 +432,7 @@ blockquote p:last-child { margin-bottom:0; }
 
 <p>命題 2 と命題 4 の非対称性が論証の要である。両者はともに「主体の不在」を含意する事態を扱っているが、評価は対称にならない。ベネターはこれを、既に存在する人物同士の比較（たとえば、ある人が頭痛を経験しない方がよい、という判断）と、存在／非存在の比較（生まれない方が頭痛を経験せずに済む、という判断）とでは、後者において「主体なき評価」が要求される点に注意を促す。この非対称性を認めるなら、生まれることは常に何らかの害（苦痛）を伴うのに対し、生まれないことは何の害も伴わない、という結論が導かれる。</p>
 
-<h3 id="sec4-2">4.2 論証の妥当性と健全性</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>論証の妥当性と健全性</h3>
 <p>論理学の基本的な区別を用いるなら、ある論証は前提から結論が形式的に導出できるとき「妥当 (valid) 」であり、かつすべての前提が実際に真であるとき「健全 (sound) 」である。ベネターの論証は、命題 1 から 4 を前提として受け入れる限り、結論（生まれないことは生まれることより望ましい）を導く点では概ね妥当な構造を持つ <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。したがって批判の焦点は、論証の形式ではなく、前提そのもの――とりわけ命題 2 と命題 4 の非対称性を正当化する根拠――に向けられることになる。この点は次章で論理学的に、またその次の心理学的検討の章で検討する。</p>
 <table class="cards">
 <thead>
@@ -412,11 +455,11 @@ blockquote p:last-child { margin-bottom:0; }
 </tr>
 </tbody>
 </table>
-<h2 id="sec5">5. 論理学的検討</h2>
-<h3 id="sec5-1">5.1 非存在者への述語づけという問題</h3>
+<h2 id="sec5"><span class="gtag">5</span>論理学的検討</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>非存在者への述語づけという問題</h3>
 <p>ベネターの論証に対する最も鋭い批判のひとつは、存在論的な水準に向けられる。すなわち、<strong>「まだ存在していない者」について、「その者にとって良い・悪い」と語ることは、そもそも意味をなすのか</strong>という問いである。この論点は、 20 世紀初頭の分析哲学における存在論争――アレクシウス・マイノング (Alexius Meinong) が「黄金の山」のような非存在対象にも一定の性質を帰属させうると論じたのに対し、バートランド・ラッセルが「現在のフランス王は禿げている」という文を論理形式の分析によって処理し、非存在対象への安易な述語づけを回避しようとした論争 (Russell, 1905)<sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> の現代版だと見ることができる。存在しない対象を主語とする文に真理値を与えられるかという古典的難問が、反出生主義においては「まだ生まれていない者の福利」という形で再演されているのである。</p>
 <p>この問題への一つの応答は、様相論理学における可能世界意味論 (possible-world semantics) を援用することである (Kripke, 1980)<sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。「その人が生まれていたら幸福だっただろう」という反実仮想文は、現実世界とは異なる可能世界における当該個体の状態を参照する文として解釈できる。しかし、この解釈を採用しても問題は完全には解消しない。可能世界間で「同一の個体」を同定するための基準 (transworld identity) そのものが哲学的に係争的だからである <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。ある可能世界で存在しなかった個体は、そもそも同定すべき同一の対象を持たないのではないか、という反論が可能である。</p>
-<h3 id="sec5-2">5.2 非同一性問題との接続</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>非同一性問題との接続</h3>
 <p>ここで接続すべきなのが、デレク・パーフィットが『理由と人格』(<em>Reasons and Persons</em>, 1984)<sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> で定式化した<strong>非同一性問題 (non-identity problem)</strong>である。パーフィットは、ある行為（たとえば出生のタイミングを選ぶこと）が、行為の結果として生まれてくる人物そのものの同一性を左右する場合、その行為を「誰かにとって悪い」と評価することが論理的に困難になる事例を示した。仮にある人物 A が、別の条件下では A とは異なる人物 B が生まれていたはずの状況で生を受けたとする。 A の人生がどれほど困難であっても、 A にとって「生まれなかった方がよかった」と言うためには、 A が存在しない状態と比較しなければならない。ところが A が存在しない状態とは、多くの場合、 A という同一個体がまったく存在しない状態を意味し、「 A にとって」という比較の基準点自体が消失してしまう。</p>
 <p>ベネターの非対称性論証は、まさにこの非同一性問題を回避するために「主体なき評価 (subject-independent evaluation) 」という迂回路を用意したものだと理解できる。命題 2 （苦痛の不在は主体がなくても良い）は、非同一性問題が突きつける「誰にとって良いのか」という要求そのものを無効化する戦略なのである。この戦略が成功しているかどうかについては、エリザベス・ハーマンによる書評 (Harman, 2009)<sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> や、ジェフ・マクマハンによる集団倫理学の検討 (McMahan, 1981)<sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> など、分析哲学の内部でも評価が分かれている。</p>
 
@@ -454,9 +497,9 @@ blockquote p:last-child { margin-bottom:0; }
 <figcaption><span class="fig-label">図 4.</span> 非存在者への述語づけをめぐる問題が非同一性問題へと接続し、ベネターの非対称性論証がそれを「主体なき評価」という迂回路で回避しようとする論証の連鎖。</figcaption>
 </figure>
 
-<h3 id="sec5-3">5.3 反出生主義と反フラストレーション主義</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>反出生主義と反フラストレーション主義</h3>
 <p>論理構造としてベネターの議論に近接するのが、クリストフ・フェイゲが提示した<strong>反フラストレーション主義 (antifrustrationism)</strong>である (Fehige, 1998)<sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。フェイゲは、選好功利主義の枠組みにおいて「満たされなかった選好」を悪と見なす一方、「そもそも存在しない選好」は満たす必要も欠く必要もないため中立であると論じた。この立場は、ベネターの非対称性と独立に、しかし同じ論理的形状で「生まれないことの中立性ないし優位性」を導出する点で注目に値する。異なる出発点（快楽説と選好説）から類似の結論に到達しているという事実は、非対称性という論理構造そのものに一定の頑健性があることを示唆する一方、複数の理論が同じ結論を支持しているという事実だけでは、その結論の真理性は証明されないことにも留意すべきである。</p>
-<h2 id="sec6">6. 心理学的検討――出生と人生の評価をめぐるバイアス</h2>
+<h2 id="sec6"><span class="gtag">6</span>心理学的検討――出生と人生の評価をめぐるバイアス</h2>
 <p>哲学的・論理学的な検討だけでは、なぜ多くの人が反出生主義の結論に直観的な抵抗を感じるのか、その理由は説明されない。ここで心理学の知見が補助線として有効になる。人間が自らの人生や将来の出来事をどう評価するかには、いくつかの体系的な偏り（バイアス）が知られている。</p>
 
 <div class="dfn-grid">
@@ -467,15 +510,15 @@ blockquote p:last-child { margin-bottom:0; }
 <div class="dfn-card"><div class="dfn-term">ピーク・エンド則 <span class="dfn-en">Peak-End Rule</span></div><div class="dfn-body">感情の総量ではなく、ピーク時点と終了直前の状態で回顧的に評価する傾向。 Kahneman et al., 1993 。</div></div>
 </div>
 
-<h3 id="sec6-1">6.1 情動予測の誤り (Affective Forecasting Error)</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>情動予測の誤り (Affective Forecasting Error)</h3>
 <p>ダニエル・ギルバートとティモシー・ウィルソンは、人間が将来の感情状態を予測する際に系統的な誤りを犯すことを示した (Gilbert &amp; Wilson, 2000)<sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。人は将来の出来事がもたらす幸福や苦痛の強度・持続時間を過大評価する傾向があり、この現象は「ミスワンティング (miswanting) 」とも呼ばれる。この知見は反出生主義の議論に対して両義的に作用する。一方で、人が人生の苦痛を過大評価しがちだとすれば、「人生は耐えがたい」という直観そのものが予測誤差の産物である可能性がある。他方で、人が将来の喜びを過大評価しがちだとすれば、出生を決定する側（親）が子の将来の幸福を楽観的に見積もりすぎているという、反出生主義的な懸念を補強する材料にもなりうる。</p>
-<h3 id="sec6-2">6.2 快楽の踏み車とポリアンナ原理</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>快楽の踏み車とポリアンナ原理</h3>
 <p>快楽の踏み車（ hedonic treadmill 、 hedonic adaptation とも）とは、人が良い出来事にも悪い出来事にも一定期間で順応し、主観的幸福感が比較的安定した基準点 (set point) に回帰する現象を指す (Brickman &amp; Campbell, 1971<sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> ； Diener, Lucas, &amp; Scollon, 2006<sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup>)。これに関連して、心理学ではしばしば<strong>ポリアンナ原理 (Pollyanna principle)</strong>、すなわち人が自らの経験や記憶を実際よりも肯定的に処理・想起する傾向が指摘される（ Matlin &amp; Stang, 1978<sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> ； Taylor, 1989<sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> の「ポジティブ・イリュージョン」論も参照）。この二つの知見を組み合わせると、人が「生まれてきてよかった」と回答する傾向には、経験そのものの質とは独立に働く認知的な補正機構が関与している可能性が浮かび上がる。反出生主義者はこの点を、生の質に関する自己申告的な評価 (self-report) を額面通りに信頼することへの警鐘として用いることができる。もっとも、適応や想起の肯定的歪みが存在するという事実だけから、それらの評価が「誤り」であると断定することはできない点には注意が必要である。適応は害への対処として機能的でもありうるからである。</p>
-<h3 id="sec6-3">6.3 終末管理理論</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>終末管理理論</h3>
 <p>シェルドン・ソロモン、ジェフ・グリーンバーグ、トム・ピジンスキーらが展開した<strong>終末管理理論 (terror management theory)</strong>は、人間が自らの死の不可避性を認識することに由来する実存的不安を、文化的世界観や自尊心の維持によって管理していると論じる (Solomon, Greenberg, &amp; Pyszczynski, 1991)<sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。この理論の枠組みを出生の問題に延長するなら、「生」を無条件に肯定する態度そのものが、死の不安を管理するための防衛機制の一部である可能性が浮上する。反出生主義が多くの人にとって直観的に受け入れがたく感じられる背景には、単なる論理的な反論だけでなく、こうした実存的な防衛反応が働いているという仮説は、議論の情緒的な強度を説明する一助となる。</p>
-<h3 id="sec6-4">6.4 ピーク・エンド則と人生全体の評価</h3>
+<h3 id="sec6-4"><span class="ntag">6.4</span>ピーク・エンド則と人生全体の評価</h3>
 <p>ダニエル・カーネマンらが実証したピーク・エンド則 (peak-end rule) は、人があるエピソードを回顧的に評価する際、その最中の感情の総量（デュレーション）ではなく、感情のピーク時点と終了直前の状態に基づいて評価する傾向を指す (Kahneman, Fredrickson, Schreiber, &amp; Redelmeier, 1993)<sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。人生全体の価値づけという、反出生主義が扱う最も大きな評価の単位においても、この認知的近道が作用している可能性がある。すなわち、人生全体に占める苦痛の総量を厳密に積算するのではなく、際立った喜びの瞬間や、人生の終盤の質によって人生全体への評価が左右されるとすれば、ベネターが前提とする「苦痛と喜びの単純な比較」という発想自体が、実際の人間の評価様式とは乖離していることになる。</p>
-<h2 id="sec7">7. 批判的応答――これは「死にたい」の議論ではない</h2>
+<h2 id="sec7"><span class="gtag">7</span>批判的応答――これは「死にたい」の議論ではない</h2>
 <p>心理学的な補助線を踏まえたうえで、反出生主義について広く見られる誤解を整理しておく必要がある。それは、反出生主義を自死の肯定・推奨と混同することである。この混同は、論理的には初歩的な誤りであるが、心理学的には前節で見た終末管理理論が示唆するように、死を想起させる話題全般に対する防衛的反応として生じやすい。</p>
 
 <div class="stance-grid">
@@ -494,14 +537,13 @@ blockquote p:last-child { margin-bottom:0; }
 
 <p>反出生主義が扱う中心命題は「まだ存在していない者を新たに存在させることは倫理的に正当化できるか」である。これに対し、既に存在している人物の生についての問いは、まったく別の論理階層に属する。既存の人物には経験・関係・記憶・将来への期待があり、当人の自律的な選好がすでに形成されている。したがって「新たな生を始めさせることの是非」と「既存の生をどう扱うか」は、論理的に独立した問いとして区別されなければならない。反出生主義の内部でも、この区別を明示する論者（ Benatar, 2006 など） <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> と、区別を怠ったまま論じられる通俗的な理解との間には大きな溝がある。</p>
 <p>次に、出生の決定構造そのものに注目したい。出生とは、決定者（多くの場合は親）が、決定される本人（子）の同意を得ることが原理的に不可能な状態で下す決定である。子は健康・環境・関係・境遇のいずれについても選択に参加できない。この非対称な決定構造をどう倫理的に評価するかが、反出生主義が投げかける本質的な問いである。ここでもまた、論理学的検討の章で扱った非同一性問題と、心理学的検討の章で扱った情動予測の誤りが交差する。親が子の将来の幸福を楽観的に見積もる傾向（情動予測の誤り）と、子がまだ存在しないためにその決定に「本人にとっての」異議を申し立てる主体を欠くという構造（非同一性問題）は、互いに補強し合う関係にある。</p>
-<h2 id="sec8">8. 結論――開かれた問いとして</h2>
+<h2 id="sec8"><span class="gtag">8</span>結論――開かれた問いとして</h2>
 <p>本稿は、反出生主義、とりわけベネターの非対称性論証を、哲学史的背景、論理学的な妥当性・健全性の検討、そして心理学的な記述的知見という三つの角度から検討してきた。結論として強調すべきは、反出生主義に対する賛否を分ける最終的な決着点は、いずれの角度からも一義的には得られない、という点である。</p>
 <p>論理学的には、非存在者への述語づけと非同一性問題という難点が、ベネターの前提そのものの正当化を係争的なものにしている。心理学的には、人間の幸福評価が情動予測の誤り・快楽の踏み車・ポリアンナ原理・終末管理理論・ピーク・エンド則といった複数のバイアスの影響下にあることが示されており、これは「人生は生きるに値する」という直観と「人生は生きるに値しない」という直観の双方に対して、同時に懐疑を投げかける。すなわち、心理学的知見は反出生主義を積極的に支持する根拠にはならないが、対抗言説である楽観的な生の肯定を無批判に受け入れる根拠にもならない。</p>
 <p>本稿は、以下の三つの問いを、決着のつかないまま読者に差し戻すことで結びとしたい。</p>
 <p><strong>残された問い</strong><br>幸福と苦痛は、単純に加算・比較できる量的な尺度として扱ってよいのか（ベネターの非対称性論証の章、および「ピーク・エンド則と人生全体の評価」の節）。まだ存在しない者の利益・不利益を語るとき、私たちはいかなる存在論的コミットメントを暗黙に引き受けているのか（論理学的検討の章）。人生の価値についての自己評価は、認知的バイアスによってどこまで、どの方向に歪められていると考えるべきか（心理学的検討の章）。これらの問いに単一の正解を与えることは、本稿の目的ではない。むしろ、出生という最も根源的な出来事に対して、私たちがいかに多くの未検討の前提を持ち込んでいるかを可視化することこそが、反出生主義という思考実験の哲学的価値であると考える。</p>
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> シレノスの逸話は、アリストテレスの散逸した対話篇『エウデモス』の断片として伝えられ、キケロ『トゥスクルム論争』第一巻にも類似の言及がある。本稿ではプルタルコスによる引用を典拠として採用した。 Plutarch. <em>Consolation to Apollonius.</em> In <em>Moralia</em>, Vol. II (Loeb Classical Library).</li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> Sophocles. <em>Oedipus at Colonus.</em>(R. Fitzgerald, Trans.). In <em>The Three Theban Plays.</em> Penguin Classics.</li>
@@ -526,5 +568,60 @@ blockquote p:last-child { margin-bottom:0; }
 </ol>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

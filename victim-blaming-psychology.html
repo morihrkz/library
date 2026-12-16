@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>性暴力被害者への非難はなぜ生じるのか――被害者非難をめぐる社会心理学的考察</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -268,39 +316,39 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 最初に確認すべきこと――「女性が女性を批判する」という問いの限界</h2>
-<h3 id="sec1-1">1.1 問いの限界</h3>
+<h2 id="sec1"><span class="gtag">1</span>最初に確認すべきこと――「女性が女性を批判する」という問いの限界</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span>問いの限界</h3>
 <p>
 本稿でまず確認すべきなのは、タイトルの問いそのものが持つ限界である。「女性が女性の性暴力被害者を叩くのはなぜか」と問うと、あたかも女性という性別そのものに特殊な心理傾向が存在するかのように読めてしまう。しかし、既存研究はそのような単純な結論を支持していない。
 </p>
-<h3 id="sec1-2">1.2 研究データが示す傾向</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>研究データが示す傾向</h3>
 <p>
 たとえば、 37 研究を統合した Suarez と Gadalla (2010) のメタ分析では、レイプ神話受容 (rape myth acceptance) は平均的に男性のほうが女性より高かった <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。近年の研究でも、被害者非難について男性のほうが高いという結果が報告されている <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。したがって、「女性は性暴力被害者に厳しい」という一般化は、少なくとも研究上の標準的な結論ではない。
 </p>
-<h3 id="sec1-3">1.3 女性側の要因</h3>
+<h3 id="sec1-3"><span class="ntag">1.3</span>女性側の要因</h3>
 <p>
 一方で、女性が被害者非難を行わないという意味でもない。女性の側にもレイプ神話、性差別的信念、伝統的ジェンダー規範などが存在し、それらが被害者への評価に影響しうる。重要なのは<strong>性別そのものを原因とみなすのではなく、どのような信念や状況が非難を生みやすくするのかを問うこと</strong>である。「女性だから女性を非難する」のではなく、女性も男性も、被害者非難を生み出す社会的・心理的メカニズムの影響を受けうる、ということである。
 </p>
 
-<h2 id="sec2">2. 公正世界信念――「こんなことは、自分には起こらない」と思いたい</h2>
-<h3 id="sec2-1">2.1 公正世界信念とは</h3>
+<h2 id="sec2"><span class="gtag">2</span>公正世界信念――「こんなことは、自分には起こらない」と思いたい</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>公正世界信念とは</h3>
 <p>
 被害者非難を理解するうえで古典的かつ重要なのが、 Melvin Lerner によって発展させられた「公正世界」への信念である <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。人は、自分が生きる世界をある程度予測可能で意味のあるものとして理解したい。努力や善行と結果がまったく無関係で、誰にでも突然深刻な被害が起こりうると考えることは、心理的な不安を高める。
 </p>
 <p>
 そのため、不幸に遭った人物について「何か原因があったはずだ」と考え、その原因を本人の行動や性格に帰属させることがある。これが被害者非難につながる場合がある。後続研究でも、公正世界信念とレイプ神話受容・被害者非難との関連が報告されている <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。性差別的態度もあわせて検討した比較文化研究でも、公正世界信念と被害者非難との関連は単一の文化圏に限られたものではないことが示されている <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。
 </p>
-<h3 id="sec2-2">2.2 留保点</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>留保点</h3>
 <p>
 ただし、「公正世界を信じる人は必ず被害者を非難する」と理解してはいけない。公正世界信念は一つの関連要因であり、事件の情報、性差別的態度、被害者と加害者との関係などによって反応は変化する。
 </p>
 
-<h2 id="sec3">3. 防衛的帰属――「自分にも起こりうる」をどう処理するか</h2>
-<h3 id="sec3-1">3.1 防衛的帰属とは</h3>
+<h2 id="sec3"><span class="gtag">3</span>防衛的帰属――「自分にも起こりうる」をどう処理するか</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>防衛的帰属とは</h3>
 <p>
 被害者と自分との心理的距離も重要である。 Walster (1966) や Shaver (1970) の研究に端を発する防衛的帰属研究は、観察者が事故や被害の責任を誰に帰属させるかが、出来事の重大さや観察者との関連性などによって変化することを示した <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。
 </p>
-<h3 id="sec3-2">3.2 解釈上の注意</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>解釈上の注意</h3>
 <p>
 この枠組みは、被害者との類似性が「自分にも起こりうる」という脅威を生む場合を考えるうえで有用である。ただし、「女性は男性より被害者との属性的近さを感じるので、より強く自分との違いを作ろうとする」と一直線に説明するのは慎重さを欠く。この点は、提示した古典的研究だけから直接導ける結論ではない。
 </p>
@@ -308,15 +356,15 @@
 より妥当なのは、次のように考えることである。被害者との類似性が脅威を高める場合、観察者は「共感する」「被害者の責任を低く評価する」方向にも、「自分と被害者を区別するために責任を高く評価する」方向にも反応しうる。したがって、防衛的帰属は被害者非難の単独原因ではなく、責任帰属が変化する可能性を理解するための枠組みである。
 </p>
 
-<h2 id="sec4">4. システム正当化――不平等な秩序を、人はなぜ受け入れるのか</h2>
-<h3 id="sec4-1">4.1 システム正当化理論とは</h3>
+<h2 id="sec4"><span class="gtag">4</span>システム正当化――不平等な秩序を、人はなぜ受け入れるのか</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>システム正当化理論とは</h3>
 <p>
 Jost と Banaji (1994) が提唱したシステム正当化理論は、人が既存の社会制度や社会的配置を、必ずしも自分の利益になるわけではない場合にも正当化しうることを説明する理論である <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。
 </p>
 <p>
 この理論は、性別による不平等を考える場合にも応用されてきた。しかし、「女性は不利な立場にあるから、その不利なシステムを正当化する」というだけでは、研究結果を過度に単純化してしまう。
 </p>
-<h3 id="sec4-2">4.2 実証研究の結果</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>実証研究の結果</h3>
 <p>
 実際、女性の被害者非難についてシステム正当化を直接検討した研究では、性別によって効果が異なる結果も得られている。 Ståhl 、 Eek 、 Kazemi (2010) の研究では、ジェンダー関連のシステム正当化傾向が女性被害者への非難を予測したのは男性参加者であり、女性参加者では同じ結果が得られなかった <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。これは、システム正当化理論を「女性自身が自分の抑圧を守る」という一方向の説明に使うことへの重要な注意である。
 </p>
@@ -324,15 +372,15 @@ Jost と Banaji (1994) が提唱したシステム正当化理論は、人が既
 <strong>批判的ポイント</strong><br>システム正当化理論は「被害を受ける側が、自分の不利益を喜んで支持する」という単純な理論ではない。現実には、システム正当化、集団アイデンティティ、個人的利益、政治的態度などが異なる方向に作用しうる。
 </div>
 
-<h2 id="sec5">5. 両面価値的性差別――「守るべき女性」という理想像</h2>
-<h3 id="sec5-1">5.1 両面価値的性差別の理論</h3>
+<h2 id="sec5"><span class="gtag">5</span>両面価値的性差別――「守るべき女性」という理想像</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>両面価値的性差別の理論</h3>
 <p>
 Glick と Fiske (1996) の両面価値的性差別理論は、性差別を露骨な敵意だけで捉えない点に大きな特徴がある <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。敵意的性差別 (hostile sexism) は女性を競争相手・脅威として扱う。一方、慈悲的性差別 (benevolent sexism) は、女性を純粋で弱く、男性から保護されるべき存在として理想化する。
 </p>
 <p>
 一見すると後者は女性に好意的である。しかし、「望ましい女性像」を設定すれば、そこから外れる女性を低く評価することにつながりうる。この点は性暴力被害者への評価にも関係する。
 </p>
-<h3 id="sec5-2">5.2 実証研究</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>実証研究</h3>
 <p>
 実証研究では、慈悲的性差別や伝統的ジェンダー役割が、特にデートレイプのような状況で被害者非難と関連することが報告されている <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。さらに 2023 年のメタ分析では、両面価値的性差別が女性に対する暴力を支持する態度・行動と関連することが、広範な研究を統合した分析から検討されている <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。
 </p>
@@ -340,64 +388,64 @@ Glick と Fiske (1996) の両面価値的性差別理論は、性差別を露骨
 したがって、「女性は守られるべきだ」という態度が、必ずしも被害者に無条件の共感を与えるとは限らない。むしろ、「守るに値する女性とはどのような女性か」という暗黙の基準が存在するとき、被害者の服装、飲酒、性的行動、職業、交友関係などが評価対象になりうる。
 </p>
 
-<h2 id="sec6">6. レイプ神話――被害者を測る「典型像」</h2>
-<h3 id="sec6-1">6.1 レイプ神話の測定</h3>
+<h2 id="sec6"><span class="gtag">6</span>レイプ神話――被害者を測る「典型像」</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span>レイプ神話の測定</h3>
 <p>
 Burt (1980) は、性暴力について社会に流通する誤った通念を「 rape myths 」として測定する研究を大きく発展させた <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。典型的なレイプ神話には、「本当の被害なら激しく抵抗したはずだ」「知人間では性暴力は起こりにくい」「被害者の行動が原因だった」といった認識が含まれる。
 </p>
 <p>
 ここで重要なのは、レイプ神話が単なる「無知」ではなく、被害者非難と結びつく社会的認知のパターンとして研究されてきたことである。 Suarez と Gadalla (2010) のメタ分析では、レイプ神話受容は男性で平均的に高かった一方、女性にも当然存在していた <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。
 </p>
-<h3 id="sec6-2">6.2 性別よりも重要な問い</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>性別よりも重要な問い</h3>
 <p>
 したがって、「女性による女性への批判」という現象を理解する場合、性別よりも、<strong>どのようなレイプ神話を受け入れているか</strong>を問うほうが説明力を持つ。
 </p>
 
-<h2 id="sec7">7. 事件の文脈は大きい――「見知らぬ加害者」と「知人による被害」</h2>
-<h3 id="sec7-1">7.1 事件の文脈による差</h3>
+<h2 id="sec7"><span class="gtag">7</span>事件の文脈は大きい――「見知らぬ加害者」と「知人による被害」</h2>
+<h3 id="sec7-1"><span class="ntag">7.1</span>事件の文脈による差</h3>
 <p>
 被害者非難は、被害者の属性だけでなく、事件の文脈によっても変化する。研究レビューでは、見知らぬ人物によるレイプより、知人・交際相手などによるレイプの場面で被害者への責任帰属が高くなりやすいことが報告されている <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 。
 </p>
 <p>
 これは、典型的な「暴力的な見知らぬ加害者」というイメージから外れるほど、「なぜ逃げなかったのか」「なぜ会ったのか」「なぜ飲酒したのか」といった因果推論が入り込みやすくなることと関係する。
 </p>
-<h3 id="sec7-2">7.2 近年の実証研究</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>近年の実証研究</h3>
 <p>
 ただし、ここにも単純化は禁物である。近年の研究では、知人間の性暴力場面について、敵意的性差別や被害者の同意があったと認識する程度などが被害者非難を予測した一方、慈悲的性差別は他の変数を統制すると有意な予測因子ではなかった <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。つまり、「慈悲的性差別があれば必ず被害者を非難する」という単純な図式ではない。
 </p>
 
-<h2 id="sec8">8. 政治的・集団的アイデンティティ――事件が「陣営」の問題になるとき</h2>
-<h3 id="sec8-1">8.1 動機づけられた推論</h3>
+<h2 id="sec8"><span class="gtag">8</span>政治的・集団的アイデンティティ――事件が「陣営」の問題になるとき</h2>
+<h3 id="sec8-1"><span class="ntag">8.1</span>動機づけられた推論</h3>
 <p>
 被害者非難が、純粋に性暴力についての判断だけではなく、政治的・社会的対立と結びつく場合もある。 Kunda (1990) が整理した動機づけられた推論 (motivated reasoning) は、人が望ましい結論に向かうよう情報処理を行いうることを示す重要な概念である <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。
 </p>
 <p>
 さらに、文化的・政治的アイデンティティを守る方向に情報を処理する現象については、 Kahan らの研究を含む「 identity-protective cognition 」の議論がある <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。この観点からは、ある告発が「自分の支持する人物」「自分が属する政治陣営」「自分が信頼する制度」への攻撃として認識された場合、告発内容の吟味よりも集団防衛が優先される可能性を考えることができる。
 </p>
-<h3 id="sec8-2">8.2 個人への適用の限界</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span>個人への適用の限界</h3>
 <p>
 ただし、これは個々の人物の心理を外部から診断できるという意味ではない。特定の人物がある発言をしたからといって、「その人はシステム正当化のために発言した」「アイデンティティ防衛的認知によって判断した」と断定することはできない。心理学的理論は、観察された行動を説明する<strong>仮説</strong>として扱うべきである。
 </p>
 
-<h2 id="sec9">9. DARVO はどこまで使えるか</h2>
+<h2 id="sec9"><span class="gtag">9</span>DARVO はどこまで使えるか</h2>
 <p>
 被害者を嘲笑する行為一般の説明として「 DARVO (Deny, Attack, Reverse Victim and Offender) 」を持ち出すことがあるが、これは適用範囲を広げすぎている可能性がある。
 </p>
-<h3 id="sec9-1">9.1 DARVO の定義</h3>
+<h3 id="sec9-1"><span class="ntag">9.1</span>DARVO の定義</h3>
 <p>
 DARVO は Jennifer Freyd によって提示され、その後の研究では、加害行為を指摘された側が「否認・攻撃・被害者と加害者の立場の逆転」を行うパターンとして検討されてきた。 Harsey 、 Zurbriggen 、 Freyd (2017) は、加害者による被害者への対抗反応として DARVO を検討している <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。
 </p>
-<h3 id="sec9-2">9.2 適用範囲の限定</h3>
+<h3 id="sec9-2"><span class="ntag">9.2</span>適用範囲の限定</h3>
 <p>
 したがって、告発された当事者自身が告発者を攻撃し、自分を被害者として位置づけるような場面には有用である。しかし、第三者である女性が被害者を嘲笑した場合、その行為を直ちに DARVO と呼ぶのは適切ではない。第三者については、レイプ神話、性差別、システム正当化、集団アイデンティティなどの概念を用いるほうが慎重である。
 </p>
 
-<h2 id="sec10">10. 日本の具体的事例をどう扱うべきか</h2>
-<h3 id="sec10-1">10.1 伊藤詩織氏をめぐる事例</h3>
+<h2 id="sec10"><span class="gtag">10</span>日本の具体的事例をどう扱うべきか</h2>
+<h3 id="sec10-1"><span class="ntag">10.1</span>伊藤詩織氏をめぐる事例</h3>
 <p>
 伊藤詩織氏をめぐる一連の SNS 上の言動は、「女性による女性への被害者非難」を考える具体例として取り上げることができる。はすみとしこ氏については、伊藤氏が自身を題材としたと主張するイラスト等をめぐって提訴した。東京地裁と東京高裁は損害賠償を命じる判断を示した。 2023 年には上告が退けられ、高裁判決が確定したと報告されている <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。
 </p>
-<h3 id="sec10-2">10.2 法的評価と心理学的説明の区別</h3>
+<h3 id="sec10-2"><span class="ntag">10.2</span>法的評価と心理学的説明の区別</h3>
 <p>
 しかし、ここで注意しなければならないのは、<strong>裁判上認定された投稿内容と、その投稿者の内心の心理的原因は別問題</strong>だということである。投稿が侮辱的であったことを法的に評価することと、「投稿者は公正世界信念によって不安を低減しようとした」と心理学的に説明することは同じではない。
 </p>
@@ -405,8 +453,8 @@ DARVO は Jennifer Freyd によって提示され、その後の研究では、�
 特定人物の行動を研究上の一般的メカニズムと関連づける場合には、「この理論で説明できる可能性がある」と書くのが適切であり、「この人物はこの心理メカニズムによって行動した」と断定してはならない。
 </p>
 
-<h2 id="sec11">11. 総合モデル――被害者非難は「一つの原因」ではない</h2>
-<h3 id="sec11-1">11.1 複数層モデル</h3>
+<h2 id="sec11"><span class="gtag">11</span>総合モデル――被害者非難は「一つの原因」ではない</h2>
+<h3 id="sec11-1"><span class="ntag">11.1</span>複数層モデル</h3>
 <p>
 ここまでの研究を総合すると、性暴力被害者への非難は、次のような複数層のモデルとして捉えるのが最も妥当である。
 </p>
@@ -422,7 +470,7 @@ DARVO は Jennifer Freyd によって提示され、その後の研究では、�
 <tr><td data-label="層">相互作用</td><td data-label="主な概念">事件の文脈</td><td data-label="働き方">被害者と加害者の関係、飲酒、既知・未知の関係などが、既存の信念と組み合わさる。</td></tr>
 </tbody>
 </table>
-<h3 id="sec11-2">11.2 このモデルの意義</h3>
+<h3 id="sec11-2"><span class="ntag">11.2</span>このモデルの意義</h3>
 <p>
 このモデルの利点は、「なぜ女性が女性を攻撃するのか」という一見単純な問いを、「どのような心理的・社会的条件が、どのような種類の被害者非難を生み出すのか」という、検証可能な問いへ変換できることである。
 </p>
@@ -430,7 +478,7 @@ DARVO は Jennifer Freyd によって提示され、その後の研究では、�
 被害者非難の心理的機能を理解することは、被害者非難を許すことではない。むしろ逆である。人がなぜそうした判断をするのかを理解できれば、どのような信念や状況を変えれば、その反応を減らせるのかを検討できる。
 </p>
 
-<h2 id="sec12">12. 結論――「女性の心理」ではなく、「被害者非難を生む条件」を見る</h2>
+<h2 id="sec12"><span class="gtag">12</span>結論――「女性の心理」ではなく、「被害者非難を生む条件」を見る</h2>
 <p>
 「女性が女性を批判する」という問題意識には重要な出発点としての意味がある。しかし、心理学的により正確な説明にするには、そこから一歩引く必要がある。
 </p>
@@ -449,7 +497,6 @@ DARVO は Jennifer Freyd によって提示され、その後の研究では、�
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Suarez, E., &amp; Gadalla, T. M. (2010). Stop blaming the victim: A meta-analysis on rape myths. <em>Journal of Interpersonal Violence, 25</em>(11), 2010–2035. DOI: <a href="https://doi.org/10.1177/0886260509354503">10.1177/0886260509354503</a>.</li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> Russell, K. J., &amp; Hand, C. J. (2017). Rape myth acceptance, victim blame attribution and Just World Beliefs: A rapid evidence assessment. <em>Aggression and Violent Behavior, 37</em>, 153–160. DOI: <a href="https://doi.org/10.1016/j.avb.2017.10.008">10.1016/j.avb.2017.10.008</a>.</li>
@@ -476,5 +523,60 @@ DARVO は Jennifer Freyd によって提示され、その後の研究では、�
 </div>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

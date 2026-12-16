@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>道徳教育政策の比較整理――文部科学省の方針と五か国の制度</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -229,82 +277,82 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. はじめに</h2>
+<h2 id="sec1"><span class="gtag">1</span>はじめに</h2>
 <p>「知育・徳育・体育」という三分法は、ハーバート・スペンサーが『教育論』（原題 Education: Intellectual, Moral, and Physical 、 1861 年）で示した枠組みに由来する。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 本稿は、この語の由来を書誌事項として記すにとどめ、思想史は扱わない。</p>
 <p>本稿で「道徳教育」は、学校が児童生徒の道徳性や人格の涵養を意図して行う教育活動の総称として用いる。「徳育」は、文脈に応じて同じ営みを指す語として扱う。「宗教教育」は、特定の宗教の教義や信仰を教える宗派的な宗教教育と、宗教について客観的に教える非宗派的な宗教教育を区別する。「人格教育」 (character education) は、特定の徳目を学校で育てる取り組みの総称である。「市民性教育」は、政治・社会への参加と市民としての責任を扱う教育を指す。</p>
 <p>本稿の比較では、変数を二つに分ける。一つは宗教教育の制度上の位置であり、もう一つは道徳・人格・市民性に関わる教育の制度上の位置である。両者の「結びつきの強さ」を一本の物差しで測り、国ごとに順位をつけることはしない。本稿の資料では、そうした測定を支える根拠が足りないからである。</p>
 <p>以下、 2 節で比較の枠組みを示し、 3 節で日本の制度を経緯と現行の方針に分けて記述する。 4 節で五か国の制度を同じ項目で記述し、 5 節で横断的な整理を行う。 6 節では現在の論点を区分して示し、 7 節で結びとして、本稿が答えられたことと答えられなかったことを整理する。</p>
 <p>本稿の記述は、 2026 年 10 月末時点で確認できた資料に基づく。資料の更新によって記述が変わりうる点は、各所で「要確認」と示した。</p>
 
-<h2 id="sec2">2. 比較の枠組み</h2>
+<h2 id="sec2"><span class="gtag">2</span>比較の枠組み</h2>
 <p>五か国の記述は、次の四つの項目で揃える。第一は法的根拠であり、憲法、法律、国の教育課程、地方の制度のどこで定められているかを示す。第二は宗教教育の扱いであり、必修か選択か、宗派的か非宗派的かを区別する。第三は道徳・市民性に関わる教育の扱いである。第四は例外であり、地域や州による扱いの違いを示す。</p>
 <p>五か国は、政教関係と教育制度が異なる欧州・北米・東アジアの事例として選んだ。ドイツは宗教教育を基本法に根拠を持つ国であり、イングランドは宗教教育を法定の義務として置く国である。韓国は人格教育を法律で定めた事例、フランスは世俗性の原則を教育内容に含む事例、アメリカは政教分離の下で州と学区が教育を担う事例として取り上げる。五か国は諸外国全体を代表しない。各国の記述は、制度の事実を示すための個別の事例である。</p>
 <p>本稿の表記では、「確認」「要確認」「未確認」を区別する。「要確認」は、本稿の資料で原文を確かめられなかった事項であり、誤りであることを意味しない。「未確認」は、資料の探索の範囲で確かめられなかった事項を指す。</p>
 <p>各国の記述で「確認の程度」を区別するのは、条文や公的な資料を直接確認できたかどうかで、記述の確からしさが大きく異なるからである。報道や団体の文書に依拠する記述は、その旨を本文に示す。確認できなかった事項は「要確認」と明記する。</p>
 
-<h2 id="sec3">3. 日本の道徳教育の制度</h2>
+<h2 id="sec3"><span class="gtag">3</span>日本の道徳教育の制度</h2>
 
-<h3 id="sec3-1">3.1 教科化以前の位置づけ</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>教科化以前の位置づけ</h3>
 <p>2015 年以前、小学校と中学校の道徳は「道徳の時間」として教育課程に位置づけられていた。道徳は教科ではない領域として扱われ、数値による評価も行われていなかったとされる。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> この記述の細部は、旧版の学習指導要領で本稿では確認していない。</p>
 <p>教科化以前の制度を正確に記すことは、教科化の意味を評価するための前提である。本稿は、その前提を、旧版の学習指導要領を確認できた範囲でのみ記す。</p>
 
-<h3 id="sec3-2">3.2 教科化までの経緯</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>教科化までの経緯</h3>
 <p>教科化の議論の一つの起点は、 2013 年 2 月の教育再生実行会議の提言である。八幡の論文によれば、この提言はいじめ問題への対応と道徳の教科化を結びつけた。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 提言を受けて、文部科学省は 2013 年 3 月に「道徳教育の充実に関する懇談会」を設け、同年 12 月 26 日に報告をまとめた。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
 <p>中央教育審議会は 2014 年 10 月 21 日、答申「道徳に係る教育課程の改善等について」を取りまとめ、道徳の時間を「特別の教科 道徳」（通称「道徳科」）に位置づけ直すよう提言した。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
 <p>この提言に沿って、 2015 年 3 月に学校教育法施行規則および学習指導要領が一部改正された。改正文の原文は、本稿では確認していない（要確認）。道徳科の全面実施は、小学校では平成 30 年度、中学校では平成 31 年度からである。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
 <p>教科化の議論は、 2014 年の答申と 2015 年の改正で段階が分かれる。答申は提言であり、改正は学習指導要領の変更である。両者を区別して記すことで、どの段階で制度が変わったかを読者が確かめられるようにした。</p>
 
-<h3 id="sec3-3">3.3 目標と評価</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>目標と評価</h3>
 <p>道徳科の目標は、学習指導要領の本体（第 3 章「特別の教科 道徳」第 1 ）に定められているとされる。ただし、この点を示す学習指導要領の原文は、本稿では確認していない（要確認）。目標の文言も、本稿では引用しない。</p>
 <p>評価については、道徳教育に係る評価等の在り方に関する専門家会議の報告（ 2016 年 7 月 22 日）が方針を示している。報告は、道徳科の評価を記述式の個人内評価で行うことを示した。また、道徳科の評価は入学者選抜に用いないという原則が示されている。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
 <p>この評価の方針は、後述する 6.1 の論点の前提である。</p>
 
-<h3 id="sec3-4">3.4 宗教との関係</h3>
+<h3 id="sec3-4"><span class="ntag">3.4</span>宗教との関係</h3>
 <p>教育基本法第 15 条は、第 1 項で宗教に関する寛容の態度や宗教に関する一般的な教養を教育上尊重すべきものとする。第 2 項は、国および地方公共団体が設置する学校が、特定の宗教のための宗教教育その他の宗教的活動を行うことを禁じている。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
 <p>したがって、日本の公立学校では、特定の宗教のための宗教教育は法律上行えない。以下の五か国との比較では、この条文の内容を日本の制度の基準として用いる。</p>
 <p>第 1 項と第 2 項の関係に関する国内の解釈論は、本稿では扱わない。本稿が確認できた資料の範囲を超えるからである。</p>
 <p>教育基本法第 15 条は、本稿で最も基礎となる条文である。五か国の記述は、この条文を日本の基準として、各国の宗教教育の位置を照らす形で読める。</p>
 
-<h3 id="sec3-5">3.5 小括</h3>
+<h3 id="sec3-5"><span class="ntag">3.5</span>小括</h3>
 <p>日本では、道徳は「特別の教科」として位置づけられ、評価については記述式の個人内評価という方針が示されている。宗教教育については、教育基本法が特定の宗教のための宗教教育を学校で禁じている。道徳科が「考え、議論する道徳」を掲げていることは、 6.3 で扱う。</p>
 <p>教科化の前後で変わったことと変わらなかったことを分けると、議論の構図が見えやすくなる。変わったのは、道徳の位置づけ（教科化）である。評価について、記述式の個人内評価という方針が示された。変わらなかったのは、特定の宗教のための宗教教育を学校で行えないという教育基本法上の枠組みである。</p>
 <p>日本の制度は、道徳の教科化と宗教教育の制限を組み合わせた形で成り立っている。その組み合わせが、ほかの国の制度とどう違うかを次の節で確かめる。</p>
 
-<h2 id="sec4">4. 五か国の制度</h2>
+<h2 id="sec4"><span class="gtag">4</span>五か国の制度</h2>
 <p>以下の各国は、法的根拠、宗教教育の扱い、道徳・市民性に関わる教育の扱い、例外の四つの項目で記述する。</p>
 
-<h3 id="sec4-1">4.1 ドイツ――宗教教育が基本法上の正規教科</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>ドイツ――宗教教育が基本法上の正規教科</h3>
 <p>ドイツでは、基本法第 7 条第 3 項が「宗教科目は、無宗派学校を除き、公立学校における正規の教科である」と定める。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 宗教教育は、学校の教育課程の正規の科目として置かれている。</p>
 <p>基本法第 141 条（いわゆるブレーメン条項）により、ブレーメンには第 7 条第 3 項が適用されない。この条文は、二次情報の百科事典の記述で確認した。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 文部大臣会議 (KMK) の資料は、ブレーメン、ベルリン、ブランデンブルクにおいて、宗派的な宗教教育の実施が教会その他の宗教団体に委ねられていると記す。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
 <p>宗教科の代替として倫理科 (Ethik) などを置く州があるとされる。どの州に、どの名称の科目があるかは本稿では確認していない（要確認）。道徳・市民性に関わる教育との関係も、本稿では確認していない（要確認）。</p>
 <p>ドイツの制度は、宗教教育を正規の教科として置き、その根拠を基本法に持つ。日本では、宗教と学校の関係についての定めは教育基本法にある。</p>
 
-<h3 id="sec4-2">4.2 イングランド――宗教教育の法定の義務</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>イングランド――宗教教育の法定の義務</h3>
 <p>イングランドでは、宗派の指定のない公費維持学校 (maintained schools) が、在籍する生徒に宗教教育 (RE) を教える義務を負う。その内容は、国のナショナル・カリキュラムではなく、地方自治体が採択する法定のローカル・シラバス (agreed syllabus) に従う。このシラバスは、 1996 年教育法の附則 31 に基づく法定のものである。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup></p>
 <p>2025 年 11 月、カリキュラム・評価レビューの最終報告は、 RE をナショナル・カリキュラムに含めるよう提言した。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 宗教教育の団体 (NATRE) の解説は、政府が、 RE 関係者の間で合意が得られることを条件として、 2028 年から新たな国家カリキュラムの枠組みに含める方針を示したと伝えている。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup></p>
 <p>市民性に関わる教育の法的根拠は、本稿では確認していない（要確認）。</p>
 <p>イングランドの制度は、宗教教育を法定のローカル・シラバスに基づく義務とし、その位置づけを国の枠組みへ移す議論が進んでいる点に特徴がある。ただし、 2026 年の進捗は確認できていない。道徳・市民性の位置づけを確認できるまで、道徳科との比較は行わない。</p>
 <p>SACRE （宗教教育に関する常設諮問会議）は、地方自治体に宗教教育に関する助言を行う機関とされる。 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 宗教教育の内容が、国ではなく地域の手続きに委ねられている点は、この仕組みの特徴である。</p>
 
-<h3 id="sec4-3">4.3 韓国――人性教育振興法</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>韓国――人性教育振興法</h3>
 <p>韓国では、人性教育（인성교육）を振興する法律が制定され、 2015 年 7 月に施行されると報じられた。報道は、この法律が学校での人性教育を体系化する出発点になると位置づけている。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup></p>
 <p>本稿で確認できたのは、報道による法律の概要と、施行予定の時期までである。法律の正式名称と英語報道の表記 (Character Education Promotion Act) の対応、施行日、条文の内容は、国家法令情報センターの正文で確認する必要がある（要確認）。宗教との関係についての条文上の扱いも、本稿では確認していない。</p>
 <p>本稿では、この法律を世界で初めての法制化とする記述は採らない。その根拠を確認できていないためである。韓国の教育課程における道徳の位置も、本稿では確認していない。条文を確認していないため、日本の制度との比較は行わない。</p>
 <p>報道の段階では、韓国の法律が人性教育を政策の対象に含めることが読み取れる。ただし、その範囲は本稿では確認できていない。</p>
 
-<h3 id="sec4-4">4.4 フランス――ライシテに基づく道徳・公民教育</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>フランス――ライシテに基づく道徳・公民教育</h3>
 <p>フランスでは、 2015 年 6 月 12 日付のアレテにより、初等・中等教育における道徳・公民教育 (Enseignement moral et civique 、 EMC) の教育課程が定められた。その教育内容の一つとして、ライシテ（政教分離と世俗性の原則）が含まれる。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></p>
 <p>一方、アルザス＝モーゼル地方では、政教分離の一般原則と異なり、公立学校で宗教教育が行われている。この制度は、地域の制度上の例外として位置づけられる。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup></p>
 <p>フランスの制度では、ライシテを教育内容とする道徳・公民教育と、地域の例外としての宗教教育が並存している。</p>
 <p>この並存は、政教分離の原則を教育の中心に置きながら、地域の制度を例外として残す形である。本稿は、この並存が制度として安定しているかどうかは判断しない。</p>
 
-<h3 id="sec4-5">4.5 アメリカ合衆国――政教分離の下での人格教育</h3>
+<h3 id="sec4-5"><span class="ntag">4.5</span>アメリカ合衆国――政教分離の下での人格教育</h3>
 <p>アメリカでは、合衆国憲法修正第 1 条が政教分離の原則を定めており、その下で公立学校における宗派的な教育が制限されている。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup></p>
 <p>人格教育は、全国一律の制度として置かれているのではなく、州と学区の裁量に委ねられているとされる。この記述は二次資料に基づく。州ごとの基準の内容は、本稿では確認していない（要確認）。</p>
 <p>アメリカの記述を日本と並べる際には、連邦制と単一の国家制度の違いを前提にする必要がある。日本の学習指導要領は全国の教育課程の基準であり、アメリカでは、その役割の多くが州と学区に分かれる。この違いは、教育を統制する単位が異なることを示す。</p>
 <p>したがって、アメリカの制度を一つの「人格教育の制度」として要約することはできない。日本の学習指導要領による全国の教育課程と比べると、アメリカは連邦の全国一律の制度がなく、州と学区の裁量が大きい点で構造が異なる。本稿の材料はアメリカについては二次資料に依拠している。修正第 1 条の解釈や判例の確認は、今後の課題である。</p>
 
-<h2 id="sec5">5. 横断的な整理</h2>
+<h2 id="sec5"><span class="gtag">5</span>横断的な整理</h2>
 <p>日本と五か国について、宗教教育と道徳・市民性に関わる教育の位置を並べると次の表のようになる。法的根拠と例外は本文で記述し、表では両者の位置と、確認の程度を示す。</p>
 <table class="cards">
 <thead><tr><th>国・地域</th><th>宗教教育の制度上の位置</th><th>道徳・市民性に関わる教育</th><th>確認の程度</th></tr></thead>
@@ -322,24 +370,24 @@
 <p>一方、この整理から言えないこともある。五か国は代表ではなく、条文と実際の運用は異なりうる。また、両者の関係の強さを一つの尺度で比べて判定することは、本稿の材料からはできない。関係の形が国によって異なると記述することと、関係の強さを比べることは、別の作業だからである。</p>
 <p>表の列の並びは、宗教教育の位置を先に置き、道徳・市民性の位置を後に置いた。この順序は、宗教教育を比較の基準とする本稿の枠組みに従うものであり、重要度の順ではない。</p>
 
-<h2 id="sec6">6. 現在の論点</h2>
+<h2 id="sec6"><span class="gtag">6</span>現在の論点</h2>
 <p>以下の六つの論点は、本稿が確認した資料の範囲で現在議論されている事項である。区分は次のとおり用いる。「確立した事実」は、一次資料で直接確認できたものである。「見解が分かれる事項」は、複数の立場がそれぞれ根拠を挙げて対立しているものである。「未確定」は、制度や議論として決まっていないものを指す。これとは別に「未確認」は、本稿が資料で確かめられなかったことを指す。両者は区別して読む必要がある。</p>
 <p>六論点は、日本の制度に関する四つの論点 (6.1 〜 6.4) と、五か国のうち資料で確認できた範囲が比較的多い二か国の論点 (6.5 〜 6.6) から選んだ。ドイツ、韓国、アメリカの論点は、本稿の資料では取り上げられるほど確認できていない。これらの国の論点を本稿で扱わないことは、その国の制度に論点がないことを意味しない。本稿の資料で確かめられる範囲の外にあるという意味である。</p>
 
-<h3 id="sec6-1">6.1 道徳科の評価</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>道徳科の評価</h3>
 <p>区分は「見解が分かれる事項」である。争点は、道徳科の評価の在り方である。確立しているのは、 3.3 で述べた 2016 年の専門家会議の方針、すなわち記述式の個人内評価と、入試に用いないという方針である。 2026 年 2 月の道徳ワーキンググループの資料は、道徳科の資質・能力を観点別の評価に分けることには馴染まないとし、個人内評価・記述式を求めた。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup></p>
 <p>未確定なのは、記述の方法の具体的な基準と、教員の負担、評価の客観性をどう確保するかである。これらは本稿の資料では未確認である。評価方針の当否は、道徳科の目的の理解によって異なりうる。評価の方法の詳細を原文で確認していないため、本稿はこの評価を下すことは控える。</p>
 
-<h3 id="sec6-2">6.2 検定教科書と教科書の多様化</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>検定教科書と教科書の多様化</h3>
 <p>区分は「未定」の論点である。 2025 年 11 月の道徳ワーキンググループの資料は、道徳科の教科書について、民間発行者の創意工夫を生かしつつ、多様な教科書を認める方針を示した。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup></p>
 <p>未確定なのは、教科書の多様性が実際にどの程度確保されるか、そして検定による教科書内容の審査がどう運用されるかである。多様な教科書を認める方針と、検定による審査は、同じ制度の中で併存しうる。この関係をどう評価するかは、検定の基準の具体によって異なるため、ここでは判断を保留する。</p>
 <p>6.2 は、教科書の制度が多様性と統制の両方を含みうることを示す。どちらを重く見るかの判断は、検定の基準の一次資料を確認したうえで行う必要がある。</p>
 
-<h3 id="sec6-3">6.3 「考え、議論する道徳」の実装</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>「考え、議論する道徳」の実装</h3>
 <p>区分は、方針の存在が「確立した事実」、運用の具体は「未確定」である。文部科学省は、道徳科の指導方法として「考え、議論する道徳」を掲げている。 2026 年 2 月の道徳ワーキンググループの資料は、その実装に向けた学びの在り方を検討事項としている。 <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup></p>
 <p>確立しているのは、この方針が文部科学省の方針として示されていることである。運用の具体と、教員の指導力をどう育てるかは未確定である。</p>
 
-<h3 id="sec6-4">6.4 教科化をめぐる賛否</h3>
+<h3 id="sec6-4"><span class="ntag">6.4</span>教科化をめぐる賛否</h3>
 <p>区分は「見解が分かれる事項」である。賛否の対立は、三つの問いに分けて見る必要がある。第一は、道徳教育を学校が担うべきかという目的の問題である。第二は、その担い方、すなわち教科化、検定教科書、評価という手段の問題である。第三は、国が教科として価値を扱うこと自体をどこまで認めるかという権限の問題である。本稿は、第一の問いは扱わない。</p>
 <p>推進側の論拠は、 3.2 で示した提言と答申に含まれる。提言は、いじめ問題への対応と道徳教育の充実を結びつけた。答申は、道徳を「特別の教科 道徳」として位置づけ直すことを提言した。</p>
 <p>反対側の論拠は、内心の自由への懸念と、検定教科書と評価を通じて国が価値観の方向づけを行うことへの懸念である。日本教職員組合は、答申に対する談話で、道徳の教科化への懸念を表明した。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 談話の内容の詳細は、本稿では確認していない（要確認）。仙台弁護士会は、学校教育法施行規則および学習指導要領の改訂案に反対する意見書を公表した。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 本稿では意見書の内容の詳細を確認していない（要確認）。自由法曹団は、 2019 年、特定の発行者の道徳教科書の採択に反対する文書を公表した。本稿は、この文書を教科書採択の論点に限って引く。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup></p>
@@ -347,16 +395,16 @@
 <p>この点を区別すると、賛否の対立の所在がより明確になる。手段の問題（教科化、検定、評価）と権限の問題（国の関与の範囲）は、同じ制度への異なる異議として別々に検討されるべきである。</p>
 <p>本稿が参照した資料の出典は、推進側が政府と審議会の文書、反対側が団体の文書と意見書である。賛否を論じる学術論考は、本稿の資料では確認できていない。この点は、双方に共通する本稿の資料の限界である。</p>
 
-<h3 id="sec6-5">6.5 イングランドの RE を国家カリキュラムへ</h3>
+<h3 id="sec6-5"><span class="ntag">6.5</span>イングランドの RE を国家カリキュラムへ</h3>
 <p>区分は「未定」の論点である。争点は、 RE を国家カリキュラムに含めるかどうかである。 2025 年 11 月の最終報告は、 RE を国家カリキュラムに含めるよう提言した（ 4.2 を参照）。</p>
 <p>確立しているのは、提言が示されたことである。政府の受け入れは、 NATRE の解説による報道であり、政府の一次資料は未確認である。 2028 年の枠組みの内容と、 2026 年の進捗も未確認である。提言の受け入れが実現するかどうかは、 RE 関係者の合意の形成に依存する。この点は、本稿の資料で判断できる範囲を超える。</p>
 
-<h3 id="sec6-6">6.6 フランス――ライシテ教育と地域の例外</h3>
+<h3 id="sec6-6"><span class="ntag">6.6</span>フランス――ライシテ教育と地域の例外</h3>
 <p>区分は、制度が「確立した事実」、例外の扱いが「未定」である。争点は、ライシテを教える道徳・公民教育と、アルザス＝モーゼルの宗教教育の例外を、どう位置づけるかである。確立しているのは、 2015 年のアレテによる EMC の制度と、地域の例外の存在である（ 4.4 を参照）。</p>
 <p>未定なのは、例外の将来の扱いと、 EMC と宗教教育の関係の評価である。本稿では、これらについての論評を示す資料を確認していない。</p>
 <p>フランスの論点を日本の道徳科の論点と並べて読むことは、本稿では行わない。両国の制度は、宗教と学校の関係の定め方が異なるため、比較には、より詳細な条文の確認が必要である。</p>
 
-<h2 id="sec7">7. 結び</h2>
+<h2 id="sec7"><span class="gtag">7</span>結び</h2>
 <p>日本では、道徳は「特別の教科 道徳」として教育課程に位置づけられ、評価については記述式の個人内評価という方針が示されている。特定の宗教のための宗教教育は、教育基本法により学校で行えない。</p>
 <p>確認できた範囲では、五か国の制度は、宗教教育と道徳・市民性に関わる教育の関係を、国ごとに異なる形で定めている。その関係の強さを一つの尺度で測ることは、本稿の材料からはできない。本稿が言えるのは、この制度の形の違いまでである。この限定は、本稿の資料の範囲を明らかにするためのものであり、制度の評価を控える理由を示すものでもある。</p>
 <p>判断が分かれるのは、主に 6.4 の第二の問い（教科化と評価という手段）と第三の問い（国が価値を扱う権限）である。第一の問い（道徳教育を学校が担うべきか）は、本稿では扱わない。本稿は、これらの判断を示さない。</p>
@@ -365,7 +413,6 @@
 
 <div class="refs">
 <h2>参考文献・出典一覧</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> ハーバート・スペンサー『教育論』（原題 Education: Intellectual, Moral, and Physical 、 1861 年）の原典。 <a href="https://archive.org/details/spencereducation00spen">Internet Archive</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> 文部科学省「道徳教育アーカイブ」。 <a href="https://doutoku.mext.go.jp/html/basic.html">文部科学省サイト</a></li>
@@ -392,5 +439,60 @@
 </ol>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

@@ -4,187 +4,232 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>米国ニュース市場の再編</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
   }
-/* 記事固有 */
-tr.grp th { background:var(--line); color:var(--text); }
-.num { text-align:right; }
-.tblwrap { overflow-x:auto; }
-.tblwrap table { min-width:36rem; }
-tr.grp th{background:#d7dcd2}
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
+  /* 記事固有 */ tr.grp th { background:var(--line); color:var(--text); } .num { text-align:right; } .tblwrap { overflow-x:auto; } .tblwrap table { min-width:36rem; } tr.grp th{background:#d7dcd2}
 </style>
 </head>
 <body>
@@ -237,11 +282,11 @@ tr.grp th{background:#d7dcd2}
 </ol>
 </nav>
 
-<h2 id="sec1">1. 全体像：不信と細分化</h2>
+<h2 id="sec1"><span class="gtag">1</span>全体像：不信と細分化</h2>
 <p>米国では、全国ニュース組織を信頼する人の割合が低下している。 Pew Research Center の調査では、共和党支持者は民主党支持者よりもはるかに全国ニュースを信頼しない傾向があり、地元ニュースへの信頼（約 8 割）のほうが高い。また成人の約 2 割が、 SNS 上の「ニュース・インフルエンサー」から定期的にニュースを得ている。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> こうした環境で、特定の層に刺さる党派的メディアや、個人発信を軸にしたメディアが伸びてきた。</p>
 <p>ここで一つの問いが生じる。信頼が割れ、視聴者が分かれたのなら、市場に残る「中立」の居場所は誰が担うのか。本稿はこの問いを、 Fox の位置づけ、老舗の変質、そして MS NOW ・ Politico ・ Axios の三媒体という順で追う。</p>
 
-<h2 id="sec2">2. メディアの地図：新興と老舗</h2>
+<h2 id="sec2"><span class="gtag">2</span>メディアの地図：新興と老舗</h2>
 <div class="tblwrap">
 <table>
 <tr><th>媒体</th><th>立ち位置</th><th>概要</th><th class="num">公式 YouTube チャンネルの登録者数（人）<sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></th></tr>
@@ -274,7 +319,7 @@ tr.grp th{background:#d7dcd2}
 <p class="note">※ 登録者数は、集計サービス vidIQ が 2026 年 10 月 17 日更新として表示した値で、表示桁数に丸められた概数である（出典は参考文献 [16] ）。 YouTube の公式ページを直接確認したものではなく、集計日や丸め方により公式の表示と異なりうる。「―」は、チャンネルを特定できず数字を確認できなかった媒体である（ Crooked Media は、傘下の番組チャンネルとは別に、同社自身のチャンネルを確認できなかった）。</p>
 <p>このほか注目すべき動きとして、 Substack など購読プラットフォーム上の個人ジャーナリスト群がある。 Substack は有料購読者が数百万規模に達したとされ、記者が組織を離れて独立する流れを後押ししている。</p>
 
-<h2 id="sec3">3. Fox は本当に「中立寄り」になったのか</h2>
+<h2 id="sec3"><span class="gtag">3</span>Fox は本当に「中立寄り」になったのか</h2>
 <p>「 Fox はもともと過激な右派論調で知られたが、時間とともに中立寄りになった」という見方がある。調査で確認できた事実は次のとおり。</p>
 <ul>
 <li>2023 年 4 月、 Fox は Dominion 社との名誉毀損訴訟を <strong>7 億 8,750 万ドル</strong>で和解した。数日後、看板キャスターのタッカー・カールソン氏と袂を分かった（会社側は「合意による離脱」と説明。因果関係は双方とも否定している）。 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup></li>
@@ -285,48 +330,48 @@ tr.grp th{background:#d7dcd2}
 <p><strong>評価</strong><br>「 Fox が中立になった」と断定できる根拠は、今回の調査では見つからなかった。確かなのは、 (1) 巨額の和解を経て法的リスクへの警戒が強まったこと、 (2) Fox が「右の最大手」から見て相対的に穏健な存在になり、その右側に Newsmax などの競合が現れたこと、の二点である。「中立化」と言うより、<em>右派メディア市場が細分化され、 Fox が相対的に中央寄りに見える位置になった</em>と整理するのが妥当だろう。また、ニュース部門と、夜の論評（オピニオン）番組とでは性格が大きく異なる点にも注意が必要である。</p>
 <p>この整理は、右派だけの話ではない。次章以降で見るように、左派側でも「旧来の看板が自立し、競合が周囲に現れる」という同型の動きが進んでいる。</p>
 
-<h2 id="sec4">4. 長い歴史をもつメディア</h2>
-<h3 id="sec4-1">4.1 三大ネットワーク (ABC ・ CBS ・ NBC)</h3>
+<h2 id="sec4"><span class="gtag">4</span>長い歴史をもつメディア</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>三大ネットワーク (ABC ・ CBS ・ NBC)</h3>
 <p>かつては夕方のニュースが国民共通の情報源だった。現在はケーブル、配信、 SNS に視聴者を奪われ、地方局を通じた影響力を保つ。 CBS は Paramount Skydance 傘下で経営体制が大きく変わった（今回の調査では詳細を確認できていない）。</p>
-<h3 id="sec4-2">4.2 New York Times ・ Washington Post</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>New York Times ・ Washington Post</h3>
 <p>NYT （ 1851 年創刊）はデジタル購読で成功した例とされる。一方 WaPo （ 1877 年創刊）は、 2025 年 2 月にオーナーのジェフ・ベゾス氏が論説面を「個人の自由と自由市場」中心に改める方針を示し、 <strong>7 万 5,000 人以上</strong>のデジタル購読者が解約したと報じられた。論説編集者のデビッド・シップリー氏は辞任し、元編集主幹のマーティ・バロン氏は「臆病だ」と批判した。 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 所有者の意向が紙面に及ぶ危うさを示す事例である。</p>
 <p>この WaPo の事例は、本稿の後半で再び問われる。所有者の価値観が報道とどう折り合うかという問題は、 Politico でより露骨な形をとった。</p>
 
-<h2 id="sec5">5. MS NOW ――「老舗の左」の自立</h2>
-<h3 id="sec5-1">5.1 MSNBC から MS NOW へ</h3>
+<h2 id="sec5"><span class="gtag">5</span>MS NOW ――「老舗の左」の自立</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>MSNBC から MS NOW へ</h3>
 <p>2025 年 11 月 15 日、ケーブルニュース局 MSNBC は MS NOW に改称した。名称は "My Source for News, Opinion, and the World" の頭文字とされ、「 MS 」という通称を残しつつ NBC の商標から離れる設計である。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup><sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 背景には、 Comcast が NBCUniversal のケーブル局群を切り離して設立した Versant への移行がある。 Versant は 2026 年 1 月に上場企業として独立する計画で、 MS NOW はその傘下に入った。 <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup></p>
 <p>変わったのは看板だけではない。 Semafor によれば、同局は NBC News の放送部門に依存する体制をやめ、独自に記者を雇い、ニューヨークのオフィスも 30 ロックフェラー・センターから西 43 丁目へ移した。局長のレベッカ・カトラー氏の下で、政治中心の取材班、午後のニュースレター、新たなポッドキャスト、 YouTube での旧番組の再公開が始まっている。さらに有料購読の提供も構想に挙がっていた。 <sup id="fnref-13-3"><a href="#ref-13">[13]</a></sup>2026 年には Crooked Media との提携によるポッドキャスト番組が加わり、 9 月には直接消費者向けの「 MS NOW 会員制」が始まったとされる。 <sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup></p>
 <p>この動きは、前章までの構図と重なる。 Human Events が「再編された旧媒体」であったのと同じく、 MS NOW も新興というより、巨大企業の一部門だった老舗が自立し、購読・音声・動画へ軸足を移した例である。注目すべきは、 Semafor が The Bulwark や Crooked Media との協議を「探索的」と伝えた点で、左派の老舗が新興の購読型媒体と手を組む可能性が、すでに視野に入っている。 <sup id="fnref-13-4"><a href="#ref-13">[13]</a></sup></p>
 
-<h3 id="sec5-2">5.2 数字の読み方</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>数字の読み方</h3>
 <p>視聴率は伸びているとされる。 Forbes は、 2026 年 1 月の MS NOW のプライムタイム平均が 100 万人を超え、前年同月比 20% 増で CNN を上回ったと伝えた。 <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 同誌は 6 月にも、 5 月のプライムタイムが全体で 9% 増、 25 ～ 54 歳層で 39% 増だったと報じている。ただしこれは Nielsen の確定値に先立ち、局側が提供した数字である。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup></p>
 <p>数字を読むときは、二つの留保が要る。一つめは規模の比較である。 3 章で見た Fox のプライムタイム平均（約 230 万～ 240 万人）に対し、 MS NOW の 100 万人台は半分に満たない（月が異なるため厳密な比較ではない）。二つめは出典の性質である。伸び率は局側の提供値で、独立の検証を経ていない。したがって「 Fox に次ぐ二位、 CNN を上回る」という位置づけまでは複数の報道で一致するものの、成長の持続性は今後の確定値を待つ必要がある。</p>
 <p>もう一つ、見落とせない論点がある。 Fox の「中立化」を問うたのと同じ物差しを当てれば、 MS NOW も「進歩派の最大手」として、その左側に新興の購読型媒体や個人ジャーナリストを抱える立場にある。市場の細分化は、右だけでなく左でも進んでいるのである。</p>
 
-<h2 id="sec6">6. Politico ――所有者の価値観という問い</h2>
-<h3 id="sec6-1">6.1 Axel Springer 傘下の五年</h3>
+<h2 id="sec6"><span class="gtag">6</span>Politico ――所有者の価値観という問い</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span>Axel Springer 傘下の五年</h3>
 <p>Politico は、ワシントンの議会・政策・選挙を専門に扱うニュース組織である。 2021 年 10 月、ドイツの Axel Springer が 10 億ドル超で買収を完了し、 Politico Europe や E&amp;E News などを含む形で傘下に収めた。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 収益の柱は、政策担当者や企業向けの法人向け購読サービス (Politico Pro) と、無料の読者向けニュースレターおよび広告である。無料で広く読ませ、専門情報を有料で売る二層構造である。</p>
 <p>Politico も購読収益を軸に伸びたが、所有者がドイツの出版社であり、その経営者が前面に出るという点で、 NYT のような創業家系の新聞とも、 WaPo のような個人オーナーとも異なる位置にある。</p>
 
-<h3 id="sec6-2">6.2 2026 年春の書簡</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>2026 年春の書簡</h3>
 <p>この構造が表面化したのが、 2026 年 4 月である。 Semafor によれば、 Politico の記者たち（欧州の拠点と、米国の労働組合員を含む）が 4 月 24 日、新任のグローバル編集長ジョナサン・グリーンバーガー氏に宛てて書簡を送った。内容は、 Axel Springer の CEO マティアス・デップナー氏が Politico 紙面で自らの政治的主張を繰り返し発信しており、「編集上の偏りという外見を帯びる」危険があるというものだった。書簡は、 2026 年 3 月のイラン情勢をめぐる寄稿と、 2025 年 10 月のパレスチナ支援をめぐる寄稿を例に挙げ、さらにバージニア州の事務所に Axel Springer の価値観を掲げた美術作品が置かれている点も問題にした。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup></p>
 <p>記者側の要求は、寄稿に「筆者の見解は Politico を代表しない」という注記を付けること、デップナー氏の論説の厳格な基準審査、価値観を掲げた展示の撤去の三点だった。 <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup> デップナー氏は同年 2 月の Semafor のインタビューで、出版社は中立を装うのでなく自らの価値観を明示すべきだ、という趣旨の考えを述べている。経営陣は 4 月 27 日の面談で、編集の独立を再確認し、報道は Axel Springer の価値観と「共存する」と説明したという。ただし、書簡の個別の要求が受け入れられたかどうかは、報道からは確認できない。 <sup id="fnref-16-3"><a href="#ref-16">[16]</a></sup></p>
 <p><strong>筆者の整理</strong><br>この件は、 WaPo のベゾス氏の論説面改革と同じ系譜に置ける。違いは、 WaPo では読者が解約という形で反応したのに対し、 Politico では記者が内側から異議を申し立てた点にある。「中立を標榜する媒体」と「価値観を明示すべきだという所有者」のあいだの緊張は、無党派を名乗る媒体ほど深刻になる。これは Fox の「中立化」論とは逆向きの問題で、中立を装うことの是非を所有者自身が問うているからである。</p>
 
-<h2 id="sec7">7. Axios ――短さと購読で売る</h2>
-<h3 id="sec7-1">7.1 元 Politico 記者たちの再出発</h3>
+<h2 id="sec7"><span class="gtag">7</span>Axios ――短さと購読で売る</h2>
+<h3 id="sec7-1"><span class="ntag">7.1</span>元 Politico 記者たちの再出発</h3>
 <p>Axios は 2016 年に設立され、 2017 年に事業を開始した、バージニア州アーリントン拠点のニュース媒体である。創設者はジム・ヴァンデハイ氏、マイク・アレン氏、ロイ・シュワルツ氏で、全員が Politico の元関係者だった。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> つまり Politico と Axios は、同じ人々が時期をずらして築いた二つの媒体である。</p>
 <p>特徴は、記事の短さにある。多くの記事は 300 語未満で、箇条書きを多用する。収益の中心はネイティブ広告と、企業がスポンサーになるニュースレターである。そのうえで、年額 599 ドルからの法人向け購読「 Axios Pro 」、 2021 年に始めた地域別ニュースレター網、拡大するイベント事業が加わる。 <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> 読者の時間が乏しい時代に、「短く、要点だけ」を売りにした設計である。</p>
 
-<h3 id="sec7-2">7.2 Cox 傘下の現在</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>Cox 傘下の現在</h3>
 <p>2022 年 8 月、 Cox Enterprises が Axios を 5 億 2,500 万ドルで買収すると発表し、翌月に完了した。 Cox が 70% を持ち、創設者と従業員が 30% を保持する。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 同時に、社内向けコミュニケーション・ソフトの事業は Axios HQ として分離された。 <sup id="fnref-17-3"><a href="#ref-17">[17]</a></sup></p>
 <p>成長の後に調整が来る。 2024 年 8 月、 Axios は従業員約 50 人（全体の約 1 割）を削減した。 <sup id="fnref-17-4"><a href="#ref-17">[17]</a></sup>2026 年 3 月にも、全国・地域・映像などで 11 人を削減したと SNS 上で伝えられたが、この点は一次資料で確認できていない。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup></p>
 <p><strong>筆者の整理</strong><br>Axios は、 Politico と同じく無党派を標榜するが、所有構造は異なる。大手の家族企業 Cox が過半を持つ一方、創設者が一定の株式を残している。 Politico のように外国の出版社の経営者が前面に出る構図とは違い、価値観をめぐる所有者との摩擦は、今回の調査では確認できなかった（ただし、確認できなかったことは、摩擦がないことの証明ではない）。むしろ Axios が抱えるのは、短文・広告・ニュースレターという収益モデルの持続性という、経営上の課題である。</p>
 
-<h2 id="sec8">8. 公共メディア： NPR と PBS</h2>
+<h2 id="sec8"><span class="gtag">8</span>公共メディア： NPR と PBS</h2>
 <p>NPR （ 1970 年）や PBS （ 1969 年）は、 Corporation for Public Broadcasting (CPB) 経由の連邦資金に一部依存してきた。 2025 年、議会は<strong>約 11 億ドル</strong>の公共放送向け資金を取り消す法案（総額約 90 億ドルの取消し・減額パッケージの一部）を可決した。共和党側は「偏向」を理由に挙げた。 CPB は業務の終了を発表し、大半の職員は 2025 年 9 月 30 日付で退職、移行チームが 2026 年 1 月まで残る予定とされた。影響を最も受けるのは、連邦資金に頼る小規模な地方局である。 <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup></p>
 
-<h2 id="sec9">9. まとめ：再編の三つの型</h2>
+<h2 id="sec9"><span class="gtag">9</span>まとめ：再編の三つの型</h2>
 <p>調査を通じて見えてきたのは、再編が一様ではなく、少なくとも三つの型に分かれるという点である。</p>
 <div class="box">
 <strong>型 1 ：老舗の自立</strong><br>巨大企業の一部門だった看板が、独立して購読・音声・動画へ軸足を移す。 MS NOW 、 Human Events がこれに当たる。強みは既存の知名度、課題は規模の縮小と収益の再設計である。<br><br>
@@ -342,7 +387,7 @@ tr.grp th{background:#d7dcd2}
 </ul>
 <p>冒頭の問い、すなわち「中立の居場所は誰が担うのか」への答えは、現時点で単一の媒体には見当たらない。中立を担うはずの媒体の側に、所有者の価値観と収益モデルという二つの重力がかかっているからである。読者に残された実践的な手がかりは、記事の書き手と所有者を確かめ、同じ出来事を複数の型の媒体で読み比べることだろう。</p>
 
-<h2 id="sec10">10. 補章：英独仏と日本の新興メディアの傾向</h2>
+<h2 id="sec10"><span class="gtag">10</span>補章：英独仏と日本の新興メディアの傾向</h2>
 <p>米国の動きは特殊ではない。 Reuters Institute の Digital News Report 2026 によれば、世界のニュースへの信頼度は 37% と調査開始以来の最低で、ソーシャルメディアや動画ネットワークでニュースに接する人 (54%) が、報道機関の自社サイトやアプリを使う人 (51%) を上回った。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> そのうえで、四か国の新興メディアの傾向を簡素に示す。</p>
 <table class="cards">
 <tr><th>国</th><th>傾向</th><th>代表例</th><th>留意点</th></tr>
@@ -355,7 +400,6 @@ tr.grp th{background:#d7dcd2}
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Pew Research Center, News Habits and Media. <a href="https://www.pewresearch.org/topic/news-habits-media/media-society">Pew Research Center サイト</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> 各媒体の公式 YouTube チャンネルの登録者数（ vidIQ の表示値、 2026 年 10 月 17 日更新）。 <a href="https://vidiq.com/youtube-stats/channel/@foxnews/">vidIQ (Fox News)</a> <a href="https://vidiq.com/youtube-stats/channel/@cnn/">vidIQ (CNN)</a> <a href="https://vidiq.com/youtube-stats/channel/@abcnews/">vidIQ (ABC News)</a> <a href="https://vidiq.com/youtube-stats/channel/@cbsnews/">vidIQ (CBS News)</a> <a href="https://vidiq.com/youtube-stats/channel/@nbcnews/">vidIQ (NBC News)</a> <a href="https://vidiq.com/youtube-stats/channel/@nytimes/">vidIQ (New York Times)</a> <a href="https://vidiq.com/youtube-stats/channel/@washingtonpost/">vidIQ (Washington Post)</a> <a href="https://vidiq.com/youtube-stats/channel/@pbs/">vidIQ (PBS)</a> <a href="https://vidiq.com/youtube-stats/channel/@npr/">vidIQ (NPR)</a> <a href="https://vidiq.com/youtube-stats/channel/@oann/">vidIQ (OAN)</a> <a href="https://vidiq.com/youtube-stats/channel/@newsmaxtv/">vidIQ (Newsmax)</a> <a href="https://vidiq.com/youtube-stats/channel/@dailywire/">vidIQ (The Daily Wire)</a> <a href="https://vidiq.com/youtube-stats/channel/@realpostmillennial/">vidIQ (The Post Millennial)</a> <a href="https://vidiq.com/youtube-stats/channel/@justthenews/">vidIQ (Just the News)</a> <a href="https://vidiq.com/youtube-stats/channel/@bulwarkmedia/">vidIQ (The Bulwark)</a> <a href="https://vidiq.com/youtube-stats/channel/@motherjones/">vidIQ (Mother Jones)</a> <a href="https://vidiq.com/youtube-stats/channel/@msnow/">vidIQ (MS NOW)</a> <a href="https://vidiq.com/youtube-stats/channel/@politico/">vidIQ (Politico)</a> <a href="https://vidiq.com/youtube-stats/channel/@axios/">vidIQ (Axios)</a></li>
@@ -388,5 +432,60 @@ tr.grp th{background:#d7dcd2}
 <p class="endnote">制約： Mother Jones および Media Matters の詳細、三大ネットワークの最新状況は、一般知識に依拠した部分があり、個別に一次資料で確認していない。 MS NOW と Axios の項は主に二次資料（ Wikipedia 、報道）にもとづく。視聴率の数値は集計方法（ Nielsen の測定変更）の影響を受け、媒体自身が公表した数値は独立の検証を経ていない。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>「アルゴリズムが決めた」は説明になるか</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -236,34 +284,34 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 予測と決定を分ける</h2>
+<h2 id="sec1"><span class="gtag">1</span>予測と決定を分ける</h2>
 
-<h3 id="sec1-1">1.1 「データが決めた」という言い方の危うさ</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span>「データが決めた」という言い方の危うさ</h3>
 <p>アルゴリズムとは、入力を一定の手順で処理して出力を得る仕組みである。単純な規則であれ統計モデルであれ、その出力は設計と運用の条件に依存する。何を目的変数とするか、どの誤りをより重く罰する損失関数を選ぶか、判定のしきい値をどこに置くか――これらはすべて人間が決めた選択であり、モデルが自律的に導いたものではない。</p>
 <p>「データが決めた」という言い方は、この一連の選択を自然現象のように見せ、選択の主体を後景に退かせる効果を持つ。しかし、データを集める範囲、学習に用いる期間、評価指標の選び方はいずれも設計段階の意思決定であり、結果だけを受け取る側からは見えにくくなっているに過ぎない。</p>
 
-<h3 id="sec1-2">1.2 GDPR と AI 法が引いた境界線</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>GDPR と AI 法が引いた境界線</h3>
 <p>この論点は、すでに主要な法域の規制に部分的に反映されている。欧州連合の一般データ保護規則 (GDPR) 第 22 条は、法的効果またはこれに準ずる重大な影響を本人に及ぼす、専ら自動処理に基づく決定を原則として禁止する。ただし契約の締結・履行に必要な場合、加盟国法または EU 法が認める場合、本人の明示的同意がある場合という三つの例外があり、このうち契約上の必要性と明示的同意にもとづく場合には、少なくとも人間による介入を求める権利、本人が見解を表明する権利、決定に異議を申し立てる権利という保護措置を備えなければならない <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。したがって同条は、あらゆる重大な自動判定に対して無条件に人間の介入を保障するものではなく、適用の可否は処理の類型と具体的な運用の実態に左右される。</p>
 <p>2024 年 8 月 1 日に発効した欧州連合の AI 法 (Artificial Intelligence Act 、規則 (EU) 2024/1689) は、リスクに応じた段階的な規制としてこの考え方を具体化した。禁止される慣行は 2025 年 2 月 2 日から、汎用 AI モデルの提供者に対する義務は 2025 年 8 月 2 日から、それぞれ適用が始まっている。採用、信用審査、法執行、公共サービスへのアクセス判定などは、附属書 III に列挙された用途に該当する場合に「高リスク」に分類され、透明性・データガバナンス・人間による監督などの適合性義務を課されるが、これらの義務の多くは当初 2026 年 8 月 2 日に適用開始予定だったものが、その後の改正によって 2027 年 12 月 2 日へ、製品組み込み型の高リスク AI （附属書 I ）については 2028 年 8 月 2 日へと、それぞれ再延期されている <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。したがって、この分野の用途がすべて一律に同じ義務を負っているわけではなく、適用時期そのものが流動的である点に留意する必要がある。</p>
 <p>GDPR と AI 法は、保護法益も規制対象も異なる制度である。共通しているのは、重大な影響を及ぼしうる自動化に対して、適用条件に応じて人間の関与や本人保護を制度化しようとする動きがあるという点であり、本稿がここまで用いてきた「予測」――統計的な推論によって不確実な情報を提供すること――と「決定」――その情報を用いて利益と負担をどう配分するかという規範的な判断を下すこと――の区別は、両法律そのものが一貫して採用する分類というより、これらの制度を読み解くための本稿独自の分析上の枠組みである。</p>
 
 <p>以上を踏まえると、「機械が決めた」という説明は、責任が消えたことを意味しない。むしろそれは、責任の所在をあらためて問い直す作業の出発点である。</p>
 
-<h2 id="sec2">2. 「人間の関与」の実質</h2>
+<h2 id="sec2"><span class="gtag">2</span>「人間の関与」の実質</h2>
 
-<h3 id="sec2-1">2.1 州対ルーミス事件の構図</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>州対ルーミス事件の構図</h3>
 <p>人間が最終的な決定権を持つという形式が、実質を伴うとは限らない。この点を象徴するのが、米国ウィスコンシン州最高裁判所が 2016 年に判断した州対ルーミス事件(<em>State v. Loomis</em>)である。被告人は、量刑判断の資料として用いられた再犯リスク評価ソフトウェア COMPAS の算出方法が営業秘密として非開示であったため、その根拠を争う機会が実質的に与えられなかったとして、適正手続の侵害を主張した <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。</p>
 <p>州最高裁は被告人の適正手続の主張そのものは退けた一方で、 COMPAS のスコアを量刑の唯一の、あるいは決定的な根拠として用いてはならないこと、判決に（集団データに基づく点、個々の被告人について個別に検証されたものではない点などの）限界を説明する注意書きを付すことを、量刑裁判所に義務づけた。この判断は、アルゴリズムの算定根拠そのものを被告人が検証できるようにするところまでは踏み込んでおらず、「人間の裁判官が最終的に決定を下している」という事実と、その裁判官が根拠を実質的に吟味できたかという問いとの間に、なお隔たりを残した。</p>
 
-<h3 id="sec2-2">2.2 名目的な人間関与という問題</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>名目的な人間関与という問題</h3>
 <p>裁判官や現場担当者が形式上、最後にボタンを押すとしても、判断に割ける時間が短い、算出根拠が画面に示されない、あるいはスコアに反する判断を下すと説明責任を追加で負わされるといった条件が重なれば、名目上の裁量は実質を欠く。人間の関与を制度上意味あるものにするには、結果を理解し、疑い、覆すための情報・時間・権限が同時に確保されていなければならない。これは、 GDPR 第 22 条の保護措置が適用される場面において、人間の介入が形式だけでなく実質を伴うかを判定する際の、実務上の核心的な論点でもある。</p>
 
-<h2 id="sec3">3. 公平性指標は一つに収束しない</h2>
+<h2 id="sec3"><span class="gtag">3</span>公平性指標は一つに収束しない</h2>
 
-<h3 id="sec3-1">3.1 ProPublica の指摘と開発企業の反論</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>ProPublica の指摘と開発企業の反論</h3>
 <p>2016 年、調査報道機関 ProPublica は、フロリダ州ブロワード郡の記録を用いて、 COMPAS のスコアと実際の再逮捕（以下、再犯の代理指標として扱う）との関係を検証した。分析によれば、実際には再逮捕されなかった被告人のうち、黒人の被告人が将来「高リスク」と誤って分類される割合は、白人の被告人に比べて有意に高かった <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。開発企業ノースポイント社（現 Equivant ）は、較正の点――同じスコアを与えられた被告人であれば人種を問わず同程度の確率で実際に再逮捕されている――でモデルは公平であると反論し、 ProPublica の分析手法や解釈にも異議を唱えた。この論争は、単に異なる公平性の定義を選んだという以上に、対象とするデータ、分類のしきい値、アウトカムの扱い、各指標が実務上何を意味するかをめぐる実証的・方法論的な争いでもあった。</p>
 
-<h3 id="sec3-2">3.2 数理的トレードオフとしての公平性</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>数理的トレードオフとしての公平性</h3>
 <p>両者の対立は、指標の選び方の違いだけに還元できない。もっとも、集団間で実際の基準率（ここでは再逮捕率）が異なる場合、較正の一致と誤り率の均等性という二つの公平性基準を一定の条件のもとで同時に満たすことはできないという不可能性が、統計学者アレクサンドラ・チョウデチョバによって示されている <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。この結果は COMPAS の当該データに固有のものではなく、基準率に集団間の差がある限り一般に成り立つ数理的な制約である。この事実は、「精度が何パーセントか」という単一の指標だけでモデルの公平性を語ることの限界を示している。どの誤りをより重く見るか、どの集団間の格差を優先的に是正するかという選択には、統計学だけでは答えの出ない規範的な判断が伴う。</p>
 
 <div class="box">
@@ -271,32 +319,31 @@
 再犯リスク評価であれば「実際には再犯しない人を高リスクと誤る」ことと「実際に再犯する人を低リスクと誤る」ことは、量刑という文脈では前者を重く見る立場と、公共の安全という文脈では後者を重く見る立場とが対立しうる。採用選考や医療診断でも同型の対立が生じる。どちらを優先するかは技術的な最適化の問題ではなく、誰がどのような負担を負うかという分配の問題である。
 </div>
 
-<h2 id="sec4">4. データの偏りは制度の履歴を運ぶ</h2>
+<h2 id="sec4"><span class="gtag">4</span>データの偏りは制度の履歴を運ぶ</h2>
 
-<h3 id="sec4-1">4.1 フィードバックループとしての予測</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>フィードバックループとしての予測</h3>
 <p>データ数学者キャシー・オニールは、著書『 Weapons of Math Destruction 』において、予測的警察活動の事例を取り上げ、過去の検挙記録を学習したモデルが特定の地域への警察配置を強め、その結果その地域でさらに検挙が増えるというフィードバックループを指摘した <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。この構造のもとでは、モデルの予測精度が検証されるたびに、モデル自身が作り出したパターンが「実証済みの傾向」として追認されてしまう。</p>
 <p>政治学者ヴァージニア・ユーバンクスも『 Automating Inequality 』において、米国の公的扶助や児童保護の現場に導入された自動判定システムが、貧困世帯や黒人世帯に対する監視をすでに歴史的に強めてきた制度の延長線上で運用され、既存の格差を数値の装いのもとで再生産する過程を記述している <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。</p>
 
-<h3 id="sec4-2">4.2 児童手当スキャンダルの教訓</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>児童手当スキャンダルの教訓</h3>
 <p>この論点を裏づける具体例として、オランダの税務当局が児童手当の不正受給を検知するために用いた、国籍・二重国籍をリスク要因の一つとして扱う自己学習型のリスク分類システムがある。 2020 年に公表された議会調査報告『 Ongekend onrecht （前例のない不正義）』は、このリスク選別だけでなく、複雑な現金給付制度が就労状況や収入のわずかな変化に敏感であったこと、不正対策のために設けられた厳格な法制度が税務当局によって過剰に執行されたこと、行政・政治・司法のいずれもがこれを長期にわたり是正できなかったことを、一体の構造的失敗として指摘した <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。数万世帯が誤って不正受給者と認定され、一括返還を求められて破産に追い込まれるという被害は、リスク選別モデル単独の結果ではなく、これらの制度的失敗が重なって生じたものであり、 2021 年の内閣総辞職はその政治的帰結であった。</p>
 <p>この事例が示すのは、アルゴリズムによるリスク選別そのものの技術的な巧拙以前に、異議申立ての窓口が実質的に機能せず、行政内部でも司法審査でも是正の機会が長期にわたり働かなかったという制度上の欠落である。誤りが明るみに出たのは、モデルの内部監査によってではなく、調査報道と議会調査によってであった。</p>
 
-<h2 id="sec5">5. 責任の分配と異議申立ての制度設計</h2>
+<h2 id="sec5"><span class="gtag">5</span>責任の分配と異議申立ての制度設計</h2>
 
-<h3 id="sec5-1">5.1 説明責任の四つの位相</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>説明責任の四つの位相</h3>
 <p>法学者フランク・パスクアーレは『 The Black Box Society 』において、アルゴリズムによる意思決定の不透明性が、金融や検索エンジンといった分野で説明責任を回避する手段として機能してきたことを論じた <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。この議論を踏まえ、本稿では責任の所在を、少なくとも次の四つの位相に分けて整理する（これは Pasquale 自身の分類ではなく、本稿独自の分析上の整理である）。第一に、誰が結果について説明する義務を負うか。第二に、誰が事前に予防策を取る権限を持っていたか。第三に、損害が生じた場合、誰が救済や補償を行うか。第四に、同じ不利益を繰り返さないために、誰が運用を変更する権限を持つか。</p>
 <p>これら四つは同一の主体に集中するとは限らない。モデルの開発者は仕様と既知の限界を説明する義務を負い、導入組織は利用目的と適用範囲を決定する権限を持ち、現場の担当者は例外を報告する立場にあり、独立した監督機関が運用の停止や是正を命じる権限を持つ、という分業も成り立ちうる。重要なのは、この分業が機能するための記録・連絡経路・是正権限が明文化されているかどうかであり、分業そのものを「誰の責任でもない」という状態の言い訳にしないことである。</p>
 
-<h3 id="sec5-2">5.2 再審査に実質を与える条件</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>再審査に実質を与える条件</h3>
 <p>異議申立ての制度は、窓口の存在だけでは機能しない。再審査を行う担当者には、判断の根拠にアクセスできること、本人から追加情報を受け取れること、モデルの出力を実際に覆せる権限を持つこと、そして判断の理由を記録できることが必要である。処理件数や処理時間に関する過度な数値目標が課されれば、これらの条件は書面上のものにとどまる。人間による再審査もまた、確証バイアスや組織内の圧力から自由ではない。人間を万能の是正装置として位置づけるのではなく、モデルの提案から独立した判断の機会を制度として確保し、判断のばらつきや覆した理由を継続的に点検する仕組みが必要である。</p>
 
-<h2 id="sec6">6. 結論――問いを翻訳する</h2>
+<h2 id="sec6"><span class="gtag">6</span>結論――問いを翻訳する</h2>
 <p>アルゴリズムに判断を委ねても、人間の判断が消えるわけではない。目的の設定、データの収集、しきい値の選択、導入の決定、結果の追認、異議申立ての設計――判断の所在は消えるのではなく、これらの段階に分散し、結果だけを見る者からは見えにくくなる。したがって「機械が決めた」は、それ自体では責任の説明として成立しない。</p>
 <p>本稿で検討した GDPR と AI 法の枠組み、州対ルーミス事件、 ProPublica の検証、オランダの行政スキャンダルは、いずれも異なる法域と用途に属しながら、共通の構造を示している。すなわち、公平性は単一の指標に還元できず、人間の関与は権限と時間を伴わなければ名目にとどまり、データの偏りは制度の履歴を運び、責任は分業させることはできても消し去ることはできない。次に自動化された判断に出会ったとき、問うべきは「アルゴリズムは正しいか」だけではない。「誰がこの基準を選び、誰が結果を説明する義務を負い、誤りを誰が実際に直せるのか」という、制度設計の問いへと翻訳することが求められている。</p>
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> General Data Protection Regulation (Regulation (EU) 2016/679), Article 22 ― Automated individual decision-making, including profiling. 条文全文は <a href="https://gdpr-info.eu/art-22-gdpr/">GDPR-info.eu 第 22 条</a>を参照。</li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> Artificial Intelligence Act (Regulation (EU) 2024/1689) 。附属書 III の高リスク用途分類、および適用時期の改正を含む実施スケジュールについては <a href="https://artificialintelligenceact.eu/implementation-timeline/">EU Artificial Intelligence Act: Implementation Timeline</a> を参照。</li>
@@ -313,5 +360,60 @@
 <p class="note">本稿は法解釈および社会科学的知見の整理であり、個別の紛争に対する法的助言ではない。特定の事例（州対ルーミス事件、オランダの行政スキャンダル等）から確認できる経緯と、そこから導かれる一般的な制度設計上の含意とは区別して読まれたい。法域や用途が異なれば、規制の適用範囲や実務上の帰結も異なりうる。</p>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

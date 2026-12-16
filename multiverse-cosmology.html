@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>多元宇宙論とビッグバン以前――理論宇宙論における観測事実と仮説の境界</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -211,11 +259,11 @@
 <li><a href="#sec12">最後に残るもの――宇宙論の強さは「分からない」と言えることにある</a></li>
 </ol>
 </nav>
-<h2 id="sec1">1. この記事の読み方</h2>
+<h2 id="sec1"><span class="gtag">1</span>この記事の読み方</h2>
 <p>以下では、観測によって確かめられていること、そこから強く支持される理論、理論上は整合的だが未検証の提案、そして哲学的な解釈をできるだけ分けて扱う。
 とりわけ「インフレーションが支持される」ことと「永久インフレーションやマルチバースが観測された」ことは同じではない。また「ビッグバン以前」を語るモデルが存在することと、ビッグバン以前の宇宙が実在すると確認されたことも同じではない。
 この区別を崩さないことが、本稿の出発点である。</p>
-<h2 id="sec2">2. 二つの違和感から</h2>
+<h2 id="sec2"><span class="gtag">2</span>二つの違和感から</h2>
 <p>夜空を見上げて、「この宇宙は一つだけなのだろうか」と考えることは難しくない。けれど、「別の宇宙」という言葉を物理学の文脈で使った瞬間、話は急に難しくなる。
 それは、 SF でいう並行世界と同じなのか。そこには別の地球があり、別の自分がいるのか。物理法則まで違うのか。あるいは、そもそも「宇宙」という言葉を、私たちは何を指して使っているのか。</p>
 <p>もう一つの問いも同じくらい厄介だ。「宇宙は約 138 億年前から膨張している」と聞けば、ほとんど自動的に「では、その前は？」と聞きたくなる。
@@ -225,7 +273,7 @@
 私たちは「物には隣がある」「出来事にはその前がある」という世界に生きている。しかし、宇宙論が扱うのは、その日常世界そのものが成立する条件なのである。</p>
 <p><strong>ここで最初の線引き。</strong>
 「マルチバースがある」と「マルチバースという仮説が物理学の中で研究されている」は違う。「ビッグバンに以前の相がある」というモデルと、「それが観測で確認された」は違う。本稿は、この二つを混ぜない。</p>
-<h2 id="sec3">3. ビッグバンは宇宙の爆発ではない</h2>
+<h2 id="sec3"><span class="gtag">3</span>ビッグバンは宇宙の爆発ではない</h2>
 <p>ビッグバンという名前は、どうしても一個の爆弾が空間の中で爆発したような映像を呼び起こす。
 しかし標準的な宇宙論が描いているのは、そういう出来事ではない。宇宙は膨張しており、過去へ遡るほど高温・高密度になっていく。
 ESA/Hubble の用語解説も、ビッグバンという語は爆発を指すのではなく、空間そのものの膨張を指す言葉なのだと明示している。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
@@ -239,7 +287,7 @@ CMB 、銀河の分布、元素の存在量、宇宙膨張など、異なる観�
 <p><strong>理論</strong>一般相対論＋標準宇宙論</p>
 <p><strong>推論</strong>より初期の宇宙へ遡る</p>
 <p>宇宙論では「見えない過去」を、現在に残された観測可能な痕跡から復元する。</p>
-<h2 id="sec4">4. インフレーションは何を説明し、何をまだ説明していないのか</h2>
+<h2 id="sec4"><span class="gtag">4</span>インフレーションは何を説明し、何をまだ説明していないのか</h2>
 <p>初期宇宙を考えるうえで重要な仮説が、宇宙インフレーションである。非常に早い時代に、空間が急激な加速膨張を経験したと考える。
 この考え方は、宇宙が大規模には非常に平坦に見えることや、遠く離れた領域の性質が驚くほど似ていることを説明する枠組みを与えた。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup>
 さらに、量子的な揺らぎが宇宙の膨張によって大きなスケールへ引き伸ばされ、後の銀河や大規模構造の種になったという描像も、現在の宇宙論の重要な柱になっている。</p>
@@ -252,7 +300,7 @@ CMB の統計的性質はインフレーションの予測と整合的だが <su
 <p>この「別問題として残る」というところが、次の話につながる。
 インフレーションを考えたとき、ある模型では、インフレーションを終える領域が生まれても、その外側では膨張が続き、新しい領域が次々と生じることがある。
 そこから「永久インフレーション」という考え方が現れる。</p>
-<h2 id="sec5">5. 永久インフレーションとマルチバース――数学から出てくる「別の宇宙」</h2>
+<h2 id="sec5"><span class="gtag">5</span>永久インフレーションとマルチバース――数学から出てくる「別の宇宙」</h2>
 <p>永久インフレーションは、単純な意味で「宇宙が永遠に存在する」という主張ではない。
 インフレーションする領域の一部で相転移が起き、局所的に通常の膨張宇宙へ移行しても、残りのインフレーション領域の体積が増え続けるなら、
 全体としてインフレーションが未来へ向かって終わらないという構造が生じうる。
@@ -267,7 +315,7 @@ Alan Guth 自身のレビューは、多くのインフレーション模型が�
 <p><strong>ここで「マルチバース」という言葉を慎重に使う。</strong>
 永久インフレーションから生じる泡宇宙は、理論的に研究されている一つのマルチバース像である。
 「別の宇宙が実在する」という言い方は、その理論的描像を採用した場合の帰結であって、観測事実そのものではない。</p>
-<h2 id="sec6">6. 真空エネルギーと宇宙定数―― 120 桁問題の本当の姿</h2>
+<h2 id="sec6"><span class="gtag">6</span>真空エネルギーと宇宙定数―― 120 桁問題の本当の姿</h2>
 <p>マルチバース論が魅力を持つもう一つの理由は、宇宙定数問題である。
 現在の宇宙は加速膨張しており、その原因を最も単純に表す候補の一つが宇宙定数、すなわち真空エネルギーに対応する項である。
 ところが、量子場理論から真空のゼロ点エネルギーを素朴に見積もった値と、宇宙論的に観測される値には、極端な隔たりがある。</p>
@@ -288,7 +336,7 @@ Steven Weinberg は 1987 年、宇宙定数に対するこの種の人間原理�
 数え方や対象とする構成を変えれば桁数そのものが大きく変わり、たとえば F 理論のあるコンパクト化については 10272000 という見積もりも報告されている。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup>
 いずれにせよ、これは「宇宙が 10500 個存在する」という意味ではないし、ランドスケープの解が実際に実現していることが観測で確認されたわけでもない。
 「膨大な数の理論的真空候補」と「膨大な数の実在宇宙」を同じ記事にしないことが重要である。</p>
-<h2 id="sec7">7. 「似た宇宙」を四つに分ける――テグマークと多世界解釈</h2>
+<h2 id="sec7"><span class="gtag">7</span>「似た宇宙」を四つに分ける――テグマークと多世界解釈</h2>
 <p>「マルチバース」という言葉が混乱を招く最大の理由の一つは、異なる種類のアイデアが同じ単語で呼ばれていることだ。
 Max Tegmark は、マルチバースについて四つのレベルを区別する分類を提示した。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup>
 これは「四種類の宇宙が観測された」という分類ではなく、異なる理論的アイデアを整理するための概念的な地図である。</p>
@@ -327,7 +375,7 @@ Max Tegmark は、マルチバースについて四つのレベルを区別す�
 Level I は、非常に広大な空間の中で物質配置が再現される可能性を論じる。
 Level III は、量子状態のユニタリーな時間発展を多世界的に解釈する。
 「パラレルワールド」という一語で両者を包むと、物理的な違いが消えてしまう。</p>
-<h2 id="sec8">8. 野村泰紀氏の量子マルチバース――魅力的だが、まだ確立理論ではない</h2>
+<h2 id="sec8"><span class="gtag">8</span>野村泰紀氏の量子マルチバース――魅力的だが、まだ確立理論ではない</h2>
 <p>ここで野村泰紀氏（カリフォルニア大学バークレー校）の仕事が登場する。野村氏は 2011 年の論文で、永久インフレーションによるマルチバースと量子力学の多世界は同じものだ、とする枠組みを提示した。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup>
 その発想の魅力は、「無限に増殖する宇宙を外側から数える」という描像そのものを疑い、観測者がアクセスできる有限の領域と、その量子状態の記述から宇宙論を考え直そうとする点にある。</p>
 <p>これは、永久インフレーションに伴う「測度問題」とも関係する。無限個の泡宇宙が存在するなら、「どの種類の宇宙がどのくらいの割合で存在するか」をどう定義すればよいのか。
@@ -341,7 +389,7 @@ Level III は、量子状態のユニタリーな時間発展を多世界的に�
 理論の美しさと実証の強さは、別の尺度で評価しなければならない。</p>
 <p><strong>この章の結論</strong><br>野村氏の量子マルチバースは「マルチバースについての確定した観測事実」ではない。
 それは、量子力学・一般相対論・宇宙論を統一的に理解するための、最前線の理論的試みとして読むべきものである。</p>
-<h2 id="sec9">9. では「ビッグバンの前」はどうなるのか</h2>
+<h2 id="sec9"><span class="gtag">9</span>では「ビッグバンの前」はどうなるのか</h2>
 <p>ここで、最初の問いに戻ろう。「ビッグバンの前には何があったのか」。
 まず、一般相対論の古典的な宇宙解を過去へ延長すると、非常に高い密度・曲率に到達し、特異点が現れる。
 これは「そこに小さな球があって爆発した」という意味ではない。一般相対論の記述そのものが、そこでは破綻するという意味を持つ。</p>
@@ -352,18 +400,18 @@ Level III は、量子状態のユニタリーな時間発展を多世界的に�
 一般相対論では連続した時空として扱われるものが、プランクスケールでは量子的な性質を持つ可能性がある。
 もしそうなら、特異点は本当の「宇宙の端」ではなく、古典理論の近似が壊れる場所なのかもしれない。
 ただし、その「かもしれない」を確認するには、量子重力の実験的検証が必要である。</p>
-<h2 id="sec10">10. 無境界・トンネル・量子バウンス――三つの「その先」の描像</h2>
-<h3 id="sec10-1">10.1 ハートル＝ホーキングの無境界提案</h3>
+<h2 id="sec10"><span class="gtag">10</span>無境界・トンネル・量子バウンス――三つの「その先」の描像</h2>
+<h3 id="sec10-1"><span class="ntag">10.1</span>ハートル＝ホーキングの無境界提案</h3>
 <p>Hartle と Hawking は 1983 年、「宇宙の波動関数」を量子論的に記述する際、宇宙の初期状態に通常の時間的境界を置かないという無境界提案を示した。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup>
 重要なのは、「宇宙が時間の中の一点から始まった」と単純に考えるのではなく、初期宇宙の幾何そのものを量子的に扱うことだ。</p>
 <p>よく使われる「南極より南には行けない」という比喩は、数学的構造を直感的に説明するためのものだ。
 それは「宇宙の南極が実際に丸い空間だった」という観測結果ではない。
 また、虚時間を使った定式化は、日常語でいう「時間を別の方向へ流す」という話でもない。</p>
-<h3 id="sec10-2">10.2 ヴィレンキンのトンネル提案</h3>
+<h3 id="sec10-2"><span class="ntag">10.2</span>ヴィレンキンのトンネル提案</h3>
 <p>Alexander Vilenkin は、宇宙の波動関数に異なる境界条件を与え、量子トンネル効果によって宇宙が生成されるという提案を行った。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup>
 ここでいう「 nothing （無）」は、日常語の「何もない空間」と同じではない。
 物理学では、理論が何を前提にしているかを明確にしなければならず、「無」という一語から哲学的な絶対無を連想してはいけない。</p>
-<h3 id="sec10-3">10.3 ループ量子宇宙論と量子バウンス</h3>
+<h3 id="sec10-3"><span class="ntag">10.3</span>ループ量子宇宙論と量子バウンス</h3>
 <p>ループ量子宇宙論 (LQC) では、量子幾何学の効果によって、古典一般相対論が予測する特異点が回避され、収縮宇宙がバウンスして膨張宇宙へ移行する可能性が研究されている。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup>
 これは「ビッグバンの前にも宇宙があった」という非常に魅力的な描像を与える。
 しかし、それはあくまで LQC という理論枠組みの中で得られる結果であり、私たちの宇宙が実際にその歴史をたどったと観測で確定したわけではない。</p>
@@ -371,7 +419,7 @@ Level III は、量子状態のユニタリーな時間発展を多世界的に�
 <p><strong>トンネル</strong>量子宇宙の生成を境界条件で記述</p>
 <p><strong>バウンス</strong>収縮相から膨張相への量子遷移</p>
 <p>三つは「ビッグバン以前」を同じ意味で説明しているわけではない。数学的出発点も、物理的含意も異なる。</p>
-<h2 id="sec11">11. なぜ「前」という言葉が難しいのか</h2>
+<h2 id="sec11"><span class="gtag">11</span>なぜ「前」という言葉が難しいのか</h2>
 <p>「前」という言葉には、少なくとも二つの意味がある。一つは時計の針を逆向きに進めるという意味。
 もう一つは、現在の状態を生み出した原因を探すという意味である。
 宇宙論では、この二つが混同されやすい。</p>
@@ -384,7 +432,7 @@ Level III は、量子状態のユニタリーな時間発展を多世界的に�
 <p>「分からない」は、宇宙論の敗北を意味しない。
 何が分かっていて、何が分からないかを境界線として描けること自体が、科学の重要な成果である。</p>
 </blockquote>
-<h2 id="sec12">12. 最後に残るもの――宇宙論の強さは「分からない」と言えることにある</h2>
+<h2 id="sec12"><span class="gtag">12</span>最後に残るもの――宇宙論の強さは「分からない」と言えることにある</h2>
 <p>ここまで来ると、最初の二つの違和感は少し違って見えてくる。
 「似た宇宙があるのか」という問いは、マルチバースという一つの巨大な物語にまとめる必要はない。
 無限空間、永久インフレーション、超弦理論のランドスケープ、量子多世界解釈など、互いに異なる理論的構造を区別しなければならない。</p>
@@ -431,22 +479,22 @@ Level III は、量子状態のユニタリーな時間発展を多世界的に�
    <a href="https://arxiv.org/abs/gr-qc/0110012">arXiv:gr-qc/0110012</a>
 ――インフレーションする時空が過去方向に測地線的不完全であることを示した定理。</li>
 <li id="ref-7"><a href="#fnref-7-1">^</a> Jerome Martin, <em>Everything You Always Wanted To Know About The Cosmological Constant Problem (But Were Afraid To Ask)</em>, Comptes Rendus Physique <strong>13</strong>, 566–665 (2012).
-    <a href="https://arxiv.org/abs/1205.3365">arXiv:1205.3365</a><ul>
-<li>「 120 桁のずれ」という通説そのものを批判的に検討した総説。</li>
+    <a href="https://arxiv.org/abs/1205.3365">arXiv:1205.3365</a><br>
+「 120 桁のずれ」という通説そのものを批判的に検討した総説。</li>
 <li id="ref-8"><a href="#fnref-8-1">^</a> Steven Weinberg, <em>Anthropic Bound on the Cosmological Constant</em>, Physical Review Letters <strong>59</strong>, 2607–2610 (1987).
     <a href="https://doi.org/10.1103/PhysRevLett.59.2607">DOI</a></li>
 <li id="ref-9"><a href="#fnref-9-1">^</a> Michael R. Douglas, <em>The String Theory Landscape</em>, Universe <strong>5</strong>, 176 (2019).
-    <a href="https://doi.org/10.3390/universe5070176">DOI</a><ul>
-<li>ランドスケープと真空の数え上げに関する総説。</li>
+    <a href="https://doi.org/10.3390/universe5070176">DOI</a><br>
+ランドスケープと真空の数え上げに関する総説。</li>
 <li id="ref-10"><a href="#fnref-10-1">^</a> Washington Taylor and Yi-Nan Wang, <em>The F-theory geometry with most flux vacua</em>, JHEP <strong>12</strong>(2015) 164.
-    <a href="https://arxiv.org/abs/1511.03209">arXiv:1511.03209</a><ul>
-<li>真空数の見積もりが数え方に強く依存することを示す例 (10272000) 。</li>
+    <a href="https://arxiv.org/abs/1511.03209">arXiv:1511.03209</a><br>
+真空数の見積もりが数え方に強く依存することを示す例 (10272000) 。</li>
 <li id="ref-11"><a href="#fnref-11-1">^</a> Max Tegmark, <em>Parallel Universes</em>, in <em>Science and Ultimate Reality: From Quantum to Cosmos</em>, eds. J. D. Barrow, P. C. W. Davies, C. L. Harper (Cambridge University Press, 2004).
-    <a href="https://arxiv.org/abs/astro-ph/0302131">arXiv:astro-ph/0302131</a><ul>
-<li>Level I 〜 IV の四分類の原典。</li>
+    <a href="https://arxiv.org/abs/astro-ph/0302131">arXiv:astro-ph/0302131</a><br>
+Level I 〜 IV の四分類の原典。</li>
 <li id="ref-12"><a href="#fnref-12-1">^</a> Yasunori Nomura, <em>Physical Theories, Eternal Inflation, and Quantum Universe</em>, JHEP <strong>11</strong>(2011) 063.
-    <a href="https://arxiv.org/abs/1104.2324">arXiv:1104.2324</a><ul>
-<li>「永久インフレーションのマルチバースと量子力学の多世界は同じもの」と結論する論文。</li>
+    <a href="https://arxiv.org/abs/1104.2324">arXiv:1104.2324</a><br>
+「永久インフレーションのマルチバースと量子力学の多世界は同じもの」と結論する論文。</li>
 <li id="ref-13"><a href="#fnref-13-1">^</a> Yasunori Nomura, <em>Quantum Mechanics, Gravity, and the Multiverse</em>, Astronomical Review <strong>7</strong>, 36 (2012).
     <a href="https://arxiv.org/abs/1205.2675">arXiv:1205.2675</a></li>
 <li id="ref-14"><a href="#fnref-14-1">^</a> Yasunori Nomura, <em>The Static Quantum Multiverse</em>, Physical Review D <strong>86</strong>, 083505 (2012).
@@ -460,5 +508,60 @@ Level III は、量子状態のユニタリーな時間発展を多世界的に�
 </ol>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

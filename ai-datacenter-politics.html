@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>AI データセンター問題の争点化過程――日米比較政治分析</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -225,15 +273,15 @@
 <li><a href="#sec5">結論・展望</a></li>
 </ol>
 </nav>
-<h2 id="sec1">1. はじめに</h2>
+<h2 id="sec1"><span class="gtag">1</span>はじめに</h2>
 <p>AI の学習・推論を担う物理インフラであるデータセンターは、これまで主に立地選定・電力調達・環境影響評価といった技術的・行政的な争点として扱われてきた。しかし 2026 年に入り、少なくとも米国においては、この施設群が選挙運動という明確に政治的な場に登場するようになった。
 電気料金の上昇、水資源の逼迫、日々の生活空間に忽然と現れる巨大な無窓の建造物――これらは有権者の生活実感に直結する具体的な不満として言語化され、党派を超えて候補者の争点リストに組み込まれつつある。</p>
 <p>一方、日本国内でも、世界有数のデータセンター集積地となった千葉県印西市をはじめ、各地で住民との摩擦、訴訟、首長の姿勢転換といった事象が現に生じている。にもかかわらず、これらは今のところ国政選挙の争点として明確に「翻訳」されるには至っていない。</p>
 <p>本稿は、この非対称性――同種の物理的・経済的圧力が、なぜ一方の国では選挙政治の言語に翻訳され、他方では地域紙の紙面や個別の訴訟に留まっているのか――を、政治制度・地方財政構造・言説環境という観点から分析する。単に「米国は進んでいる、日本は遅れている」という価値判断を下すのではなく、両国の制度的・構造的な違いがどのように争点化の経路を規定しているかを検討することが、本稿の目的である。</p>
-<h2 id="sec2">2. 米国： 2026 年中間選挙における争点化の実態</h2>
+<h2 id="sec2"><span class="gtag">2</span>米国： 2026 年中間選挙における争点化の実態</h2>
 <p>当初の仮説である「米国で 2026 年中間選挙の争点として急速に可視化された」という命題を、まず検証する必要がある。この点については、 NBC ニュース、ブルッキングス研究所、 Axios 、 NPR といった独立した複数の報道機関・研究機関が、ほぼ同時期に同種の分析を発表しており、単発的な観測ではないことが確認できる <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。
 ただし、これを「連邦議会選挙における最重要争点」とまで一般化できる根拠は確認できなかった。実際に確認できるのは、複数州の知事選・上院選候補者がデータセンター問題を選挙運動の争点として明示的に取り上げているという事実であり、本稿ではこれを「インフレや移民といった伝統的争点を凌駕する全国的争点」ではなく、「党派を横断して急速に浮上しつつある新興争点」として位置づける。</p>
-<h3 id="sec2-1">2.1 反対運動の規模と州レベルの規制</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>反対運動の規模と州レベルの規制</h3>
 <p>反対運動の規模については、データセンターの立地・稼働状況を 28 州にわたって追跡する民間調査団体 Data Center Watch の集計が参考になる。
 同団体の 2026 年第 1 四半期報告によれば、住民の反対運動により少なくとも 75 件、総額約 1300 億ドル相当のデータセンター案件が阻止または延期された。これは 2025 年通年の規模にほぼ匹敵する <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。
 反対運動を担う地域団体の数も、 2025 年末の 396 団体から 2026 年 3 月時点で 833 団体へと倍増しており、運動の担い手自体が急速に拡大していることがうかがえる <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。</p>
@@ -244,28 +292,28 @@
 メイン州では、 20 メガワット以上のデータセンターに 18 か月のモラトリアムを課す法案 (LD 307) が、民主党が多数を占める州議会で可決されたにもかかわらず、同党のジャネット・ミルズ知事が 2026 年 4 月 24 日に拒否権を行使した。知事は、自身が求めていた同州ジェイ町の 5 億 5000 万ドル規模のデータセンター計画への適用除外が法案に盛り込まれなかったことを理由に挙げている。州下院は拒否権の再議決を試みたが 72 対 65 で三分の二の要件に届かず、否決は確定した <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup><sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。
 これは、データセンター誘致・容認の論拠（雇用創出、地域経済への投資）が、反対派と同じ民主党内でも軽視されているわけではないことを示す反証事例として重要である。</p>
 <p>非営利団体 Good Jobs First の分析によれば、 2026 年の立法会期において少なくとも 11 州（ジョージア、メリーランド、ミシガン、ニューハンプシャー、ニューヨーク、オクラホマ、サウスカロライナ、サウスダコタ、バーモント、バージニア、ウィスコンシンの各州）でデータセンターの一時禁止を内容とする法案が提出された。民間の追跡データによれば、 2026 年 4 月中旬時点で全米 31 州にまたがり、地方自治体レベルのモラトリアムが 58 件、州レベルの法案が 18 件確認されている <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。</p>
-<h3 id="sec2-2">2.2 世論調査</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>世論調査</h3>
 <p>世論調査データも、反対運動の広がりを裏付けている。ギャラップ社が 2026 年 3 月 2 日から 18 日にかけて全 50 州とワシントン DC の成人 1000 人を対象に実施した電話調査では、自らの居住地域での AI データセンター建設に「反対」と回答した割合が 71% （うち「強く反対」が 48% ）に達した一方、「賛成」は 25% （「強く賛成」は 7% ）にとどまった。
 比較のため同調査が併せて尋ねた地元原発の建設については反対が 53% であり、データセンターへの反対がこれを上回っている点は注目に値する <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。</p>
 <p>イェール大学気候変動コミュニケーション・プログラムが 2026 年春に実施した登録有権者対象の調査でも、 58% が地元でのデータセンター建設に反対し、賛成はわずか 15% であった。同調査の特徴は、この反対が党派を大きく超えて存在することを定量的に示した点にある。
 リベラル民主党支持層の 74% 、穏健・保守民主党支持層の 57% が反対を示す一方、保守共和党支持層でも 53% 、リベラル・穏健共和党支持層でも 44% が反対と回答している。さらに、新設データセンターに対し太陽光発電設置や住宅の断熱改修による電力使用の相殺を義務付ける提案には、保守共和党支持層でも 63% が賛成しており、規制強化そのものへの支持が党派を問わず広がっていることがうかがえる <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。</p>
 <p>なお、ギャラップ（反対 71% ）とイェールの調査（反対 58% ）の間には数値の開きがあるが、これは調査時期（ 3 月と春全般）、母集団（成人一般と登録有権者）、質問文の違いによるものと考えられ、単純にどちらか一方の数値のみを「世論」として扱うことは避けるべきである。</p>
-<h3 id="sec2-3">2.3 候補者による争点化</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>候補者による争点化</h3>
 <p>候補者レベルでの争点化は、民主党・共和党の双方に確認できる。
 民主党側では、ウィスコンシン州知事選のフランチェスカ・ホン候補、オハイオ州知事選のエイミー・アクトン候補（「条件付きモラトリアム」を提案）、ミシガン州上院選のアブドゥル・エルサイード候補（オープン AI とオラクルのデータセンター団地前で集会を開き「連邦レベルの防護策なしにこれ以上の建設を認めることはできない」と発言）、テキサス州上院選のジェームズ・タラリコ候補（データセンター事業者による公共料金の押し上げと過剰な水使用の抑制を主張）が、それぞれこの問題を取り上げている。共和党側でも、オハイオ州知事選のビベック・ラマスワミ候補がモラトリアムを主張し、フロリダ州知事選のバイロン・ドナルズ下院議員は「水使用は管理可能であり、立地選定において住宅地から離すべきだ」と述べるなど、規制強化に前向きな発言をしている <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。
 ここからは、データセンター問題が特定政党の専売特許ではなく、地域の生活環境への影響という争点の性質上、党派横断的に浮上していることが読み取れる。</p>
-<h3 id="sec2-4">2.4 連邦と州の権限対立、選挙運動そのものへの規制</h3>
+<h3 id="sec2-4"><span class="ntag">2.4</span>連邦と州の権限対立、選挙運動そのものへの規制</h3>
 <p>トランプ大統領は 2025 年 12 月 11 日、「 AI のための国家政策枠組みの確保」と題する大統領令（第 14365 号）に署名し、同月 16 日付で連邦官報に掲載された。同大統領令は、 AI 規制について「最小限の負担で米国の AI における世界的優位を維持・強化する」ことを国家の方針とし、これと矛盾する州法に対抗するための「 AI 訴訟タスクフォース」の設置を指示した <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。パム・ボンディ司法長官は 2026 年 1 月、同タスクフォースを発足させ、州の AI 関連法を違憲として争う活動を開始した <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。
 2026 年 3 月時点で少なくとも 38 州が何らかの AI 関連法を制定済みとされ、連邦の抑制努力にもかかわらず、州レベルの立法は縮小していない。州法の立法動向を追跡する専門メディアの集計では、 2026 年 7 月 1 日時点で州レベルの AI 関連法が 109 件、データセンター関連法が 28 件制定されている（前年同時期の 121 件・ 27 件からほぼ横ばい）<sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。</p>
 <p>なお、この大統領令が具体的にデータセンターの立地規制そのものを連邦優越（プリエンプション）の対象としているか否かは、複数の法律事務所による解説記事の間でも整合的な説明が得られておらず、本稿では大統領令の主眼が「 AI 規制」全般の連邦一元化にあり、データセンターの環境・土地利用規制それ自体を明示的に禁じたものではない、という限定的な理解にとどめる。</p>
 <p>選挙運動そのものにおける AI 利用への規制も進んでいる。 2026 年 8 月 5 日時点で 33 州が、政治広告における AI 生成・改変コンテンツ、いわゆるディープフェイクを規制する法律を制定しており、これは同年年初の 28 州から増加している。
 その大半は「 AI 生成であることの開示義務」を課す形式であり、頒布自体を禁止する州は少数にとどまる <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。</p>
-<h2 id="sec3">3. 日本：印西市の事例</h2>
-<h3 id="sec3-1">3.1 「データセンター銀座」の形成</h3>
+<h2 id="sec3"><span class="gtag">3</span>日本：印西市の事例</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>「データセンター銀座」の形成</h3>
 <p>千葉県印西市は、北総線沿線の千葉ニュータウン地区を中心に、 2020 年代に入って急速にデータセンターの集積が進み、業界内では「データセンター銀座」と称されるようになった。 2025 年時点で市内には約 20 棟から 30 棟規模の施設が稼働し、さらに 10 棟以上が建設中ないし計画段階にある。
 集積の背景としては、地盤が強固で地震等の災害リスクが低いこと、及び大容量の電力供給網へのアクセスが確保しやすかったことの 2 点が繰り返し指摘されている <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。政府が 2021 年に策定した半導体・デジタル産業戦略でもモデルケースとして言及され、「 INZAI 」の名は国際的な業界内でも一定の認知を得るに至った <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。
 印西市は、千葉ニュータウン計画に由来する計画都市であり、人口増加が続く東京圏郊外自治体としての性格をあわせ持つ。 JBpress の分析記事は同市を「住みやすい街ランキングの常連」と紹介したうえで、データセンター集積がもたらす税収を「もう一つの意外な顔」と位置づけている <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。学校・保育施設等の子育てインフラや道路整備といった、人口増加に伴う財政需要を固定資産税収の伸びが下支えしてきたという構図は、後述する財政構造の分析を考えるうえでも示唆的である。</p>
-<h3 id="sec3-2">3.2 摩擦の展開：駅前計画をめぐる時系列</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>摩擦の展開：駅前計画をめぐる時系列</h3>
 <p>印西市における摩擦が最も先鋭化した事例が、北総線・千葉ニュータウン中央駅前（駅から徒歩約 5 分）で計画された、商業施設跡地でのデータセンター建設計画である。以下、一次報道で確認できた事実を時系列で整理する。</p>
 <p>2025 年 4 月、三井物産等が出資する
 特別目的会社「印西ファイブ」（運営はコルトデータセンターサービス・ジャパン・オペレーティング合同会社）が、高さ 52.7 メートル、延べ床面積約 3 万平方メートル、地上 6 階建てのデータセンター建設計画を公表した。周辺は商業施設や分譲マンションに囲まれた市街地であった <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup><sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。
@@ -274,15 +322,15 @@
 <p>しかし 2025 年 12 月、市が事業者側とすでに建設準備に関する協議書を締結していたことが明らかになった。この協議は住民には事前に公表されていなかったとみられる <sup id="fnref-20-3"><a href="#ref-20">[20]</a></sup> 。
 同月 21 日の住民集会で市長は「行政には中立性が求められる……これ以上遅らせることには理由がない。白紙撤回させることはやはり難しい」と述べ、事実上、計画を容認する立場へと転じた。住民団体「タウンセンター地区の活用について考える会」はこれに反発した <sup id="fnref-20-4"><a href="#ref-20">[20]</a></sup> 。
 2026 年 1 月 27 日、指定確認検査機関の日本 ERI が建築確認を認可し、同年 3 月 5 日、住民 10 名が谷川宗和氏・服部吉宏氏を原告代表として千葉地方裁判所に提訴した。原告代理人の及川智志弁護士は、当該施設が建築基準法上の「工場」ないし「倉庫」に該当し、地区計画で禁止された用途にあたるとして、建築確認の取り消しを求めている <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。なお、計画では 2026 年 1 月から 2028 年 2 月末までの工期が想定されており、住民側の訴訟は施設の稼働開始前の段階で係属している。</p>
-<h3 id="sec3-3">3.3 財政構造</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>財政構造</h3>
 <p>印西市の財政構造は、この摩擦の背景を理解するうえで重要である。
 JBpress 掲載の分析記事によれば、印西市の令和 3 年度（ 2021 年度）決算における固定資産税額は 116 億 4600 万円で、地方税収（約 220 億円）の 5 割以上を占める。平成 22 年度（ 2010 年度）との比較では、一般会計歳入が 1.32 倍、地方税が 1.47 倍、固定資産税が 1.62 倍（増加額約 44 億円）に達しており、財政力指数は 1.04 と全国平均 (0.50) の倍以上、実質公債費比率は 0.2% 、将来負担比率は 2.2% と、いずれも健全財政を示す水準にある <sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup> 。
 同記事は固定資産税増加の主因としてデータセンターの集積を挙げているが、税収全体に占めるデータセンター関連分の厳密な内訳を示す市の公式資料までは、本稿の調査では確認できなかった。より新しい年度の数値についても、個人ブログ以外の裏付けが取れなかったため、本稿では 2021 年度の確認済みの数値のみを用いている。</p>
-<h3 id="sec3-4">3.4 他地域への波及</h3>
+<h3 id="sec3-4"><span class="ntag">3.4</span>他地域への波及</h3>
 <p>データセンターの集積とそれに伴う摩擦は印西市に限られない。日経ビジネスの報道によれば、印西市内の電力供給が新規申込みから接続まで約 10 年待ちという逼迫状況に至ったことを受け、神奈川県相模原市が麻溝台・新磯野地区の土地区画整理事業地へのデータセンター誘致を進めており、「次のデータセンター銀座」の候補地として名指しされている <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。
 相模原市の事例では、事業用地がもともと区画整理事業地であったこともあり、市が誘致の主体として当初から関与している点が印西市とは異なる。
 また東京都内でも、しんぶん赤旗の報道によれば、昭島市（ GLP による旧ゴルフ場跡地での高さ 55 メートル・ 11 棟計画）及び日野市（三井不動産による高さ 80 メートル・ 3 棟計画）で具体的な建設計画が進んでおり、昭島市議会では、建設予定地周辺の住民から寄せられた陳情を受け、データセンターの排熱が周辺環境に与える影響を規制する条例整備を市に求める動きがあり、会派を超えた懸念が共有されているとされる <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 。千葉県白井市富ケ谷地区でも、市街化調整区域内でのデータセンター建設をめぐり、近隣住民が 2026 年 1 月 8 日、建築許可の取り消しを求めて千葉地方裁判所に提訴し、同年 2 月 27 日に第 1 回口頭弁論が開かれており、印西市の事例と法的構図が類似している <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup><sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。</p>
-<h3 id="sec3-5">3.5 国政レベルでの言及の検証</h3>
+<h3 id="sec3-5"><span class="ntag">3.5</span>国政レベルでの言及の検証</h3>
 <p>当初の仮説である「日本では国政の争点にまで至っていない」という命題についても検証を行った。完全な不在とは言えない。
 日本共産党の山添拓参議院議員は、 2025 年 1 月 17 日に経済産業省・資源エネルギー庁への聞き取りで昭島市・日野市のデータセンター計画を取り上げ、事業者による住民説明の不足や再生可能エネルギー利用の義務化を求めた。資源エネルギー庁は排熱規制について「検討の範囲を超える」と回答している <sup id="fnref-24-2"><a href="#ref-24">[24]</a></sup> 。
 さらに 2026 年 6 月 15 日の参議院決算委員会では、同議員が昭島市の計画（高さ約 35 〜 55 メートルのデータセンター 8 棟と物流施設 3 棟）の年間電力消費量（市内消費電力の約 6 倍、高知県全体の年間消費電力を上回る規模）と CO2 排出量（市内総排出量の約 4 倍）を取り上げ、石原宏高環境大臣及び赤沢亮正経済産業大臣が答弁に立った。環境省側は環境影響評価の対象化には消極的な姿勢を示している <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。
@@ -290,37 +338,37 @@ JBpress 掲載の分析記事によれば、印西市の令和 3 年度（ 2021 
 <p>もっとも、この国会質疑は野党第 4 党相当の日本共産党単独によるものであり、超党派の関与は確認できず、論点も環境負荷・ CO2 排出に限定されている。対象も印西市ではなく昭島市・日野市である。
 全国世論調査でデータセンター建設の賛否を問うたものは、本稿の調査範囲では確認できなかった。この不在自体が、争点が国政・全国世論のレベルでは可視化されていないことの一つの傍証となる。</p>
 <p>なお、総務省「令和 6 年版情報通信白書」によれば、 2024 年 3 月時点で国内データセンター数は 219 件（世界全体 5381 件の約 5% ）、市場規模は 2022 年の約 2 兆 938 億円から 2027 年には約 4 兆 1862 億円へ拡大すると予測されている <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。</p>
-<h2 id="sec4">4. 比較分析：なぜ日本では国政の争点にまで至らないのか</h2>
+<h2 id="sec4"><span class="gtag">4</span>比較分析：なぜ日本では国政の争点にまで至らないのか</h2>
 <p>本節は本稿の中核であり、以下はいずれも確立した事実そのものではなく、収集した事実から導かれる分析・解釈である。断定を避け「〜と考えられる」「〜という構造が指摘できる」といった留保を伴う表現を用いる。</p>
-<h3 id="sec4-1">4.1 争点の「通貨」の可視化度</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>争点の「通貨」の可視化度</h3>
 <p>米国における争点化の推進力は、電気料金の上昇や水資源の逼迫という、有権者が日常生活で直接体感できる形の実害が可視化されている点にあると考えられる。ギャラップやイェールの調査で反対理由の中心に挙げられているのも、こうした生活実感に近い負担である。
 これに対し、印西市の事例で表面化しているのは日照権や景観、手続きの不透明性といった、特定の近隣住民に集中する局所的な不満であり、電気料金や水資源逼迫といった、より広範な有権者層に共有されやすい「通貨」への転化は、少なくとも本稿の調査範囲では確認できなかった。日本において電力需給が全国的に逼迫し、料金上昇という形で可視化されない限り、この問題が局所的な近隣紛争を超えて全国的な有権者の関心事に転化する可能性は低いと考えられる。</p>
-<h3 id="sec4-2">4.2 地方財政構造による制約</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>地方財政構造による制約</h3>
 <p>印西市の事例で示したとおり、固定資産税収の過半をデータセンター関連が占めるとみられる財政構造は、市当局にとって同施設が単なる迷惑施設ではなく、健全財政を支える基盤となっていることを意味する。市長が住民集会で「白紙撤回させることはやはり難しい」と述べた背景に、こうした財政的依存が影響した可能性は否定できないが、本稿が参照した報道・分析記事はこの点を明示的な因果として論じてはおらず、あくまで推測の域を出ない。
 米国側でも、メイン州のミルズ知事が同党の議会多数派に反してモラトリアム法案を拒否した事例は、雇用・投資・税収という誘致側の論拠が、反対運動と同じ党派内でも軽視されていないことを示しており、財政的利害が反対運動の勢いを制約する構造は、程度の差はあれ両国に共通する可能性がある。</p>
-<h3 id="sec4-3">4.3 争点化を担う政治的アクターの有無</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>争点化を担う政治的アクターの有無</h3>
 <p>両国の最も明確な相違は、この問題を選挙運動の言語に翻訳する政治的アクターの厚みにある。米国では、州知事、州議会議員、連邦上院候補、州知事候補という、有権者が直接投票で選択できる立場の政治家が、民主・共和両党にわたって明示的にこの問題を取り上げている。
 これに対し日本で確認できた国政レベルの言及は、日本共産党の一議員による国会質疑にとどまり、超党派的な広がりや、国政選挙の候補者による争点化は確認できなかった。争点が有権者の投票選択に結びつくためには、それを代弁し可視化する政治的主体の存在が不可欠であり、この媒介者の厚みの差が、両国の争点化の程度の差に直結していると考えられる。</p>
-<h3 id="sec4-4">4.4 選挙制度・政党システムの違い</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>選挙制度・政党システムの違い</h3>
 <p>米国の中間選挙は、州知事選、上院議席の一部、下院議席全体が同時に改選される小選挙区中心の制度であり、候補者個人が地域の争点を明確に打ち出すことで差別化を図りやすい。これに対し日本の国政選挙、特に参議院選挙は比例代表と選挙区が併存し、争点は経済・安全保障・社会保障等、より広範な論点群の中に埋没しやすい。
 データセンター問題のように特定地域に集中して発生する争点は、小選挙区的な制度のもとでは候補者の差別化戦略として機能しやすい一方、より大きな選挙区・比例代表制のもとでは希薄化しやすいという制度的な違いが、争点の可視化度に影響していると考えられる。ただし、この点は米国の州（及びそれより小さい選挙区）と日本の国政選挙という異なる分析単位の比較であることに留意する必要があり、米国の州レベルの争点化を日本の国政選挙と直接対比させることには限界がある。</p>
-<h3 id="sec4-5">4.5 「巨大テック企業への不信」という物語の有無</h3>
+<h3 id="sec4-5"><span class="ntag">4.5</span>「巨大テック企業への不信」という物語の有無</h3>
 <p>米国側の事例では、ミシガン州上院選候補エルサイードがオープン AI とオラクルのデータセンター団地前で集会を開いたように、データセンター問題は既存の反ビッグテック的な言説と接続しやすい構造にある。
 これに対し、印西市の主要事業者である印西ファイブは三井物産が出資するコルト社が運営主体であり、日本国内のデータセンター事業には商社・通信キャリア系の主体が一定の存在感を持つ。海外の巨大テック企業への不信という物語が、日本の事例では米国ほど強く動員されにくい可能性がある。
 もっとも、印西市には米グーグル等海外事業者の施設も存在しており、事業者構成の違いがどの程度争点化の差に寄与しているかは、本稿の調査だけでは十分に検証できていない。</p>
-<h3 id="sec4-6">4.6 メディア環境・世論調査の有無</h3>
+<h3 id="sec4-6"><span class="ntag">4.6</span>メディア環境・世論調査の有無</h3>
 <p>米国ではギャラップ、イェール大学といった全国規模の世論調査機関がデータセンター問題を調査項目として繰り返し取り上げており、これが「全国的な争点」としての認知を強化する回路として機能していると考えられる。日本ではこれに相当する全国世論調査を本稿の調査範囲では確認できず、この不在自体が、問題が全国的な争点として認知される契機を欠いていることの一因と考えられる。
 加えて、印西市の摩擦を最も詳しく報じているのは東京新聞・日本経済新聞の地域面・経済面であり、政治部・全国面での扱いは限定的である。</p>
-<h3 id="sec4-7">4.7 政策権限の所在と「誰に抗議すべきか」</h3>
+<h3 id="sec4-7"><span class="ntag">4.7</span>政策権限の所在と「誰に抗議すべきか」</h3>
 <p>米国では連邦、州、郡、市それぞれが異なる規制権限を持ち、特に電力・環境・土地利用に関する権限の多くが州政府に集中している。そのため有権者は、州知事選や州議会選挙を通じてこの問題に直接働きかける経路を認識しやすい。
 日本では、建築確認や地区計画といった規制権限は基礎自治体（市町村）に、電力政策の大枠は国（経済産業省）に分かれており、印西市の事例のように、住民の不満の直接の対象は市長・市当局に向かいやすい一方、それを国政レベルの争点に接続する制度的回路は明確ではない。住民訴訟という司法的手段に訴えているのも、この政治的回路の乏しさの表れと解釈できる。</p>
-<h3 id="sec4-8">4.8 便益と負担の地理的分布</h3>
+<h3 id="sec4-8"><span class="ntag">4.8</span>便益と負担の地理的分布</h3>
 <p>便益（雇用、税収、投資）と負担（電力、水、騒音、景観、土地利用の制約）の帰属主体が一致しているかどうかも、争点化の強度に影響すると考えられる。
 印西市の事例では、固定資産税収という便益と、日照権・景観という負担が、同一の市域内という近い範囲に分布しており、市全体としては便益が負担を上回ると認識されやすい構造にある。これに対し米国の一部の州では、データセンターの便益（税収・雇用）が特定の郡・自治体に集中する一方、電力コスト上昇という負担は州全体、あるいは電力網を共有するより広い地域の消費者に転嫁される構造が指摘されており、便益と負担の非対称性がより広範な有権者の不満を招きやすい可能性がある。</p>
-<h3 id="sec4-9">4.9 争点化の媒介者</h3>
+<h3 id="sec4-9"><span class="ntag">4.9</span>争点化の媒介者</h3>
 <p>最後に、問題を可視化し政治的争点へと押し上げる媒介者の違いを指摘したい。米国では、環境団体、州議会議員、全国メディア、世論調査機関が重層的に関与し、地域の紛争を州・国レベルの争点へと押し上げる回路が機能している。日本では、住民団体・地方紙・弁護士による訴訟という、より限定的な担い手にとどまっており、これを国政レベルの争点に接続する業界団体・全国メディア・国政政党の関与は、本稿の調査範囲では限定的にしか確認できなかった。
 なお、印西市の訴訟では及川智志弁護士が原告代理人を務め、白井市の訴訟でも同弁護士が現地住民の一人として原告側に名を連ねており、同一人物が印西市周辺の複数の紛争に法律専門家として関わっている点は示唆的である <sup id="fnref-22-2"><a href="#ref-22">[22]</a></sup><sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup> 。これは、住民運動を法的争点へと翻訳する専門的な媒介者が局地的には機能している一方、より広い政治的・世論的な媒介の回路が今のところ形成されていないことの裏返しとも解釈できる。</p>
-<h2 id="sec5">5. 結論・展望</h2>
+<h2 id="sec5"><span class="gtag">5</span>結論・展望</h2>
 <p>以上の分析から、米国と日本における争点化の非対称性は、単一の要因ではなく、地方財政構造、政治的アクターの有無、選挙制度、事業者構成、メディア環境、政策権限の所在、便益と負担の地理的分布という複数の構造的要因が重なり合った結果であると考えられる。</p>
 <p>今後の見通しについては、条件付きの形でのみ述べうる。
 仮に日本国内でも電力需給の逼迫が可視化され、家庭向け電気料金の上昇という形で有権者が直接の負担を認識するようになれば、印西市に限定されていた摩擦が、より広範な有権者の関心事へと転化し、国政レベルでの争点化が進む可能性は排除できない。相模原市など新たな集積候補地における今後の動向、及び日本共産党以外の政党がこの問題をどう扱うかは、この観点から注視に値する。
@@ -330,7 +378,6 @@ JBpress 掲載の分析記事によれば、印西市の令和 3 年度（ 2021 
 <p>本稿の分析は 2026 年 8 月 15 日時点で確認できた公開情報に基づく。一次資料への到達が叶わず二次情報にとどまった箇所、及び裏付けが取れず本文から削除した事実については、納品時の報告事項に記載する。</p>
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> NBC News, "Data center opponents have blocked or delayed projects worth nearly $130 billion in 2026, study finds," NBC News, 2026 年 6 月頃 , <a href="https://www.nbcnews.com/tech/tech-news/data-center-opposition-sharply-rising-2026-study-finds-rcna349728">nbcnews.com</a>（参照日： 2026-08-15）</li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> Data Center Watch, "Q1 2026 Report," <a href="https://www.datacenterwatch.org/q1-2026">datacenterwatch.org</a>（参照日： 2026-08-15）</li>
@@ -363,5 +410,60 @@ JBpress 掲載の分析記事によれば、印西市の令和 3 年度（ 2021 
 </ol>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

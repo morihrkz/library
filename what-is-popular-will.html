@@ -4,96 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>民意とは何か――集計・認知・イデオロギー軸・正当性の学際的検討</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
      f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
   figure { margin: 1.2rem 0; }
@@ -117,72 +252,7 @@
   svg .s-red { stroke: var(--must); stroke-width: 2; }
   svg .s-rule { stroke: var(--line); stroke-width: 2; }
   svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
-  @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
-  }
-
-  /* 図の中の文字を小さくする必要がある箇所だけに使う(1rem 未満にしない) */
-  svg .t.sm { font-size: 1.25rem; }
-
+  /* 図の中の文字を小さくする必要がある箇所だけに使う(1rem 未満にしない) */ svg .t.sm { font-size: 1.25rem; }
 </style>
 </head>
 <body>
@@ -249,7 +319,7 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 「民意」という言葉の三つの前提</h2>
+<h2 id="sec1"><span class="gtag">1</span>「民意」という言葉の三つの前提</h2>
 <p>2026 年 2 月 8 日の衆院選で、自民党は小選挙区の得票率 49.23% から議席率 86.2% を得た。同じ日の比例代表では、得票率 36.72% が議席率 38.1% になった。同じ有権者の意思が、規則によって二通りの議席に変わったのである。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
 <p>この事実は、冒頭の一文を問い直させる。「民意は示された」と言うとき、どちらの議席配分が民意なのか。あるいは、どちらでもないのか。問いは、三つの前提に分けられる。</p>
 <ul>
@@ -285,9 +355,9 @@
 
 <p>三つの前提のどれも、日常の語りでは疑われない。だが、どれも自明ではない。第 2 章は、数学の側から前提Ⅰを問う。第 3 章と第 4 章は、有権者の頭の中と、政治の語彙の側から前提Ⅱを問う。第 6 章は、前提Ⅲを、哲学の側から問う。</p>
 
-<h2 id="sec2">2. 集計の論理――一つの民意は存在するか</h2>
+<h2 id="sec2"><span class="gtag">2</span>集計の論理――一つの民意は存在するか</h2>
 
-<h3 id="sec2-1">2.1 三人の有権者と循環</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>三人の有権者と循環</h3>
 <p>1785 年、フランスの数学者コンドルセは、多数決の奇妙な性質に気づいた。三人の有権者が、 A 、 B 、 C の三つの選択肢に、次のように順位をつけるとする。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
 <table class="cards">
 <caption>三人の選好順位</caption>
@@ -323,7 +393,7 @@
 
 <p>壊れているのは有権者ではなく、集計の操作である。個々人の持つ「推移性」（ A より B 、 B より C を好むなら、 A より C を好む）という性質が、多数決で束ねた社会の側には引き継がれない。この状況では、議題の順序が結果を決める。 A と B を先に対決させて勝者を C と戦わせれば C が勝ち、 B と C を先にすれば A が勝つ。議事日程を握る者が、実質的に結果を握る。手続は、中立な器ではない。</p>
 
-<h3 id="sec2-2">2.2 アローの不可能性定理</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>アローの不可能性定理</h3>
 <p>多数決だけが悪いのなら、よい規則を設計すればよい。この期待を、 1951 年にケネス・アローが断った。選択肢が三つ以上あるとき、個人の順位から社会全体の順位を導く規則で、次の四つの条件を同時に満たすものは存在しない。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
 <div class="box"><strong>アローの四条件</strong><br>
 <ul>
@@ -336,17 +406,17 @@
 <p>この定理には、三つの誤読がある。第一に、「民主主義は不可能だ」という読み。定理が述べるのは、四条件を満たす順序の集計規則がないということだけで、民主主義は順序の集計以外の要素も持つ。第二に、「どの制度も同じだけ駄目だ」という読み。どの条件をどれだけ緩めるかには無数の選択肢があり、制度の優劣は論じられる。第三に、「投票結果に意味はない」という読み。定理が示すのは、循環が起こりうることであって、常に起こることではない。</p>
 <p>では、正しい読みは何か。集計以前に存在する、唯一の民意という対象を仮定することは、論理的には支持されない、ということである。「民意はこうだった」という言明は、「この選好の組を、この規則で集計すると、この結果になった」という言明に置き換えなければならない。冒頭の二枚の投票用紙は、その実例である。どちらかが本物で、どちらかが偽物なのではない。両方とも、規則の出力である。</p>
 
-<h3 id="sec2-3">2.3 二択なら答えは一つ、三択から戦略が生まれる</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>二択なら答えは一つ、三択から戦略が生まれる</h3>
 <p>アローの定理と対になる定理がある。 1952 年にケネス・メイは、選択肢が二つのとき、四つの条件を満たす決定規則は単純多数決だけであることを示した。四つの条件は、匿名性（誰が投票したかを区別しない）、中立性（二つの選択肢を対称に扱う）、正の応答性（ある人が支持を X に変えても、社会的決定が X から離れない）、決定性（どの入力にも結果が出る）である。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
 <p>二つの定理を並べると、問題の所在がはっきりする。困難は多数決にあるのではなく、選択肢が三つ以上あることにある。国民投票のような二択では、多数決に強い理論的根拠がある。現実の選挙は、候補者も争点も三つ以上あるため、アローの領域に入る。「賛成か反対か」「与党か野党か」という二項への還元は、決定を可能にする操作であると同時に、三つ目以降の選択肢を議論から外す操作でもある。</p>
 <p>三つ以上の選択肢には、もう一つの定理が付いてくる。 1973 年にアラン・ギバードが、 1975 年にマーク・サタースウェイトが、それぞれ独立に証明した。どの選択肢も勝ちうる非独裁的な投票規則は、必ず操作可能である。つまり、正直に順位を申告するより、偽りの順位を申告したほうが自分に有利になる状況が、必ず存在する。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
 <p>小選挙区で、いちばん好きな候補の当選見込みがなく、二番目の候補が嫌いな候補と接戦なら、二番目に投票する人は、本心を裏切ったのではない。自分の選好をよりよく実現するために、結果を計算に入れたのである。戦略投票は、有権者の不誠実でも、制度の設計ミスでもない。三つ以上の選択肢を集約するという操作に内在する性質である。制度設計者にできるのは、戦略投票をなくすことではなく、どんな戦略を誘発するかを選ぶことである。小選挙区制は「勝てそうな二人のどちらか」を選ぶ戦略を誘発し、比例代表制は、その圧力を弱める代わりに、戦略を選挙後の連立交渉に移す。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></p>
 
-<h3 id="sec2-4">2.4 投票は情報を圧縮する</h3>
+<h3 id="sec2-4"><span class="ntag">2.4</span>投票は情報を圧縮する</h3>
 <p>アマルティア・センは、アローの定理の前提にある情報の乏しさを指摘した。アローの枠組みで集計に使える情報は、各人の順位だけである。どれほど強く好むのか、いま困窮しているのか、その選択肢が誰の基本的な必要に関わるのか、といった情報は含まれない。人と人とを比べることも、初めから禁じられている。センによれば、不可能性が生じるのは、集計に使う情報が痩せているからである。情報の基礎を広げれば、不可能性の一部は解消する。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
 <p>投票は、情報を極端に圧縮する装置である。一人一票、丸を一つ。強度も理由も文脈も落ちる。公聴会、審議会、パブリックコメント、報道、議会での討論などは、投票では伝わらない情報を政治に流し込む回路である。それらは投票の飾りではなく、投票という情報経路の帯域が構造的に狭いことへの、制度的な対処と位置づけられる。</p>
 
-<h3 id="sec2-5">2.5 陪審定理――多数決が真理に近づく条件</h3>
+<h3 id="sec2-5"><span class="ntag">2.5</span>陪審定理――多数決が真理に近づく条件</h3>
 <p>コンドルセは、逆理だけでなく、反対の方向を向く定理も残した。二つの選択肢の一方が「正しい」とし、各人が独立に判断して、正解する確率が 0.5 を超えるなら、多数決が正解を出す確率は、人数が増えるにつれて 1 に近づく。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></p>
 <table class="cards">
 <caption>各人の正答率が 0.51 のときの、多数決の正答率（計算値）</caption>
@@ -361,32 +431,32 @@
 </table>
 <p>この定理は、多数決に認識上の正当化を与える。だが前提は三つとも脆い。第一に、「正解がある」こと。政治の争点は、事実と価値が絡み合っている。第二に、「独立に判断する」こと。同じ報道を見て、同じ交流サイトを使い、同じ知人と話す有権者の判断は、相関する。相関が強いと、人数を増やしても情報量は増えず、極端な場合には、千人の判断が実質的に一人分の情報しか含まない。第三に、「正答率が 0.5 を超える」こと。体系的な誤りがあって正答率が 0.5 を下回ると、定理は反転し、人数が増えるほど、多数決は確実に間違える。クリスチャン・リストとロバート・グーディンは、この定理を三択以上に一般化したが、独立性の脆さは残る。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
 
-<h3 id="sec2-6">2.6 定理は、それだけでは結論を出さない</h3>
+<h3 id="sec2-6"><span class="ntag">2.6</span>定理は、それだけでは結論を出さない</h3>
 <p>社会選択論の定理を、政治理論にどう接続するかをめぐっては、大きな論争がある。ウィリアム・リカーは 1982 年の著作で、定理群は「選挙結果は人民の意思の表現であり、だから政府は正当化される」という見方を論駁していると主張した。リカーが代わりに擁護したのは、選挙の機能は、悪い統治者を追い出すことにある、というリベラルな民主主義観である。これに対してジェラルド・マッキーは 2003 年に、リカーの挙げた循環や議題操作の事例は、再検証すると主張ほど明確ではなく、理論的に可能であることと実際に頻繁に起こることは別だと反論した。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup><sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
 <p>この論争は決着していない。だが、一つのことが分かる。定理は、それ自体では政治的な結論を含意しない。定理から政治の主張へ進むには、どの条件を手放してよいと見なすか、理論上の可能性を実際上どれだけ重く見るか、民主主義に何を期待するか、という追加の前提が要る。それは、数学の外にある。数式は結論を出さない。数式と、明示されない価値判断との組み合わせが、結論を出す。</p>
 
-<h2 id="sec3">3. 集計される側の実像――有権者は何を持って投票所に来るのか</h2>
+<h2 id="sec3"><span class="gtag">3</span>集計される側の実像――有権者は何を持って投票所に来るのか</h2>
 
-<h3 id="sec3-1">3.1 非態度と、その場の想起</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>非態度と、その場の想起</h3>
 <p>社会選択論は、有権者が安定した順位を持つと仮定する。 1964 年にフィリップ・コンヴァースは、この仮定を経験的に検証した。同じ有権者に時間を空けて同じ政策の質問を繰り返すパネル調査で、多くの争点の回答は、ほとんど無作為に見えるほど変動した。しかも、政治エリートにとって一つの争点での立場は他の争点での立場をよく予測するが、一般の有権者では争点間の相関がはるかに弱かった。コンヴァースはここから、一部の回答は、背後に安定した意見のない「非態度」ではないかと論じた。この解釈には、測定誤差や質問の曖昧さを理由とする反論があり、 60 年を経ても決着していない。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
 <p>ジョン・ザラーは 1992 年に、この現象を説明するモデルを示した。人は争点について完成した意見を保管しているのではなく、賛否両方向の断片的な考慮事項を雑然と蓄えている。質問されると、その時点で想起しやすかったものの平均が「意見」として口に出る。だから、直前のニュースや質問の言い回しで、答えが変わる。このモデルが正しいなら、集計される選好は、しばしば測定の場で構成されている。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup></p>
 
-<h3 id="sec3-2">3.2 党派性というレンズ</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>党派性というレンズ</h3>
 <p>安定した政策選好がないなら、何が投票を導くのか。政治心理学の有力な答えは、党派性である。ピーター・ディットーらは 2025 年の総説で、党派的な内集団への系統的な偏好と、自分の政治的信念を支持する情報を探し、信じ、記憶しやすい頑健な傾向を整理した。ただし、なぜそうなるのか、それが非合理なのかは、論争が続いている。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></p>
 <p>動機づけられた推論の説明では、結論が先にあり、推論はそれを守るために動員される。チャールズ・テイバーとミルトン・ロッジの実験は、強い意見を持つ人ほど、自分に反する論拠を厳しく吟味し、沿う論拠を甘く受け入れることを示した。ダン・カハンらの研究は、数量的推論能力が高い人ほど、政治的に敏感な争点で偏った結論を導く傾向が強まると報告している。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup><sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> ベイズ的更新の説明では、同じ現象が合理性の範囲で説明される。長年信頼した情報源からの情報を重く、裏切られた情報源からの情報を軽く扱うのは、統計的には正しい。事前の信念が違えば、同じ証拠から異なる結論に至る。二つの説明は、観察されたデータの多くを、どちらも説明できる。</p>
 <p>党派性がアイデンティティとして働くと、意見の不一致は自己への攻撃になる。ヘンリ・タジフェルらの社会的アイデンティティ理論は、集団の境界がくじ引きのように恣意的でも内集団びいきが生じることを示した。これが政党に及ぶと、対立政党の政策に反対するだけでなく、その支持者を嫌い、避ける感情的分極が生まれる。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup><sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup></p>
 <div class="note">ここで紹介した研究の多くは、二大政党が明確に対立する米国で蓄積された。日本では、支持政党を持たない層が長く大きな比重を占めてきたため、政党帰属が自己概念の中核を占める人の割合は、米国より小さいと考えられる。そのため、同じ枠組みから、日本では異なる予測が導かれる。米国の知見をそのまま当てはめるのも、日本は特殊だとして何も当てはまらないと考えるのも、粗雑である。</div>
 
-<h3 id="sec3-3">3.3 訂正は効く――逆噴射効果の再現失敗</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>訂正は効く――逆噴射効果の再現失敗</h3>
 <p>2010 年に、ブレンダン・ナイハンとジェイソン・ライフラーは、誤った信念を持つ人に正確な情報を示すと、信念がかえって強まる場合があると報告した。逆噴射効果である。この報告は 10 年にわたって広く引用され、「事実を示しても無駄だ」という言説の根拠になった。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup></p>
 <p>ところが、トマス・ウッドとイーサン・ポーターは、 10000 人以上の被験者と 52 の争点を用いた実験で、逆噴射効果をほとんど見いだせなかった。人々は、政治的に不都合な訂正に対しても、平均的には正しい方向に信念を動かした。ナイハン自身も後に、この効果は当初考えられたほど一般的ではなく、政治的な誤信念が持続する理由の説明としては不十分だと論じている。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup><sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup></p>
 <p>この経緯から、二つのことが分かる。第一に、事実は無力ではない。訂正は、期待するほど劇的ではなくても、平均的には効く。第二に、本稿が紹介する心理学の知見のすべてが、同じ運命をたどりうる。心理学は 2010 年代に大規模な再現性の危機を経験し、多くの有名な効果が縮小または消滅した。「科学によればこうだ」という言明には、「現時点で最良の証拠によれば」という但し書きが伴う。</p>
 
-<h3 id="sec3-4">3.4 近道は愚かさではない</h3>
+<h3 id="sec3-4"><span class="ntag">3.4</span>近道は愚かさではない</h3>
 <p>有権者を否定的に描きすぎてはならない。アーサー・ルピアは、 1994 年の論文で、カリフォルニア州の保険制度をめぐる住民投票を分析した。五つの複雑な法案が同時に提示され、内容を正確に理解するのは専門家にも難しかった。ルピアが見いだしたのは、法案の中身をほとんど知らない有権者でも、「保険業界がどの案を支持しているか」を知っているだけで、内容に精通した有権者とほぼ同じ投票行動をとった、ということである。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> サミュエル・ポプキンは、こうした情報処理を、低情報合理性と呼んだ。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup></p>
 <p>「誰がそれを推しているか」は、「それが何であるか」の、安価で信頼できる代理指標になりうる。問題は近道を使うこと自体ではない。近道の質は、情報環境の質に完全に依存する。手がかりが誤解を招くものなら、同じ推論は同じ効率で誤った結論に至る。どんな手がかりが利用でき、どれだけ信頼できるかは、報道の構造、政党の一貫性、言説の透明性といった制度が決める。制度が変えられるのは、有権者の頭の中ではなく、有権者が使える手がかりの質のほうである。</p>
 
-<h3 id="sec3-5">3.5 諦めは学習されたのではない</h3>
+<h3 id="sec3-5"><span class="ntag">3.5</span>諦めは学習されたのではない</h3>
 <p>「どうせ投票しても同じだ」という感覚を、学習性無力感という言葉で説明する文章は多い。だが、この用語法には二つの問題がある。第一に、学習性無力感は、統制できない嫌悪的な出来事への反復的な曝露を扱う実験心理学の概念で、選挙への失望の機序の説明にはならない。第二に、元の理論自体が、提唱から半世紀を経て逆転している。 2016 年にスティーヴン・マイヤーとマーティン・セリグマン（ 1967 年の原論文の著者）は、神経科学の知見にもとづく総説で、次のように述べた。ショックに対する受動性は学習されるのではなく、長引く嫌悪的な出来事に対する既定の反応である。学習されるのは、統制が存在するという経験のほうである。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup></p>
 <p>これを政治に翻訳すると、含意が変わる。問われるべきは、「なぜ人々は諦めたのか」ではなく、「人々はどこで、自分の参加が結果につながる経験をしうるのか」である。前者は喪失の物語で、後者は設計の課題である。</p>
 <p>この領域を扱う概念が、 1954 年にアンガス・キャンベルらが導入した政治的有効性感覚である。この概念は、二つに分けて使われる。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup></p>
@@ -398,18 +468,18 @@
 </div>
 <p>前者への処方は教育や情報提供だが、後者への処方は、制度と政治行動そのものの変更である。後者に教育や啓発で応じるのは、原因の誤診になる。外的有効性感覚が低い人は、自分の能力ではなく、変換装置の存在を疑っている。 2026 年 2 月の衆院選で、自民党の小選挙区の得票を有権者総数で割った絶対得票率は約 26.8% で、その支持が小選挙区議席の 86.2% に変わった。この数字は、そうした疑いを裏づける材料にもなる。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></p>
 
-<h3 id="sec3-6">3.6 現実主義の主張と、その反論</h3>
+<h3 id="sec3-6"><span class="ntag">3.6</span>現実主義の主張と、その反論</h3>
 <p>2016 年にクリストファー・エイケンとラリー・バーテルズは『リアリストのための民主主義』で、有権者は政策選好にもとづいて党を選び、選挙結果は集合的な政策意思を表すという通俗的な理解（民主主義の民間理論）を批判した。投票は、政策判断より、集団への帰属で主に説明される。回顧的投票でさえ、うまく機能していない。その例として、鮫による襲撃が現職の得票を減らしたという分析が挙げられた。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup></p>
 <p>ところが、アンソニー・ファウラーとアンドリュー・ホールは 2018 年に、この分析を再検証し、当初の結果は分析上の選択に強く依存し、より頑健な仕様では支持されないと報告した。ただし、これでエイケンとバーテルズの議論が無効になったわけではない。政策選好より社会的な帰属が投票をよく説明するという中心的な論点には、独立した多くの証拠がある。無効になったのは、それを飾る特定の劇的な事例である。中心的な論点と、それを飾る印象的な事例は、別々に評価しなければならない。 <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup></p>
 <p>この章の結論は、一つに絞れる。民主主義の理論が前提としてきた「熟慮する市民」は、経験的な記述ではなく、規範的な理想である。理想と経験が食い違うとき、捨てるべきなのは理想か、理想が実現しない条件か。この問いは、もう心理学の問いではない（第 6 章）。</p>
 
-<h2 id="sec4">4. 左右という圧縮――争点を束ねているのは誰か</h2>
+<h2 id="sec4"><span class="gtag">4</span>左右という圧縮――争点を束ねているのは誰か</h2>
 
-<h3 id="sec4-1">4.1 エリートの束ね方と有権者の頭の中</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>エリートの束ね方と有権者の頭の中</h3>
 <p>コンヴァースの発見のもう一つの面は、「イデオロギー的制約」の弱さである。経済で右なら文化でも右、という束ね方は、政治エリートの世界の構造であり、多くの有権者の頭の中の構造ではない。では、その束ね方は、どれだけ普遍的なのか。「経済の右派は文化でも保守的」という連動が、世界のどこでも成り立つのなら、左右という一次元の語は、現実をよく写していることになる。そうでないなら、一次元の語は、複数の軸を一つに圧縮して見せていることになる。</p>
 <p>本章は、経済の軸（再分配や市場を重視する度合い）と文化の軸（伝統・権威や、多様性・自由を重視する度合い）の関係を、三つの水準で検証する。欧州の政党研究は、文化の軸の両端を GAL （緑・オルタナティブ・自由）と TAN （伝統・権威・国民）と呼ぶ。 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup></p>
 
-<h3 id="sec4-2">4.2 独立の三つの意味</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>独立の三つの意味</h3>
 <p>「二つの軸は独立か」という問いの「独立」は、少なくとも三つの意味で使われる。</p>
 <ul>
 <li><strong>概念上の独立</strong><br>一方の立場から、他方の立場が論理的に導かれない。</li>
@@ -418,7 +488,7 @@
 </ul>
 <p>概念の水準では、論者が割れる。ハイエクは、保守主義を急激な変化に反対する態度と定義し、これには市場の支持が含まれない。ボッビオは、左右の本質を平等と不平等の対比に求め、ジョストらは、保守の中核を変化への抵抗と不平等の正当化に置いた。前者の定義なら二つの軸は結び付かず、後者の定義なら結び付く。どちらの定義を採るかは論者の選択で、データでは決着しない。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup><sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup><sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup></p>
 
-<h3 id="sec4-3">4.3 連動の実態</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>連動の実態</h3>
 <p>個人の水準では、世界価値観調査（ WVS ）の 99 か国・ 229 の国別標本を用いた研究が、右派的な文化的態度と右派的な経済的態度の国内の相関を、六通りの組合せで調べた。平均はどれも小さな負の値（−0.013 から −0.058 ）で、有意な正の相関を示した国は 7.4% から 20.8% 、有意な負の相関を示した国は 34.0% から 58.0% だった。政治への関与が高い層では、正の方向に寄る。ただし、結論は五つの質問項目の範囲に限られ、単一の研究である。 <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup></p>
 <p>政党の水準では、結果が違う。ゲアリー・マークスらが 2002 年に行った専門家調査によれば、西欧の 14 か国の 98 政党のうち 81 政党が、左 -GAL か右 -TAN の区画に位置し、二軸の相関の大きさは 0.64 に達した。東欧の 9 か国では、 73 政党のうち 50 政党が左 -TAN か右 -GAL の区画に位置し、相関の向きは西欧と逆で、大きさは 0.45 だった。 <sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup></p>
 
@@ -443,7 +513,7 @@
 <p>議員の水準では、キース・プールとハワード・ローゼンタールが、米国連邦議会の点呼投票（議員の賛否を記録して行う採決）を分析した。リベラルと保守という一つの次元が、全会一致でない投票選択の約 93% を説明する（第 109 議会）。かつて存在した第二の次元は、人種に関する争点が再分配の問題として第一の次元に取り込まれるにつれて、ほぼ消えた。 <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup></p>
 <p>三つの水準をまとめると、連動は、個人の水準では一般的でなく、政党と議員の水準では強く、東欧の政党では向きが逆である。時間の軸でも、固定的ではない。米国では、リベラルと保守の一次元の対立が 20 世紀前半に論者の間でつくられ、政党の連合が、その対立に合わせて再編されたとされる。 <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 日本では、世論調査の主成分分析（回答の共通パターンを取り出す統計手法）で、 1967 年には、ほぼ全争点を横断する一つの成分が得られた。 1976 年以降は、防衛・安保と福祉などが別の成分として現れた。 <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> 西側の 21 の民主主義国の選挙を調べたゲシンらの研究は、社会民主主義政党の支持基盤が、低学歴・低所得層から高学歴層へ移ったと報告している。 2010 年代には、学歴と所得が逆の向きで投票を方向づけるようになったという。 <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup></p>
 
-<h3 id="sec4-4">4.4 連動の説明は、どこまで確かか</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>連動の説明は、どこまで確かか</h3>
 <p>連動が観察される場面の理由として提案されている説明を、確かさの度合いで三つに分ける。「確立した事実」は、複数の独立した研究や公的なデータで繰り返し支持され、主要な反証がないもの。「未確定の仮説」は、支持と異論が併存するもの。「投機的な理論」は、経験的な検証がほとんどないものである。迷うときは、より慎重な区分を選んだ。</p>
 <table class="cards">
 <caption>連動の説明と、その区分</caption>
@@ -462,14 +532,14 @@
 <p>確立した単一の説明は見当たらない。心理的な傾向をめぐっては、見解が分かれる。ジョストらは、 88 標本・ 12 か国・ 22,818 例のメタ分析で、変化への抵抗と不平等の正当化を保守性の中核とした。これに対しマルカらは、 51 か国のデータで、安全と確実性への欲求が文化面では保守的、経済面では左派的な選好をもたらすと示した。同じ心理が、二つの軸に逆の向きで働きうる。 <sup id="fnref-29-2"><a href="#ref-29">[29]</a></sup><sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup><sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup> 国内政策の選好の説明には、経済と社会の二つの次元が最低限必要だという研究もある。 <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup></p>
 <p>この章の知見は、第 3 章と重なる。左右という語は、有権者の頭の中の構造の写しではない。それは、水準・地域・時点によって連動の仕方が違う複数の軸を、一つの語に圧縮したものである。有権者は、その圧縮された語を近道として使う。近道の質は、語がどれだけ現実の構造を保っているかに依存する。</p>
 
-<h2 id="sec5">5. 民意を測る――測定できるものは制度が決める</h2>
+<h2 id="sec5"><span class="gtag">5</span>民意を測る――測定できるものは制度が決める</h2>
 
-<h3 id="sec5-1">5.1 議員を点として推定する手法と、日本の壁</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>議員を点として推定する手法と、日本の壁</h3>
 <p>有権者が政党という粗い単位でしか選べないなら、議員一人ひとりの位置を可視化すればよい、という提案がある。この発想には、学術的な先例がある。キース・プールとハワード・ローゼンタールの DW-NOMINATE は、議会の記名投票の記録から、各議員の政策上の位置を空間上の点として推定する手法で、米国連邦議会の研究の基盤の一つになっている。 <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup></p>
 <p>日本の国会に、この手法を当てはめるのは難しい。衆議院の採決の多くは起立採決で、個々の議員の賛否の記録が残らない。さらに、党議拘束と事前審査のもとでは、議員の投票はほぼ党の方針と一致するため、記録があっても、議員個人の情報はほとんど含まれない。測定できるものは、制度によって決まる。制度が違えば、同じ現象を、同じ方法では測れない。 <sup id="fnref-38-2"><a href="#ref-38">[38]</a></sup></p>
 <p>日本の研究者は、別の方法を発展させてきた。東京大学谷口研究室と朝日新聞社の共同調査（ UTAS ）は、国政選挙のたびに、候補者と当選者に政策への態度を直接尋ねる。国会会議録や公約文書の語彙を、計量テキスト分析で尺度化する手法もある。 <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup><sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> だが、回答は実際の行動ではなく表明された態度であり、テキスト分析が拾うのは、政策上の立場ではなく語彙の使い方で、両者の対応は自明ではない。</p>
 
-<h3 id="sec5-2">5.2 データから評価までの四段階</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>データから評価までの四段階</h3>
 <p>可視化された数値を読むとき、四つの段階を区別する必要がある。</p>
 <table class="cards">
 <caption>データから評価までの四段階</caption>
@@ -486,9 +556,9 @@
 <p>数値が示されるとき、それがどの段階にあるのかは、しばしば明示されない。データの外観をまとった解釈ほど、強い説得力を持つ。ある測定手続きが、意図した概念を実際に測っているかどうかは、手続きそのものからは保証されない。数値を読む側が確かめるべきは、何を測っているのか、どのデータから算出し、何を除いたのか、争点にどんな重みをつけたのか、どこまでが記録でどこからが推定か、推定の不確実性はどれほどか、である。</p>
 <p>根拠を開示しない指標は、政治判断の材料としての資格を持たない。これは、理由を示さない権力行使が正当性を欠くという、第 6 章の論理と同じである。測定の透明性は、技術の問題であるだけでなく、正当性の問題でもある。</p>
 
-<h2 id="sec6">6. 民意になぜ従うのか――正しさと正当性</h2>
+<h2 id="sec6"><span class="gtag">6</span>民意になぜ従うのか――正しさと正当性</h2>
 
-<h3 id="sec6-1">6.1 決定の内容と、決定の資格</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>決定の内容と、決定の資格</h3>
 <p>ここまでの章は、記述の問いを扱った。しかし、「民意」を問う人の多くは、規範の問いも抱えている。この決定に、なぜ従うべきなのか。政治哲学は、まず二つの概念を区別する。</p>
 <div class="box"><strong>正しさと正当性</strong><br>
 <ul>
@@ -498,31 +568,31 @@
 </div>
 <p>二つは独立に変動する。適法な手続を経ずに行われた賢明な政策は、正しいが正当でない。適法な手続を経て採択された愚かな政策は、正当だが正しくない。「あの選挙結果は間違っている」という発言は、「その政策は失敗するだろう」という予測にも、「あの結果には従う理由がない」という正当性の否認にも読める。前者は民主政治の正常な主張で、後者は別の重さを持つ。</p>
 
-<h3 id="sec6-2">6.2 賢い人に任せてはいけない理由</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>賢い人に任せてはいけない理由</h3>
 <p>では、最善の政策を確実に知る専門家がいるなら、決定を委ねればよいのではないか。プラトンは『国家』で、統治は知識を持つ者に委ねるべきだと論じた。現代の政治哲学では、この立場はエピストクラシー（知者による統治）と呼ばれる。デイヴィッド・エストランドは、これに洗練された反論を行った。ある集団が実際に判断で優れているとしても、そこから、彼らが統治する権威を持つという結論は出ない。その結論には、「彼らが優れている」という命題が、統治される側にも受け入れ可能な理由として示される必要があるが、誰が政治的に賢明かは、最も深く争われる判断の一つだからである。 <sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup></p>
 <p>エストランドの積極的な立場は、認識的手続き主義と呼ばれる。民主的な手続は、すべての人に受け入れ可能な理由で正当化され、かつ無作為の決定よりは真理に到達しやすい、という二つの条件を満たすから正当である。ジョン・ロールズの公共的理性も、同じ方向にある。多元的な社会では、人々は異なる包括的な教説を抱くが、基本的な政治の問題については、すべての市民が理にかなって受け入れうる理由で議論しなければならない。 <sup id="fnref-42-1"><a href="#ref-42">[42]</a></sup> この観点では、「なぜそう考えるのか」を説明する義務は、礼儀ではなく、正当性の条件になる。</p>
 
-<h3 id="sec6-3">6.3 水門が開いているか</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>水門が開いているか</h3>
 <p>ユルゲン・ハーバーマスは、正当性を討議に基礎づけ、制度の記述にまで展開した。政治システムの中心には、議会・行政・司法があり、そこで拘束力のある法が決まる。周辺には、市民社会、社会運動、報道、専門家集団、日常の会話があり、そこでは何も決まらないが、問題が発見され、争点として定式化される。両者を結ぶのが、選挙、請願、報道、政党の綱領、審議会、パブリックコメントなどの「水門」である。水門が開いていれば、周辺の議論が法に変換される。閉じていれば、公共圏でどれだけ議論が活発でも、決定には影響しない。 <sup id="fnref-43-1"><a href="#ref-43">[43]</a></sup></p>
 <p>このモデルは、「一票は届くのか」という問いを再定式化する。問うべきは、一票が議席になったかどうかだけではない。周辺で形づくられた意見が、中心に流れ込む水門が、どれだけ開いているかである。何が争点として立てられ、何が政治の問題ではないとされたかは、投票用紙に記入する前に決着している。</p>
 
-<h3 id="sec6-4">6.4 熟議の条件</h3>
+<h3 id="sec6-4"><span class="ntag">6.4</span>熟議の条件</h3>
 <p>では、話し合えば政治は賢くなるのか。経験的な証拠は両義的である。キャス・サンスティンの集団極性化は、同じ傾向を持つ人々が議論すると、意見が平均に収束するのではなく、もとの傾きの方向にさらに極端になることを示した。 <sup id="fnref-44-1"><a href="#ref-44">[44]</a></sup> 他方、ユーゴ・メルシエとダン・スペルベルは、人間の推論は、単独で真理に到達するためではなく、他者を説得し、他者の論拠を評価するために進化したと論じた。単独の推論は確証バイアスに支配されるが、意見の異なる相手との議論では、推論はよく働く。 <sup id="fnref-45-1"><a href="#ref-45">[45]</a></sup></p>
 <p>二つを並べると、条件が見える。同質的な集団の熟議は分極化を招き、異質な集団の熟議は判断を改善しうる。決定的なのは、議論の量ではなく、参加する視点の多様性である。ここで、陪審定理の独立性の条件が、再び現れる。同じ情報源だけを共有する 100 人は、 100 人分の多様性ではなく、実質的に一人分の情報である。</p>
 <p>制度の側では、この条件を満たす試みがある。ジェイムズ・フィシュキンの討論型世論調査は、無作為抽出の市民に、均衡のとれた資料と専門家への質問の機会を与えて議論させ、その前後で意見がどう変わるかを測る。アイルランドの市民議会は、無作為抽出の市民が、長期間にわたって専門家の説明を聞き、討議して勧告を出し、その勧告が国民投票を経て憲法改正に至った例が、国際的に検討されている。 <sup id="fnref-46-1"><a href="#ref-46">[46]</a></sup><sup id="fnref-47-1"><a href="#ref-47">[47]</a></sup> ただし、選挙で選ばれていない市民の勧告に、どんな民主的権威があるのかという、正当性の問題は残る。</p>
 <div class="note">集合知の議論では、「多様性は能力に勝る」というホンとペイジの定理（ 2004 年）がしばしば引かれる。ランデモアの『民主的理性』は、これを民主主義の認識上の擁護に用いた。だが、トンプソンは、定理の条件が実質的な内容を持たず、経験的な主張を支えないと数学の側から批判している。標語は、定理が述べることよりも強い主張として流通している。 <sup id="fnref-48-1"><a href="#ref-48">[48]</a></sup><sup id="fnref-49-1"><a href="#ref-49">[49]</a></sup><sup id="fnref-50-1"><a href="#ref-50">[50]</a></sup></div>
 
-<h3 id="sec6-5">6.5 デューイとリップマン</h3>
+<h3 id="sec6-5"><span class="ntag">6.5</span>デューイとリップマン</h3>
 <p>以上の論点の多くは、 1920 年代の米国で、二人の思想家によって一度戦われている。ウォルター・リップマンは、『世論』で、現代社会は複雑で、市民が直接経験できる範囲を超えており、市民が政治について持っているのは、ステレオタイプからなる頭の中の疑似環境にすぎないと論じた。続く『幻の公衆』では、あらゆる問題に通じた「全能の市民」は幻想であり、統治は情報を持つ専門家が担うべきだと述べた。 <sup id="fnref-51-1"><a href="#ref-51">[51]</a></sup> この診断は、第 3 章の知見を先取りしている。</p>
 <p>ジョン・デューイは 1927 年の『公衆とその諸問題』で、診断をほぼ認めたうえで、処方を拒んだ。専門家が政策を決めるとしても、何が問題かを定義できるのは、帰結を被る人々だけである。専門知は、解決の手段では優越するが、問題の設定では優越しない。デューイにとって、公衆が無力に見えるのは、公衆が自分自身を認識する手段を欠くためで、処方は、公衆の役割を縮めることではなく、教育、報道、社会科学の公共的な役割を通じて、探究の条件を改善することだった。 <sup id="fnref-52-1"><a href="#ref-52">[52]</a></sup></p>
 <p>この対立は決着していない。しかし、一つのことは言える。「有権者は判断能力を欠く」という経験的な観察から、「だから権限を縮めるべきだ」という規範的な結論は、自動的には出てこない。そこには、「では、誰が問題を定義するのか」という、独立した問いが挟まっている。</p>
 
-<h3 id="sec6-6">6.6 負けた側に「次」があること</h3>
+<h3 id="sec6-6"><span class="ntag">6.6</span>負けた側に「次」があること</h3>
 <p>民主主義を多数決と同一視すると、 51% の人々は、 49% の人々の権利を自由に処分できる。次の選挙の廃止も、多数決で決められる。この帰結が受け入れがたいのは、私たちが民主主義に、多数決以外のものを含めているからである。立憲民主主義は、基本的人権、法の支配、権力分立、適正手続、司法審査といった、多数派が変更できない領域をつくる。そこには、多数派の意思を制約する仕組みが、選挙で選ばれていない裁判官によって運用されるという、反多数決主義的難点がある。ジェレミー・ウォルドロンは、権利について人々の意見が一致しない以上、権利の内容を最終的に決める権限を非選出の裁判官に与えることは、それ自体が民主的な難点を抱えると論じた。 <sup id="fnref-53-1"><a href="#ref-53">[53]</a></sup></p>
 <p>この難問に、時間の視点が光を当てる。ある選挙で少数派だった集団が、次の選挙で多数派になりうる、という可能性が制度として保証されているかどうかが、決定的である。この可能性こそが、敗者が結果を受け入れる理由だからである。少数派の権利の保護は、発言し、組織し、批判し、対抗する能力を、負けた側にも残して、「次」を実質的にするための条件である。民主主義の本質は、誰が勝つかではなく、負けた側が次に勝つ可能性を制度として保持しているかにある。</p>
 <p>ウォルドロンは、人々が何が正しいかについて根本的に意見を異にしながら、それでも共同の決定を下さなければならない状況を、「政治の情況」と呼んだ。合意があるなら政治は要らず、決定が要らないなら政治は要らない。民主主義とは、多数派が望むことを行う制度ではない。意見が一致しない人々が、同じ政治共同体の中で共存し、共同の決定を下し、負けた側が次に挑戦できるようにするための制度である。</p>
 
-<h2 id="sec7">7. 結び――「民意」が届くということの五つの意味</h2>
+<h2 id="sec7"><span class="gtag">7</span>結び――「民意」が届くということの五つの意味</h2>
 <p>冒頭の三つの前提に、順に答える。</p>
 <p>前提Ⅰ（民意は集計の前に存在する）は、論理の水準で支持されない。コンドルセの循環、アローの不可能性定理、ギバードとサタースウェイトの操作可能性定理は、集計規則が民意を発見するのではなく、構成することを示す。メイの定理は、その困難が、選択肢が三つ以上あることから生じることを、対比で明らかにする。</p>
 <p>前提Ⅱ（個人は安定した選好を持つ）は、部分的にしか成り立たない。選好は、しばしば質問の場で構成され、党派性に導かれる。ただし、有権者は愚かではない。近道は、情報環境が質を保つ限り、合理的に働く。左右という語に至っては、水準・地域・時点によって連動の仕方が違う複数の軸を、一つに圧縮している。</p>
@@ -541,7 +611,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> 総務省・各報道機関が公表した第 51 回衆議院議員総選挙（ 2026 年 2 月 8 日）の確定結果。</li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Marquis de Condorcet, <em>Essai sur l'application de l'analyse à la probabilité des décisions rendues à la pluralité des voix</em>, 1785 。</li>
@@ -601,5 +670,60 @@
 </div>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

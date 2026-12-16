@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>集団同一性と内集団バイアス――なぜ「自分たちの集団」というだけで評価が変わるのか</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -222,17 +270,17 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 序論――なぜ「集団」というだけで態度が変わるのか</h2>
+<h2 id="sec1"><span class="gtag">1</span>序論――なぜ「集団」というだけで態度が変わるのか</h2>
 <p>母校のスポーツチームが勝つと、自分が何もしていないのに誇らしい。出身地が話題になったニュースで、自分とは無関係な出来事なのに、悪く言われると少し腹が立つ。逆に、自分が所属したこともない集団に対しては、何の感情も動かない。これらはいずれも、ごくありふれた経験である。しかし、よく考えると奇妙でもある。個人としての自分には、何の変化も起きていない。変わったのは、ある集団が「自分たちの集団」だと分類されたという、ただそれだけの事実である。</p>
 <p>この「ただそれだけの事実」が、なぜ評価や感情、ときには資源の配分までも変えてしまうのか。本稿の目的は、社会的アイデンティティ理論・最小条件集団パラダイム・内集団びいきの動機づけ理論を中心に、この問いを検討することにある。内集団びいきは病理でも特殊な現象でもなく、実証的に繰り返し確認されてきた認知の標準的な作動である。ただし、なぜそれが生じるのかという動機づけの説明には、現在も議論の余地が残る複数の仮説が並立している。本稿はそのいずれか一つを唯一の正解として断定せず、確立した実証知見と、議論の余地がある理論的説明とを書き分けながら進める。扱う理論の多くは、既存の三本――羨望と順位形成の構造を扱った<a href="social-comparison-theory.html">社会的比較の理論と構造</a>、性暴力被害者への非難を扱った<a href="victim-blaming-psychology.html">被害者非難をめぐる社会心理学的考察</a>――と同じ「比較・序列・正当化」という関心軸の上に位置する。個人と個人の比較ではなく、集団と集団の比較が主題になる点が、これら既存記事との違いである。</p>
 <p>人間は、他者を個人として評価する前に、しばしば「その人がどの集団に属するか」という情報を先に処理する。出身、所属、支持するチーム、使う言語、時には着ている服の色。これらの手がかりは、対象の個人的な性質について何一つ教えてくれないにもかかわらず、評価に影響を与える。本稿が検討するのは、この「集団への分類」という、それ自体としては中立的なはずの認知操作が、なぜ評価の偏り――<strong>内集団びいき (ingroup favoritism)</strong>――を生み出すのかという問いである。</p>
 <p>内集団びいきとは、自分が所属する集団（内集団）のメンバーを、所属しない集団（外集団）のメンバーよりも好意的に評価し、資源配分や協力行動において優遇する傾向を指す。この現象を理解するための出発点として、心理学者ヘンリー・タジフェルは 1970 年、 <em>Scientific American</em> 誌に発表した論文で次のように問いを立てた。人が他集団を差別的に扱うために、いったいどれほどの利害対立や歴史的な敵対関係が必要なのか、という問いである <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。この問いへの答えは、本稿の第 3 章で見るとおり、直観に反するものだった。</p>
 <p>本稿はまず、内集団びいきの理論的な基盤である社会的アイデンティティ理論を確認し（第 2 章）、その理論を裏づけた実験群である最小条件集団パラダイムを検討する（第 3 章）。次に、なぜこの偏りが生じるのかという動機づけの水準の説明を、対立する複数の仮説を公平に並べたうえで検討し（第 4 章）、「内集団への愛」と「外集団への憎しみ」という、しばしば混同される二つの現象を区別する（第 5 章）。さらに、集団間の比較が敵意にまでエスカレートする条件を検討し（第 6 章）、現代の情報環境における応用として SNS 上の党派性に触れたのち（第 7 章）、内集団バイアスの位置づけについて結論する（第 8 章）。</p>
 
-<h2 id="sec2">2. 社会的アイデンティティ理論の基礎――個人的アイデンティティと社会的アイデンティティ</h2>
+<h2 id="sec2"><span class="gtag">2</span>社会的アイデンティティ理論の基礎――個人的アイデンティティと社会的アイデンティティ</h2>
 <p>タジフェルとジョン・ターナーが 1979 年に提示した<strong>社会的アイデンティティ理論 (social identity theory)</strong>は、人の自己概念が単一のものではなく、二つの異なる水準から構成されると考える <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。一つは<strong>個人的アイデンティティ (personal identity)</strong>であり、性格、能力、個人的な人間関係など、他者との比較において自分を個体として際立たせる属性である。もう一つは<strong>社会的アイデンティティ (social identity)</strong>であり、自分がどの集団（国籍、職業、支持政党、出身校、趣味のコミュニティなど）に属しているかという自己認識と、その所属に付随する感情的・価値的な意味づけである。</p>
 <p>タジフェルとターナーの理論では、自己概念がこの二つの極のあいだを状況に応じて移動すると想定される。ある状況では自分を「個人としての A さん」として認識し、別の状況では自分を「 A チームの一員」として認識する。後者の水準――社会的アイデンティティ――が際立った状態を、ジョン・ターナーらはのちに<strong>自己カテゴリー化理論 (self-categorization theory)</strong>としてさらに体系化した <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。この理論によれば、社会的アイデンティティが際立つと、人は自分自身を、内集団の典型的なメンバー像に近い、いわば没個性化された存在として認識するようになる。</p>
-<h3 id="sec2-1">2.1 社会的アイデンティティ理論が想定する三つの過程</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>社会的アイデンティティ理論が想定する三つの過程</h3>
 <p>社会的アイデンティティ理論は、内集団びいきに至る過程を、おおむね次の三段階として説明する。</p>
 <table class="cards">
 <thead><tr><th>過程</th><th>内容</th></tr></thead>
@@ -244,7 +292,7 @@
 </table>
 <p>この枠組みの核心は、集団への所属が、単なる分類のラベルではなく、<strong>自己評価と結びついた心理的資源</strong>として機能するという点にある。自集団の地位が高いと評価されれば、それは間接的に自己の肯定的な評価につながり、自集団の地位が低いと評価されれば、自己評価にも負の影響が及びうる。この結びつきこそが、なぜ人が自分の個人的な利害とは無関係に見える集団間の優劣に、しばしば強く反応するのかを説明する理論的な土台になる。</p>
 
-<h2 id="sec3">3. 最小条件集団パラダイム――意味のない基準でも内集団びいきは生じる</h2>
+<h2 id="sec3"><span class="gtag">3</span>最小条件集団パラダイム――意味のない基準でも内集団びいきは生じる</h2>
 <p>社会的アイデンティティ理論のうち、最も驚くべき、そして最も繰り返し検証されてきた主張は、内集団びいきが生じるために<strong>利害の対立も、既存の敵意も、直接の接触さえも必要ではない</strong>という点である。この主張を実証したのが、タジフェル、ビリグ、バンディ、フラマンが 1971 年に発表した一連の実験、いわゆる<strong>最小条件集団パラダイム (minimal group paradigm)</strong>である <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。</p>
 <div class="box">
 <strong>実験の骨子</strong><br>
@@ -253,16 +301,16 @@
 <p>結果は明確だった。参加者は、内集団のメンバーに対して外集団のメンバーよりも多くの報酬を割り当てる傾向を、一貫して示した <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。さらに注目すべき点として、参加者に与えられた選択肢のなかには「両グループの合計利益を最大化する配分」と「内集団と外集団の差を最大化する配分」が競合する場合があったが、参加者はしばしば後者――絶対的な利益の大きさよりも、内集団と外集団の<strong>相対的な差</strong>を優先する配分――を選んだ。自分の所属グループへの絶対的な利益ではなく、外集団との差そのものが、選好の対象になっていたということである。</p>
 <p>この結果が示すのは、内集団びいきが、過去の対立の記憶や、資源をめぐる現実の利害対立、あるいは個人的な利己心のみによって説明されるものではない、という点である。<strong>意味のないカテゴリーへの分類という、それだけの操作</strong>が、集団間の評価の偏りを引き起こすのに十分だった。この知見は、その後数十年にわたり、被験者の年齢・文化・カテゴリーの基準を変えながら繰り返し再現され、社会心理学における最も頑健な知見の一つとして確立している。</p>
 
-<h2 id="sec4">4. なぜ内集団びいきは生じるのか――動機づけをめぐる複数の仮説</h2>
+<h2 id="sec4"><span class="gtag">4</span>なぜ内集団びいきは生じるのか――動機づけをめぐる複数の仮説</h2>
 <p>最小条件集団パラダイムが「内集団びいきは、些細な分類だけで生じる」という<strong>事実</strong>を確立したのに対し、「では、なぜそれが生じるのか」という<strong>動機づけの説明</strong>については、現在も複数の仮説が並立しており、単一の説明に決着しているわけではない。本章では、代表的な二つの仮説を、それぞれの論者が主張しうる最も強い形で提示する。</p>
-<h3 id="sec4-1">4.1 自己高揚仮説――肯定的な社会的アイデンティティへの動機</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>自己高揚仮説――肯定的な社会的アイデンティティへの動機</h3>
 <p>第一の仮説は<strong>自己高揚仮説 (self-esteem hypothesis)</strong>と呼ばれる。ドミニク・エイブラムズとマイケル・ホッグが 1988 年に整理した定式化によれば、人には肯定的な自己評価を維持・向上させたいという基本的な動機があり、社会的アイデンティティ理論の枠組みのもとでは、自集団を他集団よりも優れたものとして評価すること（内集団びいき）が、その肯定的な自己評価を得るための手段になる <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。この仮説の強い形を採れば、内集団びいきを行った人は自尊心が高まり、逆に自尊心が脅かされた人ほど、それを回復する手段として内集団びいきに訴えやすくなる、という双方向の予測が導かれる。</p>
 <p>この仮説は直観的な説得力を持つ一方、実証研究の評価は割れている。マーク・ルービンとマイルズ・ヒューストンが 1998 年に行った 40 件以上の研究のレビューでは、「内集団びいきが自尊心を高める」「自尊心の低さが内集団びいきを動機づける」という、仮説の全面的かつ無限定な形については、一貫した支持が得られなかったと報告されている <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。ルービンとヒューストンは、この不一致が仮説そのものの誤りというより、先行研究の多くが「全般的な性格特性としての自尊心」を測定しており、社会的アイデンティティ理論が本来想定する「特定の社会的状況における状態としての自尊心」を測定していなかったことに起因する可能性を指摘し、より限定された形での仮説の再定式化を提案している。したがって、自己高揚仮説は「完全に反証された」わけでも「無条件に確立された」わけでもなく、<strong>どのような条件のもとで、どのような種類の自尊心について成り立つのかが、なお検討途上にある仮説</strong>という位置づけが妥当である。</p>
-<h3 id="sec4-2">4.2 不確実性低減仮説――自己と世界を予測可能にする動機</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>不確実性低減仮説――自己と世界を予測可能にする動機</h3>
 <p>第二の仮説は、ホッグが発展させた<strong>不確実性低減理論 (uncertainty-identity theory)</strong>である。この理論は、人が集団に同一化する根本的な動機を、自尊心の追求ではなく、<strong>自己や世界についての主観的な不確実性を低減したいという欲求</strong>に置く <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。集団に所属し、その集団の規範やアイデンティティを自己に取り込むことは、「自分が何者で、どう振る舞うべきか」という問いに、明確な指針を与える。集団への同一化が特に強まるのは、個人的なアイデンティティが脅かされたり、自己概念が不安定になったりする状況――たとえば、大きな社会変動や、個人としての立場が不明瞭な状況――であるとされる。</p>
 <p>自己高揚仮説と不確実性低減仮説は、互いに排他的な主張ではない。両者は、集団への同一化と内集団びいきが果たしうる異なる心理的機能（肯定的な自己評価の獲得と、認知的な不確実性の低減）を指摘しており、一方が他方を反証するものではなく、状況によって、あるいは併存する形で作用しうる、複数の動機づけ経路として理解するのが妥当である。本稿は、いずれの仮説がより「正しい」かを断定しない。確立しているのは、内集団びいきという<strong>現象</strong>そのものの頑健さであり、その背後にある<strong>動機づけの完全な説明</strong>は、なお開かれた研究課題である。</p>
 
-<h2 id="sec5">5. 「内集団への愛」と「外集団への憎しみ」は別のものである</h2>
+<h2 id="sec5"><span class="gtag">5</span>「内集団への愛」と「外集団への憎しみ」は別のものである</h2>
 <p>内集団びいきという現象は、しばしば「外集団への敵意」と同一視される。しかし、この二つを安易に同一視することは、この分野の研究が積み重ねてきた重要な区別を見失わせる。<a href="social-comparison-theory.html#sec7">社会的比較の理論と構造</a>第 7 章が「集団への愛と、認められたい欲求は別のものだ」として整理したのと同じ種類の注意が、ここでも要る。</p>
 <p>心理学者マリリン・ブリューワーは 1999 年、この論点を体系的に検討したレビュー論文で、民族中心主義・内集団びいき・偏見をめぐる従来の研究の多くが、「内集団への愛」と「外集団への憎しみ」を相互に結びついた一つの現象として暗黙に前提してきたことを指摘した <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。しかし、異文化間の研究と実験室実験の双方から得られる証拠は、この前提とは異なる像を支持する。ブリューワーによれば、内集団への同一化は、必ずしも外集団への否定的な態度とは結びついておらず、内集団びいきや集団間の差別の多くは、外集団への直接的な敵意によってではなく、<strong>内集団メンバーへの優遇的な取り扱い</strong>によって動機づけられている。</p>
 <p>この区別を、第 3 章で見た最小条件集団パラダイムに当てはめると理解しやすい。あの実験で観察されたのは、外集団のメンバーへの積極的な害意ではなく、内集団のメンバーへの相対的な優遇だった。参加者は外集団を「憎んで」いたわけではない。ただ、内集団をより多く「 favor （優遇）」していたにすぎない。この区別は些細な言葉の違いではない。「内集団への愛」は、外部からの脅威が存在しない状況でも生じうる、いわば集団への同一化の標準的な作動であるのに対し、「外集団への憎しみ」は、それとは別の条件――次章で検討する、資源の希少性や象徴的な脅威の知覚――が加わって初めて前面化する現象だからである。</p>
@@ -270,16 +318,16 @@
 <strong>整理</strong><br>「自分たちの集団を好ましく思うこと」それ自体は、他集団への敵意を必然的に含意しない。集団への愛着や誇りを、直ちに排外主義や敵意の兆候として扱う議論は、この区別を見落としている可能性がある。
 </div>
 
-<h2 id="sec6">6. 集団間の比較がエスカレートする条件――資源の希少性と現実的葛藤理論</h2>
+<h2 id="sec6"><span class="gtag">6</span>集団間の比較がエスカレートする条件――資源の希少性と現実的葛藤理論</h2>
 <p>前章で確認したとおり、内集団びいきは必ずしも外集団への敵意を伴わない。では、単なる優遇のレベルを越えて、集団間の関係が明確な敵意や葛藤にまでエスカレートするのは、どのような条件のもとでなのか。</p>
-<h3 id="sec6-1">6.1 現実的葛藤理論――資源をめぐる競合</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>現実的葛藤理論――資源をめぐる競合</h3>
 <p>この問いに対する古典的な回答が、心理学者ムザファー・シェリフらが 1949 年から 1954 年にかけて行った一連のフィールド実験、通称<strong>ロバーズケーブ実験</strong>に基づく<strong>現実的葛藤理論 (realistic conflict theory)</strong>である <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。この実験では、互いに面識のない少年たちが夏季キャンプで二つの集団に分けられ、まず各集団内での結束を形成する期間を経たのち、賞品を懸けた競技という形で、二つの集団が明確な利害の対立（勝者総取りの資源配分）に置かれた。</p>
 <p>この段階で、集団間には敵対的な態度や行動――相手集団への蔑称、対立、時には実際の衝突――が急速に生じた。シェリフらの結論は、集団間の敵意は、個々のメンバーの性格や既存の偏見からではなく、<strong>集団間で限られた資源（この場合は賞品と、それに伴う優越の地位）をめぐる、客観的な利害の対立</strong>から生じるというものだった。この理論のもう一つの重要な含意は、対立の逆もまた成り立つという点である。実験の後半では、両集団が協力しなければ達成できない<strong>上位目標 (superordinate goals)</strong>――故障した給水設備の修理など――を設定することで、集団間の敵意が緩和されたことも報告されている。</p>
-<h3 id="sec6-2">6.2 最小条件集団パラダイムと現実的葛藤理論の関係</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>最小条件集団パラダイムと現実的葛藤理論の関係</h3>
 <p>ここで、第 3 章の最小条件集団パラダイムとの関係を整理しておく必要がある。最小条件集団パラダイムは、利害の対立が一切ない状況でも内集団びいきが生じることを示した。一方、現実的葛藤理論は、実際の資源をめぐる対立が加わると、単なる優遇を超えた明確な敵意が生じることを示した。この二つは矛盾する知見ではない。むしろ、<strong>内集団びいきという基底的な傾向（最小条件集団パラダイムが示す土台）の上に、現実の資源競合（現実的葛藤理論が示す条件）が加わることで、敵意という、より強い反応が上乗せされる</strong>という、段階的な関係として理解するのが妥当である。</p>
 <p>集団間の脅威は、物質的な資源だけに限られない。心理学者ウォルター・ステファンとクッキー・ステファンの<strong>統合的脅威理論</strong>は、資源・安全に関わる<strong>現実的脅威</strong>と、価値観・世界観・文化的アイデンティティに関わる<strong>象徴的脅威</strong>を区別する <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。相手集団が自分たちの資源を直接奪っているわけではなくとも、「自分たちの価値観や存在そのものが軽視されている」という象徴的な脅威の知覚は、現実的な資源競合と同じように、集団間の敵意を強める方向に働きうる。社会的アイデンティティ理論の予測（第 2 章）とあわせて考えれば、集団間の境界が明確で越えがたく、かつ地位の格差が不当・不安定だと認識されている場合には、こうした脅威の知覚がとりわけ強い反応を引き起こしやすい。</p>
 
-<h2 id="sec7">7. 現代的応用―― SNS 上の党派性と「陣営」形成</h2>
+<h2 id="sec7"><span class="gtag">7</span>現代的応用―― SNS 上の党派性と「陣営」形成</h2>
 <p>ここまでの理論は、いずれも対面での集団を対象にした研究に基づく。現代の情報環境、とりわけ SNS 上での「陣営」形成に、これらの理論をどこまで適用できるだろうか。</p>
 <p>政治学者シャント・アイエンガーとショーン・ウェストウッドは 2015 年、アメリカの有権者を対象にした研究で、支持政党という所属集団への感情的な同一化――<strong>感情的分極化 (affective polarization)</strong>――が、政策上の意見の対立という実質的な内容から、ある程度独立した形で強まっていることを報告した <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。この研究が示す一つの含意は、支持政党という集団への態度が、人種などの伝統的な社会集団への態度と同程度か、それ以上に強い自動的な選好や忌避を伴いうるという点である。</p>
 <div class="box">
@@ -287,16 +335,15 @@
 </div>
 <p>具体例を挙げる際には、特定の政党や政治家個人を名指しで断定的に評価することを避ける。たとえば、ある争点について賛否が分かれる場面で、議論の内容そのものよりも「どちらの陣営の発言か」という所属情報が先に評価を左右してしまうという現象は、左右いずれの立場にも生じうる、党派性一般に共通する構造として観察されている。オンラインの情報環境がこの傾向を強めているのか、単に可視化しているだけなのかについては、確立した結論はなく、今後の実証研究の蓄積を待つ必要がある。</p>
 
-<h2 id="sec8">8. 結論――内集団バイアスは病理ではなく認知の default である</h2>
+<h2 id="sec8"><span class="gtag">8</span>結論――内集団バイアスは病理ではなく認知の default である</h2>
 <p>本稿で検討してきた知見を総合すると、次のように整理できる。内集団びいきは、特定の性格や特殊な状況にのみ生じる例外的な現象ではない。最小条件集団パラダイムが示したとおり（第 3 章）、意味のない基準による分類だけで、利害の対立も既存の敵意もない状態で生じる、いわば<strong>認知の default （初期設定）</strong>である。この傾向は、それ自体としては病理でも道徳的な欠陥でもない。第 5 章で確認したとおり、内集団への愛着は、必ずしも外集団への敵意を意味しない。</p>
 <p>それでも、この基底的な傾向は、第 6 章・第 7 章で見た条件――資源の希少性、地位格差の不当性・不安定性の知覚、象徴的な脅威――が加わることで、単なる優遇を超えた明確な敵意へとエスカレートしうる。したがって、実践的な含意は次の二点に整理できる。第一に、集団間の対立を「悪意ある個人の集まり」として道徳的に断罪するのではなく、どのような条件がエスカレーションを引き起こしているのかという構造の問題として捉えること。第二に、シェリフらが示した上位目標の設定（第 6 章）に加え、心理学者トーマス・ペティグルーとリンダ・トロップが 2006 年に 500 件以上の先行研究を統合したメタ分析で確認した<strong>集団間接触</strong>の効果――適切な条件のもとでの集団間の接触が偏見を減らす効果は、幅広い対象・状況にわたって頑健に観察されている <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> ――など、実証的に裏づけられた介入手段が存在することを踏まえ、個人・制度の双方の水準で、対立の緩和に取り組む余地があること。</p>
-<h3 id="sec8-1">8.1 道徳的判断の二重過程理論との接続について</h3>
+<h3 id="sec8-1"><span class="ntag">8.1</span>道徳的判断の二重過程理論との接続について</h3>
 <p>本稿の主題である内集団びいきは、集団に関わる評価の多くが、熟慮に先立つ速い直観的な判断として生じることを示唆する。この点は、道徳心理学における<strong>二重過程理論</strong>――心理学者ジョナサン・ハイトが提示した社会的直観主義モデル（道徳的判断はしばしば直観が先に生じ、理由づけは事後的に構成される、とする立場）<sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> や、ジョシュア・グリーンらの fMRI 研究が示した、道徳的ジレンマにおける情動的処理と熟慮的処理の並存 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> ――と接続しうる論点である。「内集団のメンバーを弁護し、外集団のメンバーを非難する」という判断が、まず直観的に生じ、理由づけがあとから構成されるという可能性は、内集団びいきと道徳的判断の二重過程理論を橋渡しする、興味深い検討課題である。<a href="free-will-and-determinism.html#sec6">自由意志と決定論</a>第 6 章で扱った、自由意志への信念が不正行為の抑制に関わるという知見 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> も、道徳的判断が単なる論理的推論以上の、心理的な足場を必要とすることを示す点で、遠く共鳴する。ただし、これらの接続を本格的に検討することは本稿の範囲を超える。道徳的判断の二重過程理論そのものは、別稿の<a href="moral-judgment-reason-and-intuition.html">道徳判断は理由から生まれるか</a>で検討している。</p>
 <p>他人の集団が敗れたからといって、あなたの集団が勝ったことにはならない。それでも、自分の所属する集団が引き合いに出されただけで、心が動く。この反応は、意志の弱さでも、特殊な悪意でもない。それは、集団という単位で世界を理解しようとする、人間の認知にあらかじめ組み込まれた作動である。問題は、この作動そのものを消去することではない。集団への同一化にともなう評価の偏りが、いつ、いかなる条件のもとで、単なる優遇から敵意へと踏み越えるのかを見極め、その一線の手前で踏みとどまる仕組みを、個人と制度の双方に用意しておくことである。</p>
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> Tajfel, H. (1970). Experiments in intergroup discrimination. <em>Scientific American</em>, 223 (5), 96–102.</li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> Tajfel, H., &amp; Turner, J. C. (1979). An integrative theory of intergroup conflict. In W. G. Austin &amp; S. Worchel (Eds.), <em>The Social Psychology of Intergroup Relations</em>(pp. 33–47). Brooks/Cole.</li>
@@ -321,5 +368,60 @@
 </p>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

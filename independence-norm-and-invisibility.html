@@ -4,180 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>自立という規範は、誰を見えなくしているか――依存批判とケア倫理からの再定位</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 </style>
 </head>
@@ -242,61 +290,61 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 自立した主体という理論的前提</h2>
+<h2 id="sec1"><span class="gtag">1</span>自立した主体という理論的前提</h2>
 
-<h3 id="sec1-1">1.1 自由主義的主体という出発点</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span>自由主義的主体という出発点</h3>
 <p>近代以降の政治理論の多くは、理性的に目的を選び、その選択の帰結に責任を負う個人を、権利と義務の帰属主体として理念化してきた。契約論的な正義論の代表例であるロールズの理論では、社会の基本構造を導く出発点として、当事者はしばしば「正常な範囲で身体的・精神的能力を備えた」市民として想定される。この想定は、重い障害や生涯にわたる依存という問題を、正義の基礎理論そのものではなく、理論が確立したあとの段階で扱うべき事柄として位置づける効果を持つ。この抽象化には理論的な利点もある。個人の意思決定を家族や集団の意向から切り離し、恣意的な支配や過度な介入からの自由を確保する規範的な足場を与えるからである。</p>
 <p>しかし、この主体像は暗黙のうちに、身体的な依存を経験しない、あるいは経験したとしてもそれを一時的な逸脱として処理できる存在を標準としている。アラスデア・マッキンタイアは、独立して実践的に推論する能力そのものを否定したのではなく、その能力自体が養育や共同体の支えによって形成されるものであり、依存を認める徳と切り離せないと論じた <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。人間を「依存的な合理的動物」として捉え直すことは、独立した理性を退けることではなく、その理性が成立する条件を正しく見ることを意味する。乳幼児期、疾病、障害、老いにおいて、他者の身体的・認知的支援なしに生存し得る者はいない。にもかかわらず、こうした契約論的な理論の少なくない部分は、この事実を正義の基礎理論そのものではなく、理論が確立したあとに付加的に処理すべき「特殊事例」として扱ってきた。</p>
 
-<h3 id="sec1-2">1.2 依存が周辺化される三つの機制</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>依存が周辺化される三つの機制</h3>
 <p>依存が理論的・制度的に周辺化される機制は、単一ではない。第一に、依存を支える労働――授乳、排泄介助、見守り、情緒的な支え――の多くが家庭という私的領域に配置され、公共的な制度設計の対象から外れる。第二に、依存する側の人が「本来ならば自立しているべき主体」からの逸脱として語られることで、支援を受けること自体に否定的な意味が付与される。第三に、依存を人生の一時的な例外と見なすことで、依存が実際には誰もが経験しうる、生涯を通じた条件であるという事実が見えにくくなる。しかもこれら三つの機制は独立に働くのではなく、互いを補強しながら、支援する者とされる者の双方を制度的な視野の外に置く。</p>
 <p>ここでの依存は、単一の現象ではない。少なくとも、 (1) 生存や日常生活に不可欠なケアへの依存、 (2) 交通・教育・市場など社会基盤を介した相互依存、 (3) 支援者や組織の裁量に生活の細部が左右されることで生じる支配・強制、を区別する必要がある。依存を人生の条件として肯定することは、この三つ目の支配や強制までも当然のものとして受け入れることを意味しない。</p>
 
-<h2 id="sec2">2. 依存批判の系譜</h2>
+<h2 id="sec2"><span class="gtag">2</span>依存批判の系譜</h2>
 
-<h3 id="sec2-1">2.1 依存的合理的動物としての人間</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>依存的合理的動物としての人間</h3>
 <p>マッキンタイアの議論が示すのは、依存を人間の本性から除外した理論は、徳や共同体的な相互扶助の意味を正しく位置づけられないという批判である <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。人が実践的な理性を発揮できるようになる過程それ自体が、養育者や教師、共同体からの支援に依存しており、「自立した理性」は依存の対極にあるのではなく、依存を経た先に、依存に支えられながら成立する能力である。この見方に立てば、依存する人を自立という理想からの欠落態として描く発想そのものが、理論的な誤りを含んでいることになる。</p>
 
-<h3 id="sec2-2">2.2 依存労働と二次的依存</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>依存労働と二次的依存</h3>
 <p>エヴァ・フェダー・キテイは、依存する人を直接に世話する労働を「依存労働」と呼んだ <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。依存する人を支える責任を担う人もまた、そのケア労働のために所得や社会保障、時間の余裕を失い、他者や制度に依存せざるを得ない状態に置かれうる。キテイは、このケア担い手側に派生する不利を「二次的依存」として論じた。二次的依存は、ケアを受ける人が経験する一次的な依存と同一のものではなく、ケア責任を引き受けることから派生する不利という点に特徴がある。キテイはこの構造を踏まえ、依存労働への配慮を個々の家族の善意に委ねるのではなく、依存する人とケア担い手の双方にとって持続可能なケア関係を支える社会的責任（「ドゥーリア」）として制度化する必要を説く。依存する人への配慮と、依存労働を担う人への配慮は、別個の課題ではなく、一つの制度設計のなかで同時に扱われるべき課題である。</p>
 
-<h2 id="sec3">3. ケア倫理と正義論の接続</h2>
+<h2 id="sec3"><span class="gtag">3</span>ケア倫理と正義論の接続</h2>
 
-<h3 id="sec3-1">3.1 具体的な他者への応答としてのケア</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>具体的な他者への応答としてのケア</h3>
 <p>ジョアン・トロントとベレニス・フィッシャーは、ケアを個人の感情や美徳に閉じず、「私たちの世界を維持し、継続させ、修復するために行うすべての活動」として広く定義した <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。この定義のもとでは、ケアは家族への愛情に限定されず、身体や生活環境を保ち、人が暮らせる世界を支える活動全般を含む。トロントは後の著作で、この定義を踏まえてケアという実践を、他者の必要に気づく「関心」、必要に応答する責任を引き受ける「責任」、実際に世話をする技能を発揮する「有能性」、そしてその応答が受け手にとって適切だったかを問う「応答性」という、複数の局面とそれぞれに対応する倫理的要素として体系化した <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。</p>
 <p>この枠組みの意義は、ケアを単なる心がけの問題から、誰が気づき、誰が責任を引き受け、誰が実行し、その結果がどう評価されるかという、分業と検証の対象へと開く点にある。ケアは善意だけでは完了しない。必要に気づく人がいても、時間や人手、資金がなければ支援は提供できず、支援が用意されていても、受け手の意向を確かめずに一律の方法を押しつければ、応答性を欠いた不十分なケアにとどまる。</p>
 
-<h3 id="sec3-2">3.2 権利論とケア倫理は競合しない</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>権利論とケア倫理は競合しない</h3>
 <p>ケア倫理に対しては、身近な関係を重んじる倫理が、公平な権利や普遍的なルールを弱めるのではないかという懸念が向けられてきた。家族だからという理由で無償の世話を当然視したり、「本人のため」という名目で本人の意思決定を無視したりする事態は、関係を重んじる倫理のもとでも現実に起こりうる。関係性への配慮だけでは、誰が決定権を持つのか、負担が不公平に偏っていないかを保証できない。</p>
 <p>それゆえ、ケアと権利を対立させる必要はない。権利は、支援を受ける人が恣意的な扱いに抗するための土台を与え、ケア倫理への注目は、その権利を実際に行使するために必要な支援と関係性を可視化する。依存労働を制度的責任として位置づけるキテイの議論は、まさにこの二つの接続点にある <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> ――依存する人の権利を実質化するには、依存労働を担う人の生活条件を保障することが不可欠だという主張である。</p>
 
-<h2 id="sec4">4. 支援を受ける者の不可視化</h2>
+<h2 id="sec4"><span class="gtag">4</span>支援を受ける者の不可視化</h2>
 
-<h3 id="sec4-1">4.1 保護のパターナリズムと選択の空洞化</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>保護のパターナリズムと選択の空洞化</h3>
 <p>介護や医療の現場では、安全や効率を理由に、本人の希望より支援者側の判断が優先される場面がありうる。たとえば、転倒を避けるために外出を制限する、業務上の都合で食事や入浴の時間を固定する、といった対応がそれである。こうした対応が本人の希望を確かめずに行われる場合、危険の回避だけが目的化し、本人が大切にする生活上の自由や活動が過度に狭められることになる。</p>
 <p>ここで生じるのは、支援を提供しているという事実によって、本人の選択が形式的には尊重されているように見えながら、実質的な選択肢が乏しいために自己決定が空洞化する事態である。自律の尊重とは、支援者がすべてのリスクを引き受けて本人の望みをそのまま実現することではなく、リスクや選択肢を本人に理解できる形で説明し、決定を見直す機会を確保し続けることを意味する。</p>
 
-<h3 id="sec4-2">4.2 地域生活の権利という視座</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>地域生活の権利という視座</h3>
 <p>国連障害者権利条約第 19 条は、障害のある人が他の人々と平等に地域社会で生活する権利、生活の場所や誰と住むかを選ぶ機会、そして地域での生活と包摂を支える在宅・居住・地域支援サービスへのアクセスを定めている <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。国連障害者権利委員会は一般的意見第 5 号で、この「自立した生活」が一人で暮らすことを必ずしも意味せず、本人が自らの生活様式や日々の活動を選び、コントロールできることを指すと説明している <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。本人が生活の場所や相手、支援のあり方を選べるよう、必要な支援を地域で利用できることそのものが焦点である。</p>
 <p>この視座は、支援の有無を自立の指標とする発想を退ける。問われるべきは、支援を受けながら自分の生活を形づくれるかどうかであり、選択肢が制度上一覧されているだけでは足りない。費用、地域における供給量、情報の分かりやすさ、そして障害や介護の程度が変化した後も同じ場所に住み続けられるかどうかが、選択の実質を左右する。</p>
 
-<h2 id="sec5">5. ケアを担う者の不可視化</h2>
+<h2 id="sec5"><span class="gtag">5</span>ケアを担う者の不可視化</h2>
 
-<h3 id="sec5-1">5.1 無償労働の自然化</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>無償労働の自然化</h3>
 <p>シルヴィア・フェデリーチは、家事労働が女性の「自然な」役割として扱われることで、資本主義的な生産を支える不可欠な労働でありながら、労働として不可視化されてきたと論じた <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。これは無償ケア全般を説明する実証済みの一般法則ではなく、家事・育児・介護をめぐる不可視化を読み解く一つの理論的視角である。この視角は、依存労働をめぐる問題を個々の家庭内の分担の問題に還元せず、労働と愛情を切り分けずに済ませてきた社会全体の構造の問題として捉え直す視座を与える。</p>
 <p>制度や職場が「家族がいるから支えられる」という前提を無自覚に置くと、家族の誰かが仕事を減らし、睡眠や健康を損ない、他の家族関係を変えるといった負担が、家庭の内側に不可視のまま押し込まれる。問題は家族がケアを担うこと自体ではなく、担う人の意思や生活条件を確認しないまま、特定の立場の人にその役割を割り当て、それを自然な愛情の発露として無償化してしまう点にある。ただし、この不可視化は「女性」という一括りだけでは説明しきれない。誰がどのような立場でケアを担わされるかは、階級、雇用形態、移民・在留資格、地域差などによっても異なり、負担の配分はさらに不均等になりうる。</p>
 
-<h3 id="sec5-2">5.2 ケア労働の市場化と過小評価</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>ケア労働の市場化と過小評価</h3>
 <p>依存労働が家庭の外で職業として担われる場合も、不可視化の構造は形を変えて存続する <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 。介護職などの仕事は、身体介助だけでなく、観察、関係づくり、意思の確認、記録、他職種との調整を含む。結果が目に見えにくく、問題が起きなかったことそのものが成果とされる仕事でもある。そのため、献身や優しさを称賛しながら、賃金や人員配置、休暇を十分に確保しない矛盾が生じやすい。</p>
 <p>世界保健機関 (WHO) 欧州地域事務局は、欧州地域の長期ケアについて、労働力の性別構成や負荷、勤務時間、賃金・雇用の不安定さといった論点を挙げ、公的な長期ケア制度の担い手の労働条件と、家族等による非公式なケアの負担がいずれも制度設計上の課題であることを指摘している <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。この整理は欧州地域を対象としたものであり、日本を含む他地域の状況を直接示すものではないが、ケアを尊重するということが担い手の待遇や裁量を評価の対象とすることと不可分だという論点は、地域を超えて参照できる。</p>
 
-<h2 id="sec6">6. 制度設計への含意</h2>
+<h2 id="sec6"><span class="gtag">6</span>制度設計への含意</h2>
 
-<h3 id="sec6-1">6.1 脆弱性論と応答的国家</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>脆弱性論と応答的国家</h3>
 <p>マーサ・アルバートソン・フィネマンは、権利の主体を「独立した自己充足的な個人」として想定する法理論を批判し、人間を本質的に脆弱な存在として捉え直す「脆弱な主体」の理論を提示した <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。フィネマンによれば、脆弱性は特定の少数者（障害者、高齢者、子ども）に限定された属性ではなく、身体を持つあらゆる人間に普遍的な条件である。ただし、脆弱性が普遍的であることは、支援を必要とする程度や制度的障壁、負担の分配が均等であることを意味しない。障害や貧困など特定の立場に置かれた人は、他の人よりも大きく不均衡なリスクに晒される。この普遍性ゆえに、そして同時にその不均衡ゆえに、脆弱性への対応は個人の自助努力や家族の私的な善意に委ねるべき事柄ではなく、国家が応答すべき制度的責務として位置づけ直されると、本稿はフィネマンの議論から読み取る。</p>
 <p>この議論は、依存批判とケア倫理が積み上げてきた論点――依存は例外ではなく条件であること、ケア労働は制度的責任の対象であること――を、権利論の言葉で捉え直すものである。脆弱性を前提とした制度は、特定の人々を「保護されるべき弱者」として分離するのではなく、あらゆる人が人生のある時点で必要とする支援へのアクセスを、標準的な制度設計の要件として組み込む。</p>
 
-<h3 id="sec6-2">6.2 四つの制度点検の視点</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>四つの制度点検の視点</h3>
 <p>ここまでの議論を踏まえ、自立を「支援なしでできること」の量ではなく、支援を選び使える力として捉え直すなら、社会制度は次のような問いで点検できる。以下は、トロントが整理した関心・責任・有能性・応答性という四つの倫理的要素 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> を手がかりに、本稿が試みる応用的な点検案であり、ケア倫理の理論そのものが提供する制度評価の完成済み基準ではない。四つの局面は現場では単純な一対一対応にはならず、相互に絡み合う。</p>
 <table class="cards">
 <tr><th>ケアの局面</th><th>制度点検の問い</th></tr>
@@ -307,13 +355,12 @@
 </table>
 <p>この四つの問いは、介護施設に限らず、学校、医療、職場、地域サービスにも適用できる。制度が形式上整っているかを確認するだけでなく、制度を利用する本人と、それを支える人の双方に、実際の選択肢と生活条件が確保されているかを見るための軸になる。ただし、制度が本人の必要を把握する仕組みを持つことは、本人が自らの声で語ることの代替にはならず、応答性も満足度調査のような形式的な確認に縮めてはならない。</p>
 
-<h2 id="sec7">7. 結論――自立を再定義する</h2>
+<h2 id="sec7"><span class="gtag">7</span>結論――自立を再定義する</h2>
 <p>本稿で見てきたように、自立を「誰にも頼らないこと」と定義する標準的な理解は、依存を人生の例外として処理し、依存を支える労働を家庭という私的領域に不可視のまま押し込めてきた。マッキンタイアが示すように、依存は人間の理性そのものが成立する条件であり、キテイが示すように、依存する人への配慮は依存労働を担う人への配慮と切り離せない <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup> 。</p>
 <p>フィネマンの脆弱性論が示すのは、この認識を例外的な福祉政策としてではなく、権利論そのものの再構成として引き受ける必要があるということである <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。ここで言う「自立」は、条約第 19 条が定める法的概念としての自立した生活や、マッキンタイアが論じる独立した実践的推論とも重なりながら、必ずしも同一ではない。本稿が最後に提案するのは、日常語としての「自立」を、これらの含意を踏まえて捉え直す一つの定義である。自立とは、他者の助けを借りない能力ではなく、自分の生活に関わる支援を選び、必要な助けを得ながら決定に参加できる状態だと再定義するなら、ケアは自立の対極に置かれるものではなく、自立を可能にする社会の基盤として位置づけ直される。この定義が実質を持つには、支援が実際に利用可能であること、本人がその決定過程に参加できること、そして支援関係における濫用や強制に対して異議を申し立て、変更を求められる仕組みがあることが欠かせない。問われるべきは「誰が自分でできるか」だけではなく、「誰の支えが見えないまま使われているか」「支援を受ける人は、その決定に参加できているか」である。</p>
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻ります。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクです。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Alasdair MacIntyre, <em>Dependent Rational Animals: Why Human Beings Need the Virtues</em>, Open Court, 1999.</li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> Eva Feder Kittay, <em>Love's Labor: Essays on Women, Equality, and Dependency</em>, Routledge, 1999.</li>
@@ -330,5 +377,60 @@
 <p class="note">本稿は政治哲学・ケア倫理の文献に基づく概念的考察であり、特定の制度や実践の実証的評価を行うものではない。引用した各理論の詳細な妥当性については、原典に当たられたい。</p>
 
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
