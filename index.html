@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
-  <meta name="description" content="哲学、心理、政治、科学、テクノロジー。問いを手がかりに 77 本の読みものをたどる個人ライブラリ。">
+  <meta name="theme-color" content="#fff">
+  <meta name="description" content="哲学、心理、政治、科学、テクノロジー。問いを手がかりに 78 本の読みものをたどる個人ライブラリ。">
   <title>余白の書庫――読むためのインデックス</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5f4ef;
-      --ink: #202522;
-      --muted: #71766f;
-      --line: #dcded6;
-      --accent: #315d50;
-      --accent-soft: #e5ece6;
+      --paper: #fff;
+      --ink: #000;
+      --muted: #3b4350;
+      --line: #6b7480;
+      --accent: #00205b;
+      --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--paper));
+      --mark: #ffd400;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 24px; }
@@ -26,11 +27,11 @@
     .hero { padding: clamp(58px, 10vw, 128px) 0 70px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(210px, .65fr); gap: 48px; align-items: end; }
     .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
     h1 { max-width: 740px; margin: 18px 0 20px; font-size: clamp(42px, 7vw, 82px); font-weight: 500; letter-spacing: -.055em; line-height: 1.12; }
-    .intro { max-width: 640px; color: #555d56; font-size: clamp(16px, 2vw, 19px); }
-    .hero-note { border-left: 1px solid #9eaaa0; padding: 4px 0 4px 22px; color: var(--muted); font-size: 13px; }
+    .intro { max-width: 640px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+    .hero-note { border-left: 1px solid var(--line); padding: 4px 0 4px 22px; color: var(--muted); font-size: 13px; }
     .hero-note strong { display: block; color: var(--ink); font-size: 34px; font-weight: 500; line-height: 1.2; }
     .indexbar { display: flex; flex-wrap: wrap; gap: 9px; padding: 22px 0 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .indexbar a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; color: #555d56; font-size: 11px; text-decoration: none; transition: .2s ease; }
+    .indexbar a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 11px; text-decoration: none; transition: .2s ease; }
     .indexbar a:hover, .indexbar a:focus-visible { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
     main { padding: 20px 0 100px; }
     .cluster { padding: 46px 0 40px; border-bottom: 1px solid var(--line); }
@@ -48,7 +49,7 @@
     .cards.quad .card:last-child:nth-child(n) { grid-column: auto; }
     .card-title { display: block; font-size: 17px; font-weight: 600; line-height: 1.55; }
     .card-desc { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.7; }
-    .card:hover .card-desc, .card:focus-visible .card-desc { color: #4b6056; }
+    .card:hover .card-desc, .card:focus-visible .card-desc { color: var(--muted); }
     .group-label { display: flex; align-items: center; gap: 12px; margin: 30px 0 12px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.6; }
     .group-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .group-label:first-of-type { margin-top: 0; }
@@ -56,13 +57,13 @@
     [hidden] { display: none !important; }
     .search { padding: 22px 0 6px; }
     .search label { display: block; margin-bottom: 8px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .08em; }
-    .search input { width: 100%; max-width: 560px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 15px; }
+    .search input { width: 100%; max-width: 560px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); font: inherit; font-size: 15px; }
     .search input:focus { border-color: var(--accent); outline: 2px solid var(--accent-soft); outline-offset: 1px; }
     .search-status { min-height: 1.7em; margin: 8px 0 0; color: var(--muted); font-size: 12px; }
     .searching .cards, .searching .cards.quad { grid-template-columns: 1fr; }
     .searching .card:last-child:nth-child(n) { grid-column: auto; }
     .card-snippet { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; }
-    .card mark { background: #ffe27a; color: inherit; padding: 0 .1em; }
+    .card mark { background: var(--mark); color: inherit; padding: 0 .1em; }
     footer { padding: 22px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; }
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; gap: 28px; padding: 64px 0 52px; }
@@ -96,7 +97,7 @@
           <h1>問いから、<br>世界を読む。</h1>
           <p class="intro">ひとつの答えを急がず、問いの輪郭をたどるための読みものを作りました。関心の入口から、隣り合うテーマへ。</p>
         </div>
-        <div class="hero-note"><strong>77</strong> 本の論考とガイド<br> 11 のテーマを、道具から社会へ、読み進める順に。</div>
+        <div class="hero-note"><strong>78</strong> 本の論考とガイド<br> 11 のテーマを、道具から社会へ、読み進める順に。</div>
       </div>
       <nav class="indexbar" aria-label="テーマから選ぶ">
         <a href="#logic">論理と言葉</a><a href="#science">科学の線引きと自然の説明</a><a href="#selfimage">自己像と心の支援</a><a href="#meaning">自由と意味</a><a href="#groups">比較と集団</a><a href="#morality">道徳判断と公正</a><a href="#work">動機と働くこと</a><a href="#learning">学びと教育</a><a href="#belief">情報と信頼</a><a href="#politics">選挙・民意・政党</a><a href="#world">国と体制を比べる</a>
@@ -273,11 +274,12 @@
       </section>
 
       <section class="cluster" id="politics">
-        <div class="cluster-head"><span class="cluster-no">10 / POLITICS</span><h2>選挙・民意・政党</h2><span class="count">6 ARTICLES</span><p class="cluster-desc">票が議席・政府・民意になる仕組みと、争点の割れ方、米国の政党内の路線の違いを扱う。</p></div>
+        <div class="cluster-head"><span class="cluster-no">10 / POLITICS</span><h2>選挙・民意・政党</h2><span class="count">7 ARTICLES</span><p class="cluster-desc">票が議席・政府・民意になる仕組みと、争点の割れ方、米国の政党内の路線の違いを扱う。</p></div>
         <h3 class="group-label">票から議席と民意へ</h3>
         <div class="cards">
           <a class="card" href="votes-seats-and-governments.html"><span class="card-title">一票は議席と政府にどう変わるか</span><span class="card-desc">2026 年衆院選の二枚の投票用紙から、七つの制度、政党の看板、権力の抑制まで。票が政府になる三段の変換を、設計の問題として読む。</span></a>
           <a class="card" href="what-is-popular-will.html"><span class="card-title">民意とは何か</span><span class="card-desc">集計の前に民意はあるのか。社会選択論・政治心理・左右の軸・正当性から、「民意」という言葉の三つの前提を検証する。</span></a>
+          <a class="card" href="uk-five-party-system.html"><span class="card-title">英国の「五大政党制」とは何か</span><span class="card-desc">14 年続いた保守党政権の終わりから、 2026 年の地方選挙と首相交代まで。分かれた票がなぜ議席には同じ形で表れないのかをたどる。</span></a>
         </div>
         <h3 class="group-label">争点と路線</h3>
         <div class="cards quad">

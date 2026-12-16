@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>英国の「五大政党制」――分かれた票と二党に偏る議席</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">解説 ｜ 政治と選挙制度</p>
+<h1>英国の「五大政党制」――<br>分かれた票と二党に偏る議席</h1>
+<p class="subtitle">Britain’s Five-Party System: Fragmented Votes and Two-Party Seats</p>
+<div class="lede">
+<p>2026 年 5 月、英国では「二大政党制から五大政党制に移った」という見方が報じられた。保守党と労働党が政権を争ってきた国で、何が起きたのか。本稿は、 14 年続いた保守党主導の政権が 2024 年に終わった経緯から出発し、 2026 年 5 月の選挙結果、選挙制度、その後の政局を順にたどる。そのうえで「五大政党制」という呼び名がどこまで当てはまるのかを検討する。</p>
+</div>
+<div class="meta">
+<p><strong>【基準日と射程】</strong>記述は 2026 年 12 月 16 日時点の公開情報による。対象は主にグレートブリテン（イングランド、スコットランド、ウェールズ）で、政党の構図が異なる北アイルランドは扱わない。</p>
+</div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">「五大政党制」は何を指すのか</a></li>
+<li><a href="#sec2">保守党政権の 14 年と 2024 年の政権交代</a></li>
+<li><a href="#sec3">2026 年 5 月の選挙</a>
+<ol>
+<li><a href="#sec3-1">イングランドの地方選挙</a></li>
+<li><a href="#sec3-2">スコットランドとウェールズ</a></li>
+</ol>
+</li>
+<li><a href="#sec4">票が割れた背景</a></li>
+<li><a href="#sec5">小選挙区制という壁</a></li>
+<li><a href="#sec6">5 月以降に起きたこと</a></li>
+<li><a href="#sec7">五大政党制と呼べるのか</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> 「五大政党制」は何を指すのか</h2>
+<p>ここでいう五党とは、労働党、保守党、リフォーム UK （ Reform UK ）、緑の党、自由民主党である。 2026 年 5 月 8 日の TIME の記事は、英国政治が実質的に二党制から五党制へ移ったという研究者の発言を伝えた。民族主義政党のあるスコットランドとウェールズでは六党になる、という趣旨も添えられている。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
+<p>注意したいのは、政党の「数」の問題ではないことである。英国には以前から多くの政党があり、議会にも複数の党が議席を持ってきた。変わったと言われているのは、政権を左右しうる規模の支持を持つ党が二つから五つに増えた、という点である。</p>
+<p>したがって検討すべき問いは三つある。第一に、票は本当に五党に分かれたのか。第二に、その分かれ方は議席と政権にも表れるのか。第三に、それは次の総選挙まで続くのか。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> 保守党政権の 14 年と 2024 年の政権交代</h2>
+<p>保守党は 2010 年に政権に就いた。当初の 5 年は自由民主党との連立で、 2015 年以降は保守党の政権である。首相はキャメロン、メイ、ジョンソン、トラス、スナクの 5 人が務めた。この間に、欧州連合（ EU ）離脱を決めた 2016 年の国民投票があり、離脱の手続きと新型コロナウイルスへの対応があった。</p>
+<p>2024 年 7 月 4 日の総選挙で、この 14 年の政権は終わった。労働党は 650 議席のうち 411 議席を得て、スターマー党首が首相に就いた。保守党は 121 議席にとどまり、前回から 244 議席を減らした。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
+<p>ただし、労働党の得票率は 33.7% で、前回からの上積みは 1.6 ポイントにすぎない。大きく動いたのは保守党の側で、得票率は 23.7% へと 19.9 ポイント下がった。リフォーム UK は 14.3% を得ている。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 2024 年の結果は、労働党への支持の急増というより、保守党の崩れと票の分散が生んだ大勝だった。</p>
+<p>二大政党の得票率の合計は 57.4% である。二党への集中が頂点にあった 1951 年の総選挙では、両党で 9 割を超えていた。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 五党化の下地は、政権交代の時点ですでにできていたことになる。</p>
+
+<h2 id="sec3"><span class="gtag">3</span>2026 年 5 月の選挙</h2>
+<p>2026 年 5 月 7 日には、イングランドの地方議会、スコットランド議会、ウェールズ議会（セネッズ）の選挙が同じ日に行われた。政権交代から 2 年足らずの、全国規模の中間評価である。</p>
+
+<h3 id="sec3-1"><span class="ntag">3.1</span> イングランドの地方選挙</h3>
+<p>改選は 136 の自治体で、全議席のおよそ 3 分の 1 に当たる。リフォーム UK は 1,452 議席を増やし、緑の党も 441 議席を増やした。労働党は 1,498 議席、保守党は 563 議席を失った。どの党も過半数を持たない議会も増えた。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
+<p>地方選挙は改選地域が年ごとに違うため、得票をそのまま過去と比べられない。そこで BBC は、全国で投票があった場合の得票率を推計している。 2026 年の値は表 1 のとおりである。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
+<table class="cards">
+<caption>表 1 : 2026 年イングランド地方選挙の結果</caption>
+<thead><tr><th>政党</th><th>全国換算の推計得票率</th><th>獲得議席</th><th>増減</th></tr></thead>
+<tbody>
+<tr><td data-label="政党">リフォーム UK</td><td data-label="全国換算の推計得票率">26%</td><td data-label="獲得議席">1,454</td><td data-label="増減">+1,452</td></tr>
+<tr><td data-label="政党">緑の党</td><td data-label="全国換算の推計得票率">18%</td><td data-label="獲得議席">587</td><td data-label="増減">+441</td></tr>
+<tr><td data-label="政党">労働党</td><td data-label="全国換算の推計得票率">17%</td><td data-label="獲得議席">1,068</td><td data-label="増減">−1,498</td></tr>
+<tr><td data-label="政党">保守党</td><td data-label="全国換算の推計得票率">17%</td><td data-label="獲得議席">801</td><td data-label="増減">−563</td></tr>
+<tr><td data-label="政党">自由民主党</td><td data-label="全国換算の推計得票率">16%</td><td data-label="獲得議席">844</td><td data-label="増減">+155</td></tr>
+</tbody>
+</table>
+<p>首位でも 26% で、五党すべてが 16% 以上に並ぶ。「五大政党制」という表現の直接の根拠はこの数字にある。政権党の労働党と最大野党の保守党は、合わせて 34% にとどまった。</p>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span> スコットランドとウェールズ</h3>
+<p>スコットランドでは、スコットランド国民党（ SNP ）が 129 議席中 58 議席で第一党を保った。過半数には届いていない。労働党とリフォーム UK が 17 議席で並び、緑の党が 15 、保守党が 12 、自由民主党が 10 と続く。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
+<p>ウェールズでは、定数 96 の拘束名簿式比例代表制で初めての選挙が行われた。ウェールズ党（プライド・カムリ）が 43 議席（得票率 35.4% ）、リフォーム UK が 34 議席（同 29.3% ）を得た。労働党は 9 議席（同 11.1% ）で、保守党は 7 議席（同 10.7% ）だった。労働党は長く握ってきた自治政府の座を失い、ウェールズ党のアプ・ヨーワース党首が首席大臣に就いた。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></p>
+<p>二つの地域の結果は、五党という数え方が場所によって合わないことも示している。どこでも共通するのは党の数ではなく、かつての二大政党が主役の座を占められなくなったことである。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 票が割れた背景</h2>
+<p>分裂の原因については議論が続いており、一つに絞ることはできない。ここでは選挙結果と整合する見方を、解釈として整理する。</p>
+<p>第一は、二大政党の双方への失望である。保守党は長期政権の評価を引きずったまま野党になった。労働党は政権に就いて間もなく支持を落とした。一方の失点が他方の得点になるという二党制の往復が、働きにくくなった。</p>
+<p>第二は、右と左のそれぞれに受け皿ができたことである。移民の抑制などを掲げるリフォーム UK は、ファラージ党首のもとで保守党と労働党の双方から票を集めた。緑の党は、ポランスキー党首のもとで労働党より左の有権者に支持を広げた。</p>
+<p>第三は、以前からあった第三の勢力が残っていることである。自由民主党は地域に根を張り、スコットランドとウェールズには民族主義政党がある。新しい二党が加わっても、これらが消えたわけではない。</p>
+<div class="note">
+<p>地方選挙や分権議会の選挙は、政権への不満が出やすく、小さい党が伸びやすい傾向がある。この結果をそのまま総選挙の予測にすることはできない。</p>
+</div>
+
+<h2 id="sec5"><span class="gtag">5</span> 小選挙区制という壁</h2>
+<p>下院の選挙は、各選挙区で最も多く票を得た 1 人が当選する単純小選挙区制で行われる。過半数は必要ない。この制度は大きい党に有利で、全国に薄く支持が散る党には議席が回りにくい。小選挙区制は二党制を生みやすいという「デュヴェルジェの法則」は、この働きを指す。</p>
+<p>2024 年の総選挙には、そのずれがはっきり出ている。</p>
+<table class="cards">
+<caption>表 2 : 2024 年総選挙の得票率と議席</caption>
+<thead><tr><th>政党</th><th>得票率</th><th>議席</th><th>議席率</th></tr></thead>
+<tbody>
+<tr><td data-label="政党">労働党</td><td data-label="得票率">33.7%</td><td data-label="議席">411</td><td data-label="議席率">63.2%</td></tr>
+<tr><td data-label="政党">保守党</td><td data-label="得票率">23.7%</td><td data-label="議席">121</td><td data-label="議席率">18.6%</td></tr>
+<tr><td data-label="政党">リフォーム UK</td><td data-label="得票率">14.3%</td><td data-label="議席">5</td><td data-label="議席率">0.8%</td></tr>
+<tr><td data-label="政党">自由民主党</td><td data-label="得票率">12.2%</td><td data-label="議席">72</td><td data-label="議席率">11.1%</td></tr>
+<tr><td data-label="政党">緑の党</td><td data-label="得票率">6.4%</td><td data-label="議席">4</td><td data-label="議席率">0.6%</td></tr>
+</tbody>
+</table>
+<p>表の緑の党は、イングランドとウェールズの党の値である。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 自由民主党はリフォーム UK より得票が少ないのに、議席は 14 倍を超える。支持が特定の地域に集まっているためである。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+<p>政治学では、党の規模の偏りを考慮して党を数える「有効政党数」という指標がある。各党の割合を二乗して足し、その逆数をとる。本稿で 2024 年の値を概算すると、得票では約 4.7 、議席では約 2.2 になる。票の上ではすでに多党だが、下院の中はほぼ二党の大きさ、ということになる。</p>
+<div class="point">
+<p>五党化は、まず票の現象である。小選挙区制のもとでは、同じ票の分かれ方が、そのまま同じ議席の分かれ方にはならない。</p>
+</div>
+<p>ただし、この壁は大きい党をいつも守るとは限らない。票が五つに割れると、 30% に満たない得票でも当選できる選挙区が増える。わずかな票の移動で勝者が入れ替わり、全体の議席が予測しにくくなる。かつて二党を守った仕組みが、どちらか一方、あるいは新興の党を大勝させる可能性もある。</p>
+
+<h2 id="sec6"><span class="gtag">6</span>5 月以降に起きたこと</h2>
+<p>5 月の大敗の後、労働党内では首相の退陣を求める声が強まった。スターマー首相は 6 月 22 日に辞意を表明した。下院の補欠選挙で議席に戻ったバーナム氏（前グレーター・マンチェスター市長）が 7 月に党首となり、 7 月 20 日に首相に就いた。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
+<p>バーナム首相は 9 月 29 日の党大会で、下院の選挙制度を変えることを次の総選挙の公約にすると表明した。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 実現するには総選挙を経て立法する必要があり、 12 月の時点で制度は変わっていない。</p>
+<p>支持率の構図も動いた。 YouGov が 12 月 13 日から 14 日に行った調査は表 3 のとおりである。同社は、直近 1 か月の平均を 6 月の補欠選挙前の 1 か月と比べている。それによると労働党は 8 ポイント、保守党は 3 ポイント上がった。緑の党は 5 ポイント、リフォーム UK は 4 ポイント下がった。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></p>
+<table class="cards">
+<caption>表 3 : 下院選挙の投票意向（ YouGov 、 2026 年 12 月 13 〜 14 日）</caption>
+<thead><tr><th>政党</th><th>支持</th></tr></thead>
+<tbody>
+<tr><td data-label="政党">労働党</td><td data-label="支持">27%</td></tr>
+<tr><td data-label="政党">リフォーム UK</td><td data-label="支持">21%</td></tr>
+<tr><td data-label="政党">保守党</td><td data-label="支持">21%</td></tr>
+<tr><td data-label="政党">自由民主党</td><td data-label="支持">12%</td></tr>
+<tr><td data-label="政党">緑の党</td><td data-label="支持">10%</td></tr>
+</tbody>
+</table>
+<p>労働党は首位を取り戻したが、支持は 3 割に届かない。五党はいずれも 1 割以上を保っている。表の外にも、 SNP とウェールズ党のほか、リストア・ブリテンという新しい党が 3% を得ている。</p>
+
+<h2 id="sec7"><span class="gtag">7</span> 五大政党制と呼べるのか</h2>
+<p>最初の三つの問いに戻る。</p>
+<p>票については、当てはまると言ってよい。 2024 年の総選挙、 2026 年 5 月の選挙、 12 月の世論調査のいずれでも、支持は二党に収まっていない。順位と差は大きく入れ替わっても、分散そのものは続いている。</p>
+<p>議席と政権については、まだ当てはまらない。下院では 2024 年の結果が今も基礎であり、労働党が単独で政権を担っている。地方議会やウェールズ議会で起きた多党化は、下院にはそのまま及んでいない。</p>
+<p>持続するかどうかは、分からない。政党制という言葉は、本来、何回かの選挙を通じて繰り返される競争の型を指す。首相の交代で数か月のうちに順位が変わったことは、支持の流動性の高さを示している。次の総選挙は 2029 年夏までに行われる。その時点で二党への回帰が起きる可能性も、残る。</p>
+<p>以上から、 2026 年の英国は「有権者の支持は五党型になったが、議会の制度は二党型の設計のまま」と表すのが正確である。今後を見るうえでの焦点は二つある。支持の分散が次の総選挙まで続くか。そして、選挙制度の改革が公約から法律へ進むかである。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1"><a href="#fnref-1-1">^</a> <em>TIME</em>, “Trump Ally Nigel Farage Gains in U.K. Local Elections,” 2026 年 5 月 8 日。発言は検索結果に表示された抜粋で確認した。 <a href="https://time.com/article/2026/05/08/trump-ally-nigel-farage-makes-gains-in-u-k-elections-as-starmer-s-future-draws-uncertainty/">TIME の記事</a>。</li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> House of Commons Library, <em>General election 2024: results and analysis</em>. <a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10009/">英下院図書館の資料</a>。</li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> Wikipedia, “2024 United Kingdom general election” （得票率）。 <a href="https://en.wikipedia.org/wiki/2024_United_Kingdom_general_election">英語版の項目</a>。</li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Wikipedia, “1951 United Kingdom general election.” <a href="https://en.wikipedia.org/wiki/1951_United_Kingdom_general_election">英語版の項目</a>。</li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> House of Commons Library, <em>Local elections 2026: results and analysis</em>. <a href="https://commonslibrary.parliament.uk/research-briefings/cbp-12335/">英下院図書館の資料</a>。</li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Wikipedia, “2026 United Kingdom local elections” （ BBC の推計得票率と議席）。 <a href="https://en.wikipedia.org/wiki/2026_United_Kingdom_local_elections">英語版の項目</a>。</li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Wikipedia, “2026 Scottish Parliament election.” <a href="https://en.wikipedia.org/wiki/2026_Scottish_Parliament_election">英語版の項目</a>。</li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> Wikipedia, “2026 Senedd election.” <a href="https://en.wikipedia.org/wiki/2026_Senedd_election">英語版の項目</a>。</li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> UK Parliament, “Green Party” （ 2024 年の得票率と議席）。 <a href="https://electionresults.parliament.uk/political-parties/2">英議会の選挙結果サイト</a>。</li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> Wikipedia, “2026 Labour Party leadership crisis.” <a href="https://en.wikipedia.org/wiki/2026_Labour_Party_leadership_crisis">英語版の項目</a>。</li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> House of Commons Library, <em>Voting systems in the UK</em>. <a href="https://commonslibrary.parliament.uk/research-briefings/sn04458/">英下院図書館の資料</a>。</li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> YouGov, “Voting intention, 13-14 December 2026,” 2026 年 12 月 15 日。 <a href="https://yougov.com/en-gb/articles/56161-voting-intention-13-14-december-2026-lab-27-ref-21-con-21-ld-12-grn-10">調査の公表ページ</a>。</li>
+</ol>
+<p class="endnote">本稿は公開資料にもとづく解説である。有効政党数は本稿の概算で、小政党の扱いによって値は少し変わる。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
