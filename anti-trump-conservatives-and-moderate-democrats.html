@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>米国の反トランプ保守と民主党穏健派――「左寄りの共和党系」と「右寄りの民主党系」の比較</title>
+<style>
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+<style>
+  /* 図(インライン SVG)。色は、この意匠の変数を使う */
+  figure { margin: 1.6em 0; }
+  figure svg { display: block; width: 100%; max-width: 480px; height: auto; }
+  figcaption { font-size: .88rem; line-height: 1.7; color: var(--muted); margin-top: .6em; }
+  figcaption .cap { display: block; font-weight: 700; color: var(--accent); }
+  svg .t { font-size: 1.5rem; fill: var(--text); }
+  svg .t.white { fill: var(--accent-ink); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-red { fill: var(--must); }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  svg .nf { fill: none; }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">政治思想・米国政治</p>
+<h1>米国の反トランプ保守と民主党穏健派<br>――「左寄りの共和党系」と「右寄りの民主党系」の比較</h1>
+<p class="subtitle">Anti-Trump Conservatives and Moderate Democrats in the United States: A Comparison</p>
+<div class="lede">
+<p>2021 年 1 月にトランプ氏の弾劾へ賛成した共和党の下院議員は 10 人、 2 月の上院裁判で有罪票を投じた共和党の上院議員は 7 人いた。 2027 年 1 月に新しい議会が始まるとき、下院の 10 人は一人も議席に残らず、上院で残るのはアラスカ州のマコウスキー氏だけである。反トランプの共和党員は、議会からほぼ姿を消した。</p>
+<p>その人々は、どこへ行ったのか。民主社会主義に反発する民主党の穏健派とは、何が違うのか。本稿は、反トランプ保守の実像、議会での行方、民主党穏健派の規模と論拠を順にたどり、両者の決定的な違いを論じる。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong> 記述は 2026 年 12 月 16 日時点の公開情報による。議員の経歴・選挙結果と議員連盟の人数は Wikipedia に依拠しており、一次資料での確認を経ていない。世論はギャラップ社の調査、採決は下院書記局の記録で確かめた。「反トランプ保守」「民主党穏健派」は組織名ではなく、論者による呼び分けである。共和党員のトランプ氏への評価は 2025 年 11 月の調査で、最新の値ではない。</div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">結論――少数の亡命者と、党内の有力な一派</a></li>
+<li><a href="#sec2">「反トランプの保守」とは誰か</a>
+<ol>
+<li><a href="#sec2-1">呼称と起源</a></li>
+<li><a href="#sec2-2">何に反対しているのか</a></li>
+</ol>
+</li>
+<li><a href="#sec3">議会に残っているのか</a>
+<ol>
+<li><a href="#sec3-1">弾劾に賛成した 17 人の行方</a></li>
+<li><a href="#sec3-2">批判を続ける議員たち</a></li>
+<li><a href="#sec3-3">受け皿はどこにあるのか</a></li>
+</ol>
+</li>
+<li><a href="#sec4">民主社会主義に反発する民主党員</a>
+<ol>
+<li><a href="#sec4-1">数の上ではどうか</a></li>
+<li><a href="#sec4-2">「社会主義」への距離</a></li>
+<li><a href="#sec4-3">穏健派の論拠と実績</a></li>
+</ol>
+</li>
+<li><a href="#sec5">二つの異論は何が違うのか</a>
+<ol>
+<li><a href="#sec5-1">異議の対象――人物と規範か、政策の程度か</a></li>
+<li><a href="#sec5-2">異議の行き先――退出か、発言か</a></li>
+<li><a href="#sec5-3">留保と重なり</a></li>
+</ol>
+</li>
+<li><a href="#sec6">何を見ればよいのか</a></li>
+</ol>
+</nav>
+<h2 id="sec1"><span class="gtag">1</span> 結論――少数の亡命者と、党内の有力な一派</h2>
+<p>先に答えを述べる。「反トランプ保守」は実在するが、議会ではほぼ姿を消した。 2021 年にトランプ氏の弾劾へ賛成した共和党議員 17 人のうち、 2027 年 1 月以降も在職するのは、マコウスキー上院議員だけである。残る 16 人は、選挙で敗れたか、引退・辞職した。</p>
+<p>民主社会主義に反発する民主党員は、事情が異なる。穏健派は党内で最大級の一派であり、 2025 年には知事選挙で勝者も出した。ただし、多数派とは言い切れない。社会主義という言葉を嫌う民主党員は、むしろ少数である。</p>
+<p>両者の決定的な違いは、異議を向ける先にある。反トランプ保守が逆らう相手は、党の多数派である。民主党穏健派が逆らう相手は、党内の左派である。前者は党の外へ出るほかなく、後者は党にとどまって争える。この整理は筆者の解釈であり、根拠は第 5 章で示す。</p>
+<div class="box">
+<ul>
+<li><strong>反トランプ保守</strong><br>人物と規範への異議が中心で、政策では伝統的な保守にとどまる。党員の多数がトランプ氏を支持する中で少数となり、議会ではほぼ消えた。</li>
+<li><strong>民主党穏健派</strong><br>市場に親和的な中道左派で、党内の左派に異を唱える。党の自己認識は中道とリベラルがほぼ拮抗し、穏健化を望む声が最も多い。</li>
+<li><strong>決定的な違い</strong><br>異議が党の多数派に向かうか、党内の一派に向かうか。行き先は、前者が党の外への退出、後者が党内での発言になる。</li>
+</ul>
+</div>
+
+<h2 id="sec2"><span class="gtag">2</span> 「反トランプの保守」とは誰か</h2>
+<p>まず、言葉の指す範囲を確かめる。「反トランプの保守」は組織の名前ではなく、論者が人々をまとめて呼ぶ通称である。</p>
+<h3 id="sec2-1"><span class="ntag">2.1</span> 呼称と起源</h3>
+<p>通称の「 Never Trump 」（反トランプ）は、 2016 年の共和党予備選挙で、トランプ氏の指名を阻もうとした共和党員と保守派の動きに始まる。名称は、 2016 年の本選挙でトランプ氏に投票するよう説得されることは決してない共和党員、という意味に由来する <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>担い手は、職業的な共和党員、献金者、選挙コンサルタント、書き手、評論家、そして一部の公職者である <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。一枚岩ではなく、動機の異なる人々の「便宜上の連合」とも評される。予備選挙でだけ反対した者もいれば、本選挙では反対をやめた者もいた。国家安全保障の専門家は反対を続けやすく、公職者、法曹、保守系メディアの人々は続けにくかったという <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>この立場を代表する媒体が The Bulwark である。 2018 年に、サラ・ロングウェル氏が、ビル・クリストル氏とチャーリー・サイクス氏の支援を受けて立ち上げた。当初はニュースの集約サイトで、 2019 年に、廃刊した週刊誌 <em>The Weekly Standard</em> の元スタッフを軸に再編された <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。サイクス氏は、理性的で事実を重んじ、トランプ主義に萎縮しない中道右派の声の拠り所が必要だったと述べている <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。</p>
+<p>規模は小さくない。 2025 年 2 月には、有料の購読者が 7 万 6,000 人に達したと自ら説明し、 YouTube の登録者は 100 万人を超える <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 。同誌は、中道、中道右派、保守と、さまざまに評される <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup> 。</p>
+<h3 id="sec2-2"><span class="ntag">2.2</span> 何に反対しているのか</h3>
+<p>反対の理由は、政策よりも、人物と規範に集まる。 2020 年に National Review 誌のダン・マクラフリン氏が整理した動機は、五つある。トランプ氏の人格、信頼した者を裏切ってきた経歴、保守主義への批判を裏づける言動、資質と知識の欠如、保守的な理念を支えた実績のなさである <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 。 2024 年末の別の論者は、重罪 34 件での有罪評決、議会襲撃の扇動、独裁者への接近、憲法への攻撃を挙げた <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>目標は、保守の政策を捨てることではない。共和党を、より規則に基づき、国際協調を重んじる、伝統的な保守の党に戻すことである <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 。この点は、第 5 章で民主党穏健派と比べるときの要になる。</p>
+<p>反トランプの立場から離れた人もいる。 JD ヴァンス副大統領は、 2016 年に自らを反トランプと呼んでいたが、 2021 年 2 月にトランプ氏と会って謝罪した <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 。リンジー・グラム上院議員も、 2016 年の本選挙でトランプ氏に投票しなかったと認めていたが、のちに最も熱心な支持者の一人になった <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup> 。</p>
+
+<h2 id="sec3"><span class="gtag">3</span> 議会に残っているのか</h2>
+<p>公言する議員はいるのか。この問いには、 2021 年の二つの採決を起点にすると答えやすい。トランプ氏を弾劾した共和党議員は、反トランプの立場を、投票という最も重い形で示した人々だからである。</p>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 弾劾に賛成した 17 人の行方</h3>
+<p>2021 年 1 月 13 日、下院は、議会襲撃の扇動を理由にトランプ氏の弾劾を可決した。共和党議員 10 人が、民主党の全員とともに賛成した <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。上院の裁判では 57 人が有罪としたが、必要な 3 分の 2 （ 67 人）に届かず、トランプ氏は 2 月 13 日に無罪となった <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。有罪票を投じた共和党議員は 7 人である <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。 17 人の現在地は、図 1 と表 1 のとおりである。</p>
+<figure>
+<svg viewBox="0 0 480 330" role="img" aria-label="弾劾に賛成した下院議員 10 人のうち 5 人は選挙で敗れ 5 人は引退し、有罪票を投じた上院議員 7 人のうち 2 人は敗れ 4 人は引退・辞職し、 2027 年も在職するのは 1 人であることを示す図">
+<text class="t" x="10" y="26" text-anchor="start">下院（ 10 人）</text><rect class="f-red" x="10" y="38" width="36" height="36" rx="4"/><rect class="f-red" x="54" y="38" width="36" height="36" rx="4"/><rect class="f-red" x="98" y="38" width="36" height="36" rx="4"/><rect class="f-red" x="142" y="38" width="36" height="36" rx="4"/><rect class="f-red" x="186" y="38" width="36" height="36" rx="4"/><rect class="f-gray s-accent" x="230" y="38" width="36" height="36" rx="4"/><rect class="f-gray s-accent" x="274" y="38" width="36" height="36" rx="4"/><rect class="f-gray s-accent" x="318" y="38" width="36" height="36" rx="4"/><rect class="f-gray s-accent" x="362" y="38" width="36" height="36" rx="4"/><rect class="f-gray s-accent" x="406" y="38" width="36" height="36" rx="4"/><text class="t" x="10" y="118" text-anchor="start">上院（ 7 人）</text><rect class="f-red" x="10" y="130" width="36" height="36" rx="4"/><rect class="f-red" x="54" y="130" width="36" height="36" rx="4"/><rect class="f-gray s-accent" x="98" y="130" width="36" height="36" rx="4"/><rect class="f-gray s-accent" x="142" y="130" width="36" height="36" rx="4"/><rect class="f-gray s-accent" x="186" y="130" width="36" height="36" rx="4"/><rect class="f-gray s-accent" x="230" y="130" width="36" height="36" rx="4"/><rect class="f-accent" x="274" y="130" width="36" height="36" rx="4"/><rect class="f-red" x="10" y="206" width="24" height="24" rx="3"/><text class="t" x="46" y="226" text-anchor="start">選挙で敗れた 7 人</text><rect class="f-gray s-accent" x="10" y="246" width="24" height="24" rx="3"/><text class="t" x="46" y="266" text-anchor="start">引退・辞職 9 人</text><rect class="f-accent" x="10" y="286" width="24" height="24" rx="3"/><text class="t" x="46" y="306" text-anchor="start">2027 年も在職 1 人</text>
+</svg>
+<figcaption><span class="cap">図 1 : 弾劾に賛成・有罪票を投じた共和党議員 17 人の行方</span>四角一つが一人を表す。 2026 年 12 月 16 日時点。選挙で敗れた人には、予備選挙と本選挙の両方を含む。</figcaption>
+</figure>
+<table class="cards">
+<caption>表 1 : 弾劾に賛成・有罪票を投じた共和党議員 17 人の行方（ 2026 年 12 月 16 日時点）</caption>
+<thead><tr><th>結果</th><th>下院（ 10 人）</th><th>上院（ 7 人）</th></tr></thead>
+<tbody>
+<tr><td data-label="結果">予備選挙で敗れた</td><td data-label="下院（ 10 人）">リズ・チェイニー、ジェイミー・ヘレラ・ビュートラー、ピーター・マイヤー、トム・ライス（いずれも 2022 年） <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></td><td data-label="上院（ 7 人）">ビル・キャシディ（ 2026 年） <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td data-label="結果">本選挙で敗れた</td><td data-label="下院（ 10 人）">デビッド・バラダオ（ 2026 年） <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></td><td data-label="上院（ 7 人）">スーザン・コリンズ（ 2026 年） <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td data-label="結果">引退・辞職</td><td data-label="下院（ 10 人）">アダム・キンジンガー、フレッド・アプトン、ジョン・カトコ、アンソニー・ゴンザレス（いずれも 2022 年の選挙に出ず）、ダン・ニューハウス（ 2026 年に引退） <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup></td><td data-label="上院（ 7 人）">リチャード・バー、パット・トゥーミー、ベン・サッセ、ミット・ロムニー <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td data-label="結果">2027 年も在職</td><td data-label="下院（ 10 人）">なし</td><td data-label="上院（ 7 人）">リサ・マコウスキー <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup></td></tr>
+</tbody>
+</table>
+<p>下院の 10 人は、 2027 年 1 月に一人も残らない。 2022 年に予備選挙で敗れた 4 人のうち、チェイニー氏は、トランプ氏が推した候補に得票率 28.9% で大敗した <sup id="fnref-1-9"><a href="#ref-1">[1]</a></sup> 。その後も再選を重ねたニューハウス氏とバラダオ氏の二人も、 2026 年に去る。上院でも、 2026 年にキャシディ氏が予備選挙で、コリンズ氏が本選挙で敗れ、マコウスキー氏だけが残る <sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup> 。</p>
+<p>この結果をどう読むか。予備選挙での敗北は、弾劾への賛成が共和党員の間で不利に働いたことを示す。ただし、 17 人のうち 9 人は、自ら去っている。ニューヨーク・タイムズ紙は 2024 年末に、トランプ氏に異を唱えた共和党員は、引退に追い込まれ、予備選挙で敗れ、あるいは沈黙させられたと評した <sup id="fnref-1-10"><a href="#ref-1">[1]</a></sup> 。数字は、その評に沿う。</p>
+<h3 id="sec3-2"><span class="ntag">3.2</span> 批判を続ける議員たち</h3>
+<p>弾劾に賛成していなくても、トランプ氏に逆らった共和党議員はいる。ただし、その多くは、反トランプ保守とは別の軸から批判している。表 2 に、代表的な三人を挙げる。</p>
+<table class="cards">
+<caption>表 2 : トランプ氏を批判した共和党議員の例（ 2026 年 12 月 16 日時点）</caption>
+<thead><tr><th>議員</th><th>批判の主な軸</th><th>2026 年の結果</th></tr></thead>
+<tbody>
+<tr><td data-label="議員">トーマス・マッシー下院議員（ケンタッキー州）</td><td data-label="批判の主な軸">リバタリアン的な立場から、 2025 年の大型予算法案に反対し、エプスタイン関連文書の公開を迫り、イランの核施設への攻撃を非難した <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></td><td data-label="2026 年の結果">5 月 19 日の予備選挙で、トランプ氏が推すエド・ギャルレイン氏に敗れた <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="議員">トム・ティリス上院議員（ノースカロライナ州）</td><td data-label="批判の主な軸">国境の壁のための非常事態宣言に当初は反対し、 2025 年の大型減税・歳出法案に反対票を投じた <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></td><td data-label="2026 年の結果">改選に出馬しなかった <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup></td></tr>
+<tr><td data-label="議員">マージョリー・テイラー・グリーン前下院議員（ジョージア州）</td><td data-label="批判の主な軸">ポピュリストとして政権の国内政策と外交政策を批判し、 2026 年 4 月には、トランプ氏を修正第 25 条で職務から外すよう求めた <sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup></td><td data-label="2026 年の結果">推薦を取り消され、 2026 年 1 月 5 日付で辞職した <sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup></td></tr>
+</tbody>
+</table>
+<p>マッシー氏の予備選挙は、ケンタッキー州で最も高額な下院予備選挙になった。広告費は 3,200 万ドルを超え、トランプ氏は 3 月に選挙区を訪れて、対立候補への支持を訴えた <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup> 。親イスラエル団体も、マッシー氏への反対と対立候補への支持に多額を投じた <sup id="fnref-6-4"><a href="#ref-6">[6]</a></sup> 。同氏は、敗れたあとに 2028 年の選挙へ向けた書類を提出し、第三党からの大統領選挙への関心も示している <sup id="fnref-6-5"><a href="#ref-6">[6]</a></sup> 。</p>
+<p>ほかの批判者も、舞台を去りつつある。ベーコン下院議員は、 2026 年の不出馬を表明した。理由には家族との時間を挙げ、大型減税法案には結局賛成した <sup id="fnref-7-5"><a href="#ref-7">[7]</a></sup> 。マコネル上院議員は、 2025 年 2 月に、 8 期目を目指さないと発表した <sup id="fnref-7-6"><a href="#ref-7">[7]</a></sup> 。キャシディ氏とコリンズ氏の敗北は、先に見たとおりである。</p>
+<div class="point"><p>トランプ氏を批判する共和党議員と、反トランプ保守は、同じではない。批判は、リバタリアンやポピュリストの側からも出る。筆者が確認した範囲では、「 Never Trump 」を自称する現職の連邦議員は見つからなかった。</p></div>
+<h3 id="sec3-3"><span class="ntag">3.3</span> 受け皿はどこにあるのか</h3>
+<p>共和党内に居場所が乏しい理由は、党員の分布に表れる。ギャラップ社の 2025 年 11 月の調査で、共和党員の 84% が、トランプ氏の仕事ぶりを支持した。第二期で最も低い値だが、それでも 8 割を超える。無党派は 25% 、民主党員は 3% だった <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。</p>
+<p>居場所を失った人々の進路は、割れている。 2025 年 2 月に開かれた保守派の集会プリンシプルズ・ファーストには、約 1,200 人が集まった。しかし、共和党の内側で戦うのか、民主党へ移るのか、別の道を探るのかで、合意は得られなかった <sup id="fnref-1-11"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>民主党へ寄る動きは、個人の行動に表れている。チェイニー氏は、 2024 年の大統領選挙でハリス氏を支持した <sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup> 。 The Bulwark のロングウェル氏、クリストル氏、ティム・ミラー氏は、ハリス陣営に、支持を表明しうる共和党の著名人の名簿を送った <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 。同誌の番組の共同司会者だったジョージ・コンウェイ氏は、民主党の予備選挙（ニューヨーク州第 12 選挙区）に出馬して敗れた <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup> 。党の外に出ることが、現実の選択肢になっている。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 民主社会主義に反発する民主党員</h2>
+<p>次に、民主党側を見る。問いは二つある。民主社会主義に強く反発する民主党員は、どれほどいるのか。その人々は、何を根拠に反発するのか。</p>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 数の上ではどうか</h3>
+<p>ギャラップ社の 2025 年 1 月の調査では、民主党員と民主党寄りの無党派（以下、民主党支持層）の 49% が自らをリベラル、 43% を中道、 6% を保守と答えた <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。リベラルと中道はほぼ拮抗し、保守はわずかである。</p>
+<p>党の進路への希望は、穏健化に傾く。「もっと穏健に」が 45% 、「もっとリベラルに」が 29% 、「いまのまま」が 22% だった。穏健化を望む声は、 2021 年から 11 ポイント増えた <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。</p>
+<figure>
+<svg viewBox="0 0 480 530" role="img" aria-label="民主党支持層の自己認識はリベラル 49%、中道 43%、保守 6%。党に望む方向は、もっと穏健に 45%、いまのまま 22%、もっとリベラルに 29%">
+<text class="t" x="10" y="26" text-anchor="start">民主党支持層の自己認識</text><text class="t" x="10" y="66" text-anchor="start">リベラル</text><rect class="f-gray s-accent" x="10" y="76" width="294" height="28" rx="3"/><text class="t" x="314" y="98" text-anchor="start">49%</text><text class="t" x="10" y="138" text-anchor="start">中道</text><rect class="f-accent" x="10" y="148" width="258" height="28" rx="3"/><text class="t" x="278" y="170" text-anchor="start">43%</text><text class="t" x="10" y="210" text-anchor="start">保守</text><rect class="f-gray s-accent" x="10" y="220" width="36" height="28" rx="3"/><text class="t" x="56" y="242" text-anchor="start">6%</text><text class="t" x="10" y="300" text-anchor="start">党に望む方向（同じ層）</text><text class="t" x="10" y="340" text-anchor="start">もっと穏健に</text><rect class="f-accent" x="10" y="350" width="270" height="28" rx="3"/><text class="t" x="290" y="372" text-anchor="start">45%</text><text class="t" x="10" y="412" text-anchor="start">いまのまま</text><rect class="f-gray s-accent" x="10" y="422" width="132" height="28" rx="3"/><text class="t" x="152" y="444" text-anchor="start">22%</text><text class="t" x="10" y="484" text-anchor="start">もっとリベラルに</text><rect class="f-gray s-accent" x="10" y="494" width="174" height="28" rx="3"/><text class="t" x="194" y="516" text-anchor="start">29%</text>
+</svg>
+<figcaption><span class="cap">図 2 : 民主党支持層の自己認識と、党に望む方向</span>ギャラップ社、 2025 年 1 月。民主党員と民主党寄りの無党派が対象。数値は端数処理のため、合計が 100% にならない。</figcaption>
+</figure>
+<p>穏健派は、多数派とは言えない。それでも、党の進路への希望では最大の勢力である。ただし、民主党員（支持寄りの無党派を除く）でみると、 2024 年にはリベラルの自認が 55% で過去最高になった <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。党の自己認識は、左へも動いている。</p>
+<p>議会の足場でみると、穏健派の層は厚い。ニュー・デモクラット連合は、市場に親和的な中道から中道左派の議員連盟で、 2025 年 1 月の開会時に 110 人を数え、下院の民主党議員の半数を超えた。同年 8 月には 116 人になり、最大の連盟である <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。左派のプログレッシブ議員連盟は、 2026 年 9 月に 101 人で第 2 位であり、 30 人は連合と重なる <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 。保守寄りのブルー・ドッグ連合は、 2009 年の 54 人（党の 21% ）から、 2026 年には 10 人に減った <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> 。</p>
+<p>議員連盟の人数は、そのまま思想の分布ではない。連合にはリベラルも加わっており、 30 人は左派の連盟にも属する <sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup> 。連盟の大きさは、穏健派の足場の目安にとどまる。</p>
+<h3 id="sec4-2"><span class="ntag">4.2</span> 「社会主義」への距離</h3>
+<p>冒頭の問いに戻る。民主社会主義に強く反発する民主党員は、多数派なのか。数字は、そう言い切ることを支えない。言葉への好悪と、綱領への賛否が、別だからである。</p>
+<p>ギャラップ社の 2026 年 8 月の調査では、民主党支持者の 65% が社会主義を肯定的にみて、資本主義を肯定的にみる 35% を大きく上回った <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。社会主義という言葉を嫌う民主党員は、少数である。</p>
+<p>議会の採決は、別の面を見せる。共和党が出した「社会主義の惨禍を非難する」決議に、民主党議員は 2023 年 2 月に 212 人中 109 人（ 51% ）が賛成した。 2025 年 11 月には、不投票の 27 人を含む 213 人中 86 人（ 40% ）に減ったが、なお 4 割が賛成している <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。相手党が踏み絵として出した決議であり、賛成が民主社会主義への反発を意味するとは限らない。それでも、この言葉との距離が、民主党議員の間で割れていることは読み取れる。</p>
+<p>二つを重ねると、穏健派の反発の向きが見える。多くの民主党員にとって、社会主義は、手厚い福祉や経済的な安心を指す言葉として響くと考えられる。ギャラップ社も、民主党支持者や若年層でも自由企業への評価は高く、市場から社会主義への全面的な移行を示す結果ではないと述べる <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 。穏健派が退けるのは、言葉そのものよりも、国家が経済を組み替えるという綱領と、それが選挙の足かせになるという見立てだと考えられる。</p>
+<p>党の重鎮の言葉づかいも、この距離を示す。当時の下院少数党院内総務ナンシー・ペロシ氏は、 2017 年 1 月 31 日の CNN の討論集会で、資本主義を支持しない若者が増えているという質問に、「私たちは資本主義者であり、それが現実だ」と答えた。報道官は、株主資本主義の限界を指摘した発言だと説明した <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。</p>
+<h3 id="sec4-3"><span class="ntag">4.3</span> 穏健派の論拠と実績</h3>
+<p>穏健派の論拠は、大きく二つに整理できる。</p>
+<p>第一は、選挙である。アビゲイル・スパンバーガー氏（現バージニア州知事）は、 2020 年の選挙の直後、民主党議員の電話会議で、共和党の広告が「社会主義」と警察予算の削減を攻撃材料にして、激戦区の議席を失わせたと述べた。今後は「社会主義」という語を使うべきでないとも主張した <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。同氏は自らを穏健な民主党員と位置づけ、「現実的な情熱家」と称する <sup id="fnref-15-2"><a href="#ref-15">[15]</a></sup> 。</p>
+<p>第二は、党の再設計である。マジョリティ・デモクラッツは、 2025 年 7 月に民主党議員が立ち上げた政治団体で、穏健派が中心である。発端は、 2024 年 11 月に民主党の助言者セス・ロンドン氏が書いたメモである。メモは、敗因をアイデンティティ政治に求め、市場に親和的な穏健化を進める「党内の党」を作るよう訴えた。観測筋は、 1990 年代の民主党指導者会議（ DLC ）の再現とみた <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。中道左派の政策を掲げるシンクタンク Third Way も、 2005 年から活動している <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup> 。</p>
+<p>実績では、 2025 年に、スパンバーガー氏がバージニア州で、ミキ・シェリル氏がニュージャージー州で、知事に当選した <sup id="fnref-15-3"><a href="#ref-15">[15]</a></sup> 。二人は、エリッサ・スロトキン氏とともに、進歩派の「スクワッド」に対する穏健派の「モッド・スクワッド」と呼ばれた <sup id="fnref-15-4"><a href="#ref-15">[15]</a></sup> 。 2026 年 12 月には、上院民主党の院内総務選挙で、進歩派が推したクリス・ヴァン・ホーレン氏が、現職のチャック・シューマー氏に 12 対 38 で敗れた。同月、下院では民主党議員 46 人が共和党とともに、環境審査を簡素化する許認可改革法案を可決させた <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。</p>
+<div class="caution"><p>勝利の評価には、慎重さが要る。 2026 年 11 月の中間選挙で、民主党は上下両院の多数と知事の過半を得た <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。しかし、背景には、物価高、関税、イランとの戦争など、政権への反発がある <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup> 。左派も議席を伸ばした <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> 。大勝を、穏健路線の成果とは断定できない。</p></div>
+
+<h2 id="sec5"><span class="gtag">5</span> 二つの異論は何が違うのか</h2>
+<p>ここまでの材料で、冒頭の問いに戻る。「左寄りの共和党系政治家」と「右寄りの民主党系政治家」は、何が決定的に違うのか。筆者は、違いが三つの層にあると考える。異議の対象、異議の行き先、そして党内で占める位置である。</p>
+<h3 id="sec5-1"><span class="ntag">5.1</span> 異議の対象――人物と規範か、政策の程度か</h3>
+<p>第一に、何に異議を唱えているのかが違う。反トランプ保守が問題にするのは、党首の人格、選挙結果の受け入れ、法の支配といった規範である。政策では、伝統的な保守にとどまる。 The Bulwark が中道右派とも評されることは、その表れである <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup> 。共和党員の自己認識でも、 2024 年にリベラルと答えた者は 4% 、中道は 18% にすぎず、保守が 77% と過去最高だった <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 。</p>
+<p>民主党穏健派が問題にするのは、党内の左派が掲げる政策の程度と言葉づかいである。トランプ氏への態度は、民主党員の大半と変わらない。民主党員のトランプ氏支持は 3% にとどまる <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 。</p>
+<table class="cards">
+<caption>表 3 : 二つの異論の比較（筆者の整理）</caption>
+<thead><tr><th>項目</th><th>反トランプ保守</th><th>民主党穏健派</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">異議の対象</td><td data-label="反トランプ保守">党首の人格、選挙結果の受け入れ、法の支配などの規範 <sup id="fnref-1-13"><a href="#ref-1">[1]</a></sup></td><td data-label="民主党穏健派">党内の左派が掲げる政策の程度と言葉づかい <sup id="fnref-15-5"><a href="#ref-15">[15]</a></sup></td></tr>
+<tr><td data-label="項目">政策の位置</td><td data-label="反トランプ保守">伝統的な保守にとどまる。共和党員でリベラルと答える者は 4%<sup id="fnref-10-3"><a href="#ref-10">[10]</a></sup></td><td data-label="民主党穏健派">市場に親和的な中道左派 <sup id="fnref-16-3"><a href="#ref-16">[16]</a></sup></td></tr>
+<tr><td data-label="項目">党内の規模の目安</td><td data-label="反トランプ保守">共和党員のトランプ氏支持が 84% （ 2025 年 11 月） <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup></td><td data-label="民主党穏健派">民主党支持層の中道自認が 43% 、穏健化の希望が 45% （ 2025 年 1 月） <sup id="fnref-9-3"><a href="#ref-9">[9]</a></sup></td></tr>
+<tr><td data-label="項目">議会の足場</td><td data-label="反トランプ保守">弾劾へ賛成した 17 人のうち、 2027 年に残るのは 1 人 <sup id="fnref-4-7"><a href="#ref-4">[4]</a></sup></td><td data-label="民主党穏健派">ニュー・デモクラット連合が 116 人 <sup id="fnref-11-5"><a href="#ref-11">[11]</a></sup></td></tr>
+<tr><td data-label="項目">直近の選挙</td><td data-label="反トランプ保守">予備選挙での敗退と引退が続く <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup></td><td data-label="民主党穏健派">2025 年に知事 2 人が当選 <sup id="fnref-15-6"><a href="#ref-15">[15]</a></sup></td></tr>
+<tr><td data-label="項目">異議の行き先</td><td data-label="反トランプ保守">退出（引退、媒体、民主党の選挙への関与）</td><td data-label="民主党穏健派">発言（議員連盟、政治団体、院内総務選挙）</td></tr>
+</tbody>
+</table>
+<p>したがって、「左寄りの共和党系」という呼び方は、実態に合わない。反トランプ保守は、経済政策で左へ寄ったのではない。共和党員の保守自認は、 1994 年の 58% から 2024 年の 77% へ上がった <sup id="fnref-10-4"><a href="#ref-10">[10]</a></sup> 。党の重心が右へ動いたために、規範を重んじる保守が、相対的に「左」に見えると筆者は解釈する。</p>
+<h3 id="sec5-2"><span class="ntag">5.2</span> 異議の行き先――退出か、発言か</h3>
+<p>第二に、異議の行き先が違う。経済学者アルバート・ハーシュマンは、著書『離脱・発言・忠誠』（ 1970 年）で、組織の質が落ちたと感じた構成員の反応を、退出（ exit ）と発言（ voice ）に分けた。この枠組みは、政党や抗議運動にも応用されてきた <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。</p>
+<p>反トランプ保守は、退出の側にある。議員は引退し、論者は媒体や民主党の選挙へ移った。党内で発言を続けたマッシー氏とキャシディ氏は、予備選挙で敗れた。共和党員の 84% がトランプ氏を支持する以上、党内での発言は、票に結びつきにくいと考えられる。</p>
+<p>民主党穏健派は、発言の側にある。議員連盟、政治団体、院内総務選挙といった党内の回路で主張を通し、予備選挙でも本選挙でも戦える。中道の自認が 43% 、穏健化を望む声が 45% を占める以上、党内で発言することには、票の裏づけがある。</p>
+<figure>
+<svg viewBox="0 0 480 250" role="img" aria-label="党内で異議を唱える側の大きさの目安は、共和党員の不支持・無回答が 16%、民主党支持層の中道自認が 43%、穏健化を望む声が 45%">
+<text class="t" x="10" y="28" text-anchor="start">共和党員の不支持・無回答</text><rect class="f-bg s-accent" x="10" y="38" width="400" height="28" rx="3"/><rect class="f-accent" x="10" y="38" width="64" height="28" rx="3"/><text class="t" x="420" y="60" text-anchor="start">16%</text><text class="t" x="10" y="100" text-anchor="start">民主党支持層の中道</text><rect class="f-bg s-accent" x="10" y="110" width="400" height="28" rx="3"/><rect class="f-accent" x="10" y="110" width="172" height="28" rx="3"/><text class="t" x="420" y="132" text-anchor="start">43%</text><text class="t" x="10" y="172" text-anchor="start">民主党支持層の穏健化志向</text><rect class="f-bg s-accent" x="10" y="182" width="400" height="28" rx="3"/><rect class="f-accent" x="10" y="182" width="180" height="28" rx="3"/><text class="t" x="420" y="204" text-anchor="start">45%</text><text class="t" x="10" y="238" text-anchor="start">0%</text><text class="t" x="410" y="238" text-anchor="end">100%</text>
+</svg>
+<figcaption><span class="cap">図 3 : 党内で異議を唱える側の大きさの目安</span>各棒の長さは、それぞれの党内の割合。共和党は 2025 年 11 月、民主党は 2025 年 1 月のギャラップ社の調査で、設問が異なる。共和党の 16% には不支持と無回答を含み、反トランプ保守より広い。大きさを比べる目安にとどめる。</figcaption>
+</figure>
+<div class="point"><p>決定的な違いは、異議が党の多数派に向かうか、党内の一派に向かうかである。多数派に逆らう少数は、党の外へ出るしかない。党内の有力な一派は、党にとどまって争える。この整理は、筆者の解釈である。</p></div>
+<h3 id="sec5-3"><span class="ntag">5.3</span> 留保と重なり</h3>
+<div class="caution"><p>この区分は、傾向を示す概念であり、個人を二つの箱に分ける基準ではない。反トランプ保守の内部には、 2016 年の本選挙後に立場を改めた者もいれば、のちに支持者へ転じた者もいる <sup id="fnref-1-14"><a href="#ref-1">[1]</a></sup> 。民主党穏健派も、左から挑戦を受けている。 2026 年の中間選挙で、左派は議席を伸ばした <sup id="fnref-17-3"><a href="#ref-17">[17]</a></sup> 。</p></div>
+<p>二つは、重なる場所もある。 The Bulwark は、進歩派の行き過ぎに居心地の悪さを感じる中道の民主党員を、読者に取り込もうとしてきた <sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup> 。プリンシプルズ・ファーストも、民主党の中道派であるコロラド州知事ジャレッド・ポリス氏を迎えた <sup id="fnref-1-15"><a href="#ref-1">[1]</a></sup> 。退出した反トランプ保守が向かう先の一つは、民主党穏健派の側である。ファイブサーティエイト（ FiveThirtyEight ）は、この集団が民主党への関与を強め、穏健な候補への支持を促していると述べた <sup id="fnref-1-16"><a href="#ref-1">[1]</a></sup> 。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> 何を見ればよいのか</h2>
+<p>今後の動きを見る目印は三つある。</p>
+<ul>
+<li><strong>2028 年の共和党の予備選挙</strong><br>マッシー氏は、第三党から大統領選挙に出る可能性に関心を示した <sup id="fnref-6-6"><a href="#ref-6">[6]</a></sup> 。反トランプ保守が、共和党内で戦う道に戻るのか、党の外で戦うのかが分かれ目になる。</li>
+<li><strong>民主党の予備選挙</strong><br>左派は議席を増やしたが、院内総務選挙では敗れた <sup id="fnref-17-4"><a href="#ref-17">[17]</a></sup> 。穏健派の優位が、予備選挙の票でも保たれるかを見る。</li>
+<li><strong>ギャラップ社の続報</strong><br>共和党員のトランプ氏支持と、民主党支持層の中道自認は、本稿の整理を支える数字である。これらが動けば、整理も改める必要がある。</li>
+</ul>
+<p>最後に、本稿が答えられない点を残す。トランプ氏が政界を去ったあと、共和党の重心は元に戻るのか。それとも反トランプ保守は、民主党穏健派に吸収されるのか。 2026 年 12 月の資料からは、どちらとも言えない。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> <sup><a href="#fnref-1-9">i</a></sup> <sup><a href="#fnref-1-10">j</a></sup> <sup><a href="#fnref-1-11">k</a></sup> <sup><a href="#fnref-1-12">l</a></sup> <sup><a href="#fnref-1-13">m</a></sup> <sup><a href="#fnref-1-14">n</a></sup> <sup><a href="#fnref-1-15">o</a></sup> <sup><a href="#fnref-1-16">p</a></sup> Wikipedia, “Never Trump movement”（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Never_Trump_movement">英語版記事</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> <sup><a href="#fnref-2-8">h</a></sup> Wikipedia, “The Bulwark (website) ”（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/The_Bulwark_(website)">英語版記事</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> Wikipedia, “Second impeachment of Donald Trump”（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Second_impeachment_of_Donald_Trump">英語版記事</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> <sup><a href="#fnref-4-4">d</a></sup> <sup><a href="#fnref-4-5">e</a></sup> <sup><a href="#fnref-4-6">f</a></sup> <sup><a href="#fnref-4-7">g</a></sup> Wikipedia, 有罪票を投じた共和党上院議員 7 人の項目（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Richard_Burr">バー</a> <a href="https://en.wikipedia.org/wiki/Bill_Cassidy">キャシディ</a> <a href="https://en.wikipedia.org/wiki/Susan_Collins">コリンズ</a> <a href="https://en.wikipedia.org/wiki/Lisa_Murkowski">マコウスキー</a> <a href="https://en.wikipedia.org/wiki/Mitt_Romney">ロムニー</a> <a href="https://en.wikipedia.org/wiki/Ben_Sasse">サッセ</a> <a href="https://en.wikipedia.org/wiki/Pat_Toomey">トゥーミー</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> <sup><a href="#fnref-5-4">d</a></sup> Wikipedia, 弾劾に賛成した共和党下院議員 10 人の項目（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Liz_Cheney">チェイニー</a> <a href="https://en.wikipedia.org/wiki/Adam_Kinzinger">キンジンガー</a> <a href="https://en.wikipedia.org/wiki/Jaime_Herrera_Beutler">ヘレラ・ビュートラー</a> <a href="https://en.wikipedia.org/wiki/Peter_Meijer">マイヤー</a> <a href="https://en.wikipedia.org/wiki/Tom_Rice_(politician)">ライス</a> <a href="https://en.wikipedia.org/wiki/Fred_Upton">アプトン</a> <a href="https://en.wikipedia.org/wiki/John_Katko">カトコ</a> <a href="https://en.wikipedia.org/wiki/Anthony_Gonzalez_(politician)">ゴンザレス</a> <a href="https://en.wikipedia.org/wiki/Dan_Newhouse">ニューハウス</a> <a href="https://en.wikipedia.org/wiki/David_Valadao">バラダオ</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> <sup><a href="#fnref-6-4">d</a></sup> <sup><a href="#fnref-6-5">e</a></sup> <sup><a href="#fnref-6-6">f</a></sup> Wikipedia, “Thomas Massie”および“2026 United States House of Representatives elections in Kentucky”（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Thomas_Massie">マッシー</a> <a href="https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Kentucky">ケンタッキー州</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> <sup><a href="#fnref-7-3">c</a></sup> <sup><a href="#fnref-7-4">d</a></sup> <sup><a href="#fnref-7-5">e</a></sup> <sup><a href="#fnref-7-6">f</a></sup> Wikipedia, 各議員の項目（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Thom_Tillis">ティリス</a> <a href="https://en.wikipedia.org/wiki/Don_Bacon">ベーコン</a> <a href="https://en.wikipedia.org/wiki/Mitch_McConnell">マコネル</a> <a href="https://en.wikipedia.org/wiki/Marjorie_Taylor_Greene">グリーン</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> Megan Brenan, “Trump’s Approval Rating Drops to 36%, New Second-Term Low”, Gallup, November 28, 2025. <a href="https://news.gallup.com/poll/699221/trump-approval-rating-drops-new-second-term-low.aspx">調査結果</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> <sup><a href="#fnref-9-3">c</a></sup> Megan Brenan, “More Democrats Favor Party Moderation Than in Past”, Gallup, February 13, 2025. <a href="https://news.gallup.com/poll/656636/democrats-favor-party-moderation-past.aspx">調査結果</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> <sup><a href="#fnref-10-3">c</a></sup> <sup><a href="#fnref-10-4">d</a></sup> Megan Brenan, “U.S. Political Parties Historically Polarized Ideologically”, Gallup, January 16, 2025. <a href="https://news.gallup.com/poll/655190/political-parties-historically-polarized-ideologically.aspx">調査結果</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> <sup><a href="#fnref-11-3">c</a></sup> <sup><a href="#fnref-11-4">d</a></sup> <sup><a href="#fnref-11-5">e</a></sup> Wikipedia, 議員連盟の項目（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/New_Democrat_Coalition">ニュー・デモクラット連合</a> <a href="https://en.wikipedia.org/wiki/Congressional_Progressive_Caucus">プログレッシブ議員連盟</a> <a href="https://en.wikipedia.org/wiki/Blue_Dog_Coalition">ブルー・ドッグ連合</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> Lydia Saad, “Socialism’s Positive Rating Tops 40% for First Time”, Gallup, September 23, 2026. <a href="https://news.gallup.com/poll/714653/socialism-positive-rating-tops-first-time.aspx">調査結果</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Office of the Clerk, U.S. House of Representatives, Roll Call 106 (H. Con. Res. 9) , February 2, 2023, および Roll Call 305 (H. Con. Res. 58) , November 21, 2025. <a href="https://clerk.house.gov/evs/2023/roll106.xml">2023 年の採決記録</a> <a href="https://clerk.house.gov/evs/2025/roll305.xml">2025 年の採決記録</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Brooke Seipel, “Pelosi town hall question on capitalism wasn’t planned: report”, <em>The Hill</em>, February 2, 2017. <a href="https://thehill.com/blogs/blog-briefing-room/news/317639-pelosi-town-hall-question-on-capitalism-wasnt-planned-report/">記事</a></li>
+<li id="ref-15">^ <sup><a href="#fnref-15-1">a</a></sup> <sup><a href="#fnref-15-2">b</a></sup> <sup><a href="#fnref-15-3">c</a></sup> <sup><a href="#fnref-15-4">d</a></sup> <sup><a href="#fnref-15-5">e</a></sup> <sup><a href="#fnref-15-6">f</a></sup> Wikipedia, “Abigail Spanberger”および“Mikie Sherrill”（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Abigail_Spanberger">スパンバーガー</a> <a href="https://en.wikipedia.org/wiki/Mikie_Sherrill">シェリル</a></li>
+<li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> <sup><a href="#fnref-16-3">c</a></sup> Wikipedia, “Majority Democrats”および“Third Way (American think tank) ”（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Majority_Democrats">マジョリティ・デモクラッツ</a> <a href="https://en.wikipedia.org/wiki/Third_Way_(American_think_tank)">Third Way</a></li>
+<li id="ref-17">^ <sup><a href="#fnref-17-1">a</a></sup> <sup><a href="#fnref-17-2">b</a></sup> <sup><a href="#fnref-17-3">c</a></sup> <sup><a href="#fnref-17-4">d</a></sup> Sarah Fortinsky, “Progressives face reckoning after string of political setbacks”, <em>The Hill</em>, December 13, 2026. <a href="https://thehill.com/homenews/house/6276283-progressives-face-setbacks-ocasio-cortez-van-hollen/">記事</a></li>
+<li id="ref-18">^ <sup><a href="#fnref-18-1">a</a></sup> <sup><a href="#fnref-18-2">b</a></sup> Wikipedia, “2026 United States elections”（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/2026_United_States_elections">英語版記事</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> Wikipedia, “Exit, Voice, and Loyalty”（ 2026 年 12 月 16 日閲覧）。 <a href="https://en.wikipedia.org/wiki/Exit,_Voice,_and_Loyalty">英語版記事</a></li>
+</ol>
+<p class="endnote">本稿は公開情報をもとに二つの立場の違いを整理した論考で、特定の政党や候補への支持を目的としない。議員の在職状況や世論は今後変わりうる。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
