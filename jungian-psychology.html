@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#00205b">
-<title>ユング心理学――骨格・河合隼雄・批判的検証</title>
+<title>ユングと現代の心理学――心を知る二つの道</title>
 <style>
 
-  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
      色はこの :root だけで決め、以降は var() で参照する。 */
   :root {
     color-scheme: only light;
-    /* 引き継いだ配色 */
+    /* 配色 */
     --bg: #fff;          /* 背景 */
     --text: #000;        /* 本文の文字 */
     --muted: #3b4350;    /* 補助の文字 */
@@ -227,276 +227,158 @@
     h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
     .box, .lede, table { box-shadow: none; }
   }
-
-  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* 記事固有 */ figure.diagram { margin: 0 0 36px; padding: 20px 18px 16px; background: var(--box); border: 1px solid var(--line); } figure.diagram svg { display: block; width: 100%; height: auto; } figcaption { font-size: .9375rem; color: var(--muted); margin-top: 12px; text-align: center; line-height: 1.7; } figcaption .fig-label { color: var(--accent); font-weight: 700; margin-right: .3em; } :root { --bad:#8a4a3d; --good:#3d5a52; } h4,h5 { font-size:1.125rem; margin:24px 0 10px; } .dfn-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 28px; } .dfn-card { background:var(--box); border:1px solid var(--line); border-left:3px solid var(--muted); padding:16px 18px; } .dfn-card.on { border-left-color:var(--accent); } .dfn-term { font-weight:700; font-size:1.03125rem; margin-bottom:6px; } .dfn-card.on .dfn-term { color:var(--accent); } .dfn-en { font-size:.875rem; color:var(--muted); font-weight:400; } .dfn-body { font-size:.96875rem; color:var(--muted); line-height:1.75; } .stance-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); margin:0 0 28px; } .stance { padding:18px 20px; } .stance-a { border-right:1px solid var(--line); border-top:3px solid var(--bad); } .stance-b { border-top:3px solid var(--good); } .stance-title { font-weight:700; font-size:1.03125rem; margin-bottom:8px; } .stance-a .stance-title { color:var(--bad); } .stance-b .stance-title { color:var(--good); } .stance-body { font-size:.96875rem; color:var(--muted); line-height:1.75; margin-bottom:10px; } .stance-core { font-size:.90625rem; border-top:1px dashed var(--line); padding-top:8px; margin-top:8px; color:var(--text); } .stance-core b { font-weight:700; } @media (max-width:560px) { .dfn-grid { grid-template-columns:1fr; } .stance-grid { grid-template-columns:1fr; } .stance-a { border-right:none; border-bottom:1px solid var(--line); } }
 </style>
 </head>
 <body>
 <main>
 <div class="kicker">心理学</div>
-<h1>ユング心理学<br>――骨格・河合隼雄・批判的検証</h1>
-<p class="subtitle">Jungian Psychology Revisited: Core Concepts, Kawai Hayao, and a Critical Examination, Updated</p>
+<h1>ユングと現代の心理学<br>――心を知る二つの道</h1>
+<p class="subtitle">Jungian Psychology and Contemporary Mainstream Psychology: Two Ways of Knowing the Mind</p>
 <div class="lede">
-<p>ユング心理学概説。理論の骨格をまず一望できる図解で示し、河合隼雄による日本的展開、そしてこの理論に向けられてきた批判を、対比の構造を通じて追えるようにした。あわせて、 2009 年に公開されたユング自身の手記『赤の書 (Liber Novus) 』が理論の起源についての理解をどう塗り替えたか、箱庭療法のエビデンスがこの 5 年ほどでどれだけ厚みを増したか、 MBTI の信頼性についての最新の総括、そして元型を脳科学の言葉で読み替えようとする 2025 年の試みなど、 2020 年代に入ってから明らかになった情報も反映した。</p>
+<p>「心理学」と聞くと、夢を読み解く専門家を思い浮かべる人は少なくない。その印象にいちばん近いのが、スイスの精神科医ユングに始まる心理学である。一方、今の大学で研究されている心理学の大部分は、実験や調査の数字を手がかりに心を調べている。両者は何が違うのか。本稿は、心理学を学んだことのない読者に向けて、その違いを一つの夢を入口にたどる。</p>
 </div>
 <div class="meta">
-本稿の目的：ユング心理学の骨格を紹介した上で、検証可能な主張（箱庭療法の効果研究など）と、反証可能性の点で今なお論争的な主張（元型・集合的無意識・共時性）とを区別して示すことにある。エビデンスの状況は個々の研究の質によって変わりうるものであり、本稿の要約は特定時点での傾向を示すにとどまり、当該理論の最終的な当否を確定するものではない。
+<strong>【方法と限界】</strong> 本稿でいう「主流の心理学」は、実験・調査・脳の測定などで仮説を確かめる研究と、それに基づく相談支援を指す大まかな呼び名である。主流の中にも多様な立場があり、ユング派の中にも数字で検証しようとする研究者がいる。冒頭の男性は、説明のために筆者が作った架空の人物である。
 </div>
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
 <ol>
-<li><a href="#sec1">こころの骨格――自我・影・元型・自己</a></li>
-<li><a href="#sec2">河合隼雄と日本的展開――中空構造と箱庭療法</a></li>
-<li><a href="#sec3">「科学」として検証できるか――反証可能性・ MBTI ・共時性</a></li>
-<li><a href="#sec4">河合隼雄への批判――日本人論・方法論・ジェンダー</a>
+<li><a href="#sec1">一つの夢に二つの聞き方がある</a></li>
+<li><a href="#sec2">今の心理学はどうやって確かめるのか</a></li>
+<li><a href="#sec3">ユングは心をどう描いたか</a>
 <ol>
-<li><a href="#sec4-1">「日本人論」としての本質主義批判</a></li>
-<li><a href="#sec4-2">方法論上の弱さとジェンダー批判</a></li>
+<li><a href="#sec3-1">実験から出発した精神科医</a></li>
+<li><a href="#sec3-2">ユングが描いた心の見取り図</a></li>
 </ol>
 </li>
-<li><a href="#sec5">ユングその人をめぐる論争――反ユダヤ主義疑惑と『赤の書』</a></li>
-<li><a href="#sec6">なぜ今も読まれるのか――ポップ心理学から脳科学まで</a></li>
+<li><a href="#sec4">違いが見える三つの場面</a>
+<ol>
+<li><a href="#sec4-1">「無意識」という同じ言葉</a></li>
+<li><a href="#sec4-2">性格は「型」か「度合い」か</a></li>
+<li><a href="#sec4-3">夢と偶然に意味はあるか</a></li>
+</ol>
+</li>
+<li><a href="#sec5">相談に行くと何が違うのか</a></li>
+<li><a href="#sec6">それでもユングが読まれる理由</a></li>
+<li><a href="#sec7">二つを使い分ける</a></li>
 </ol>
 </nav>
 
-<h2 id="sec1"><span class="gtag">1</span>こころの骨格――自我・影・元型・自己</h2>
-<p>カール・グスタフ・ユング（ 1875 年〜 1961 年）は、スイスの精神科医である。ジークムント・フロイトと共に精神分析の草創期を担った後、独自の「分析心理学（ユング心理学）」を打ち立てた。<strong>ペルソナ</strong>、<strong>影</strong>、<strong>自己</strong>、<strong>元型</strong>といった彼の言葉は、神話学、教育、文学から、ビジネスのリーダーシップや性格診断（ MBTI など）にいたるまで、今も幅広い領域で使われ続けている。</p>
-<p>ユング心理学の核心は、「表に出ている私」と「その下に広がる、はるかに大きな何か」の対比として理解すると見通しがよい。ユングにとって<strong>自我 (Ego)</strong>とは、「私は」と言うときの意識の中心であり、経験を整理し、決断を助ける働きを担う。だが自我は、大海原を渡る船の船長のようなものであり、海そのものではない。その下には<strong>無意識</strong>という、はるかに広大な領域が広がっている。</p>
+<h2 id="sec1"><span class="gtag">1</span> 一つの夢に二つの聞き方がある</h2>
+<p>定年を前にした 60 歳の男性が、このところ同じような夢を見るとしよう。会社の廊下で見知らぬ若い男に呼び止められ、「あなたはまだ試験が残っている」と告げられる。目が覚めると胸がざわつき、そのまま朝まで眠れない日もある。</p>
+<p>この話を、ユングの流れをくむ専門家（ユング派）に聞いてもらうとする。相手が関心を向けるのは、夢の中身である。その若い男はどんな人物だったか。「試験」と聞いて何を思い出すか。男性が仕事一筋の年月のあいだに置き去りにしてきた何かを、夢が知らせているのではないか。こうして夢を手がかりに、本人の人生の意味を一緒に探っていく。</p>
+<p>今の主流の心理学を学んだ専門家なら、別のところから尋ね始めるだろう。眠れない夜はいつから、週に何日あるのか。日中の気分や食欲はどうか。最近、生活にどんな変化があったか。必要に応じて質問票で状態を点数にし、効果が確かめられた方法で眠りや不安の改善を目指す。</p>
+<p>どちらかが不真面目なわけではない。違うのは、問いの立て方である。ユング派はまず「この夢は、この人にとって何を意味するのか」と問う。主流の心理学はまず「この人に何が起きていて、何をすれば楽になると確かめられているのか」と問う。以下では、この違いがどこから生まれたのかを順に見ていく。</p>
 
-<figure class="diagram">
-<svg viewBox="0 0 720 380" role="img" aria-label="自我・意識・無意識・自己の同心円構造図。中心に小さな自我、その外側に意識、さらに外側に無意識が広がり、影とペルソナと元型がそこに位置づけられ、全体を自己が包み込む。">
-  <defs>
-    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-    </marker>
-  </defs>
-  <circle cx="380" cy="205" r="165" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4"/>
-  <text x="380" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">自己 (Self) ――意識と無意識の全体</text>
+<h2 id="sec2"><span class="gtag">2</span> 今の心理学はどうやって確かめるのか</h2>
+<p>今の大学の心理学は、世間の印象よりずっと地味な学問である。たとえば「よく眠ると記憶が定着する」という考えがあるとする。研究者は人を二つの組に分け、片方には眠ってもらい、片方には起きていてもらう。そのうえで記憶テストの点数を比べる。差が偶然とは考えにくい大きさなら、考えは支持されたことになる。</p>
+<p>ここで大事なのは、結果しだいでは「この考えは間違いだった」と言える形で調べることである。どんな結果が出ても言い逃れのできる説は、確かめようがない。科学哲学者のポパーが「反証可能性」と呼んだのは、この性質である。</p>
+<p>もっとも、主流の心理学もいつも正しいわけではない。 2015 年に公表された大規模な追試では、心理学の専門誌に載った 100 件の研究をやり直した。もとの研究の 97% が「統計的に意味のある差」を報告していたのに対し、追試でそうなったのは 36% だった。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> この結果は心理学者自身の手で公表され、研究の手順を改める動きにつながった。間違いを自分で見つけて直せる仕組みを持とうとする。これが主流の心理学の強みであり、同時に苦労でもある。</p>
 
-  <circle cx="365" cy="215" r="125" fill="none" stroke="currentColor" stroke-width="1.4"/>
-  <text x="245" y="330" font-size="12.5" font-weight="700" fill="currentColor">無意識 (Unconscious)</text>
+<h2 id="sec3"><span class="gtag">3</span> ユングは心をどう描いたか</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 実験から出発した精神科医</h3>
+<p>カール・グスタフ・ユング（ 1875 年～ 1961 年）は、意外にも実験から出発した人である。チューリヒの精神病院で、単語を一つ聞かせて最初に浮かんだ言葉を答えてもらう「言語連想」の研究をした。ある単語でだけ答えが遅れたり、妙な答えが出たりする。ユングは、その背後に本人が意識したくない感情のかたまりがあると考え、「コンプレックス」と呼んだ。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
+<p>この研究がフロイトとの出会いにつながった。ユングは一時、精神分析の後継者と目される。しかし、心の悩みの原因を性に求めるフロイトの考えなどに同意できず、二人は決別した。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> その後のユングは、自分自身の激しい夢や空想に向き合い、詳しく書き留めた。この記録は『赤の書』として 2009 年に公刊された。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> ユングの理論の多くは、患者との対話に加えて、こうした自分の体験からも育ったのである。</p>
 
-  <circle cx="345" cy="200" r="62" fill="none" stroke="currentColor" stroke-width="1.4"/>
-  <text x="345" y="147" text-anchor="middle" font-size="12" fill="currentColor">意識 (Consciousness)</text>
-
-  <circle cx="358" cy="192" r="12" fill="var(--accent2)"/>
-  <text x="358" y="192" text-anchor="middle" dy="4" font-size="9.5" fill="#fff" font-weight="700">自我</text>
-
-  <line x1="358" y1="180" x2="358" y2="100" stroke="var(--accent2)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a1)"/>
-  <text x="358" y="90" text-anchor="middle" font-size="11.5" fill="var(--accent2)">ペルソナ（社会に見せる仮面）</text>
-
-  <text x="270" y="260" font-size="12" fill="currentColor">影 (Shadow)</text>
-  <text x="440" y="290" font-size="12" fill="currentColor">アニマ／アニムス</text>
-  <text x="300" y="310" font-size="11" fill="var(--muted)">元型・集合的無意識</text>
+<h3 id="sec3-2"><span class="ntag">3.2</span> ユングが描いた心の見取り図</h3>
+<p>ユングの考えた心は、何層にもなっている。いちばん上にあるのが、「私はこう思う」と自覚できる意識で、その中心が「自我」である。その下には、忘れたことや目を背けたことが沈んでいる層があり、個人的無意識と呼ばれる。さらに深いところに、人類に共通する層がある。ユングはこれを「集合的無意識」と呼んだ。 <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup></p>
+<figure>
+<svg viewBox="0 0 480 450" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto" role="img" aria-labelledby="fig1-title">
+<title id="fig1-title">ユングが描いた心の層。上から意識、個人的無意識、集合的無意識の順に重なり、全体が自己と呼ばれる。</title>
+<rect fill="var(--bg)" stroke="var(--accent)" stroke-width="3" x="4" y="4" width="472" height="442" rx="14"/>
+<text fill="var(--text)" font-size="22" x="240" y="38" text-anchor="middle">自己（心の全体）</text>
+<rect fill="var(--bg)" stroke="var(--line)" stroke-width="2" x="24" y="56" width="432" height="112" rx="10"/>
+<text fill="var(--text)" font-size="22" x="240" y="88" text-anchor="middle">意識</text>
+<text fill="var(--text)" font-size="22" x="240" y="122" text-anchor="middle">自我（「私」と感じる中心）</text>
+<text fill="var(--text)" font-size="22" x="240" y="154" text-anchor="middle">ペルソナ（人前の顔）</text>
+<rect fill="var(--box)" stroke="var(--line)" stroke-width="2" x="24" y="180" width="432" height="112" rx="10"/>
+<text fill="var(--text)" font-size="22" x="240" y="212" text-anchor="middle">個人的無意識</text>
+<text fill="var(--text)" font-size="22" x="240" y="246" text-anchor="middle">コンプレックス</text>
+<text fill="var(--text)" font-size="22" x="240" y="278" text-anchor="middle">影（認めたくない自分）</text>
+<rect fill="var(--accent)" x="24" y="304" width="432" height="126" rx="10"/>
+<text fill="var(--accent-ink)" font-size="22" x="240" y="342" text-anchor="middle">集合的無意識</text>
+<text fill="var(--accent-ink)" font-size="22" x="240" y="378" text-anchor="middle">元型（人類共通の型）</text>
+<text fill="var(--accent-ink)" font-size="22" x="240" y="410" text-anchor="middle">老賢者や母のイメージなど</text>
 </svg>
-<figcaption><span class="fig-label">図 1.</span> ユング心理学の基本構造。日常の「私」である<strong>自我</strong>は、<strong>意識</strong>のごく一部にすぎず、その外側には<strong>影</strong>や<strong>アニマ</strong> / <strong>アニムス</strong>を含む<strong>無意識</strong>が広がる。これらすべてを包み込む中心が<strong>自己</strong>であり、両者を統合していく過程が<strong>個性化</strong>である。</figcaption>
+<figcaption><strong>図 1 : ユングが描いた心の層</strong><br>脳の構造の図ではなく、考え方を整理するための模式図である。</figcaption>
 </figure>
+<p>言葉の意味は、身近な例で考えると分かりやすい。「部長」や「父親」として人前で見せる顔が、ペルソナ（もとは仮面の意味）である。反対に、自分にはないことにしている性質が影である。部下のだらしなさに人一倍腹が立つとき、その中には自分の影が映っているのかもしれない。ユング派はそう考える。</p>
+<p>元型は、具体的な絵柄ではなく、イメージを生み出す「型」とされる。導いてくれる老人や、すべてを包む母親のような人物像は、各地の神話や昔話にくり返し現れる。ユングは、その背後に人類共通の型があると考えた。</p>
+<p>そしてユングは、意識の「私」と無意識の声とが折り合いをつけ、その人らしい全体へ近づいていく歩みを「個性化」と呼んだ。 <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 目標は欠点のない人間になることではない。影も含めた自分を引き受けることである。</p>
 
-<p>この構造のなかで、日々表に出ているのが<strong>ペルソナ (Persona)</strong>である。古代ローマ演劇の仮面を語源とし、社会に溶け込むために欠かせない機能だが、「仕事ができる自分」といった<strong>ペルソナ</strong>と自分自身を過度に同一視してしまうと、問題が生じる。一方、誰もが認めたくない性質を無意識に押し込めている。ユングはこれを<strong>影 (Shadow)</strong>と呼んだ。<strong>影</strong>は消えてなくなるわけではなく、しばしば他人の中にそれを見出す形で現れる。これを<strong>投影 (Projection)</strong>と呼ぶ。</p>
-<p>ユングはさらに、私たちが無意識の深いレベルに「異性の心的イメージ」を持つと考えた。男性の心の中の女性的元型を<strong>アニマ (Anima)</strong>、女性の心の中の男性的元型を<strong>アニムス (Animus)</strong>と呼ぶ。<strong>元型 (Archetype)</strong>とは、具体的な中身を持たない「型」であり、個人の経験や文化が注ぎ込まれて初めて具体的なイメージとして現れる。世界中の神話に繰り返し現れるこうしたパターンの共通の土台を、ユングは<strong>集合的無意識 (Collective Unconscious)</strong>と呼んだ。</p>
+<h2 id="sec4"><span class="gtag">4</span> 違いが見える三つの場面</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 「無意識」という同じ言葉</h3>
+<p>主流の心理学は、無意識を否定していない。自転車に乗るとき、体の動かし方をいちいち考える人はいない。前に見たことを思い出せなくても、その経験が後の判断に影響することもある。こうした自覚されない心の働きは、実験で詳しく調べられており、「認知的無意識」と呼ばれる。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
+<p>ただし、中身はユングの無意識とかなり違う。認知的無意識は、知覚や記憶や技能を陰で処理する仕組みである。ユングの無意識は、夢や空想を通じて本人に何かを語りかけてくる。前者は自動で動く裏方に近く、後者は対話の相手に近い。</p>
+<p>集合的無意識となると、隔たりはさらに大きい。人類に共通の型があると言うためには、それがどうやって一人ひとりに伝わるのかを示す必要がある。ユング派の研究者レースラーは 2012 年、この点を遺伝学と脳科学の知見から検討した。そして、英雄神話のような複雑な象徴の型が誰にでも受け継がれるという主張には、まだ確かな科学的土台がないと結論づけた。同じ論文は、文化を通じた伝わり方を考える道も示している。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
 
-<div class="dfn-grid">
-<div class="dfn-card"><div class="dfn-term">コンプレックス <span class="dfn-en">Complex</span></div><div class="dfn-body">「権威」「母親」など一つのテーマの周りに集まった記憶・感情の集合体。言語連想検査からユングが発見した。</div></div>
-<div class="dfn-card"><div class="dfn-term">超越機能 <span class="dfn-en">Transcendent Function</span></div><div class="dfn-body">対立するものを両方抱え続けるとき、無意識の底から新しい解決策が生まれる働き。</div></div>
-<div class="dfn-card on"><div class="dfn-term">自己 <span class="dfn-en">Self</span></div><div class="dfn-body">意識と無意識のすべてを包み込む、心全体の中心。日常の「私」（自我）とは区別される。</div></div>
-<div class="dfn-card on"><div class="dfn-term">個性化 <span class="dfn-en">Individuation</span></div><div class="dfn-body">影やアニマ／アニムスを統合し、自己へ向かって全体性を取り戻していく生涯にわたる過程。</div></div>
-</div>
+<h3 id="sec4-2"><span class="ntag">4.2</span> 性格は「型」か「度合い」か</h3>
+<p>「内向的」「外向的」という日常の言葉は、ユングが広めた区別である。ユングは 1921 年の『心理学的類型』で、人の心の向きを内向と外向に分け、さらに思考・感情・感覚・直観という四つの働きを区別した。 <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup></p>
+<p>この考えを土台に、アメリカのブリッグスとマイヤーズの母娘が作った性格検査が MBTI である。回答者は 16 のタイプのどれかに分類される。作ったのはユング本人ではない。アメリカ心理学会の辞典は、この検査が広く使われる一方で研究者のあいだでの信用は低い、と説明している。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
+<p>理由の一つは、分け方にある。身長の違う人々を「背の高い型」と「低い型」に二分すると、ちょうど中くらいの二人が別の型にされてしまう。性格も同じである。 1989 年の研究では、 MBTI がはっきり二つに分かれるタイプを測っているという裏づけは得られなかった。測っているのは、連続した四つの度合いだと考えられた。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> なお 2025 年の文献総括は、同じ尺度の中の回答のそろい方は良好だと報告している。一方で、同じ人がもう一度受けて同じ結果になるかを調べた研究は、対象にした 25 年分の中に見当たらなかった。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
+<p>研究でよく使われるのは「ビッグファイブ」である。性格を、外向性、神経症傾向、協調性、誠実性、開放性という五つの度合いで表す。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 型に当てはめるのではなく、それぞれの目盛りのどのあたりかを見る。性格と人生の出来事との関係を調べた過去の報告 78 件を追試したところ、 87% で同じ向きの関係が確かめられた。ただし関係の強さは、もとの報告よりおおむね小さかった。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> ユングの「外向」という言葉は、度合いの目盛りに姿を変えて生き残ったともいえる。</p>
 
-<p>物理的な因果関係では説明がつかないのに、深い意味を感じさせる偶然の一致を、ユングは<strong>共時性 (Synchronicity)</strong>と名づけた。量子力学者ヴォルフガング・パウリと共に探求した概念である。これらの断片を統合し、バラバラだった要素を本来の自分へと組み上げていく生涯にわたるプロセスを<strong>個性化 (Individuation)</strong>と呼ぶ。完璧になることではなく、光も<strong>影</strong>も含めた<strong>全体性 (Wholeness)</strong>を取り戻すことを意味する。</p>
+<h3 id="sec4-3"><span class="ntag">4.3</span> 夢と偶然に意味はあるか</h3>
+<p>ユングにとって夢は、起きているときの偏りを補うものだった。強がって暮らす人の夢に弱々しい人物が現れれば、置き去りの一面に注意を促していると読む。一つの夢だけで決めず、続けて見た夢の中のくり返しを重んじる。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
+<p>現代の研究は、眠っている脳で何が起きているかを生理学の面から調べている。ただし、人はなぜ夢を見るのか、夢に目的があるのかについては、今も統一した理論がない。 <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 夢に意味がないと証明されたわけではない。特定の読み方が正しいと確かめる方法が、まだ乏しいのである。</p>
+<p>偶然についても同じことが言える。長年会っていない友人を思い出した日に、当人から電話がかかってきたとする。ユングは、因果関係はないのに意味で結ばれた一致を「共時性」と呼んだ。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 主流の心理学ならこう考える。友人を思い出しても電話が来なかった日は、どれほどあっただろうか。当たった日だけが記憶に残れば、偶然は実際より不思議に見える。</p>
 
-<h2 id="sec2"><span class="gtag">2</span>河合隼雄と日本的展開――中空構造と箱庭療法</h2>
-<p>ユングの思想は、スイスから海を越えて日本にたどり着いたとき、単なる輸入品としてではなく、独自に根を張っていった。その最大の立役者が、日本人として初めてスイスのユング研究所で正式な分析家資格を得た臨床心理学者、<strong>河合隼雄</strong>（ 1928 年〜 2007 年）である。河合はユングの理論をそのまま輸入するのではなく、日本の神話や昔話と照らし合わせながら、独自の視点を加えていった。</p>
-<p>その代表的な成果が<strong>中空構造論</strong>である。河合は日本神話を読み解き、西洋の神話にしばしば見られる「唯一の強い神が中心に立ち、対立するものを統合・征服する」構造とは異なるパターンを見出した。日本神話の中心には、アマテラス、ツクヨミ、スサノオのように性質の異なる神々が並び立ち、中心そのものは「空（から）」のまま保たれている。</p>
+<h2 id="sec5"><span class="gtag">5</span> 相談に行くと何が違うのか</h2>
+<p>心の相談の場で、今よく知られた方法の一つが認知行動療法である。ものの受け取り方と行動に働きかける心理療法で、たとえば「もう自分は役に立たない」という考えが浮かんだら、それがどこまで事実に合うかを一緒に点検する。うつ病や不安症、不眠症などで効果が実証されているとされる。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></p>
+<p>ユング派の心理療法は、夢や空想、絵などを手がかりに対話を重ねる。箱の砂の上に小さな人形や模型を自由に置く「箱庭療法」も、ユング派と縁が深い。</p>
+<p>では、効き目は確かめられているのか。ここは白か黒かではない。ドイツとスイスを中心にした研究をまとめた 2013 年の総説は、治療の前後で症状などが改善し、効果が長く続くと報告した。治療回数は平均 90 回である。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 2025 年の研究でも、 104 人の治療前後を比べて抑うつや不安の改善が示された。ただし著者自身が、今後は無作為化比較試験が必要だと述べている。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> これは、くじ引きのように組分けして別の方法と比べる試験のことである。比べる相手がなければ、時間がたって自然に良くなった分と治療の効果とを区別しにくい。</p>
+<p>箱庭療法については、 40 の研究（参加者 1,284 人）をまとめて解析した 2022 年の報告がある。改善の大きさを表す指標は 1.10 で、大きい効果と判定された。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 明るい材料だが、もとの研究の質はさまざまでありうる。</p>
+<p>そして見落としてはならない点がある。ある療法で良くなることと、その背後の理論が正しいことは別の話である。箱庭で元気になった人がいても、集合的無意識が実在する証明にはならない。信頼できる相手にじっくり話を聞いてもらったことが効いた可能性もある。</p>
+<div class="caution"><p>眠れない日や気分の落ち込みが続いて暮らしに支障が出ているなら、夢の意味を考える前に、精神科や心療内科、かかりつけの医師に相談することが勧められる。保健所や精神保健福祉センターにも相談窓口がある。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup></p></div>
+<p>相談先を選ぶときは、資格も確かめておきたい。日本には心理職の国家資格として公認心理師がある。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> ユング派分析家は専門の研究所などが認める資格で、国家資格とは別のものである。</p>
 
-<figure class="diagram">
-<svg viewBox="0 0 720 260" role="img" aria-label="西洋型の中心集約構造と日本型の中空構造を対比する図。左は唯一の中心的権威に周囲が従属する形、右は三つの要素が均等に並び中心は空のままである形。">
-  <text x="180" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">西洋型――中心集約構造</text>
-  <text x="540" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">日本型――中空構造</text>
+<h2 id="sec6"><span class="gtag">6</span> それでもユングが読まれる理由</h2>
+<p>実験で確かめにくい考えが、なぜ今も読まれるのか。 60 歳の読者にとって大きいのは、ユングが人生の後半を正面から扱ったことだろう。ユングは、生きる意味を見失ったと感じる中高年の心理療法を切り開いた一人とされる。 <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup> 働き盛りに役立った生き方が、その後も通用するとは限らない。肩書を外したあとの自分は何者か。この問いに、ユングは「個性化」という言葉を与えた。</p>
+<p>主流の心理学も、人生の後半を調べている。心理学者カーステンセンの理論では、残りの時間に限りがあると感じると、人は新しい経験を広げることより、心が満たされる目標を優先するようになる。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 同じ年代の心を見ていても、こちらは調査や実験で確かめられる形に組み立てられている。</p>
+<p>日本でユングの名が知られている背景には、河合隼雄（ 1928 年～ 2007 年）の存在がある。河合はスイスのユング研究所で学び、日本人として初めてユング派分析家の資格を得た。 1965 年には箱庭療法を日本に紹介した。のちに京都大学の教授や文化庁長官を務め、多くの一般向けの本を書いた。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 昔話や神話を通して日本人の心を語る語り口は、学界の外にも広く届いた。</p>
 
-  <circle cx="180" cy="140" r="34" fill="none" stroke="var(--accent2)" stroke-width="1.8"/>
-  <text x="180" y="144" text-anchor="middle" font-size="11" fill="var(--accent2)" font-weight="700">中心的権威</text>
-  <circle cx="90" cy="80" r="20" fill="none" stroke="currentColor" stroke-width="1.2"/>
-  <circle cx="270" cy="80" r="20" fill="none" stroke="currentColor" stroke-width="1.2"/>
-  <circle cx="90" cy="200" r="20" fill="none" stroke="currentColor" stroke-width="1.2"/>
-  <circle cx="270" cy="200" r="20" fill="none" stroke="currentColor" stroke-width="1.2"/>
-  <line x1="150" y1="120" x2="105" y2="92" stroke="currentColor" stroke-width="1"/>
-  <line x1="210" y1="120" x2="255" y2="92" stroke="currentColor" stroke-width="1"/>
-  <line x1="150" y1="160" x2="105" y2="188" stroke="currentColor" stroke-width="1"/>
-  <line x1="210" y1="160" x2="255" y2="188" stroke="currentColor" stroke-width="1"/>
-
-  <line x1="360" y1="0" x2="360" y2="260" stroke="var(--line)" stroke-width="1"/>
-
-  <circle cx="540" cy="140" r="30" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="3 3"/>
-  <text x="540" y="144" text-anchor="middle" font-size="11" fill="var(--accent)">空（から）</text>
-  <circle cx="540" cy="70" r="22" fill="none" stroke="currentColor" stroke-width="1.2"/>
-  <text x="540" y="74" text-anchor="middle" font-size="10" fill="currentColor">アマテラス</text>
-  <circle cx="470" cy="195" r="22" fill="none" stroke="currentColor" stroke-width="1.2"/>
-  <text x="470" y="199" text-anchor="middle" font-size="10" fill="currentColor">ツクヨミ</text>
-  <circle cx="610" cy="195" r="22" fill="none" stroke="currentColor" stroke-width="1.2"/>
-  <text x="610" y="199" text-anchor="middle" font-size="10" fill="currentColor">スサノオ</text>
-</svg>
-<figcaption><span class="fig-label">図 2.</span> 河合隼雄が対比した二つの神話構造。西洋型は中心的権威が周囲を統合するのに対し、中空構造では性質の異なる要素が中心を空けたまま並び立つ。対立を「解消」せず「共存させておく」発想として読める。</figcaption>
-</figure>
-
-<p>河合はまた、スイスの分析家ドラ・カルフから学んだ<strong>箱庭療法 (Sandplay Therapy)</strong>を日本に導入した。砂の入った箱に小さな人形や自然物を自由に置くことで、言葉にならない内なる世界を表現する心理療法であり、日本の臨床現場に深く根づいていった。その効果がどこまで実証されているかは、次章でまとめて扱う。なお 2024 年には代表作『中空構造日本の深層』の増補新版が刊行され、河合の長男で分析家の河合俊雄による新稿「中空構造論の由来と可能性」が加えられている。中空構造は、中心を空けたまま緊張関係を維持できる間は柔軟に機能する一方、中心が文字通りの空白になったとき、誰も責任を取らない無責任体制を生みかねないという両義性を持つ、という指摘も付け加えられている。</p>
-
-<h2 id="sec3"><span class="gtag">3</span>「科学」として検証できるか――反証可能性・ MBTI ・共時性</h2>
-<p>ユング心理学に対して最も繰り返されてきた批判は、「<strong>反証可能性</strong>」の問題である。科学哲学者カール・ポパーは、ある理論が科学的であるためには、それを覆しうる観察や実験が原理的に存在しなければならないと論じた。<strong>元型</strong>や<strong>集合的無意識</strong>は、夢や神話の中に「見出される」ものであって、直接観測したり実験で反証したりする方法がない、という批判は根強い。</p>
-<p>もっとも、この点をめぐる状況は 2020 年代に入ってやや複雑になっている。三つの領域について、旧来の評価とその後の展開を対比してみよう。</p>
-
+<h2 id="sec7"><span class="gtag">7</span> 二つを使い分ける</h2>
+<p>ここまでの違いを一枚にまとめると、次のようになる。傾向を示す大づかみの整理であり、どちらの側にも例外がある。</p>
 <table class="cards">
-<thead><tr><th>領域</th><th>2000 年代までの標準的な評価</th><th>2020 年代の展開</th></tr></thead>
+<caption>表 1 : ユング心理学と主流の心理学の傾向</caption>
+<thead><tr><th>比べる点</th><th>ユング心理学</th><th>主流の心理学</th></tr></thead>
 <tbody>
-<tr><td data-label="領域">箱庭療法の効果</td><td data-label="2000 年代までの標準的な評価">無作為化比較試験 (RCT) がきわめて少なく、事例研究が中心</td><td data-label="2020 年代の展開">RCT を含む量的研究が増加。近年のメタ分析では効果量が大きい（ Hedges' g = 1.10 前後）との報告が続く <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></td></tr>
-<tr><td data-label="領域">MBTI の信頼性</td><td data-label="2000 年代までの標準的な評価">再検査で判定が変わりやすく、妥当性の裏付けが乏しいとされてきた</td><td data-label="2020 年代の展開">2025 年の 25 年分の文献総括では内的整合性は良好とされる一方、構造的妥当性・再検査信頼性を扱った研究は依然として乏しいと指摘される <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></td></tr>
-<tr><td data-label="領域">元型・集合的無意識</td><td data-label="2000 年代までの標準的な評価">検証も反証もできない形而上学的な主張として扱われてきた</td><td data-label="2020 年代の展開">自由エネルギー原理や予測符号化理論を用い、元型を大脳深部の「固有振動（アイゲンモード）」として捉え直す 2025 年の神経科学的提案が登場 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。ただし実証的な支持は依然として限定的</td></tr>
+<tr><td data-label="比べる点">中心の問い</td><td data-label="ユング心理学">この体験は本人に何を意味するか</td><td data-label="主流の心理学">何が起きていて、それは確かめられるか</td></tr>
+<tr><td data-label="比べる点">主な手がかり</td><td data-label="ユング心理学">夢、空想、神話、一人ひとりの事例</td><td data-label="主流の心理学">実験、調査、多数の人の数値</td></tr>
+<tr><td data-label="比べる点">無意識</td><td data-label="ユング心理学">語りかけてくるもの。人類共通の層もある</td><td data-label="主流の心理学">知覚や記憶を陰で処理する働き</td></tr>
+<tr><td data-label="比べる点">性格</td><td data-label="ユング心理学">心の向きと働きによる類型</td><td data-label="主流の心理学">五つの度合いなど</td></tr>
+<tr><td data-label="比べる点">得意なこと</td><td data-label="ユング心理学">人生をふり返る言葉を与える</td><td data-label="主流の心理学">効く方法と効かない方法を見分ける</td></tr>
+<tr><td data-label="比べる点">弱いところ</td><td data-label="ユング心理学">解釈の当否を確かめにくい</td><td data-label="主流の心理学">平均の話が目の前の一人に当てはまるとは限らない</td></tr>
 </tbody>
 </table>
-<p class="note">評価が「好転した」というより、「検証しようとする試み自体が増えた」というのが実情に近い。エビデンスが厚くなった箱庭療法と、いまだ根本的な検証困難を抱える元型論とでは、状況が大きく異なる点に注意したい。</p>
-
-<div class="stance-grid">
-<div class="stance stance-a">
-<div class="stance-title">懐疑的な立場</div>
-<div class="stance-body">元型の解釈は研究者の主観に大きく左右され、「都合よく解釈できてしまう」構造そのものが反証可能性を満たさない。神経科学的な再解釈も、相関を示すにとどまり、元型概念の実在を証明するものではない。</div>
-<div class="stance-core"><b>核心：</b>説明力の高さは、検証可能性の低さの裏返しである。</div>
-</div>
-<div class="stance stance-b">
-<div class="stance-title">擁護的な立場</div>
-<div class="stance-body">箱庭療法のように、臨床的な介入としての効果を量的に検証できる部分は、事実として実証研究が積み上がりつつある。理論全体を一括りに「疑似科学」と断じるのではなく、検証可能な要素と、そうでない形而上学的な要素とを分けて評価すべきである。</div>
-<div class="stance-core"><b>核心：</b>臨床技法としての有効性と、背後の理論の真偽は別問題である。</div>
-</div>
-</div>
-
-<p>「意味のある偶然の一致」を指す<strong>共時性 (Synchronicity)</strong>も、疑似科学として扱われることが多い。人間の脳は、ランダムな出来事の中にもパターンを見出そうとする性質（アポフェニア）を持っており、「虫の知らせ」のような体験の多くは、確率的にはさほど珍しくない偶然を、確証バイアスによって選択的に記憶した結果だ、というのが心理学の標準的な説明である。興味深いのは、ユング自身もこの点をある程度自覚していたとされることであり、それでもなお因果を超えた繋がりを積極的に理論化したところに、神秘主義的だという批判が向けられ続けている。</p>
-
-<h2 id="sec4"><span class="gtag">4</span>河合隼雄への批判――日本人論・方法論・ジェンダー</h2>
-<p>日本にユング心理学を根づかせた功労者として敬愛される河合隼雄だが、その理論と社会的な活動の両面で、いくつかの角度から批判の対象にもなってきた。</p>
-<h3 id="sec4-1"><span class="ntag">4.1</span>「日本人論」としての本質主義批判</h3>
-<p>河合の<strong>中空構造論</strong>は、「日本人には独自の国民性がある」と語る「日本人論」というジャンルの一部として批判の対象にもなってきた。社会学者のピーター・ N ・デールらは、こうした語りの多くが検証しづらい文化的本質主義に陥りやすく、時に文化的なナショナリズムの一形態として機能してしまう危うさを指摘している。「日本人はこういうものだ」という物語は、心地よく響く分だけ、反証しにくいという問題を抱えている。</p>
-<h3 id="sec4-2"><span class="ntag">4.2</span>方法論上の弱さとジェンダー批判</h3>
-<p>もう一つの批判は、河合の仕事が個々のクライアントとの対話を丁寧に記述する「事例研究」を中心に据えている点に向けられる。懐疑的な立場の研究者たちは、逸話的な事例の積み重ねは、対照試験のようなより客観的な検証手続きに置き換わるものではないと指摘してきた。さらに、河合の代表作『母性社会日本の病理』（ 1976 年）が「母性優位の社会」として日本を描いた枠組みに対しては、社会学者の上野千鶴子が 1997 年の論考「女装した家父長制」の中で、日本社会の権力構造は実質的には家父長制でありながら、それが「母性」という優しいイメージの名のもとに行使されるため、批判すべき「敵」の所在がかえって見えにくくなる、と指摘している。</p>
-
-<div class="stance-grid">
-<div class="stance stance-a">
-<div class="stance-title">批判の骨子</div>
-<div class="stance-body">中空構造・母性社会論はいずれも、検証しにくい文化的本質主義に陥りやすい。事例研究中心の方法論は客観的な検証に置き換わらない。「母性」というメタファーは家父長制の所在を見えにくくする。</div>
-</div>
-<div class="stance stance-b">
-<div class="stance-title">河合自身の反論・後年の位置づけ</div>
-<div class="stance-body">戦後日本に無反省に輸入された欧米流の自我心理学こそ、日本の臨床現場では十分に機能しなかったと反論。 2024 年の増補新版では、中空構造が「中心が空白になったときの脆さ」という限界も含めて再評価されている。</div>
-</div>
-</div>
-
-<p>なお河合は、心理学者としての理論活動だけでなく、 2002 年から 2007 年まで文化庁長官を務め、小中学生向けの道徳教育教材「心のノート」の作成にも中心的な立場で関わった。この教材は「愛国心」を含む項目が盛り込まれていたことなどから、国が定める規範意識を子ども自身に「書かせる」ことで内面化させる、政治的に偏った教材だという批判も受けている。理論そのものへの批判とは別に、こうした公的な立場での活動が、河合の思想の受け止められ方に複雑な影を落としている面もある。</p>
-
-<h2 id="sec5"><span class="gtag">5</span>ユングその人をめぐる論争――反ユダヤ主義疑惑と『赤の書』</h2>
-<p>理論そのものへの批判とは別に、ユング自身の伝記的な事実をめぐる論争も長く続いている。この論争がどう推移してきたかは、年表で見ると分かりやすい。</p>
-
-<figure class="diagram">
-<svg viewBox="0 0 720 150" role="img" aria-label="1930年代のナチス期の学会会長職から、1994年のノルの批判的伝記、2009年の赤の書公開、2020年代のサミュエルズらによる再検討に至る論争の年表">
-  <defs>
-    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-    </marker>
-  </defs>
-  <line x1="30" y1="80" x2="690" y2="80" stroke="currentColor" stroke-width="1.4" marker-end="url(#a2)"/>
-
-  <circle cx="80" cy="80" r="4" fill="currentColor"/>
-  <text x="80" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">1930 年代</text>
-  <text x="80" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">ナチス期の学会会長職</text>
-
-  <circle cx="270" cy="80" r="4" fill="currentColor"/>
-  <text x="270" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">1994 年</text>
-  <text x="270" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">ノル『 The Jung Cult 』</text>
-
-  <circle cx="460" cy="80" r="5" fill="var(--accent)"/>
-  <text x="460" y="60" text-anchor="middle" font-size="11" fill="var(--accent)">2009 年</text>
-  <text x="460" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">『赤の書』公開</text>
-
-  <circle cx="650" cy="80" r="4" fill="currentColor"/>
-  <text x="650" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">2020 年代</text>
-  <text x="650" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">サミュエルズらの再検討</text>
-</svg>
-<figcaption><span class="fig-label">図 3.</span> ユングをめぐる伝記的論争の推移。単純な「擁護か断罪か」の対立から、一次資料の公開と、擁護派自身による再検討へと論点が移ってきた。</figcaption>
-</figure>
-
-<p>大きな論点の一つは、 1930 年代、ナチス政権下のドイツで拡大した「一般医学的心理療法学会」の会長職をユングが引き受けていた時期をめぐる議論である。精神科医リチャード・ノルは著書『 The Jung Cult 』（ 1994 年）の中で、ユングを賢者としてではなく、自らを半ば神格化した新異教的な運動の教祖として描き、ユング派コミュニティから激しい反発を招いた。</p>
-<p>この論争の性格を大きく変えたのが、 2009 年に公開されたユング自身の手記『赤の書 (Liber Novus) 』である。ユングが 1914 年から 1930 年にかけて記した、自らの幻視体験の記録であり、<strong>元型</strong>や<strong>集合的無意識</strong>、<strong>個性化</strong>といった主要概念が、ユング自身の「無意識との対決」と呼ばれる個人的な危機の中から生まれてきたことを、編集者ソヌ・シャムダサーニの詳細な学術的序文とともに示すことになった。これにより、ユングの理論を外側からの伝記的憶測だけで論じることが難しくなり、一次資料に基づく検証が進んだ。</p>
-<p>もう一つの重要な動きは、ユング擁護派の内部から生まれた。分析心理学者アンドリュー・サミュエルズは、ユングの反ユダヤ主義をめぐる問いに対し、多くのユング派分析家が取ってきた「ユダヤ人の同僚との交流を根拠に無実を訴える」という擁護のしかたとは一線を画し、「ユングの思想の根本構造そのものに、反ユダヤ主義的な要素へと展開しやすい性質があった」という、より批判的な立場を明確にしている。この立場変化は、単純な擁護でも断罪でもない、より込み入った評価が学界の中で成立しつつあることを示している。</p>
-
-<h2 id="sec6"><span class="gtag">6</span>なぜ今も読まれるのか――ポップ心理学から脳科学まで</h2>
-<p>ユングの概念は、学術の外側でも広く使われている。「<strong>元型</strong>」は、ブランディングやマーケティングの世界で「英雄」「賢者」「反逆者」といった性格類型としてすっかり定着した。近年ではさらに、心理学者ジョーダン・ピーターソンが講義や著作を通じてユングの元型論を大衆向けに広く再流通させたことも、この理論の可視性を大きく押し上げている。こうした広がりは分かりやすさの証である一方、臨床的な文脈から切り離され、当初の複雑さが単純化されすぎているという批判も招いている。</p>
-<p>他方で、前章までに見た『赤の書』の公開、箱庭療法のエビデンスの蓄積、そして元型を脳の「固有振動」として読み替えようとする神経科学的な試みは、ユング心理学が単に「懐かしい思想」として消費される段階から、検証と再解釈の対象として学術的に扱い直される段階に、部分的にせよ移りつつあることを示している。</p>
-
-<table class="cards">
-<thead><tr><th></th><th>「科学」としての評価</th><th>意味を与える体系としての評価</th></tr></thead>
-<tbody>
-<tr><td data-label="">強み</td><td data-label="「科学」としての評価">箱庭療法など、検証可能な部分でエビデンスが蓄積しつつある</td><td data-label="意味を与える体系としての評価">自分自身をどう眺めるかという、個人的な問いに向き合う言葉を与える</td></tr>
-<tr><td data-label="">弱み</td><td data-label="「科学」としての評価">元型・集合的無意識・共時性は、反証可能性の点で今も弱い</td><td data-label="意味を与える体系としての評価">臨床的文脈を離れると、根拠のあいまいな流用に晒されやすい</td></tr>
-</tbody>
-</table>
-
-<p>こうして並べてみると、ユング心理学は「科学」としての厳密さという物差しで測ると、今も分が悪い理論だということが分かる。反証しづらい概念、創始者自身の伝記をめぐる込み入った論争。批判の材料には事欠かない。それでもこの思想が 100 年近く読まれ続けているのは、「正しいかどうか」だけでなく「自分自身をどう眺めるか」という、もっと個人的な問いに向き合うための言葉を与えてくれるからだと考えられる。科学としての限界を知った上で、一つの物の見方・比喩の体系として付き合う――そのくらいの距離感が、案外、丁度よいのかもしれない。</p>
-<p>『赤の書』の公開が示したのは、元型や集合的無意識が机上の理論ではなく、ユング自身が一人の人間として無意識と対決した経験から立ち上がってきたものだという事実である。その出自を知ってなお、この理論とどこまで付き合うかを決めるのは、理論を検証する側である私たち自身にほかならない。</p>
+<p>冒頭の男性に戻ろう。眠れない日が続くなら、まず必要なのは、状態を確かめて眠りを立て直すことである。そのうえで「まだ残っている試験とは何だろう」と考えてみる。それは、この先の生き方を見直すきっかけになりうる。夢の読み方に正解の保証はないが、自分への問いを立てる道具にはなる。</p>
+<div class="point"><p>心についての話に出会ったら、「これは確かめられた事実の話か、意味を読み解く話か」と考えてみる。どちらにも価値はある。ただし、後者を前者のように受け取らないことである。</p></div>
+<p>もっとも、この線はいつも簡単に引けるわけではない。意味を見いだせたから元気になったのか、元気になったから意味が見えたのか。一人の人生の中では、確かめようのないことも多い。心理学の二つの流れは、その難しさに別々の側から向き合っていると考えられる。</p>
 
 <div class="refs">
-<h2>注</h2>
+<h2>参考文献・資料</h2>
 <ol>
-<li id="ref-1"><a href="#fnref-1-1">^</a> 箱庭療法のエビデンスに関する記述は、 Freedle らによるメタ分析（効果量 Hedges’ g = 1.10 前後）、および 2024 年以降に発表された自閉スペクトラム症児を対象とした系統的レビューなど、複数の近年の量的研究の総合的傾向に基づく。個々の研究の質にはばらつきがあり、単一の数値をもって「証明された」と断定するものではない。</li>
-<li id="ref-2"><a href="#fnref-2-1">^</a> MBTI の信頼性・妥当性に関する記述は、 Erford らによる 1999 年〜 2024 年の文献を対象とした心理測定学的総括（ 2025 年公刊）に基づく。内的整合性は高い一方、構造的妥当性・再検査信頼性を扱った研究の不足が指摘されている。</li>
-<li id="ref-3"><a href="#fnref-3-1">^</a> 元型を大脳深部の固有振動として捉える提案は、自由エネルギー原理・予測符号化理論を援用した 2025 年の理論的論文(<em>Neuroscience of Consciousness</em>)に基づく。仮説段階の理論的枠組みであり、実証的な検証はこれからの課題として位置づけられている。</li>
+<li id="ref-1"><a href="#fnref-1-1">^</a> Open Science Collaboration, "Estimating the reproducibility of psychological science," <em>Science</em>, 349, aac4716, 2015. <a href="https://doi.org/10.1126/science.aac4716">論文</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> "Carl Jung," <em>Encyclopaedia Britannica</em>. <a href="https://www.britannica.com/biography/Carl-Jung">事典の項目</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> J. F. Kihlstrom, "The cognitive unconscious," <em>Science</em>, 237, 1445–1452, 1987. <a href="https://doi.org/10.1126/science.3629249">論文</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> C. Roesler, "Are archetypes transmitted more by culture than biology?," <em>Journal of Analytical Psychology</em>, 57, 223–246, 2012. <a href="https://doi.org/10.1111/j.1468-5922.2011.01963.x">論文</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> "Myers–Briggs Type Indicator (MBTI)," <em>APA Dictionary of Psychology</em>. <a href="https://dictionary.apa.org/myers-briggs-type-indicator">辞典の項目</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> R. R. McCrae and P. T. Costa Jr., "Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality," <em>Journal of Personality</em>, 57, 17–40, 1989. <a href="https://doi.org/10.1111/j.1467-6494.1989.tb00759.x">論文</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> B. T. Erford et al., "A 25-year review and psychometric synthesis of the Myers–Briggs Type Indicator (MBTI) – Form M," <em>Journal of Counseling &amp; Development</em>, 103, 403–417, 2025. <a href="https://doi.org/10.1002/jcad.70006">論文</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> "Big Five personality model," <em>APA Dictionary of Psychology</em>. <a href="https://dictionary.apa.org/big-five-personality-model">辞典の項目</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> C. J. Soto, "How replicable are links between personality traits and consequential life outcomes?," <em>Psychological Science</em>, 30, 711–727, 2019. <a href="https://doi.org/10.1177/0956797619831612">論文</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> W. B. Webb et al., "Dream: Psychoanalytic interpretations," <em>Encyclopaedia Britannica</em>. <a href="https://www.britannica.com/topic/dream-sleep-experience/Psychoanalytic-interpretations">事典の項目</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> C. Roesler and G. I. Reefschläger, "Jungian psychotherapy, spirituality, and synchronicity," <em>Psychotherapy</em>, 59, 339–350, 2022. <a href="https://doi.org/10.1037/pst0000402">論文</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> 国立精神・神経医療研究センター認知行動療法センター「認知行動療法（ CBT ）とは」。 <a href="https://cbt.ncnp.go.jp/contents/about.php">解説ページ</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> C. Roesler, "Evidence for the effectiveness of Jungian psychotherapy: A review of empirical studies," <em>Behavioral Sciences</em>, 3, 562–575, 2013. <a href="https://doi.org/10.3390/bs3040562">論文</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> C. Roesler et al., "Effectiveness of Jungian psychotherapy in supervised training settings," <em>Research in Psychotherapy</em>, 28, 2025. <a href="https://doi.org/10.4081/ripppo.2025.869">論文</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> J. K. Wiersma, L. R. Freedle, R. McRoberts and K. B. Solberg, "A meta-analysis of sandplay therapy treatment outcomes," <em>International Journal of Play Therapy</em>, 31, 197–215, 2022. <a href="https://doi.org/10.1037/pla0000180">論文</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> 国立精神・神経医療研究センター「こころの情報サイト」うつ病の項。 <a href="https://kokoro.ncnp.go.jp/">情報サイト</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> 厚生労働省「公認心理師」。 <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000116049.html">制度の説明</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> L. L. Carstensen, "Socioemotional selectivity theory: The role of perceived endings in human motivation," <em>The Gerontologist</em>, 61, 1188–1196, 2021. <a href="https://doi.org/10.1093/geront/gnab116">論文</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> 「河合隼雄」『ウィキペディア日本語版』（ 2026 年 12 月 17 日閲覧）。 <a href="https://ja.wikipedia.org/wiki/%E6%B2%B3%E5%90%88%E9%9A%BC%E9%9B%84">項目</a></li>
 </ol>
-<h2>参考文献</h2>
-<h4>ユング自身の著作</h4>
-<ul>
-<li><strong>『ユング自伝 1 ・ 2――思い出・夢・思想』</strong> C.G. ユング（みすず書房）――ユング自身が、人生の終盤に語った自らの人生についての回想録。</li>
-<li><strong>『赤の書 (Liber Novus) 』</strong> C.G. ユング著、ソヌ・シャムダサーニ編 (2009 年、英語版 <em>The Red Book: Liber Novus</em>, Norton) ――ユング自身の幻視体験の記録。理論の起源についての理解を大きく塗り替えた一次資料。</li>
-<li><strong>『人間と象徴――無意識の世界』</strong> C.G. ユング編（河出書房新社）――一般読者向けに書かれた、読みやすい入門書。</li>
-</ul>
-<h4>河合隼雄の著作</h4>
-<ul>
-<li><strong>『ユング心理学入門』</strong> 河合隼雄（岩波現代文庫）――日本語で読めるユング心理学の定番的な入門書。</li>
-<li><strong>『中空構造日本の深層 増補新版』</strong> 河合隼雄（中公文庫、 2024 年）――中空構造論の代表作。河合俊雄による新稿「中空構造論の由来と可能性」を収録。</li>
-<li><strong>『母性社会日本の病理』</strong> 河合隼雄（講談社＋α文庫）――「母性優位の社会」として日本を論じた代表作。フェミニズムからの批判の対象にもなった。</li>
-<li><strong>『昔話と日本人の心』</strong> 河合隼雄（岩波現代文庫）――日本の昔話を、ユング心理学の視点から読み解く。</li>
-</ul>
-<h4>批判的検討のための文献</h4>
-<ul>
-<li><strong>Karl Popper, <em>Conjectures and Refutations</em></strong>――反証可能性という科学基準の提唱。</li>
-<li><strong>Richard Noll, <em>The Jung Cult</em>(1994)</strong>――ユング像を問い直した論争的な伝記研究。</li>
-<li><strong>Andrew Samuels, "Jung and Antisemitism"</strong>――ナチス期のユングをめぐる歴史的検証。従来の擁護論とは異なる立場を明確にした論考。</li>
-<li><strong>Susan Rowland, <em>Jung: A Feminist Revision</em></strong>――アニマ / アニムス概念のフェミニズムからの再評価。</li>
-<li><strong>Peter N. Dale, <em>The Myth of Japanese Uniqueness</em></strong>――日本人論批判の代表的研究。</li>
-<li><strong>上野千鶴子「女装した家父長制」（ 1997 年）</strong>――河合隼雄『母性社会日本の病理』へのフェミニズムからの批判。</li>
-<li><strong>Freedle, L. ほか , "A Meta-Analysis of Sandplay Therapy Treatment Outcomes"</strong>――箱庭療法の効果量を検討した近年のメタ分析。</li>
-<li><strong>Erford, B. T. ほか , "A 25-Year Review and Psychometric Synthesis of the MBTI Form M" (2025)</strong>―― MBTI の信頼性・妥当性に関する最新の文献総括。</li>
-<li><strong>"Eigenmodes of the deep unconscious: the neuropsychology of Jungian archetypes and psychedelic experience" (2025, <em>Neuroscience of Consciousness</em>)</strong>――元型を神経科学的に再解釈する理論的論文。</li>
-</ul>
-<p>本記事はあくまで「よく指摘される強みと弱み」を、対比を通じて整理したものである。ユング心理学とどう付き合うかは、読んだ者自身が決めることである。</p>
+<p class="endnote">本稿は 2026 年 12 月 17 日時点で確認できた資料に基づく。論文の多くは要旨で内容を確かめた。医療上の助言を目的とするものではない。</p>
 </div>
 </main>
 <script>
