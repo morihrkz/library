@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#00205b">
-<title>藁人形論法の研究――論証歪曲の構造と識別</title>
+<title>藁人形論法の研究――すり替えられた主張と、その宛先</title>
 <style>
 
-  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
      色はこの :root だけで決め、以降は var() で参照する。 */
   :root {
     color-scheme: only light;
-    /* 引き継いだ配色 */
+    /* 配色 */
     --bg: #fff;          /* 背景 */
     --text: #000;        /* 本文の文字 */
     --muted: #3b4350;    /* 補助の文字 */
@@ -227,171 +227,182 @@
     h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
     .box, .lede, table { box-shadow: none; }
   }
-
-  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  /* この文書に固有の部品(contrast の色に置き換えたもの) */ h4 { font-size: 20px; margin: 22px 0 6px; color: var(--navy); } .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 20px; } .compare .card { text-align: left; padding: 14px 16px; font-size: 18px; line-height: 1.75; background: #fff; border: 3px solid var(--ink); border-radius: 14px; } .compare .card .tag { display: block; width: fit-content; margin-bottom: 8px; color: #fff; } .compare .real { border-color: var(--navy); } .compare .real .tag { background: var(--navy); border-color: var(--navy); } .compare .straw { background: #fff0f1; border-color: var(--red); } .compare .straw .tag { background: var(--red); border-color: var(--red); } .distort-note { font-size: 18px; border-top: 2px dashed var(--rule); padding-top: 12px; margin: 0 0 28px; } .distort-note strong { color: var(--red); } .dfn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 24px; } .dfn-grid .dfn { border: 3px solid var(--ink); border-radius: 14px; background: #fff; padding: 12px 16px; font-size: 18px; line-height: 1.7; } .dfn-grid .dfn b { display: block; color: var(--navy); margin-bottom: 4px; } @media (max-width: 560px) { .compare, .dfn-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <main>
-<p class="kicker">論理学・論証分析</p>
-<h1>藁人形論法の研究<br>――論証歪曲の構造と識別</h1>
-<p class="subtitle">A Study of the Straw Man Fallacy: The Structure and Detection of Argumentative Distortion</p>
-<div class="lede"><p>ことばの観察ノート。かかしを叩いて「勝った」と言っていないか。見出しの向こうにある元の言葉を確かめる。</p></div>
-<div class="meta"><strong>【判定の限界】</strong>ここでいう藁人形論法は、相手の主張をより弱く・極端に再構成して攻撃し、その攻撃を元の主張への反論として扱うこと、という作業上の定義である。不正確な要約や切り抜きが常に藁人形論法になるわけではない。事例では、元発言とファクトチェックの根拠を区別して読む。</div>
+<p class="kicker">論理学・論証理論</p>
+<h1>藁人形論法の研究<br>――すり替えられた主張と、その宛先</h1>
+<p class="subtitle">The Straw Man Fallacy: Substituted Positions and Their Intended Audiences</p>
+<div class="lede"><p>藁人形論法は、相手の主張を別の主張にすり替え、そちらを倒して反論に代える誤りである。定義は短いが、実際の判定は難しい。本稿の見立ては次のとおりである。すり替えの形は一つではなく、どこからが歪曲かは変化の大きさだけでは決まらない。この論法は標的となった本人を説得するより、居合わせた第三者や、相手を遠くから眺める人々の側で力を持つと考えられる。</p></div>
+<div class="meta"><strong>【方法と限界】</strong>論理学・論証理論を軸に、哲学の解釈論、社会心理学の実験と調査、ソーシャルメディア研究を参照した。実験と調査の多くは米国の参加者や投稿を対象としており、日本にそのまま当てはまるとは限らない。事例は、公開されている検証記事の範囲で扱う。文献は 2026 年 12 月 17 日に確認した。</div>
+
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
 <ol>
-<li><a href="#sec1">藁人形論法とは何か――相手の言っていないことと戦っていないか</a></li>
-<li><a href="#sec2">なぜ人はこの詭弁に陥るのか――三段階の仕組みと、 SNS 時代のわな</a></li>
-<li><a href="#sec3">実例に見る藁人形論法――日本 2 件・欧米 3 件、政治から SNS まで</a>
+<li><a href="#sec1">反論はどの主張に届いたのか</a></li>
+<li><a href="#sec2">すり替えの三つの形</a></li>
+<li><a href="#sec3">どこからが歪曲か</a>
 <ol>
-<li><a href="#sec3-1">小泉進次郎氏の会見動画――日本 / 政治家の発言そのものを作り替える</a></li>
-<li><a href="#sec3-2">「オープンボーダー」への飛躍――米国 / 2016 年大統領選、討論会での応酬</a></li>
-<li><a href="#sec3-3">発言の後半を切り落とす――日本 / テレビ報道発言の切り抜き</a></li>
-<li><a href="#sec3-4">「カナダ型医療」の脅し――米国 / 2009 年、医療保険改革をめぐる広告</a></li>
-<li><a href="#sec3-5">同じ党内でも起きる――米国 / 2019 年、民主党予備選討論会</a></li>
+<li><a href="#sec3-1">程度だけでは線が引けない</a></li>
+<li><a href="#sec3-2">曖昧な原文と好意的解釈</a></li>
+<li><a href="#sec3-3">切り抜きは藁人形の材料になる</a></li>
 </ol>
 </li>
-<li><a href="#sec4">明日から相手の議論をスチールマン化するために――実践のための三つの問いと、隣接する詭弁</a></li>
+<li><a href="#sec4">藁人形は誰に効くのか</a>
+<ol>
+<li><a href="#sec4-1">観客には条件つきで効く</a></li>
+<li><a href="#sec4-2">本人は説得されにくい</a></li>
+</ol>
+</li>
+<li><a href="#sec5">悪意がなくても藁人形は立つ</a></li>
+<li><a href="#sec6">代表を取り違えさせる場</a></li>
+<li><a href="#sec7">反論の作法と、その限度</a>
+<ol>
+<li><a href="#sec7-1">相手の言い分を先に述べる</a></li>
+<li><a href="#sec7-2">強くしすぎる誤り</a></li>
+<li><a href="#sec7-3">すり替えられた側の応じ方</a></li>
+</ol>
+</li>
+<li><a href="#sec8">残る問い</a></li>
 </ol>
 </nav>
-<h2 id="sec1"><span class="gtag">1</span>藁人形論法とは何か――相手の言っていないことと戦っていないか</h2>
-<p>議論における詭弁のなかでも特によく見られるものに、藁人形論法がある。相手が実際に述べた主張ではなく、それを歪めて弱く、あるいは極端にした偽物の主張を勝手に作り上げ、その偽物を叩いて「論破した」ことにしてしまう手口である。
-名前の由来は、本物の敵ではなく藁でできた弱い人形を叩くという比喩にある。</p>
-<p>たとえば、次のようなやり取りを考えてみる。</p>
 
-<figure>
-<svg viewBox="0 0 440 432" role="img" aria-label="実際の発言「移民の受け入れ基準を少し緩めるべきだ」が、すり替えられた反論「国境をなくして誰でも無制限に入れろと言うのか」に歪められ、その歪めた版への反論が元の主張への勝利として扱われる様子" xmlns="http://www.w3.org/2000/svg"><rect class="f-gray s-rule" x="10" y="8" width="420" height="112" rx="10"/><text class="t" x="24" y="40">実際の発言</text><text class="t" x="220" y="74" text-anchor="middle">「移民の受け入れ基準を</text><text class="t" x="220" y="104" text-anchor="middle">少し緩めるべきだ」</text><line class="s-ink" x1="220" y1="120" x2="220" y2="150"/><polygon class="f-ink" points="211,148 229,148 220,160"/><text class="t" x="240" y="148">歪める</text><rect class="f-white s-red" x="10" y="164" width="420" height="112" rx="10"/><text class="t" x="24" y="196">すり替えられた反論（藁人形）</text><text class="t" x="220" y="230" text-anchor="middle">「国境をなくして誰でも</text><text class="t" x="220" y="260" text-anchor="middle">無制限に入れろと言うのか」</text><line class="s-red" x1="220" y1="276" x2="220" y2="306"/><polygon class="f-red" points="211,304 229,304 220,316"/><text class="t" x="240" y="304">攻撃して</text><rect class="f-white s-red" x="10" y="320" width="420" height="100" rx="10" stroke-dasharray="6 4"/><text class="t" x="220" y="354" text-anchor="middle">「論破した」ことにする</text><text class="t" x="220" y="392" text-anchor="middle">元の主張には一言も反論していない</text></svg>
-<figcaption>元の発言はそのままに、反論しやすい極端な主張へすり替えてから攻撃する構図。</figcaption>
-</figure>
+<h2 id="sec1"><span class="gtag">1</span> 反論はどの主張に届いたのか</h2>
+<p>ある人が「産業化は地球温暖化の原因だ」と述べる。反対する側は、これを「人類を悩ます災いはすべて産業化のせいだ」という主張に置き換える。後者が偽であることを示すのはたやすい。しかし示し終えたとき、前者には一つも反論が届いていない。『スタンフォード哲学百科事典』が藁人形論法の説明に用いる例である。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 同項目はこの論法を、論点外れの結論を導く誤り（ ignoratio elenchi ）の一種に位置づける。</p>
+<p>「藁人形」という呼び名の由来は確定していない。同項目は一つの可能性として、アイザック・ワッツの論理学書を挙げる。そこには、論者が相手の意見を好きなように飾り立てて「藁の像」を作り、相手を論破したかのように勝ち誇る、という趣旨の記述がある。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></p>
+<p>論証理論のうち語用論的弁証法と呼ばれる立場は、議論を意見の相違を解くための手続きと捉える。そこでは手続きの規則の一つとして、立場への攻撃は相手が実際に提出した立場に向けなければならないと定める。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> この規則に照らせば、藁人形論法の問題は言葉づかいの荒さではない。反論が宛先を取り違えたまま、議論が決着したように扱われる点にある。では、宛先の取り違えはどのように起こるのか。</p>
 
-<p>相手は基準の緩和としか言っていないのに、より極端で反論しやすい主張にすり替えられている。</p>
-<p>この詭弁が厄介なのは、聞き手には「相手を論破した」ように見えてしまう点にある。実際には元の主張には一言も反論できていないにもかかわらず、議論に勝った空気だけが生まれる。
-結果として論点は深まらず、対話は破壊される。</p>
+<h2 id="sec2"><span class="gtag">2</span> すり替えの三つの形</h2>
+<p>教科書に載る藁人形は、相手の言葉を大げさに言い換えるものである。だが相手の言葉を一字も変えずに、藁人形を立てることもできる。タリスとエイキンは 2006 年に、そうした第二の形を指摘した。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 数ある反対論者のなかから弱い者を選び、それを陣営の代表として倒すやり方である。エイキンとケイシーはのちに、架空の相手を作る形を加えて三つに整理した。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
 
-<h2 id="sec2"><span class="gtag">2</span>なぜ人はこの詭弁に陥るのか――三段階の仕組みと、 SNS 時代のわな</h2>
-<p>ここでは、藁人形論法を三段階に整理する。第一に相手の主張を歪め、第二にその歪めた版を攻撃し、第三にその攻撃を元の主張への反論として扱う。
-実際の議論には、悪意のない誤解、要約をめぐる争い、根拠の弱い反論もあるため、三段階にきれいに当てはまらないからといって問題がないわけではない。</p>
+<table class="cards">
+<caption>表 1 : 藁人形の三つの形</caption>
+<thead><tr><th>形</th><th>すり替えの中身</th><th>典型的な言い方</th></tr></thead>
+<tbody>
+<tr><td data-label="形">歪める（ straw man ）</td><td data-label="すり替えの中身">実在する相手の主張を、弱い形や極端な形に言い換える</td><td data-label="典型的な言い方">「つまり、全部禁止しろと言うのだな」</td></tr>
+<tr><td data-label="形">弱い相手を選ぶ（ weak man ）</td><td data-label="すり替えの中身">最も拙い論者や論拠を、陣営全体の代表にする</td><td data-label="典型的な言い方">「賛成派はこんなことを言っている」</td></tr>
+<tr><td data-label="形">相手を作る（ hollow man ）</td><td data-label="すり替えの中身">誰も述べていない立場を、名指ししない相手に帰する</td><td data-label="典型的な言い方">「一部には、法律は要らないと言う人もいる」</td></tr>
+</tbody>
+</table>
 
-<figure>
-<svg viewBox="0 0 440 356" role="img" aria-label="三段階の仕組み：1.相手の主張を歪める、2.歪めた版（藁人形）を攻撃する、3.藁人形を倒したことを元の主張への勝利にすり替える、という循環" xmlns="http://www.w3.org/2000/svg"><rect class="f-gray s-rule" x="10" y="8" width="420" height="70" rx="10"/><circle class="f-ink s-ink" cx="56" cy="43" r="26"/><text class="t white" x="56" y="51" text-anchor="middle">1</text><text class="t" x="110" y="51">主張を歪める</text><line class="s-ink" x1="56" y1="78" x2="56" y2="102"/><polygon class="f-ink" points="47,100 65,100 56,112"/><rect class="f-white s-red" x="10" y="114" width="420" height="70" rx="10"/><circle class="f-ink s-ink" cx="56" cy="149" r="26"/><text class="t white" x="56" y="157" text-anchor="middle">2</text><text class="t" x="110" y="157">藁人形を攻撃する</text><line class="s-ink" x1="56" y1="184" x2="56" y2="208"/><polygon class="f-ink" points="47,206 65,206 56,218"/><rect class="f-white s-red" x="10" y="220" width="420" height="84" rx="10"/><circle class="f-ink s-ink" cx="56" cy="262" r="26"/><text class="t white" x="56" y="270" text-anchor="middle">3</text><text class="t" x="110" y="258">元の主張への</text><text class="t" x="110" y="288">勝利と錯覚させる</text><text class="t" x="220" y="338" text-anchor="middle">元の主張はそのまま置き去りにされる</text></svg>
-<figcaption>藁人形論法が成立するまでの三段階。相手の元の主張には最後まで触れられない。</figcaption>
-</figure>
+<p>第二の形はとりわけ見抜きにくい。引用は正確で、その発言をした人も実在するからである。米国のネット上では、掲示板やコメント欄から愚かな発言を拾い集める行為が nut picking と呼ばれてきた。エイキンらはこれを、都合のよい証拠だけを選ぶ行為の一例として論じている。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 虚偽が一つもなくても、「相手側の議論はこの程度だ」という像は偽になりうる。</p>
+<p>ただし、三つの形に似た行為のすべてが誤りになるわけではない。同じ著者たちは、どの形にも誤りでない使い方があるとする。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> 筆者の理解では、広く流布している粗雑な説を、粗雑な説と断ったうえで批判するのは正当である。誤りになるのは、それを倒したことで最良の反対論まで片づいたかのように扱うときだ。</p>
 
-<p>人がこの詭弁に陥りやすい理由は単純だ。相手の主張をそのままの強さで受け止めて反論するより、極端な形に描き直したほうが圧倒的に反論しやすい。
-加えて、 SNS のように短い言葉が拡散されやすい環境では、複雑な留保つきの主張よりも、単純化され感情を刺激する主張のほうが目に留まりやすい。切り取られた動画や発言が「わかりやすい」からこそ拡散し、元の文脈は置き去りにされる。</p>
-<p>有害さは学術的な議論の場でも指摘されてきた。反対意見を不当に弱めて紹介すれば、それに続く反論もまた説得力を失う。
-読者や聴衆は、歪められた主張しか知らないまま「論破された」と信じ込み、実際の論点についての理解はむしろ後退する。</p>
-<h4>用語メモ : スチールマンと好意的解釈の原則</h4>
-<p>だからこそ、相手の主張は「その論者が言いうる最も強い形」で提示したうえで検討すべきだとされる。この姿勢はスチールマン（ steel man 、鋼鉄人形）や、好意的解釈の原則 (principle of charity) と呼ばれ、藁人形論法の対概念として繰り返し語られてきた。</p>
+<h2 id="sec3"><span class="gtag">3</span> どこからが歪曲か</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 程度だけでは線が引けない</h3>
+<p>要約は、必ず原文を変える。短くし、言い換え、含意を取り出さなければ、他人の主張を論じることはできない。問題は、どの変化が許されないかである。</p>
+<p>論証研究者のポパは 2026 年の論文で、この問いの扱いにくさを指摘した。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 多くの教科書は藁人形を「歪曲」や「過度の単純化」で定義する。しかし何をもって過度とするかは示さないことが多い。「多くのオランダ人は背が高い」に「全員がそうではない」と返すのは、たしかにずれている。では「多く」が「ほとんど」に変えられた場合はどうか。</p>
+<p>ポパの提案は、変化の大きさを測る代わりに、欺きがあるかを誤りの目印にすることである。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> この提案が通説になったわけではない。それでも、言い換えの字面だけを見比べても決着しないという指摘は重い。</p>
 
-<h2 id="sec3"><span class="gtag">3</span>実例に見る藁人形論法――日本 2 件・欧米 3 件、政治から SNS まで</h2>
-<p>ここからは、実際に報道・検証された 5 件を見ていく。
-分野やテレビ・広告・討論会など場面が偏っては、「藁人形論法は特定の陣営の専売特許だ」という誤った印象を与えかねない。政治的な立場に関わらず、誰もがこの詭弁を使い、また使われうることを意識しながら読んでほしい。</p>
-<h3 id="sec3-1"><span class="ntag">3.1</span>小泉進次郎氏の会見動画――日本 / 政治家の発言そのものを作り替える</h3>
-<p>2025 年 5 月、「小泉進次郎氏が消費税 15% を主張している」とする 45 秒の動画が X 上で拡散し、 1 万回以上リポストされた。動画は 2017 年 6 月 1 日の日本記者クラブでの会見から短い発言を恣意的に抜き出し、前後の文脈を排除してつなぎ合わせたものだった。</p>
+<h3 id="sec3-2"><span class="ntag">3.2</span> 曖昧な原文と好意的解釈</h3>
+<p>判定をさらに難しくするのは、原文そのものが何通りにも読める場合である。 2016 年 10 月の米大統領候補討論会で、トランプ氏はクリントン氏が「開かれた国境」を望んでいると述べた。根拠は、クリントン氏が 2013 年にブラジルの銀行で行った講演の抜粋だった。そこには、開かれた貿易と開かれた国境を持つ半球共通市場が夢だ、という趣旨の一節がある。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
+<p>クリントン氏は討論会で、エネルギーの話だったと反論した。事実確認団体 PolitiFact の取材では、専門家の読みは割れた。物や資本の移動を指すと読む人もいれば、移民も含むと読むのが自然だとする人もいた。それでも同団体はトランプ氏の発言を「ほぼ誤り」と判定した。クリントン氏が国境警備を支持すると繰り返し述べていたことなどが理由である。講演の全文がないため、発言の意味は確定できないとも付記している。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></p>
+<p>この事例では、一節の読みとしては成り立つ解釈が、政策全体の描写としては成り立たなかった。どの発言までを相手の立場の根拠に数えるかで、判定は変わるのである。</p>
+<p>ここで哲学の「好意的解釈の原則」（ principle of charity ）が関わる。この名はニール・ウィルソンが 1950 年代末に与えたとされる。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> デイヴィドソンはこれを、他人の言葉を理解するための前提に据えた。相手の信念を知らなければ言葉の意味は定まらず、意味がわからなければ信念も特定できない。そこで解釈者は、相手がおおむね筋の通った正しいことを信じていると想定して読むほかない。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></p>
+<p>もっとも、デイヴィドソンが論じたのは意味理解の条件であって、討論の礼儀ではない。そこから討論の心得を引き出すのは、筆者の見るところ一段の拡張である。それでも方向は示唆的だ。相手が奇妙なことを言っているように聞こえたら、相手の愚かさより先に自分の読み違いを疑う、という順序である。</p>
 
-<div class="compare">
-<div class="card real"><span class="tag">元の主張</span>増税には慎重、少子化対策は待ったなし（同じ会見で「消費増税というのは選択肢にはなり得ない」と発言）</div>
-<div class="card straw"><span class="tag">すり替えられた主張</span>消費税 15% を積極的に推進している</div>
+<h3 id="sec3-3"><span class="ntag">3.3</span> 切り抜きは藁人形の材料になる</h3>
+<p>発言の切り抜きは、それだけでは反論の形をとらない。しかし切り抜かれた言葉を誰かが批判した時点で、藁人形は完成する。日本の二つの検証事例を見る。</p>
+<p>2025 年 5 月、小泉進次郎氏（当時は農林水産大臣）が消費税の増税を訴えているように見える 45 秒の動画が X で広まった。日本ファクトチェックセンターによれば、素材は 2017 年 6 月の日本記者クラブでの会見である。離れた場面の短い言葉がつなぎ合わされていた。元の会見で氏は、こども保険を論じる文脈で「消費増税というのは選択肢にはなり得ない」と述べている。投稿には、氏を非難する反応も寄せられた。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
+<p>2026 年 1 月には、中道改革連合の斉藤鉄夫共同代表（肩書は当時）の発言を途中で切った動画が拡散した。切り出されたのは「人間より他にもっと大事なものがある」という部分である。実際には直後に「そういう考え方には立たない」と続いていた。新聞社・通信社・テレビ局の 4 社は共同の検証で、この動画を「誤り」と判定した。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
+<p>広告にも似た構図がある。 2009 年の米国では、ある団体の広告が「ワシントンはカナダ型の医療を持ち込もうとしている」と訴えた。 FactCheck.org は「カナダ型の藁人形」と題した記事で、審議中の法案はカナダのような単一支払者制度を定めていないと指摘した。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 公的保険の選択肢を加える案への賛否と、全面的な公営化への賛否は別の問いである。</p>
+
+<table class="cards">
+<caption>表 2 : 三つの事例で入れ替わったもの</caption>
+<thead><tr><th>事例</th><th>元の発言や提案</th><th>流通した像</th><th>手口</th></tr></thead>
+<tbody>
+<tr><td data-label="事例">小泉氏の会見（ 2025 年に拡散）</td><td data-label="元の発言や提案">消費増税は選択肢にならない</td><td data-label="流通した像">増税を訴えている</td><td data-label="手口">離れた言葉の接合</td></tr>
+<tr><td data-label="事例">斉藤氏の番組出演（ 2026 年）</td><td data-label="元の発言や提案">そういう考え方には立たない</td><td data-label="流通した像">人間より大事なものがある</td><td data-label="手口">後半の切断</td></tr>
+<tr><td data-label="事例">医療保険改革の広告（ 2009 年）</td><td data-label="元の発言や提案">公的保険の選択肢を含む改革</td><td data-label="流通した像">カナダ型の制度の導入</td><td data-label="手口">提案の取り替え</td></tr>
+</tbody>
+</table>
+
+<p>三例はいずれも、元の記録に当たれば確かめられる。裏を返せば、すり替えが通用するのは、受け手が記録に当たらない間である。では受け手とは誰か。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 藁人形は誰に効くのか</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 観客には条件つきで効く</h3>
+<p>自分の主張を曲げて返されれば、本人は「そんなことは言っていない」と気づく。それなら藁人形は、なぜ使われ続けるのか。一つの答えは、相手が説得の対象ではないというものだ。タリスとエイキンは、この論法の成功は聞き手の無知に依存すると述べた。相手側の有力な応答をじかに知らない人ほど、倒された藁人形を本物と受け取りやすい。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+<p>実験の結果は、ここに条件を加える。バイザーらは、公職を争う 2 人の文章を参加者に読ませた。その公職が自分にあまり関わらないと思わされた参加者は、藁人形を含む論じ方に説得されやすかった。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 著者たちは、よく考える動機が低いときには効くが、高いときには効かないか逆効果になりうる、とまとめている。</p>
+<p>歪め方も関係する。シューマンらの実験では、相手の言い方を保ったまま一語だけを誇張した藁人形は、全体を言い換えた藁人形より受け入れられやすかった。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 本人の言葉に似ているほど、点検の目は緩むのだろう。</p>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> 本人は説得されにくい</h3>
+<p>2026 年 5 月に公刊されたシューマン、エイキン、ケイシーの実験は、標的の側を調べた。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 米国で争点となっている話題について、参加者は自分がある意見を述べた場面を想像する。そして対話相手からの歪めた返答か、歪めていない返答を読む。分析対象は、左右いずれかの政治的立場を持つ 101 人である。結果は、歪めた返答のほうが説得力を低く評価され、反対したいという回答も増えた。反応の強さは、話題の党派性と参加者の立場によっても違った。</p>
+<p>著者たちはここから、藁人形は相手の考えを変える道具ではなく、相手の負担を増やす道具だという見方を支持する。すり替えられた側は、本来の論点に加えて「自分は何を言ったのか」まで弁明しなければならない。弁明に追われれば、本来の主張は後回しになる。説得に失敗しても、議論の場では優位に立てるのである。</p>
+<p>もっとも、この実験は文章で示した仮想の対話にもとづく。長く続く実際の議論で、標的の確信が揺らがないかは別に調べる必要がある。また、先のバイザーらの結果がある以上、「藁人形は誰も説得しない」とまでは言えないと筆者は考える。確かに言えるのは、効果が受け手の位置と注意の向け方に左右されるということだ。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 悪意がなくても藁人形は立つ</h2>
+<p>ここまでは、すり替える人の戦術を見てきた。しかし社会心理学の知見は、戦術がなくても相手の像が歪むことを示している。</p>
+<p>チェンバースらは妊娠中絶と政治をめぐる二つの研究で、対立する当事者が互いの意見の隔たりを大きく見積もることを確かめた。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> とくに自分の側が重んじる価値について、相手は反対しているはずだと考える傾向が強かった。こちらが「自由」を何より重んじるなら、相手は自由を軽んじているように見える。相手が実際には別の価値を問題にしているとしても、である。</p>
+<p>相手が自分たちをどう見ているかの推測も偏る。ムーア＝バーグらの調査では、米国の民主党支持者と共和党支持者は、相手から向けられる偏見や非人間視を、実際の回答のおよそ 2 倍と見積もった。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> リーズとシカラも七つの実験と一つの調査で、競争関係にある集団では、相手が自分たちの行動を否定的に見る度合いが過大に推測されることを示した。推測が不正確だと知らされた参加者では、相手への否定的な帰属が減った。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup></p>
+<p>これらは藁人形論法そのものを調べた研究ではない。それでも筆者は、次のように読めると考える。反論する前の時点で、頭の中の相手がすでに藁で作られていることがある。その場合、論者は誠実に反論しているつもりで、誰も立っていない場所を攻撃する。悪意の有無を問うだけでは、この誤りは防げない。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> 代表を取り違えさせる場</h2>
+<p>弱い相手を選ぶ形と相手を作る形は、「相手側とはどんな人々か」という像に左右される。その像を作る場として、ソーシャルメディアは無視できない。</p>
+<p>ラスジェらは、米国の報道機関と連邦議員による Facebook と Twitter （現 X ）の投稿約 273 万件を分析した。対立する政治陣営に言及する投稿は、自陣営に言及する投稿のおよそ 2 倍共有されていた。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 相手側を話題にする言葉ほど、広まりやすかったのである。</p>
+<p>社会学者のクリス・ベイルは、ソーシャルメディアは社会を映す鏡ではなくプリズムだと論じた。地位を求める過激な利用者を目立たせ、穏健な人々をほとんど見えなくする、という見立てである。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup></p>
+<p>二つを重ねると、一つの仮説が得られる。画面で出会う「相手側」が、すでに偏って選ばれた標本だという仮説である。そうであれば、誰かが意図して弱い相手を選ばなくても、 weak man の材料は日々手元に届く。ただし、上の研究はこの連鎖の全体を検証してはいない。対象も米国に偏っている。</p>
+
+<h2 id="sec7"><span class="gtag">7</span> 反論の作法と、その限度</h2>
+<h3 id="sec7-1"><span class="ntag">7.1</span> 相手の言い分を先に述べる</h3>
+<p>ミルは『自由論』で、自分の側の言い分しか知らない者は、それすらほとんど知らないと書いた。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> さらに、反対論は自陣の教師による紹介ではなく、本気で信じる人の口から聞かなければならないとした。紹介者を経れば藁が混じりうる、ということだろう。</p>
+<p>この精神を手順にしたものに、ラパポートの規則として知られる四段階がある。ゲーム理論家アナトール・ラパポートの考えを、哲学者デネットがまとめ直したものだ。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup></p>
+<div class="box">
+<p><strong>批判の前に踏む順序</strong></p>
+<ol>
+<li>相手の立場を、相手が「そう言ってもらえるとよかった」と思うほど明快かつ公正に言い直す。</li>
+<li>同意できる点を挙げる。</li>
+<li>相手から学んだことを述べる。</li>
+<li>そのあとで初めて、反論や批判を述べる。</li>
+</ol>
 </div>
-<p class="distort-note"><strong>歪曲点</strong><br>両者の差は、賛成か反対かという立場そのものの逆転にある。</p>
+<p>第一段階の要は、言い直しの合否を決めるのが相手だという点にある。自分では公正なつもりでも、頭の中の相手が歪んでいれば気づけない。本人に確かめられるなら、確かめるのが最も確実である。本人がいない場合は、一次資料に当たり、相手側の最も丁寧な論者を選ぶことになる。</p>
 
-<p>出典 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> : 日本ファクトチェックセンター（ 2025 年 5 月 23 日）</p>
-<h3 id="sec3-2"><span class="ntag">3.2</span>「オープンボーダー」への飛躍――米国 / 2016 年大統領選、討論会での応酬</h3>
-<p>2016 年 10 月 19 日の米大統領候補討論会で、トランプ氏はクリントン氏について「彼女はオープンボーダー（国境の撤廃）を望んでいる」と述べた。根拠とされたのは、 2013 年にブラジルの銀行での講演で語った「開かれた貿易と開かれた国境を伴う半球共通市場が私の夢だ」という一節である。</p>
+<h3 id="sec7-2"><span class="ntag">7.2</span> 強くしすぎる誤り</h3>
+<p>相手の主張を可能なかぎり強く組み直す姿勢は、藁人形に対して鋼鉄人形（ steel man ）と呼ばれる。ただし、強くすればするほどよいわけではない。エイキンとケイシーは、不適切に強い形へ作り直す誤りを iron man と名づけた。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup></p>
+<p>たとえば相手が明確に述べた乱暴な主張を、穏当な主張に読み替えて応じたとする。礼儀正しく見えるが、実際に述べられた主張は検討されないまま残る。その主張に傷つく人がいれば、読み替えは問題を見えなくする。好意的解釈は、曖昧な箇所で相手に有利な読みを試す方法である。明言されたことを、言われなかったことにする方法ではない。</p>
 
-<div class="compare">
-<div class="card real"><span class="tag">元の主張</span>エネルギー・貿易面での地域統合（国境警備強化を含む 2013 年の移民改革法案は支持）</div>
-<div class="card straw"><span class="tag">すり替えられた主張</span>移民の無制限受け入れ</div>
-</div>
-<p class="distort-note"><strong>歪曲点</strong><br>両者は主題からして異なる。米ファクトチェック団体 PolitiFact はトランプ氏の発言を「ほぼ誤り」と判定した。</p>
+<h3 id="sec7-3"><span class="ntag">7.3</span> すり替えられた側の応じ方</h3>
+<p>自分の主張が藁人形にされたときは、弁明の負担をどう抑えるかが問題になる。以下は、ここまでの整理にもとづく筆者の提案であり、効果を検証した手順ではない。</p>
+<ol>
+<li>元の主張を一文で言い直す。誤りの列挙より先に置く。</li>
+<li>確かめられる記録があれば示す。</li>
+<li>どの形のすり替えかを言葉で説明する。言い換えか、代表の選び方か、相手の捏造かである。</li>
+<li>本来の問いに戻る。</li>
+</ol>
+<p>誤りの名前を投げるだけでは足りない。「それは藁人形だ」という一言は、どこがどう違うのかを示さなければ、反論を門前払いする札にもなる。相手の批判が実は正しく含意を突いている場合もある。名指しする側にも、説明の責任がある。</p>
 
-<p>出典 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> : PolitiFact （ 2016 年 10 月 20 日）</p>
-<h3 id="sec3-3"><span class="ntag">3.3</span>発言の後半を切り落とす――日本 / テレビ報道発言の切り抜き</h3>
-<p>2026 年 1 月、中道改革連合の斉藤鉄夫共同代表が TBS テレビの番組で発言した場面を切り取った動画が X で拡散した。</p>
-
-<div class="compare">
-<div class="card real"><span class="tag">元の発言（全文）</span>「人間の幸せ以上、人間より他にもっと大事なものがある……そういう考え方には立たない。人間を中心に考えていくことが中道主義の本質だ」</div>
-<div class="card straw"><span class="tag">拡散した動画（後半カット）</span>「人間の幸せ以上、人間より他にもっと大事なものがある」</div>
-</div>
-<p class="distort-note"><strong>歪曲点</strong><br>発言の後半を削除することで、趣旨が正反対に見えるよう編集されていた。新聞協会加盟社などが参加するファクトチェック団体リトマスがこれを誤りと認定している。</p>
-
-<p>出典 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> : 時事通信（ 2026 年 2 月 2 日）</p>
-<h3 id="sec3-4"><span class="ntag">3.4</span>「カナダ型医療」の脅し――米国 / 2009 年、医療保険改革をめぐる広告</h3>
-<p>2009 年、米国の医療保険改革をめぐり、保守系団体の Patients United Now と Patients First は「ワシントンはカナダ型の医療制度を持ち込もうとしている」とする広告を展開した。</p>
-
-<div class="compare">
-<div class="card real"><span class="tag">元の提案</span>公的保険の選択肢を追加する案</div>
-<div class="card straw"><span class="tag">すり替えられた主張</span>カナダのような完全な政府運営制度への移行</div>
-</div>
-<p class="distort-note"><strong>歪曲点</strong><br>専門医受診に半年待たされるといったカナダの事例を持ち出す手法を、米 FactCheck.org は藁人形論法と評した。</p>
-
-<p>出典 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> : FactCheck.org （ 2009 年 7 月 17 日）</p>
-<h3 id="sec3-5"><span class="ntag">3.5</span>同じ党内でも起きる――米国 / 2019 年、民主党予備選討論会</h3>
-<p>2019 年 6 月の米民主党予備選討論会では、穏健派候補のデラニー氏が、サンダース氏の掲げる国民皆保険制度「メディケア・フォー・オール」について発言した。</p>
-
-<div class="compare">
-<div class="card real"><span class="tag">サンダース氏の法案</span>病院への診療報酬をメディケア水準に固定するとは規定していない</div>
-<div class="card straw"><span class="tag">デラニー氏の主張</span>「すべての病院がメディケア並みの支払いになれば経営が立ち行かなくなる」</div>
-</div>
-<p class="distort-note"><strong>歪曲点</strong><br>米公共放送 PBS はデラニー氏の主張を誤りと判定した。この例は、藁人形論法が党派の対立を越えてだけでなく、同じ党派内の候補者同士でも起こりうることを示している。</p>
-
-<p>出典 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> : PBS NewsHour （ 2019 年 6 月 27 日）</p>
-
-<h2 id="sec4"><span class="gtag">4</span>明日から相手の議論をスチールマン化するために――実践のための三つの問いと、隣接する詭弁</h2>
-<p>ここまで見た五つの事例に共通するのは、対立する陣営の政治家であれ、同じ党派の候補者であれ、テレビ番組で発言した候補者であれ、誰もが藁人形論法を使い、また使われうるという事実である。左右どちらの立場にも、この詭弁を犯した側と犯された側が存在した。</p>
-<p>議論を建設的に進めるためには、反論する前に一呼吸置き、「相手の主張そのものと戦っているか、それとも自分が作った弱い版と戦っているか」と自問するとよい。この問いは、反論前に確認する三つの問いの最後に当たる。三つの問いを次の図に順に示す。</p>
-
-<figure>
-<svg viewBox="0 0 440 476" role="img" aria-label="反論前に自問する三つの問い。Q1相手が実際に言った言葉は何か、Q2相手自身が最も納得できる形で要約できているか、Q3自分は相手の主張そのものと戦っているか作った弱い版と戦っているか、を順に確認してから反論する循環" xmlns="http://www.w3.org/2000/svg"><rect class="f-gray s-rule" x="10" y="8" width="420" height="84" rx="10"/><circle class="f-ink s-ink" cx="52" cy="50" r="28"/><text class="t white" x="52" y="58" text-anchor="middle">Q1</text><text class="t" x="100" y="46">相手が実際に</text><text class="t" x="100" y="76">言った言葉は何か</text><line class="s-ink" x1="220" y1="92" x2="220" y2="116"/><polygon class="f-ink" points="211,114 229,114 220,126"/><rect class="f-gray s-rule" x="10" y="128" width="420" height="84" rx="10"/><circle class="f-ink s-ink" cx="52" cy="170" r="28"/><text class="t white" x="52" y="178" text-anchor="middle">Q2</text><text class="t" x="100" y="166">相手が最も納得できる</text><text class="t" x="100" y="196">形で要約できているか</text><line class="s-ink" x1="220" y1="212" x2="220" y2="236"/><polygon class="f-ink" points="211,234 229,234 220,246"/><rect class="f-gray s-rule" x="10" y="248" width="420" height="84" rx="10"/><circle class="f-ink s-ink" cx="52" cy="290" r="28"/><text class="t white" x="52" y="298" text-anchor="middle">Q3</text><text class="t" x="100" y="286">戦っているのは主張</text><text class="t" x="100" y="316">そのものか、弱い版か</text><line class="s-ink" x1="220" y1="332" x2="220" y2="356"/><polygon class="f-ink" points="211,354 229,354 220,366"/><rect class="f-yellow s-ink" x="10" y="368" width="420" height="56" rx="10"/><text class="t" x="220" y="405" text-anchor="middle">スチールマンで反論する</text><text class="t" x="220" y="458" text-anchor="middle">答えに自信がなければ Q1 に戻る</text></svg>
-<figcaption>反論の前に自問する三つの問い。答えに詰まれば Q1 に戻り、要約をやり直す。</figcaption>
-</figure>
-
-<p>この問いに正直に答える姿勢こそがスチールマンを作る作業であり、不毛な論破合戦を実りある対話に変える第一歩となる。</p>
-<p>なお、藁人形論法には隣接する詭弁がいくつかある。いずれも相手の主張を正確に扱わない点で親戚関係にあるが、歪め方の方向性はそれぞれ異なる。</p>
-
-<div class="dfn-grid">
-<div class="dfn"><b>チェリーピッキング</b>都合のよい事実だけを並べる。</div>
-<div class="dfn"><b>滑り坂論法</b>些細な譲歩が破滅的な結果に直結すると決めつける。</div>
-<div class="dfn"><b>人身攻撃</b>主張ではなく人格を攻撃する。</div>
-<div class="dfn"><b>偽のジレンマ</b>選択肢を二つしかないかのように狭める。</div>
-</div>
+<h2 id="sec8"><span class="gtag">8</span> 残る問い</h2>
+<p>反論する前に確かめることは三つにまとめられる。相手は実際に何を述べたか。倒そうとしているのは、その相手の有力な立場か。その「相手側」の像は、どこから来たか。最初の問いは言い換えを、第二の問いは代表の選び方を、第三の問いは自分の認知と情報環境を点検する。</p>
+<p>それでも片づかない問いがある。要約と歪曲の境目を、誰が判定しても同じになる形で示す基準は、まだ定まっていない。本人が標的のときと観客のときで効果がどれほど違うかも、研究は始まったばかりである。日本語の議論を対象にした実証は、筆者が今回確認した文献には含まれていなかった。言い切りを避ける文末の多い言葉で、どんな藁人形が立ちやすいのか。この問いには、まだ答えを持たない。</p>
 
 <div class="refs">
-<h2>参考文献――検証に用いた記事一覧</h2>
+<h2>参考文献・資料</h2>
 <ol>
-<li id="ref-1"><a href="#fnref-1-1">^</a> 小泉進次郎氏が消費増税を主張 ? 恣意的な切り貼りと判定。<a href="https://www.factcheckcenter.jp/fact-check/politics/false-shinjiro-for-higher-taxes/">日本ファクトチェックセンター</a> , 2025 年 5 月 23 日。</li>
-<li id="ref-2"><a href="#fnref-2-1">^</a> トランプ氏の「クリントン氏はオープンボーダーを望んでいる」発言を「ほぼ誤り」と判定。 <a href="https://www.politifact.com/factchecks/2016/oct/20/donald-trump/donald-trump-says-hillary-clinton-wants-have-open-/">PolitiFact</a>, 2016 年 10 月 20 日。</li>
-<li id="ref-3"><a href="#fnref-3-1">^</a> 中道・斉藤氏「人間より大事なものある」動画は誤り、テレビ番組発言の切り抜きが拡散と判定。<a href="https://www.jiji.com/jc/article?k=2026020200704&amp;g=pol">時事通信</a> , 2026 年 2 月 2 日。</li>
-<li id="ref-4"><a href="#fnref-4-1">^</a> 医療保険改革をめぐる「カナダ型医療」広告を藁人形論法と評した検証記事。 <a href="https://www.factcheck.org/2009/07/canadian-straw-man/">FactCheck.org</a>, 2009 年 7 月 17 日。</li>
-<li id="ref-5"><a href="#fnref-5-1">^</a> デラニー氏の「メディケア・フォー・オール」批判を誤りと判定。 <a href="https://www.pbs.org/newshour/politics/fact-check-delaneys-debate-claim-that-medicare-for-all-will-shutter-hospitals-goes-overboard">PBS NewsHour</a>, 2019 年 6 月 27 日。</li>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Hansen, H. “Fallacies.” <em>Stanford Encyclopedia of Philosophy</em>. <a href="https://plato.stanford.edu/entries/fallacies/">項目ページ</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> van Eemeren, F. H. &amp; Grootendorst, R. 2004. <em>A Systematic Theory of Argumentation</em>. Cambridge University Press. 規則の一覧は次の項目による。 <a href="https://en.wikipedia.org/wiki/Pragma-dialectics">Wikipedia “Pragma-dialectics”</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> Talisse, R. &amp; Aikin, S. F. 2006. “Two Forms of the Straw Man.” <em>Argumentation</em> 20, 345–352. 聞き手の無知についての指摘は、文献 [14] の引用による。 <a href="https://link.springer.com/article/10.1007/s10503-006-9017-8">掲載ページ</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> Aikin, S. F. &amp; Casey, J. 2011. “Straw Men, Weak Men, and Hollow Men.” <em>Argumentation</em> 25, 87–105. <a href="https://link.springer.com/article/10.1007/s10503-010-9199-y">掲載ページ</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> Popa, E. O. 2026. “Do You Want to Build a Straw Man?” <em>Argumentation</em>. <a href="https://link.springer.com/article/10.1007/s10503-026-09710-6">掲載ページ</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> Sherman, A. 2016 年 10 月 20 日 . “Donald Trump says Hillary Clinton wants to have open borders.” <em>PolitiFact</em>. <a href="https://www.politifact.com/factchecks/2016/oct/20/donald-trump/donald-trump-says-hillary-clinton-wants-have-open-/">検証記事</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Wilson, N. L. 1959. “Substances without Substrata.” <em>Review of Metaphysics</em> 12, 521–539. 命名の経緯は次の項目による。 <a href="https://en.wikipedia.org/wiki/Principle_of_charity">Wikipedia “Principle of charity”</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> Malpas, J. “Donald Davidson.” <em>Stanford Encyclopedia of Philosophy</em>. <a href="https://plato.stanford.edu/entries/davidson/">項目ページ</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> 根津綾子（ 2025 年 5 月 23 日）「小泉進次郎氏が消費増税を主張？恣意的な切り貼り」日本ファクトチェックセンター。 <a href="https://www.factcheckcenter.jp/fact-check/politics/false-shinjiro-for-higher-taxes/">検証記事</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> 時事通信（ 2026 年 2 月 2 日）「中道・斉藤氏『人間より大事なものある』動画は誤り」。佐賀新聞社・時事通信社・日本テレビ放送網・読売新聞社の共同検証。 <a href="https://www.jiji.com/jc/article?k=2026020200704&amp;g=pol">検証記事</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> Robertson, L. 2009 年 7 月 17 日、同年 8 月 10 日更新 . “Canadian Straw Man.” <em>FactCheck.org</em>. <a href="https://www.factcheck.org/2009/07/canadian-straw-man/">検証記事</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Bizer, G. Y., Kozak, S. M. &amp; Holterman, L. A. 2009. “The persuasiveness of the straw man rhetorical technique.” <em>Social Influence</em> 4, no. 3, 216–230. <a href="https://doi.org/10.1080/15534510802598152">DOI</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Schumann, J., Zufferey, S. &amp; Oswald, S. 2019. “What makes a straw man acceptable? Three experiments assessing linguistic factors.” <em>Journal of Pragmatics</em> 141, 1–15. 結果の要約は文献 [14] の記述による。 <a href="https://doi.org/10.1016/j.pragma.2018.12.009">DOI</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Schumann, J., Aikin, S. &amp; Casey, J. 2026. “Empirical evidence for the non-persuasiveness of the straw man on its target.” <em>Argumentation</em> 40, 423–453. <a href="https://link.springer.com/article/10.1007/s10503-026-09706-2">掲載ページ</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Chambers, J. R., Baron, R. S. &amp; Inman, M. L. 2006. “Misperceptions in intergroup conflict: Disagreeing about what we disagree about.” <em>Psychological Science</em> 17, no. 1, 38–45. <a href="https://pubmed.ncbi.nlm.nih.gov/16371142/">PubMed</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> Moore-Berg, S. L., Ankori-Karlinsky, L., Hameiri, B. &amp; Bruneau, E. 2020. “Exaggerated meta-perceptions predict intergroup hostility between American political partisans.” <em>PNAS</em> 117, no. 26, 14864–14872. <a href="https://pubmed.ncbi.nlm.nih.gov/32527858/">PubMed</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Lees, J. &amp; Cikara, M. 2020. “Inaccurate group meta-perceptions drive negative out-group attributions in competitive contexts.” <em>Nature Human Behaviour</em> 4, 279–286. <a href="https://pubmed.ncbi.nlm.nih.gov/31712763/">PubMed</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Rathje, S., Van Bavel, J. J. &amp; van der Linden, S. 2021. “Out-group animosity drives engagement on social media.” <em>PNAS</em> 118, no. 26, e2024292118. <a href="https://pubmed.ncbi.nlm.nih.gov/34162706/">PubMed</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> Bail, C. 2021. <em>Breaking the Social Media Prism</em>. Princeton University Press. 内容は出版社の紹介による。 <a href="https://press.princeton.edu/books/hardcover/9780691203423/breaking-the-social-media-prism">書籍ページ</a></li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> Mill, J. S. 1859. <em>On Liberty</em>, ch. 2. <a href="https://www.gutenberg.org/cache/epub/34901/pg34901-images.html">Project Gutenberg 版</a></li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> Dennett, D. C. 2013. <em>Intuition Pumps and Other Tools for Thinking</em>. W. W. Norton. 四段階は次の紹介記事による。 <a href="https://www.themarginalian.org/2014/03/28/daniel-dennett-rapoport-rules-criticism/">The Marginalian の記事</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> Aikin, S. F. &amp; Casey, J. P. 2016. “Straw Men, Iron Men, and Argumentative Virtue.” <em>Topoi</em> 35, 431–440. <a href="https://link.springer.com/article/10.1007/s11245-015-9308-5">掲載ページ</a></li>
 </ol>
+<p class="endnote">有料の論文は、公開されている要旨と冒頭部分、他の公開論文による要約の範囲で参照した。文献 [5] は要旨と序論、 [14] は本文にもとづく。</p>
 </div>
 </main>
 <script>
