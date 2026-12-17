@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>「独学」とは、何をしないことなのか――否定・範囲・指導をめぐる定義の試み</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">考察 ── 学びとことば</p>
+<h1>「独学」とは、何をしないことなのか<br>――否定・範囲・指導をめぐる定義の試み</h1>
+<p class="subtitle">A Definition of Self-Study in Terms of Negation, Scope, and Instruction</p>
+
+<div class="lede">
+<p>「英語は独学で身につけました」と言う人がいる。ところが、その人は中学・高校で英語を習っていた。この人は嘘をついているのだろうか。</p>
+<p>辞書は、独学を学校や先生に頼らずに学ぶことだと説明する。この説明を文字どおりに受け取れば、学校で英語を習った人に「英語を独学した」と言う余地はない。それでも私たちは、この言い方をふつうに受け入れている。</p>
+<p>本稿は「独学とは何か」という定義の問いに答える。手がかりにするのは三つの分野である。論理学と言語哲学からは否定と範囲の扱いを、心理学と成人教育の研究からは「自分で学ぶ」ことの区別を、哲学からは知識を他人に頼ることの意味を借りる。結論を先に述べると、独学とは、ある内容をある期間、指導の関係に入らずに学ぶことである。</p>
+</div>
+
+<div class="meta">
+<p><strong>【方法と限界】</strong> 辞書の定義、法令の条文、哲学・心理学・教育学の文献をもとにした概念の考察である。調査や実験は行っておらず、どの学び方が効果的かは論じない。文献には、要旨・書籍紹介・引用を通じて確認した範囲だけを使ったものがある（確認の範囲は参考文献欄に記した）。読書猿『独学大全』の全文は参照していない。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">学校で英語を習った人は、独学と言えないのか</a></li>
+<li><a href="#sec2">辞書の定義を論理の目で読む</a>
+<ol>
+<li><a href="#sec2-1">否定による定義</a></li>
+<li><a href="#sec2-2">否定には範囲がいる</a></li>
+<li><a href="#sec2-3">欠如としての「独学」</a></li>
+</ol>
+</li>
+<li><a href="#sec3">三つの事例で境界を確かめる</a>
+<ol>
+<li><a href="#sec3-1">学校で習った英語</a></li>
+<li><a href="#sec3-2">通信教育</a></li>
+<li><a href="#sec3-3">ロックのギター</a></li>
+</ol>
+</li>
+<li><a href="#sec4">自分の意志で学べば、独学なのか</a>
+<ol>
+<li><a href="#sec4-1">意志を重んじる見方</a></li>
+<li><a href="#sec4-2">自己主導の学習は独学ではない</a></li>
+<li><a href="#sec4-3">自律と独立は別である</a></li>
+</ol>
+</li>
+<li><a href="#sec5">何にも頼らない学びはあるのか</a>
+<ol>
+<li><a href="#sec5-1">知識は他人に依存している</a></li>
+<li><a href="#sec5-2">本は先生ではないのか</a></li>
+</ol>
+</li>
+<li><a href="#sec6">境界があいまいでも定義できるのか</a></li>
+<li><a href="#sec7">独学の定義</a>
+<ol>
+<li><a href="#sec7-1">定義と、その読み方</a></li>
+<li><a href="#sec7-2">事例に当てはめる</a></li>
+<li><a href="#sec7-3">AI と学ぶ場合</a></li>
+<li><a href="#sec7-4">残る反論</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> 学校で英語を習った人は、独学と言えないのか</h2>
+<p>日本の学校教育では、多くの人が英語の授業を経験する。もし「学校に通わないこと」が独学の条件なら、学校で英語を習った人は英語を独学したと言えないことになる。その後どれほど一人で勉強しても、である。</p>
+<p>たとえば高校卒業後に英語を学び直し、何年も自力で勉強して、仕事で使える会話力を身につけた人がいる。学校で習ったという過去だけで、この人の努力は「独学」の外に置かれるのだろうか。</p>
+<p>日常の感覚では、窮屈な結論に思える。では辞書の定義が狭すぎるのか。それとも、私たちが言葉を使うときに、定義に書かれていない条件を補っているのか。本稿は後者だと考える。補われている条件を取り出すことが、独学を定義する作業になる。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> 辞書の定義を論理の目で読む</h2>
+
+<h3 id="sec2-1"><span class="ntag">2.1</span> 否定による定義</h3>
+<p>『デジタル大辞泉』は、独学を「学校に通わず先生にもつかず、独力で学ぶこと」と説明する。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 『精選版 日本国語大辞典』の説明は「学校に通わず、または師にもつかずに、独力で学ぶこと」である。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></p>
+<p>二つに共通するのは、独学を「何をしたか」ではなく「何をしなかったか」で定めている点だ。本を読む、問題を解く、繰り返し練習するといった行為は、学校の生徒も行う。行為の中身を見ても、独学は区別できない。区別を担っているのは否定の部分である。</p>
+<p>ここで論理の問題が一つ生じる。前者は「学校に通わない、かつ、先生につかない」と読める。後者の「または」を論理学の「または」として読むと、どちらか一方を欠けば足りることになる。すると、学校に毎日通っていても特定の師がいなければ独学になってしまう。これは語の実際の使い方に合わない。辞書の「または」は、二つの否定を言い換えて並べたものと読むのが自然だろう。ただし、編者の意図までは確認できない。</p>
+
+<h3 id="sec2-2"><span class="ntag">2.2</span> 否定には範囲がいる</h3>
+<p>否定の言葉は、何について否定するかが決まらなければ、意味が定まらない。「食べていない」は、今朝のことか、今日一日のことか、生涯のことかで内容が変わる。</p>
+<p>「先生につかずに学んだ」も同じである。この文は「ある内容を学ぶあいだ、その内容を教える先生がいなかった」と述べている。ところが辞書の定義には、「ある内容」と「あいだ」が書かれていない。書かれていないものを最大に取れば、生涯に一度も、何についても、誰からも教わらなかったことになる。この意味の独学者はおそらく存在しない。字を読むことから教わっていない人でなければならないからである。</p>
+<p>したがって、独学という語が使えるものであるためには、内容と期間が文脈から限定されていなければならない。冒頭の違和感は、定義が誤っていることよりも、定義に二つの空欄があることから生まれる。</p>
+
+<div class="point"><p>独学は、学ぶ人に付く肩書きではなく、内容と期間を指定してはじめて真偽が決まる述語である。</p></div>
+
+<h3 id="sec2-3"><span class="ntag">2.3</span> 欠如としての「独学」</h3>
+<p>範囲のほかに、もう一つ条件がある。アリストテレスは『カテゴリー論』で「欠如」と「所持」という対立を論じた。歯のないものをすべて「歯が欠けている」とは言わないし、視力のないものをすべて「盲目」とは言わない。本来それがあるはずの時期に、あるはずのものがない場合にそう言うのである。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
+<p>「先生につかない」も、欠如を述べる言い方に似ている。教わる道がありえた場面でこそ、教わらなかったという指摘が意味を持つ。誰にも教わりようのない事柄、たとえば昨日の自分の散歩道を覚えることを、私たちは独学と呼ばない。</p>
+<p>もちろん、これは類比にとどまる。アリストテレスが問題にしたのは生き物に本性上そなわるはずの能力であり、先生がいることは本性ではなく社会の仕組みである。それでも、独学という語が「教わる」という標準の道を背景にして成り立つことは、この区別から見えてくる。</p>
+
+<h2 id="sec3"><span class="gtag">3</span> 三つの事例で境界を確かめる</h2>
+<p>範囲と欠如という二つの条件を、学校で習った英語、通信教育、ロックのギターに当てはめてみよう。学校や先生との距離が少しずつ違う事例である。</p>
+
+<h3 id="sec3-1"><span class="ntag">3.1</span> 学校で習った英語</h3>
+<p>英語は一枚岩ではない。文法、読解、発音、会話では、身につける力も学び方も異なる。学校で文法と読解を習った人が、卒業後に会話だけを一人で学んだとする。この人が「英会話は独学で身につけた」と言うなら、内容と期間を限れば否定は成り立つ。学校で英語を習った事実と、特定の技能を独学した事実は両立する。</p>
+<p>ただし、範囲を好きなように切り取ればよいわけではない。哲学者グライスは、会話の参加者が、求められるだけの情報を与えることや、関連のあることを述べることを互いに期待していると論じた。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 英会話教室に何年も通った人が、教室を休んだ日に覚えた表現を指して「独学で覚えた」と言えば、文は真かもしれない。しかし聞き手は、この人の会話力全体が独学によるものだと受け取るだろう。範囲は話し手の都合ではなく、聞き手が知りたい学習歴に合わせて定まる。</p>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span> 通信教育</h3>
+<p>本を買って読み、自分で理解を深めることを独学と呼ぶのに、大きな異論はないだろう。では通信教育はどうか。学校へ通わず自宅で教材に取り組むのだから、独学に含まれるようにも思える。</p>
+<p>社会教育法は、同法でいう通信教育を、教材などを受講者に送付し、「設問解答、添削指導、質疑応答等を行う教育」と定めている。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 同じ条は、実施者に必要な指導者を置くことも求めている（学校の通信制の課程などは、この章の対象から除かれる）。通信教育は、教材の配達ではなく、指導を伴う制度として設計されている。</p>
+<p>ところが受講者の学び方は一様ではない。答案を出し、講評を受け、質問を重ねる人は指導を受けている。教材を読むだけで答案も質問も出さない人の学び方は、市販の書籍を使う学び方と変わらない。制度の上では同じ講座でも、指導が実際に働いたかどうかは人によって違う。独学かどうかを決めるのは、申し込んだ講座の名前ではなく、学ぶ人と指導者のあいだに実際に何が起きたかである。</p>
+
+<h3 id="sec3-3"><span class="ntag">3.3</span> ロックのギター</h3>
+<p>「ロック歌手の A 氏は、ギターを独学で身につけた」という説明を考える。仮にロックのギターに独学以外の習得方法がないのなら、「独学で」と付け加える意味はどこにあるのだろう。誰もがその方法で学ぶほかないのに、方法をわざわざ述べる必要はない。</p>
+<p>ここには二通りの答え方がある。 2.3 節の欠如の考えを厳しく適用すれば、教わる道がない場面に「独学」は当てはまらない。一方、教わらなかったのが事実なら文は真であり、ただ情報を与えないだけだ、とも言える。本稿は後者を採る。「独学で」と聞くと違和感がなく通じるのは、ほかの道もありえたという対比が背後にあるときだ。対比がなければ、文は偽になるのではなく、言う理由を失う。</p>
+<p>現在では、ロックのギターを習う道はある。ヤマハ音楽教室はエレキギターのコースを設け、ロックも扱うと案内している。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> もっとも、教室の外で学ぶことは例外ではない。音楽教育学者のルーシー・グリーンはポピュラー音楽家への聞き取りをもとに、彼らの学び方を研究した。その書籍紹介によれば、ポピュラー音楽家は技能や知識の一部または全部を、学校の外で、訓練を受けた楽器の教師の助けをほとんど借りずに身につけている。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
+<p>ここで注意したいのは、師がいないことと、他人から何も学んでいないことは同じではない点である。仲間の演奏を見て覚えた人や、先輩に一度だけ弦の押さえ方を直してもらった人を、独学でないとは言わないだろう。失われるかどうかを分けるのは、他人が関わったかではなく、教える側と教わる側という関係が続いたかである。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 自分の意志で学べば、独学なのか</h2>
+
+<h3 id="sec4-1"><span class="ntag">4.1</span> 意志を重んじる見方</h3>
+<p>独学を「誰に教わったか」ではなく「誰の意志で学んだか」で捉える見方がある。読書猿は『独学大全』を次の一文から書き始めたと述べている。「独学者とは、学ぶ機会も条件も与えられないうちに、自ら学びの中に飛び込む人である」。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 出版社の試し読みで読める同書第 1 章の対話でも、登場人物が、独学は誰に強いられたものでもないと語る。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></p>
+<p>読書猿の一文も、「与えられないうちに」という否定を含んでいる。ただし重心は、欠けていることよりも、それでも自ら飛び込むことにある。筆者が数年前に同書を読んで印象に残ったのも、この方向の記述だった。記憶では前書きに、自分を絶えず誘う怠惰に打ち勝ちながら独学を進めることの意義が述べられていた（原文と照合した引用ではない）。促してくれる他人がいない場面では、自分で自分を動かす必要がある。</p>
+<p>ところが、意志を定義の中心に置くと困ったことになる。自分の意志で予備校に通う受験生も、熱心に師の稽古を受ける弟子も、主体的に学んでいる。意志の強さで独学を定めれば、これらがすべて独学になり、「習うこと」との区別が失われる。</p>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> 自己主導の学習は独学ではない</h3>
+<p>成人教育の研究には、ちょうどこの区別に関わる概念がある。マルコム・ノールズは 1975 年に、自己主導型学習（ self-directed learning ）を定義した。個人が主導権を取り、学習の必要を見きわめ、目標を立て、人や教材などの資源を探し、方略を選んで実行し、成果を評価する過程である。しかもノールズは、他人の助けがあってもなくてもよいと明記した。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
+<p>つまり、学びの舵を自分で取ることと、教わらないことは、別の軸である。自分で目標を立て、必要だと判断して先生を訪ねる人は、自己主導の学習者だが独学者ではない。自己主導型学習は「独学」の訳語ではなく、独学を含みうるより広い概念と見るべきである。</p>
+
+<h3 id="sec4-3"><span class="ntag">4.3</span> 自律と独立は別である</h3>
+<p>心理学の自己決定理論も、同じ方向の区別を置いている。ライアンとデシは、自律を自己による調整と捉え、その反対を、本人の是認を欠いたまま統制されることに置いた。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 反対側にあるのは「他人に頼ること」ではない。ヒルコフらの研究は表題で、自律を個人主義や独立性から区別することを掲げている。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup></p>
+<p>この区別を借りると、二つの問いを分けられる。一つは、その学びを自分で納得して引き受けているか（自律）。もう一つは、教えてくれる他人に頼っているか（依存と独立）。二つを組み合わせると表 1 のようになる。独学が述べているのは、二つ目の問いへの答えだけである。</p>
+
+<table class="cards">
+<caption>表 1 : 学ぶ意志と指導の有無</caption>
+<thead><tr><th>組み合わせ</th><th>例</th><th>独学か</th></tr></thead>
+<tbody>
+<tr><td data-label="組み合わせ">自ら望み、指導を受けない</td><td data-label="例">興味をもった言語を一人で本から学ぶ</td><td data-label="独学か">独学（典型）</td></tr>
+<tr><td data-label="組み合わせ">自ら望み、指導を受ける</td><td data-label="例">志望校を決めて予備校に通う</td><td data-label="独学か">独学ではない</td></tr>
+<tr><td data-label="組み合わせ">命じられ、指導を受けない</td><td data-label="例">上司の指示で、一人で参考書を読んで資格を取る</td><td data-label="独学か">独学（周辺例）</td></tr>
+<tr><td data-label="組み合わせ">命じられ、指導を受ける</td><td data-label="例">義務づけられた研修を受講する</td><td data-label="独学か">独学ではない</td></tr>
+</tbody>
+</table>
+
+<p>三つ目の例には異論があるだろう。「誰に強いられたものでもない」という読書猿の独学像には合わない。しかし「会社に言われて、独学で資格を取った」という日本語に矛盾は感じない。強いられないことは、独学という営みを支える望ましい条件ではあっても、語の定義には含まれないと考える。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 何にも頼らない学びはあるのか</h2>
+
+<h3 id="sec5-1"><span class="ntag">5.1</span> 知識は他人に依存している</h3>
+<p>辞書は「独力で」とも言う。これを、他人の知識に一切頼らないことと読むことはできない。哲学者ジョン・ハードウィグは論文「認識的依存」を、自分では証拠を持たないのに信じている事柄がいくらでもある、という観察から始めている。喫煙が肺がんを引き起こすことも、その例に挙がる。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></p>
+<p>独りで本を読む人も、この依存から逃れられない。本は誰かが調べ、考え、並べたものである。文法書の章立ては、何をどの順で学ぶかという判断を、すでに読者の代わりに下している。独学の「独」が他人の知識からの独立を意味するなら、独学はありえない。意味しうるのは、他人の知識に頼りながらも、特定の誰かに教え導かれてはいない、ということである。</p>
+
+<h3 id="sec5-2"><span class="ntag">5.2</span> 本は先生ではないのか</h3>
+<p>では、教え導く本と先生は何が違うのか。この問いは古い。プラトンの対話篇『パイドロス』でソクラテスは、書かれた言葉は絵に似ていると語る。問いかけても沈黙し、いつも同じことを繰り返すだけで、誰に語るべきかも知らない、というのである。同じ対話篇には、文字に頼る者は多くのことを耳にしても何も学ばず、知恵の見かけを得るだけだという懸念も語られる。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup></p>
+<p>書物への評価としては厳しすぎるとしても、違いの指摘は鋭い。本は読者を見ていない。読者がどこでつまずいたかを知らず、誤解しても直さない。先生は、学ぶ人の状態を見て、次にすることを変える。したがって両者を分けるのは、情報を与えるかどうかではなく、この学習者に応答するかどうかである。</p>
+<p>ここから「指導の関係」を次のように言える。他者が学ぶ人の状態を見て、課題や順序を定め、誤りを正すことを、続けて引き受ける関係である。本も動画講義も、内容がどれほど丁寧でも、この関係を結ばない。通信教育は、添削や質疑が働けばこの関係を結ぶ。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> 境界があいまいでも定義できるのか</h2>
+<p>指導の関係を基準にしても、線はきれいに引けない。助言を一度受けただけなら独学だろう。では 2 回ならどうか。 10 回ならどうか。一回の差で独学でなくなるとは言えないのに、回数を重ねれば明らかに「習っている」状態になる。</p>
+<p>これは、哲学で砂山のパラドックスと呼ばれる問題と同じ形をしている。「砂山」や「はげ」のような語は適用の境界がぼやけており、一粒の差では区別がつかないように見える。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> しかし境界がぼやけていても、砂山と一粒の砂の違いは明らかである。あいまいさは、定義できないことを意味しない。</p>
+<p>認知心理学の知見も参考になる。ロッシュとマーヴィスは、ある範疇の成員には典型的なものとそうでないものがあり、典型的とされる成員ほど他の成員と多くの特徴を共有する、という仮説を実験で検討した。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 彼らが扱った範疇に「独学」はないので、ここからは筆者の応用である。学校にも通わず師もなく、本を相手に自ら望んで学ぶ人は、独学の典型である。通信教育の受講者や、会社に命じられて参考書を読む人は、周辺にいる。典型の持つ特徴をすべて定義に書き込むと、周辺の例がこぼれ落ちる。定義には必要な核だけを置き、残りは典型らしさの度合いとして扱うのがよい。</p>
+
+<h2 id="sec7"><span class="gtag">7</span> 独学の定義</h2>
+
+<h3 id="sec7-1"><span class="ntag">7.1</span> 定義と、その読み方</h3>
+<p>定義には、実際の用法を報告するものと、使い方を取り決めるものがある。その中間に、中心的な用法を尊重しながら、あいまいな点を取り決める定義がある。カルナップが「解明」（ explication ）と呼んだものである。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 本稿の定義はこれに当たる。</p>
+
+<div class="box">
+<p><strong>独学の定義</strong></p>
+<p>独学とは、ある内容を、ある期間、指導の関係に入らずに学ぶことである。指導の関係とは、他者が学ぶ人の状態を見て、課題や順序を定め、誤りを正すことを、続けて引き受ける関係をいう。</p>
+</div>
+
+<p>この定義は三つの部分からなる。第一に、内容と期間の指定である。これがなければ否定の範囲が定まらない。第二に、否定されるのは指導の関係であって、他人の知識や一度きりの助言ではない。第三に、意志や熱意は条件に含めない。独学を続けるには意志が大きくものを言うが、それは独学をうまく行う条件であって、独学である条件ではない。</p>
+<p>定義に加えて、語を使う側の条件が一つある。「独学で」と言うことが意味を持つのは、指導を受ける道が考えられる場合である。これは定義の真偽ではなく、言う理由に関わる。</p>
+
+<h3 id="sec7-2"><span class="ntag">7.2</span> 事例に当てはめる</h3>
+<table class="cards">
+<caption>表 2 : 定義による判定</caption>
+<thead><tr><th>事例</th><th>判定</th><th>決め手</th></tr></thead>
+<tbody>
+<tr><td data-label="事例">学校で英語を習い、卒業後に会話を一人で学んだ</td><td data-label="判定">その範囲では独学</td><td data-label="決め手">内容と期間を会話と卒業後に限れば、指導の関係がない</td></tr>
+<tr><td data-label="事例">通信教育で添削と質疑を利用した</td><td data-label="判定">独学ではない</td><td data-label="決め手">指導者が状態を見て誤りを正している</td></tr>
+<tr><td data-label="事例">通信教育の教材を読んだだけ</td><td data-label="判定">独学に近い</td><td data-label="決め手">指導の関係が実際には働いていない</td></tr>
+<tr><td data-label="事例">仲間の演奏を見て覚え、一度だけ直してもらった</td><td data-label="判定">独学</td><td data-label="決め手">関わりはあるが、続く指導の関係ではない</td></tr>
+<tr><td data-label="事例">自ら望んで師の稽古に通う</td><td data-label="判定">独学ではない</td><td data-label="決め手">意志があっても指導の関係がある</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec7-3"><span class="ntag">7.3</span>AI と学ぶ場合</h3>
+<p>説明し、質問に答え、誤りを指摘する AI はどう扱うべきか。 AI は本と違い、学ぶ人に応答する。プラトンが書物に欠けていると考えた性質を、少なくとも形の上では備えている。</p>
+<p>本稿の定義は、 AI という道具の名前ではなく、使い方で判定する。自分で立てた問いの答えを引くだけなら、辞書を引くのに近く、独学である。 AI に課題と順序を決めてもらい、答案を直してもらうことを続けるなら、働きの上では指導の関係にあり、独学とは言いにくい。</p>
+<p>反論はありうる。辞書の「先生」は人を指すのだから、相手が人でなければ独学だ、という立場である。これは言葉の現状の説明としては成り立つ。それでも本稿が働きを基準にするのは、独学という語が伝えたいのが、学びの舵をどれだけ自分で担ったかだと考えるからである。ここは取り決めであり、用法が今後どちらに定まるかは分からない。 AI と学んだ人は、「独学」の一語で済ませず、何を任せたかを述べるほうが正確である。</p>
+
+<h3 id="sec7-4"><span class="ntag">7.4</span> 残る反論</h3>
+<p>第一に、内容と期間を細かく切れば、誰でも何かの独学者になる、という反論がある。そのとおりで、定義の上では避けられない。ただし、その主張を口にする意味があるかは、聞き手が何を知りたいかで決まる。</p>
+<p>第二に、「先生に相談しながら独学する」という言い方がある。相談がときどきのもので、順序や課題を自分で決めているなら、定義の上でも独学の周辺例である。相手が課題を定めて誤りを直し続けるようになれば、その言い方は次第に当たらなくなる。どこで切り替わるかは、 6 章で述べたとおり一点には定まらない。</p>
+<p>第三に、教える側がいないために独学せざるをえない人と、道があるのに独学を選ぶ人を、同じ語でまとめてよいのか、という問いがある。定義は両者を区別しない。違いは重いが、それは独学が何であるかではなく、独学がどのような事情で行われるかの違いである。</p>
+<p>冒頭の人は、嘘をついていない。ただし、言葉を省いている。「学校を出たあと、会話は誰にも指導されずに身につけました」と言えば、その人が何をしなかったのかが過不足なく伝わる。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> 「独学」『<em>デジタル大辞泉</em>』（小学館）および『<em>精選版 日本国語大辞典</em>』（小学館）。 <a href="https://kotobank.jp/word/%E7%8B%AC%E5%AD%A6-582465">コトバンク</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Aristotle, <em>Categories</em>, ch. 10, trans. E. M. Edghill. <a href="https://classics.mit.edu/Aristotle/categories.3.3.html">英訳本文</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Grice, H. P. (1975) . Logic and conversation. 協調の原理と格率は次の解説で確認した。 “Implicature,” <em>Stanford Encyclopedia of Philosophy</em> （ 2024 年改訂）。 <a href="https://plato.stanford.edu/entries/implicature/">解説</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> 社会教育法（昭和 24 年法律第 207 号）第 49 条・第 50 条。 <a href="https://laws.e-gov.go.jp/law/324AC0000000207">e-Gov 法令検索</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> ヤマハ音楽教室「エレキギター」コース案内（ 2026 年 12 月 18 日閲覧）。 <a href="https://school.jp.yamaha.com/music/instrument/course/electric-guitar/">公式サイト</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Green, L. (2002) . <em>How popular musicians learn: A way ahead for music education</em>. Routledge. 出版社の書籍紹介で確認した。 <a href="https://www.routledge.com/How-Popular-Musicians-Learn-A-Way-Ahead-for-Music-Education/Green/p/book/9780754632269">書籍紹介</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> 読書猿「『家庭の事情でまともな教育が受けられなかった』人でも独学はできるのか」『<em>ダイヤモンド・オンライン</em>』 2021 年 1 月 18 日。 <a href="https://diamond.jp/articles/-/254970">記事</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> 読書猿『<em>独学大全――絶対に「学ぶこと」をあきらめたくない人のための 55 の技法</em>』（ダイヤモンド社、 2020 年）第 1 章冒頭。 <a href="https://www.diamond.co.jp/_itempdf/0201_biz/10853-6/pdfViewer/">出版社の試し読み</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Knowles, M. S. (1975) . <em>Self-directed learning: A guide for learners and teachers</em>, p. 18. Association Press. 定義の文言は次の論説の引用で確認した。 Mentz, E., &amp; de Beer, J. (2025) . The relevance of self-directed learning in 2025, 50 years after Knowles’ classic definition. <em>South African Journal of Education, 45</em>(Suppl. 1) . <a href="https://doi.org/10.15700/saje.v45ns1editorial">論説</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> Ryan, R. M., &amp; Deci, E. L. (2006) . Self-regulation and the problem of human autonomy: Does psychology need choice, self-determination, and will? <em>Journal of Personality, 74</em>(6) , 1557–1586. 要旨で確認した。 <a href="https://doi.org/10.1111/j.1467-6494.2006.00420.x">DOI</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> Chirkov, V., Ryan, R. M., Kim, Y., &amp; Kaplan, U. (2003) . Differentiating autonomy from individualism and independence: A self-determination theory perspective on internalization of cultural orientations and well-being. <em>Journal of Personality and Social Psychology, 84</em>(1) , 97–110. 書誌と表題を確認した。 <a href="https://doi.org/10.1037/0022-3514.84.1.97">DOI</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Hardwig, J. (1985) . Epistemic dependence. <em>The Journal of Philosophy, 82</em>(7) , 335–349. 冒頭部分の抜粋で確認した。 <a href="https://philpapers.org/rec/HARED">書誌</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Plato, <em>Phaedrus</em>, 275, trans. B. Jowett. <a href="https://classics.mit.edu/Plato/phaedrus.html">英訳本文</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> “Sorites Paradox,” <em>Stanford Encyclopedia of Philosophy</em> （ 2025 年改訂）。 <a href="https://plato.stanford.edu/entries/sorites-paradox/">解説</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Rosch, E., &amp; Mervis, C. B. (1975) . Family resemblances: Studies in the internal structure of categories. <em>Cognitive Psychology, 7</em>(4) , 573–605. 要旨で確認した。 <a href="https://philpapers.org/rec/ROSFRS">書誌と要旨</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> Carnap, R. (1956) . <em>Meaning and necessity</em>(enlarged ed.) , §2. University of Chicago Press. 「解明」の説明は次の解説で確認した。 “Definitions,” <em>Stanford Encyclopedia of Philosophy</em> （ 2023 年改訂）。 <a href="https://plato.stanford.edu/entries/definitions/">解説</a></li>
+</ol>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
