@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>米国の政党と国民は、イスラエルをどのように見ているか――指標・党派・年齢層による整理</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">調査報告</p>
+<h1>米国の政党と国民は、イスラエルをどのように見ているか<br>――指標・党派・年齢層による整理</h1>
+<p class="subtitle">How do US parties and the American public view Israel? A review by indicator, party and age group</p>
+
+<div class="lede">
+<p><strong>要旨</strong>　米国の政党・政権・国民が、イスラエルに対してどのような立場や感情を示しているかを、公開された調査と文書で整理した。イスラエルへの支持を、援助、政権の政策、議会の投票、世論の四つの指標で測ると、評価は指標ごとに異なる。援助と政権の政策では、民主党政権も共和党政権も支援を含む措置をとり、議会では、確認した採決で、決議への賛成が少数にとどまった。一方、世論では、民主党支持層が最も批判的であり、共和党支持層にも年齢層による差がある。どの政党や時期がより支持的かは、比べる対象と指標を決めなければ判定できない。本稿では、支持の水準の当否という規範的な判断は行わない。</p>
+<p><strong>キーワード</strong>　米国政治、イスラエル、世論調査、党派、年齢層、対外援助</p>
+</div>
+
+<div class="meta">
+<p><strong>【方法と限界】</strong>基準日は 2026 年 12 月 18 日である。出典は、調査機関の公表記事、党綱領、議会調査局（ CRS ）の報告書、論文、辞書に限り、確認した範囲を脚注に示した。確認できなかった事項は、本文で「確認していない」と明記し、 8 章にまとめた。三次資料（ Wikipedia ）は、 4 章の名称の確認に限って使った。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">はじめに</a>
+<ol>
+<li><a href="#sec1-1">問いと用語</a></li>
+<li><a href="#sec1-2">方法</a></li>
+</ol>
+</li>
+<li><a href="#sec2">Q1 : 民主党の立場はどのようなものか</a>
+<ol>
+<li><a href="#sec2-1">党綱領と政権の政策</a></li>
+<li><a href="#sec2-2">支持層の世論</a></li>
+</ol>
+</li>
+<li><a href="#sec3">Q2 : 米国民の関心と感情</a>
+<ol>
+<li><a href="#sec3-1">共感と好感度</a></li>
+<li><a href="#sec3-2">関心の強さ</a></li>
+</ol>
+</li>
+<li><a href="#sec4">コーヒーブレイク : “State of Israel” の “State of”</a>
+<ol>
+<li><a href="#sec4-1">名称の形と通称</a></li>
+<li><a href="#sec4-2">「 State of 〜」型の国名</a></li>
+<li><a href="#sec4-3">ヘブライ語の名称と “State” の意味</a></li>
+</ol>
+</li>
+<li><a href="#sec5">Q3 : 行動の指標で評価は変わるか</a>
+<ol>
+<li><a href="#sec5-1">援助</a></li>
+<li><a href="#sec5-2">政権の政策と党綱領</a></li>
+<li><a href="#sec5-3">議会の投票</a></li>
+<li><a href="#sec5-4">批判的な立場と、その検討</a></li>
+</ol>
+</li>
+<li><a href="#sec6">Q4 : 党内の違い、年齢層、時間の経過</a>
+<ol>
+<li><a href="#sec6-1">共和党の内部</a></li>
+<li><a href="#sec6-2">民主党の内部</a></li>
+<li><a href="#sec6-3">年齢層と時間の経過</a></li>
+</ol>
+</li>
+<li><a href="#sec7">考察</a>
+<ol>
+<li><a href="#sec7-1">資料から確かめられること</a></li>
+<li><a href="#sec7-2">論点の区分</a></li>
+</ol>
+</li>
+<li><a href="#sec8">限界</a></li>
+<li><a href="#sec9">結論</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> はじめに</h2>
+
+<h3 id="sec1-1"><span class="ntag">1.1</span> 問いと用語</h3>
+<p>本稿は、米国の政党・政権・国民とイスラエルとの関係について、公開された調査と文書から確かめられることを整理する。政党や国民の立場は、指標や時期によって異なると考えられるため、次の問いを立てる。</p>
+<table class="cards">
+<caption>表 1 : 本稿の問い</caption>
+<thead><tr><th>番号</th><th>問い</th><th>立てた理由</th></tr></thead>
+<tbody>
+<tr><td data-label="番号">Q1</td><td data-label="問い">民主党の党綱領・政権の政策と、支持層の世論は、イスラエルに対してどのような立場を示しているか。</td><td data-label="立てた理由">二大政党の一方である民主党の立場を、公式文書と支持層の世論の両面から確かめるため。</td></tr>
+<tr><td data-label="番号">Q2</td><td data-label="問い">多くの米国民のイスラエルに対する関心・感情は、どのようなものか。</td><td data-label="立てた理由">政党や政権の立場の背景にある世論を、先に確かめるため。</td></tr>
+<tr><td data-label="番号">Q3</td><td data-label="問い">援助・政権の政策・議会の投票という行動の指標で、評価は変わるか。</td><td data-label="立てた理由">「支持」の程度は評価を含む概念であり、測る指標によって結論が割れうるため。</td></tr>
+<tr><td data-label="番号">Q4</td><td data-label="問い">両党の内部と年齢層・時間の経過で、立場に違いや変化はあるか。</td><td data-label="立てた理由">政党や国民を一枚岩として扱うと、実態を取り違えるおそれがあるため。</td></tr>
+</tbody>
+</table>
+<p>「イスラエルへの支持」は、評価を含む語である。本稿では、これを、「米国の政府・議会・国民が、イスラエル側に有利な措置や感情を示していること」と定義し、四つの指標で測る。すなわち、対外援助、政権の個別の政策、議会の投票、世論調査である。支持の水準が高いか低いかは、比べる対象を決めて初めて意味をもつ。本稿は、水準の絶対的な基準を設けない。比べる対象は、党派間（共和党支持層と民主党支持層）と、時点間（調査の時系列）の相対比較に限り、他国への援助との比較は、 CRS が記す「累計で最大」という記述の範囲にとどめる。示した数値の範囲を超えた結論は出さない。</p>
+
+<h3 id="sec1-2"><span class="ntag">1.2</span> 方法</h3>
+<p>方法は、公開資料の整理である。世論については、 Gallup と Pew Research Center の調査を用いる。両者は質問文と選択肢が異なるため、数値を直接には比べない。政党の立場は、 2024 年の党綱領で確かめる。援助と議会の投票は、議会調査局（ Congressional Research Service 、 CRS ）の報告書による。批判的な立場の論者として、 Mearsheimer と Walt の論文を取り上げる。各論点は、確立した事実、未確定の仮説、投機的な理論の三つに分け、 7 章に判断と根拠を示す。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> Q1 : 民主党の立場はどのようなものか</h2>
+
+<h3 id="sec2-1"><span class="ntag">2.1</span> 党綱領と政権の政策</h3>
+<p>2024 年の民主党綱領は、「交渉による二国家解決」により、イスラエルが国境を承認されたユダヤ人の民主的な国家であり続けることと、パレスチナ人が自由と安全のうちに暮らす権利の双方を支持すると述べる。同じ綱領は、ハマスとの戦いで米国がイスラエルを強く支持するとも記している。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> したがって、 2024 年の党綱領は、イスラエルを支持する立場を示している。</p>
+<p>バイデン政権の政策も、同じ方向を含む。 CRS によれば、バイデン大統領は、 2023 年 10 月のハマスの攻撃の直後に、迎撃ミサイルなどの追加の軍事支援を表明し、イスラエル関連で 140 億ドル超の補足予算を要請した。 2024 年 4 月には、 FMF （対外軍事資金） 35 億ドルとミサイル防衛 52 億ドルを含む法律（ P.L.118-50 ）が成立した。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 一方で、同政権は、 2024 年 2 月に国家安全保障覚書第 20 号（ NSM-20 ）を出し、米国製兵器の使用が国際人道法に沿うという保証を、受け手に求めた。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 支援と条件づけが併存したというのが、 CRS の記述に沿った整理である。</p>
+
+<h3 id="sec2-2"><span class="ntag">2.2</span> 支持層の世論</h3>
+<p>民主党の支持層は、党の公式文書よりも批判的である。 Gallup の 2026 年 2 月の調査（米国の成人対象。中東情勢でどちらの側により共感するかを問う設問）では、民主党支持層の 65% がパレスチナ側に、 17% がイスラエル側に、より共感すると答えた。国ごとの好感度の設問（「非常に」または「おおむね」好意的か）では、民主党支持層のイスラエルへの好感度は 34% 、パレスチナ自治区への好感度は 48% だった。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> Pew の 2026 年 3 月 23 日から 29 日の調査（米国の成人 3,507 人。イスラエルへの意見が好意的か否定的かを問う設問）でも、民主党員と民主党寄りの無党派の 80% が、イスラエルに否定的な見方を示した。ネタニヤフ首相に「ほとんど、またはまったく信頼しない」と答えた人は、この層の 76% （全体では 59% ）だった。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
+<p>以上から、 Q1 への答えは、指標によって分かれる。 2024 年の綱領とバイデン政権の政策は、イスラエルへの支援を含む。世論では、民主党支持層は、共和党支持層よりはるかに批判的である。民主党のイスラエルに対する立場は、資料の層によって異なり、否定的な見方が顕著なのは、本稿の資料では、支持層の感情に限られる。綱領と政権の政策は、支援を含む。議会の党別の投票は、本稿では確認していない。この判断は、 7 章で区分して再掲する。</p>
+
+<h2 id="sec3"><span class="gtag">3</span> Q2 : 米国民の関心と感情</h2>
+
+<h3 id="sec3-1"><span class="ntag">3.1</span> 共感と好感度</h3>
+<p>Gallup の 2026 年 2 月の調査では、中東情勢で、パレスチナ側により共感すると答えた人が 41% 、イスラエル側が 36% だった。差は 5 ポイントであり、 Gallup は統計的に有意ではないとする。 1 年前は 46% 対 33% でイスラエルが上回っていた。双方に等しく共感が 4% 、どちらにも共感しないが 9% 、意見なしが 10% である。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 国としての好感度は、イスラエルが 46% 、パレスチナ自治区が 37% だった（「パレスチナ自治区」は、 Gallup の設問の用語である）。同じ調査では、イスラエルと並ぶ独立したパレスチナ国家の樹立に賛成が 57% 、反対が 28% だった。この設問は、一般に「二国家解決」と呼ばれる構想を問うものである。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup></p>
+<p>Pew の 2026 年 3 月の調査では、イスラエルに否定的な見方が 60% （前年は 53% ）、肯定的な見方が 37% だった。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 好感度の水準は、 Gallup と Pew で異なる。質問文と選択肢の違いが影響した可能性があるが、本稿では確定できない。ここから言えるのは、 Gallup では共感の差と好感度が、 Pew では好感度が、近年に低下し、肯定が過半を割る水準にあるという点までである。</p>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span> 関心の強さ</h3>
+<p>Pew によれば、イスラエルとハマスの紛争を個人として「非常に」または「やや」重要だと答えた人は、 53% だった。「非常に重要」は 22% である。同じ調査で、対イランの米国の軍事行動を重要と答えた人は 77% であり、イスラエル・ハマス紛争の 53% を上回る。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 米国民の関心は、無関心ではなく、イラン情勢への関心より低いというのが、この調査から読み取れる範囲である。なお、 Pew は、この調査が、「米国・イスラエル主導のイランでの戦争」の開始から約 1 か月後に行われたと記している。 <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup></p>
+<p>多くの米国民の感情を一語で言い表すことは、適切でない。 Gallup では、どちらの側にも共感しない人が一定数おり、党派と年齢による差が大きいからである（ 6 章）。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> コーヒーブレイク : “State of Israel” の “State of”</h2>
+<p>本論とは独立した息抜きとして、イスラエルの英語の正式名称 “State of Israel” の “State of” を、言語学の観点から眺める。この節は、 5 章以降の論証の根拠に使わない。国名の呼び方や国家の位置づけをめぐる政治的な論争には、立ち入らない。</p>
+
+<h3 id="sec4-1"><span class="ntag">4.1</span> 名称の形と通称</h3>
+<p>1948 年の独立宣言の英訳には、ユダヤ人の国家の樹立を宣言し、その国家を “the State of Israel” と称するという趣旨の一文がある。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 英語の正式名称は、この形である。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 主権国家の一覧には、 “Israel – State of Israel” の形で、通称と正式名称が並べて載っている。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 同じ一覧では、 Japan と Canada の項に、別の正式名称は記されていない。つまり、一覧の上では、 Japan と Canada は、一語の名称である。これに対し、イスラエルは、正式名称が「 State of ＋固有名」の形をとり、通称が、その固有名だけの形である。</p>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> 「 State of 〜」型の国名</h3>
+<p>同じ一覧には、「 State of 〜」型の名称が、ほかにも載っている。 State of Eritrea 、 State of Kuwait 、 State of Libya 、 State of Qatar 、 State of Palestine である（この一覧は、 Palestine を国連総会のオブザーバー国家として載せており、その地位の論争には立ち入らない）。 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 変種として、 Independent State of Papua New Guinea 、 Independent State of Samoa 、 Plurinational State of Bolivia 、 Vatican City State がある。 <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup> 一方、 France の正式名称は French Republic であり、「 Republic 」を使う型もある。 <sup id="fnref-8-4"><a href="#ref-8">[8]</a></sup> このように、一覧では、 “State” が固有名の前に置かれる例が多い（ Vatican City State は後置である）。筆者は、 State of Israel を、「種類を示す名詞＋ of ＋固有名」という構造をもつ名称と解釈する。これは出典で直接に裏付けた断定ではなく、一覧に見られる型からの解釈である。</p>
+
+<h3 id="sec4-3"><span class="ntag">4.3</span> ヘブライ語の名称と “State” の意味</h3>
+<p>ヘブライ語の名称は、 מְדִינַת יִשְׂרָאֵל（ Medīnat Yisrā'el ）である。アラビア語では دَوْلَة إِسْرَائِيل（ Dawlat Isrā'īl ）と表記される。 <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> セム語では、「 A の B 」という属格の句で、先頭の名詞が特別な形（連語形、 construct state ）をとる。たとえばヘブライ語の「女王」は malka だが、「シバの女王」では malkat šəva となる。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> ヘブライ語の名称が、この連語形の規則にどのように当たるかは、辞書・文法書で確認できておらず、ここでは断定しない。英語の “State of Israel” との語順や構造の対応も、同様に確認できていない。</p>
+<p>英語の “state” は、辞書では、「政治的に組織された、通常は一定の領土を占める人々の集団。特に、主権をもつもの」を意味する。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 独立宣言は、前文で、 1947 年の国連総会が「ユダヤ人の国家」の樹立を求める決議を採択したと述べ、そのうえで、その国家の名称を宣言する形をとっている。 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 名称の “State” は、この文脈では、辞書の語義（ 5a ）の「国家」を指すと読める。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> Q3 : 行動の指標で評価は変わるか</h2>
+
+<h3 id="sec5-1"><span class="ntag">5.1</span> 援助</h3>
+<p>CRS によれば、イスラエルは、第二次世界大戦後の累計で、米国の対外援助の最大の受け手である。二国間援助とミサイル防衛資金の累計は、当年ドルで 1,740 億ドルである。 <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 2016 年の覚書（ MOU 、 FY2019 〜 FY2028 ）は、議会の歳出を条件に 380 億ドルの軍事援助を約束している。 <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup> これらは、他国と比べた水準の高さを示す事実であり、イスラエルへの支持の指標になりうる。ただし、 CRS は、援助が、米国内の強い支持、中東での戦略目標の共有、表明された民主主義の価値の共有、 1948 年以来の歴史的関係を反映すると記している。 <sup id="fnref-5-5"><a href="#ref-5">[5]</a></sup> これらは、 CRS が挙げる援助の背景であり、水準の高さそのものは、その当否を決めない。なお、「米国内の強い支持」は、 3 章で見た世論の低下と緊張関係にあるが、本稿の資料では、両者の関係を確かめていない。</p>
+
+<h3 id="sec5-2"><span class="ntag">5.2</span> 政権の政策と党綱領</h3>
+<p>トランプ政権については、 CRS が、 2025 年 1 月下旬に、前政権が止めていた 2,000 ポンド爆弾 1,800 発の引き渡しの保留を解除し、対外援助の凍結からイスラエルを除外したと記す。さらに、 2025 年 2 月 7 日に、 4 件で合計 84 億ドルの売却を議会に通知した。うち 1 件は 67.5 億ドルで、 2015 年以降で最大の、単独の弾薬売却だった。 <sup id="fnref-5-6"><a href="#ref-5">[5]</a></sup> 一方、バイデン政権も、 2.1 に示したとおり、大規模な支援を行った。両政権の措置は、支援の方向が重なると考えられる。条件づけの有無や度合いに違いがある可能性はあるが、トランプ政権の条件づけについては、本稿では出典を確認しておらず、両政権の差を定量的に比べた出典もない。</p>
+<p>党綱領をみると、 2024 年の共和党綱領は、 “Israel” の語を 1 か所で用い、「イスラエルとともに立ち、中東の平和を求める」という趣旨を記す。ほかに、反ユダヤ主義への対処の項がある。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 言及の少なさは、文書の構成の違いを反映しているにすぎない可能性があり、関心の低さを直ちには意味しない。綱領の長さとの比較は、本稿では確認していない。</p>
+<p>世論の一例として、 Pew の 2026 年 3 月の調査では、回答者の 55% が、トランプ大統領の対イスラエル関係についての判断を信頼しないと答えた。共和党員の 73% は信頼し、民主党員の 16% が信頼する。 <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 共和党員の信頼の高さは、イスラエル政策への評価だけでなく、大統領への支持を反映している可能性がある。</p>
+
+<h3 id="sec5-3"><span class="ntag">5.3</span> 議会の投票</h3>
+<p>CRS は、議会の多数派が、歳出の過程で、軍事援助に一貫して賛成してきたと記す。一方、一部の議員は、特定の武器売却を止める不承認決議（議会が、売却の中止を求めて提出する決議）への賛成を増やしている。 <sup id="fnref-5-7"><a href="#ref-5">[5]</a></sup> 2025 年 4 月 3 日、上院は、 Sanders 上院議員が提出した 2 決議について採決した。対象は S.J.Res.26 と S.J.Res.33 である。委員会の審議を打ち切って本会議に付す動議（審査解除動議）は、 15 対 83 と 15 対 82 で否決された。 <sup id="fnref-5-8"><a href="#ref-5">[5]</a></sup> 2024 年 1 月 16 日にも、別の決議の審査解除動議が、 72 対 11 で退けられた。 <sup id="fnref-5-9"><a href="#ref-5">[5]</a></sup>CRS の挙げた採決では、決議への賛成は少数にとどまった。世論の否定的な傾向との間には、差があると考えられる。ただし、賛成票を投じた議員の所属政党の内訳は、本稿では確認していない。</p>
+
+<h3 id="sec5-4"><span class="ntag">5.4</span> 批判的な立場と、その検討</h3>
+<p>米国のイスラエル政策を批判する論文に、 Mearsheimer と Walt の「イスラエル・ロビー」（ 2006 年）がある。「イスラエル・ロビー」は、論者が、米国内でイスラエルへの支持を働きかける諸団体と個人を指すために用いる語である。論文は 20 年前のものであり、近年の議論を代表するとは限らない。論者は、米国の中東政策の中心にイスラエルとの関係があり、戦略的な利益にも道義にも、その支援の水準は説明できず、政策は主に国内政治と「イスラエル・ロビー」の活動に由来すると主張する。論者は、援助が戦後で最大であり、イスラエルが使途の説明を求められない唯一の受け手であることなども挙げる。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> この主張は、論者の見解であり、本稿は、その当否を判定しない。</p>
+<p>この主張の最も強い形は、「援助の水準は、戦略や価値では説明がつかず、国内の組織的な働きかけで説明される」というものと考えられる。これに対し、 CRS は、援助の背景として、共有された戦略目標と、表明された価値、歴史的な関係を挙げる。 <sup id="fnref-5-10"><a href="#ref-5">[5]</a></sup> ただし、 CRS は中立の立場の報告書であり、擁護する論者の最も強い主張とは言えない。擁護側の論者の一次文献は、本稿では確認しておらず、反対説を最も強い形で扱うという点で、本稿は不十分である（ 8 章）。両者のどちらが妥当かは、因果の識別を要する問題であり、本稿の資料では決められない。論者の主張の一部（援助が戦後で最大であること）は、 CRS でも裏付けられる。その原因についての主張は、本稿の資料では検証できない。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> Q4 : 党内の違い、年齢層、時間の経過</h2>
+
+<h3 id="sec6-1"><span class="ntag">6.1</span> 共和党の内部</h3>
+<p>共和党を一枚岩とみるのは、近年のデータと合わない。 Gallup では、共和党支持層の 70% がイスラエルに、 13% がパレスチナにより共感する。イスラエル側の共感は、 2024 年から 10 ポイント下がり、 2004 年以来の低さである。共和党支持層のイスラエルへの好感度も、 69% で、 2025 年から 15 ポイント下がった。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup></p>
+<p>Pew では、共和党員と共和党寄りの無党派の 58% が、イスラエルに好意的である。ところが、 18 歳から 49 歳の共和党員では、 57% が否定的で、前年の 50% から増えた。ネタニヤフ首相に信頼を置く人は、共和党員の 50 歳以上で 58% 、 50 歳未満で 30% である。トランプ大統領の対イスラエル関係の判断への信頼は、共和党員の 30 歳未満が 52% 、 65 歳以上が 93% だった。 <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup></p>
+
+<h3 id="sec6-2"><span class="ntag">6.2</span> 民主党の内部</h3>
+<p>民主党を一枚岩とみることも、適切でない。 Pew では、民主党員のうち、イスラエルに「非常に否定的」な人は、 50 歳未満で 47% 、 50 歳以上で 39% であり、否定の強さに年齢層による差がある。他方、ネタニヤフ首相に「まったく信頼しない」と答えた人は、民主党員の 52% で、 Pew は、全年齢層で約半数と記している。また、 Pew は、イスラエル・ハマス紛争の重要度と、トランプ大統領の対イスラエル関係の判断への信頼について、民主党員の年齢による差は小さいと記している。 <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup> 民主党議員の内部の違いは、本稿では、党別の投票の内訳を確認できておらず、扱えない（ 8 章）。</p>
+
+<h3 id="sec6-3"><span class="ntag">6.3</span> 年齢層と時間の経過</h3>
+<p>Gallup によれば、 2001 年から 2018 年の、イスラエルとパレスチナへの共感の差は、平均で 43 ポイントだった。差は 2019 年に縮み始め、 2023 年 10 月の攻撃より前に、すでに変化が始まっていたと、 Gallup は記している。 <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 年齢層別では、 18 歳から 34 歳でパレスチナ側が 53% 、イスラエル側が 23% 、 35 歳から 54 歳でパレスチナ側が 46% 、イスラエル側が 28% である。 55 歳以上では、イスラエル側が 49% 、パレスチナ側が 31% で、イスラエルが上回る。 <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 無党派は、 2026 年に、初めてパレスチナ側（ 41% ）がイスラエル側（ 30% ）を上回った。前年は、イスラエル側（ 42% ）がパレスチナ側（ 34% ）を上回っていた。 <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup></p>
+<p>これらの数値は、一時点の年齢層別の差であり、年齢による差か、生まれた世代による差かは、区別できない。ここから言えるのは、米国民の感情が、固定的でないという点までである。直近の 1 年だけでも、差が大きく動いている。他方、 Gallup の独立したパレスチナ国家への賛成は、全体では、 2023 年と 2025 年の 55% から 2026 年の 57% へと、動きが小さい。ただし、共和党支持層の賛成は、 2025 年の 41% から 2026 年の 33% へと下がっており、全体の安定は、党派別の変化を隠している可能性がある。 <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup> 共感や好感度の変化は、この設問の全体の数値の変化より、大きい可能性がある。</p>
+
+<h2 id="sec7"><span class="gtag">7</span> 考察</h2>
+
+<h3 id="sec7-1"><span class="ntag">7.1</span> 資料から確かめられること</h3>
+<p>本稿の資料で、確かめられる範囲を整理する。第一に、米国民が、各政党や大統領をどの程度イスラエル支持とみているかを、直接に測った調査は、確認できていない。第二に、共和党支持層は、 Gallup でも Pew でも、民主党支持層より、イスラエルに好意的である。第三に、トランプ政権は、爆弾の引き渡しの解除や大型の売却の通知など、支援を拡大する措置をとった。 <sup id="fnref-5-11"><a href="#ref-5">[5]</a></sup> 第四に、これらの措置は、バイデン政権の大規模な支援と、方向性が重なる。したがって、「共和党支持層は民主党支持層より好意的だ」という相対的な点は、世論の面で裏付けられる。共和党の議員や政権が、民主党より好意的かは、本稿の資料では、党別の投票の内訳などが不足しており、判断できない。他方、支持の水準が適切かどうかは、比べる対象と価値判断に依存し、本稿は判定しない。</p>
+
+<h3 id="sec7-2"><span class="ntag">7.2</span> 論点の区分</h3>
+<p>本稿の論点を、次の基準で区分する。独立した複数の出典が一致し、主要な反証がないものを「確立した事実」とする。出典はあるが結果が割れる、またはデータが限られるものを「未確定の仮説」とする。実証が乏しく、推論や解釈が中心のものを「投機的な理論」とする。</p>
+<table class="cards">
+<caption>表 2 : 論点の区分と根拠</caption>
+<thead><tr><th>論点</th><th>区分</th><th>根拠</th></tr></thead>
+<tbody>
+<tr><td data-label="論点">共和党支持層は民主党支持層より、イスラエルに好意的である</td><td data-label="区分">確立した事実</td><td data-label="根拠">Gallup と Pew という独立した二つの調査が、方向で一致する。</td></tr>
+<tr><td data-label="論点">民主党の党綱領・政権の政策は、イスラエルへの支援を含む</td><td data-label="区分">確立した事実</td><td data-label="根拠">民主党綱領（ 2024 年）と CRS 報告書が、それぞれ、綱領の文言とバイデン政権の措置を直接に記す。</td></tr>
+<tr><td data-label="論点">近年、米国民のイスラエルへの肯定的な感情は低下している</td><td data-label="区分">確立した事実</td><td data-label="根拠">Gallup と Pew が、方向で一致する。水準は異なる。</td></tr>
+<tr><td data-label="論点">年齢層による差は、民主党内より共和党内で大きい</td><td data-label="区分">未確定の仮説</td><td data-label="根拠">Pew の一部の設問の記述に基づく。民主党内にも、否定の強さの差がある。 Gallup では、党内の年齢別の数値を確認していない。</td></tr>
+<tr><td data-label="論点">共感の低下は、 2023 年 10 月以前に始まっていた</td><td data-label="区分">未確定の仮説</td><td data-label="根拠">Gallup の記述のみであり、他の調査で確認していない。</td></tr>
+<tr><td data-label="論点">援助の水準は、国内のロビー活動で説明される</td><td data-label="区分">未確定の仮説</td><td data-label="根拠">出典（ 2006 年の論文）はあるが、見解が割れるとされる。実証の状況を示す出典は、本稿では確認しておらず、投機的な理論とも断定しない。</td></tr>
+<tr><td data-label="論点">共和党の議員・政権は、民主党より、イスラエルを強く支持している</td><td data-label="区分">未確定の仮説</td><td data-label="根拠">世論では支持層の差が確認できるが、議員の党別の投票は未確認であり、政権の措置は両党とも支援を含む。</td></tr>
+<tr><td data-label="論点">両党の政権の支援は、条件づけの度合いに違いがある</td><td data-label="区分">未確定の仮説</td><td data-label="根拠">バイデン政権の条件づけ（ NSM-20 ）は CRS で確認したが、トランプ政権の条件づけは未確認。</td></tr>
+</tbody>
+</table>
+
+<h2 id="sec8"><span class="gtag">8</span> 限界</h2>
+<ul>
+<li>Gallup の調査の標本の大きさと質問文の詳細、および Pew の公表記事以外の詳細表は、確認していない。世論の数値は、公表記事の記述による。</li>
+<li>調査機関ごとに、質問文・選択肢・対象が異なるため、 Gallup と Pew の数値は、直接には比べられない。</li>
+<li>議会の投票は、 CRS が挙げた事例に限る。党別の内訳や、決議を支持した議員の特定は行っていない。</li>
+<li>反論側（援助を擁護する論者）の一次の学術文献は、確認していない。批判的な立場に、より多くの紙幅を割いた可能性がある。</li>
+<li>米国民が、各政党や大統領をどの程度イスラエル支持とみているかは、直接の調査を確認できなかった。</li>
+<li>他国との援助の比較は、 CRS の「累計で最大」という記述に依拠し、国別の個別の数値は確認していない。</li>
+<li>4 章の名称の確認には、三次資料を使った。ヘブライ語の語源と文法は、辞書・文法書で裏付けていないため、断定を避けた。</li>
+<li>調査の時期は、停戦やイランをめぐる出来事の直後であり、一時点の数値を長期の傾向と取り違えないよう、 Gallup の長期の推移と併記した。ただし、他の調査機関（ AP-NORC など）の調査との照合は、行っていない。</li>
+<li>調査は 2026 年 2 月と 3 月のものであり、基準日の約 9 か月前である。 CRS の報告書は 2025 年 5 月のもので、以後の政策の変化は確認していない。 Mearsheimer と Walt の論文は 2006 年のものである。</li>
+<li>米国民の層は、党派と年齢層を中心に扱い、宗教、人種・民族などによる違いは、扱っていない。</li>
+<li>民主党内の議員の違いと、共和党内の議員の違いは、党別の投票の内訳を確認できなかったため、扱えていない。</li>
+<li>数値は、 2026 年 12 月 18 日の確認時点のものであり、以後の状況の変化は反映していない。</li>
+</ul>
+
+<h2 id="sec9"><span class="gtag">9</span> 結論</h2>
+<p>調べた範囲では、次のことが言える。民主党の公式文書と政権の政策は、イスラエルへの支援を含む一方、支持層の感情は、イスラエルに最も批判的である。米国民の感情は、近年、イスラエルに否定的な方向へ動き、共感はほぼ拮抗し、党派と世代で大きく分かれる。米国民の関心は、 Pew では 53% が個人として重要と答え、対イラン軍事行動への関心（ 77% ）より低い。共和党支持層は、民主党支持層より好意的だが、共和党員の若い層は、年長の層より否定的である。</p>
+<p>イスラエルへの支持の水準は、指標によって、見え方が異なる。世論では、党派による差が確認される。援助と政権の政策では、バイデン政権もトランプ政権も、支援を含む措置をとっており、共和党政権だけの特徴とは言えない。議会では、 CRS の挙げた採決で、決議への賛成が少数にとどまったが、党別の内訳は確認していない。支持の水準の当否は、本稿が採った指標と比較対象の外にある価値判断であり、結論は出さない。今後は、反論側の文献の確認、世論調査の詳細表の検討、党別の議会投票の内訳の分析が課題である。</p>
+
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> Vigers, Benedict. &quot;Israelis No Longer Ahead in Americans' Middle East Sympathies.&quot; Gallup, 2026-02-27 （取得 2026-12-18 ）。 <a href="https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx">Gallup の記事</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> Silver, Laura. &quot;Negative views of Israel, Netanyahu continue to rise among Americans – especially young people.&quot; Pew Research Center, 2026-04-07 （取得 2026-12-18 ）。 <a href="https://www.pewresearch.org/short-reads/2026/04/07/negative-views-of-israel-netanyahu-continue-to-rise-among-americans-especially-young-people/">Pew の記事</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> &quot;2024 Democratic Party Platform.&quot; The American Presidency Project （取得 2026-12-18 ）。 <a href="https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform">民主党綱領</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> &quot;2024 Republican Party Platform.&quot; The American Presidency Project （取得 2026-12-18 ）。 <a href="https://www.presidency.ucsb.edu/documents/2024-republican-party-platform">共和党綱領</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> <sup><a href="#fnref-5-4">d</a></sup> <sup><a href="#fnref-5-5">e</a></sup> <sup><a href="#fnref-5-6">f</a></sup> <sup><a href="#fnref-5-7">g</a></sup> <sup><a href="#fnref-5-8">h</a></sup> <sup><a href="#fnref-5-9">i</a></sup> <sup><a href="#fnref-5-10">j</a></sup> <sup><a href="#fnref-5-11">k</a></sup> Sharp, Jeremy M. <em>U.S. Foreign Aid to Israel: Overview and Developments since October 7, 2023</em>. CRS Report RL33222, Congressional Research Service, 2025-05-28 （取得 2026-12-18 ）。 <a href="https://www.congress.gov/crs-product/RL33222">CRS 報告書</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Mearsheimer, John, and Stephen Walt. &quot;The Israel Lobby.&quot; <em>London Review of Books</em> 28 (6) , 2006-03-23 （取得 2026-12-18 ）。 <a href="https://www.lrb.co.uk/the-paper/v28/n06/john-mearsheimer/the-israel-lobby">LRB の論文</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> &quot;Declaration of Israel's Independence 1948.&quot; The Avalon Project, Yale Law School （取得 2026-12-18 ）。 <a href="https://avalon.law.yale.edu/20th_century/israel.asp">独立宣言の英訳</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> <sup><a href="#fnref-8-4">d</a></sup> &quot;List of sovereign states.&quot; <em>Wikipedia</em> （三次資料。取得 2026-12-18 ）。 <a href="https://en.wikipedia.org/wiki/List_of_sovereign_states">主権国家の一覧</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> &quot;Israel.&quot; <em>Wikipedia</em> （三次資料。ヘブライ語・アラビア語の表記の確認に限る。取得 2026-12-18 ）。 <a href="https://en.wikipedia.org/wiki/Israel">Israel の項目</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> &quot;Construct state.&quot; <em>Wikipedia</em> （三次資料。取得 2026-12-18 ）。 <a href="https://en.wikipedia.org/wiki/Construct_state">連語形の項目</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> &quot;state.&quot; <em>Merriam-Webster Dictionary</em> （取得 2026-12-18 ）。 <a href="https://www.merriam-webster.com/dictionary/state">state の項目</a></li>
+</ol>
+<p class="endnote">本稿は、公開資料を整理した解説であり、一次データの再分析は行っていない。三次資料（ Wikipedia ）は、 4 章の名称の確認に限って使い、その旨を参考文献に記した。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

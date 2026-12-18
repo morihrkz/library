@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>否定的評価語の肯定的用法をめぐる検証</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">言語学的小論</p>
+<h1>否定的評価語の肯定的用法をめぐる検証<br>――日本語・英語・中国語の事例と辞書記述から</h1>
+<p class="subtitle">A Verification of Positive Uses of Negatively Valued Words: Cases in Japanese, English and Chinese</p>
+<div class="lede">
+<p>本稿は、否定的な評価の語が肯定的な意味でも使われるようになったと言われる例について、辞書と二次資料でどこまで裏付けられるかを検証する。日本語の「やばい」「すごい」「すばらしい」、英語の sick と bad 、中国語の酷（ kù）を中心に、ほかの例も加えた。結果として、これらの語について語られることのある時期や言い換えの説明は、一部が修正を要し、一部は資料と合わず、一部は資料で裏付けられなかった。一方で、語の意味の移り変わりについては、辞書の記述から確かめられる点が多く残った。</p>
+</div>
+<div class="meta">
+<p><strong>【方法と限界】</strong> 本稿が使った資料は、辞書の記述、一般向けの解説、および二次資料の検索結果の抜粋に限られる。コーパス（大量の文章を集めた用例のデータベース）の用例数は調べていない。初出の年は、現在知られている最古の例にすぎず、使い始めの年ではない。</p>
+</div>
+<p><strong>キーワード</strong> : 語義変化、程度副詞、強意語、音訳、日中英比較</p>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">序論</a>
+<ol>
+<li><a href="#sec1-1">問題と目的</a></li>
+</ol>
+</li>
+<li><a href="#sec2">方法</a>
+<ol>
+<li><a href="#sec2-1">資料と探した範囲</a></li>
+<li><a href="#sec2-2">区分の基準と用語</a></li>
+</ol>
+</li>
+<li><a href="#sec3">結果</a>
+<ol>
+<li><a href="#sec3-1">日本語の例</a></li>
+<li><a href="#sec3-2">英語の例</a></li>
+<li><a href="#sec3-3">中国語の例</a></li>
+<li><a href="#sec3-4">検証結果と語の一覧</a></li>
+</ol>
+</li>
+<li><a href="#sec4">考察</a>
+<ol>
+<li><a href="#sec4-1">変化の型</a></li>
+<li><a href="#sec4-2">先行研究の説明について</a></li>
+</ol>
+</li>
+<li><a href="#sec5">結論</a></li>
+<li><a href="#sec6">限界</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> 序論</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span> 問題と目的</h3>
+<p>日常の会話では、「この料理はやばい」と言えば、褒めているのか、けなしているのかが、語だけでは決まらない。このように、否定的な評価を担っていたはずの語が、肯定的な意味でも使われる例は、日本語に限らない。</p>
+<p>本稿の問いは二つである。第一に、日本語の「やばい」「すごい」「すばらしい」、英語の sick と bad 、中国語の酷について、肯定的な用法が現れた時期と、もとの意味は、資料でどこまで確かめられるか。第二に、ほかにどのような例が確認できるか。なお、変化の向きは、否定的から肯定的への転換を中心に扱う。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> 方法</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span> 資料と探した範囲</h3>
+<p>資料は、次の五種類である。国語辞典（コトバンクで閲覧できる『精選版 日本国語大辞典』と『デジタル大辞泉』）。英語の語源辞典（ Online Etymology Dictionary ）と英語辞典（ Merriam-Webster ）。中国語の漢字辞書（汉典）。国語辞典編纂者の解説。酷については、二次資料の検索結果の抜粋。英語の資料のうち、 Online Etymology Dictionary は語源を扱う無料の辞典、 Merriam-Webster は米国の代表的な英語辞典である。語の意味の変化を扱う先行研究（言語学の概説書や論文）は、探したが、本稿で使える形で入手できなかった。例は、日本語の「やばい」「すごい」「すばらしい」、英語の sick と bad 、中国語の酷を先に調べ、辞書で否定的な意味と肯定的な意味が確認できた語（かわいい、 wicked 、 terrific ）を加えた。「偉い」は、辞書に時期の記載がなかったため、一覧に入れなかった。</p>
+<p>辞典が挙げる初出例は、その辞典が確認できた最も古い例である。これを、語が使われ始めた年と同一視しない。</p>
+<h3 id="sec2-2"><span class="ntag">2.2</span> 区分の基準と用語</h3>
+<p>個々の変化の事実や説明は、次の三つに区分した。基準を表 1 に示す。</p>
+<table class="cards">
+<caption>表 1 : 区分の基準</caption>
+<thead><tr><th>区分</th><th>基準</th></tr></thead>
+<tbody>
+<tr><td data-label="区分">確立した事実</td><td data-label="基準">独立した 2 件以上の信頼できる資料が一致して支持し、そのうち 1 件が一次資料（辞書の原本や当時の文献の用例）または査読論文である。</td></tr>
+<tr><td data-label="区分">未確定の仮説</td><td data-label="基準">支持する資料が 1 件にとどまる、資料の間で説が割れている、または状況証拠にとどまる。</td></tr>
+<tr><td data-label="区分">投機的な理論</td><td data-label="基準">資料で裏付けられておらず、筆者の推論による説明である。</td></tr>
+</tbody>
+</table>
+<p>辞書は、一次資料に準じて扱う。ただし、本稿が読んだのはコトバンクが載せる転載であり、辞書の原本ではない。また、『精選版 日本国語大辞典』と『デジタル大辞泉』は、同じ出版社の辞書である。このため、 2 件の辞書が一致しても、独立した 2 件とは数えない。</p>
+<p>用語を五つ定める。語誌とは、辞書が語の歴史について付ける解説である。程度副詞とは、「とても」のように、状態の程度が大きいことを表す語である。強意語とは、程度を強めるために使う語である。また、「否定的」とは、恐ろしい、危険だ、悪い、むごいなど、語が元来担っていた好ましくない評価を指す。音訳とは、外国語の音を、意味を考えずに漢字で写すことである。「否定的」の性質は語ごとに異なるため、一括して扱わない。</p>
+
+<h2 id="sec3"><span class="gtag">3</span> 結果</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 日本語の例</h3>
+<p><strong>やばい。</strong> 国語辞典編纂者の飯間浩明によれば、「やば」は江戸時代の『東海道中膝栗毛』に、上方の人のせりふとして出てくる。意味は「危ない、法に触れる」である。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 現在知られる「やば」の最古の例は、 18 世紀後半のものである。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 「ヤバい」は、明治・大正・昭和を通じて、アウトローの世界で頻繁に使われた。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup></p>
+<p>肯定的な用法は、音楽家の間に早く現れた。ジャズピアニストの山下洋輔は、 1973 年の文章で、ピアニストのセシル・テイラーの演奏を聴いた感想に「やばいなあ」と書き、「『やばい』はバンド用語で物すごいという意味にも使う」と注を付けている。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup>1998 年の雑誌『スコラ』には、褒める用例がある。ただし、同じ 1998 年の『流行大百科』は、「ヤバめ」は褒める意味で、「ヤバい」は従来どおりの意味だと区別している。 <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 肯定的な用法が一般に話題になったのは 21 世紀であり、『週刊朝日』の 2004 年 8 月 13 日号がその例である。程度を表す用法（「やばうまい」）は、 2010 年頃までに一般化したと、飯間は述べる。 <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 肯定的な用法の時期を 1990 年代とみると、その年は、最古の例の年としては遅く、一般に話題になった時期としては早い。若年層での使用は、資料からは検証できなかった。</p>
+<p><strong>すごい。</strong> 『精選版 日本国語大辞典』は、「すごい」に五つの意味を立てる。そこには、ぞっとするほど恐ろしい意味（平安時代の物語『源氏物語』）と、ぞっとするほど美しい意味（『宇津保物語』）が、ともに平安時代の例で載っている。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 程度のはなはだしさを表す副詞的な用法の例は、 1838 年の人情本（江戸時代後期の恋愛小説）にある。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 『デジタル大辞泉』は、現代の「すごい」が、プラスとマイナスの両面の評価に使えると述べる。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> したがって、明治時代以前に否定的な意味で使われたことは、辞書の例で裏付けられる。一方、肯定的な意味が大正時代に生じたとする見方は、平安時代の例と合わない。大正時代に肯定的な用法が優勢になったかどうかは、頻度の問題であり、本稿は検証していない。「グロテスク」への言い換えが適切かを裏付ける記述は、探した範囲では見つからなかった。</p>
+<p><strong>すばらしい。</strong> 『精選版 日本国語大辞典』では、否定的な意味の初出例は 1771 年の談義本（風刺的な読み物）である。肯定的な意味の例は、 1763 年の川柳（五七五の短い詩）と、 1912 年から 1913 年の夏目漱石『行人』である。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 肯定的な例のほうが、否定的な例より早く挙がっている。『デジタル大辞泉』も、「ひどい、とんでもない」の意味を、「すぐれている」と並べて立てている。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 否定的な意味で使われたことは、辞書の例で裏付けられる。しかし、肯定的な意味が大正時代に生じたとする見方は、 1763 年の例と合わない。辞書の例の範囲では、否定的な意味が先にあったとも確認できない。「みすぼらしい」に近い意味だったとする説明を裏付ける資料も、見つからなかった。大正時代に優勢になったかどうかは、すごいと同じく、検証していない。</p>
+<p><strong>かわいい。</strong> 『精選版 日本国語大辞典』によれば、「かわいい」は、まず「きまりがわるい」の意味で 12 世紀頃の『今昔物語集』に見える。次に、「かわいそうだ」の意味が中世に多く現れ、中世後半に「愛らしい」の意味が派生し、近世以降はこの意味が優勢になった。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
+<h3 id="sec3-2"><span class="ntag">3.2</span> 英語の例</h3>
+<p><strong>bad 。</strong> bad は 1300 年頃に「不十分な、価値のない」の意味で現れた。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 反語的に称賛を表す用法は、少なくとも 1890 年代から口頭であったと言われ、アフリカ系アメリカ人の英語に由来するとされる。印刷物では、 1928 年のジャズの文脈に見える。 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> ただし、 Online Etymology Dictionary は、 1890 年代からの口頭での使用を「 said to be 」（と言われる）という伝聞の形で記している。 Merriam-Webster は、俗語として "GOOD, GREAT" （良い、すばらしい）の意味を立てる。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></p>
+<p><strong>wicked 。</strong> 反語的な「すばらしい」の意味は、 1920 年までに確認される（米国の作家 F. スコット・フィッツジェラルドの例）。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup>Merriam-Webster は、俗語として "VERY, EXTREMELY" （とても）の意味を立てる。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 両者は、それぞれ別の意味を立てており、各意味の資料は 1 件ずつである。</p>
+<p><strong>terrific 。</strong> 1660 年代には「恐怖を引き起こす」の意味だった。「非常な」という弱まった意味は 1809 年までに、反転した口語的な「優れた」の意味は 1888 年までに確認される。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup></p>
+<p><strong>sick 。</strong> Merriam-Webster は、俗語として "outstandingly or amazingly good or impressive" （きわめて優れている、印象的だ）の意味を立てる。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> この意味の現れた時期と、使われる集団は、探した範囲では確認できなかった。</p>
+<p>なお、 cool は元来、「冷たい」の意味である。 14 世紀から比喩的に「冷淡」の意味もあるが、否定的な評価が中心の語とは言いにくい。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup>cool が一般的な是認の語になったのは 1940 年代後半で、ジャズの文脈を経たと考えられている。 <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 本稿は、これらの理由から、 cool を対照例にとどめた。この判断は筆者によるものである。</p>
+<h3 id="sec3-3"><span class="ntag">3.3</span> 中国語の例</h3>
+<p>酷（ kù）は、汉典によれば、形声字（意味を表す部分と音を表す部分を組み合わせた漢字）で、本義（字のもとの意味）は「酒味浓」（ jiǔ wèi nóng 。酒の味が濃い）である。汉典は、後漢の字書『説文解字』の「酒厚味也」（ jiǔ hòu wèi yě。酒の濃い味）を引く。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 汉典は、ほかに、残忍・暴虐の義項と、極めて・甚だしいの義項（『晋書』の「酷似其舅」。 kù sì qí jiù。母方のおじによく似ている）を挙げる。さらに、汉典は、義項（辞書が分けて立てる意味）の一つとして「时尚、新潮」（ shíshàng 、 xīncháo 。流行している、新しい流行）を挙げ、 cool と注記する。 <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup> 日本語の「酷」は、『デジタル大辞泉』では、度を越して厳しい、むごいの意味と、程度がひどい（酷寒、酷似）の意味を立て、訓は「ひどい」「むごい」である。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 程度の意味は中国語と共通し、違いは、時尚・新潮の義項の有無にある。仮に日本語話者が肯定的に感じにくいとすれば、その一因として、むごいという字義が前面に出ることが考えられる。これは筆者の推測であり、資料で裏付けていない。</p>
+<p>酷が cool の音訳だという説は、二次資料にしか見つからなかった。陈婧虹（ Chén Jìnghóng ）の論文の抜粋は、宋金兰（ Sòng Jīnlán ）が 2001 年の論文「说 " 酷 " 」（ shuō kù）で、酷と cool の音と意味の関連を指摘したと紹介する。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> また、曾九江（ Zēng Jiǔjiāng ）の 2018 年の論文の抜粋は、香港から来た「酷」は cool の発音だと述べる。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> いずれも、原典を確認できていない。</p>
+<h3 id="sec3-4"><span class="ntag">3.4</span> 検証結果と語の一覧</h3>
+<p>語ごとの検証結果を、表 2 に示す。</p>
+<table class="cards">
+<caption>表 2 : 語ごとの検証結果</caption>
+<thead><tr><th>項目</th><th>結果</th><th>探した範囲</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">やばい</td><td data-label="結果">一部が裏付けられた。最古の肯定的な例は 1970 年代、一般に話題になったのは 21 世紀である。若年層での使用は検証できなかった。</td><td data-label="探した範囲">飯間の解説のみ。</td></tr>
+<tr><td data-label="項目">すごい</td><td data-label="結果">一部が裏付けられた。明治以前に否定的な意味で使われたことは裏付けられた。肯定的な意味が大正時代に生じたとする見方は反証された。「大正時代に優勢になった」点と、「グロテスク」への言い換えは、裏付ける資料が見つからなかった（頻度は未検証）。</td><td data-label="探した範囲">『精選版 日本国語大辞典』『デジタル大辞泉』。</td></tr>
+<tr><td data-label="項目">すばらしい</td><td data-label="結果">一部が裏付けられた。明治以前に否定的な意味で使われたことは裏付けられた。肯定的な意味が大正時代に生じたとする見方は反証された。「大正時代に優勢になった」点と、「みすぼらしい」への言い換えは、裏付ける資料が見つからなかった（頻度は未検証）。</td><td data-label="探した範囲">同上。</td></tr>
+<tr><td data-label="項目">英語の例</td><td data-label="結果">bad 、 wicked 、 terrific 、 sick の肯定的な用法は、各語とも辞書 1 件以上に記載がある（区分は表 3 のとおり）。 sick の時期は未確認である。</td><td data-label="探した範囲">Online Etymology Dictionary 、 Merriam-Webster 。</td></tr>
+<tr><td data-label="項目">酷</td><td data-label="結果">一部が裏付けられた。日本語と中国語で字義が異なることは、辞書で確認できた。 cool の音に由来するという説は、二次資料の紹介はあるが原典を確認できず、未確定である。感覚の違いそのものは未検証で、その説明は筆者の推測である。</td><td data-label="探した範囲">汉典、『デジタル大辞泉』、検索結果の抜粋。</td></tr>
+</tbody>
+</table>
+<p>確認できた例の一覧を、表 3 に示す。これは確認できた例であり、網羅ではない。</p>
+<table class="cards">
+<caption>表 3 : 確認できた例の一覧</caption>
+<thead><tr><th>語（言語）</th><th>否定的な意味</th><th>肯定的な意味</th><th>変化の時期と根拠</th><th>区分</th><th>出典</th></tr></thead>
+<tbody>
+<tr><td data-label="語（言語）">やばい（日本語）</td><td data-label="否定的な意味">危ない、法に触れる</td><td data-label="肯定的な意味">すばらしい、程度の強調</td><td data-label="変化の時期と根拠">肯定的な最古の例は 1973 年。程度の用法は 2010 年頃までに一般化したと飯間は述べる。</td><td data-label="区分">未確定の仮説（資料が 1 件）</td><td data-label="出典"><sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td data-label="語（言語）">すごい（日本語）</td><td data-label="否定的な意味">ぞっとするほど恐ろしい</td><td data-label="肯定的な意味">ぞっとするほど美しい、程度の強調</td><td data-label="変化の時期と根拠">平安時代の例に両方がある（日本国語大辞典）。程度の用法は 1838 年の例。</td><td data-label="区分">未確定の仮説（同じ出版社の辞書 2 件。変化の向きは未確認）</td><td data-label="出典"><sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup><sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="語（言語）">すばらしい（日本語）</td><td data-label="否定的な意味">ひどい、あきれる</td><td data-label="肯定的な意味">見事だ</td><td data-label="変化の時期と根拠">肯定的な例は 1763 年、否定的な例は 1771 年（日本国語大辞典）。</td><td data-label="区分">未確定の仮説（同じ出版社の辞書 2 件。変化の向きは未確認）</td><td data-label="出典"><sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup><sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></td></tr>
+<tr><td data-label="語（言語）">かわいい（日本語）</td><td data-label="否定的な意味">きまりがわるい、かわいそうだ</td><td data-label="肯定的な意味">愛らしい</td><td data-label="変化の時期と根拠">『今昔物語集』（ 12 世紀頃）の例から、中世後半に派生。</td><td data-label="区分">未確定の仮説（資料が 1 件）</td><td data-label="出典"><sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="語（言語）">bad （英語）</td><td data-label="否定的な意味">不十分な、価値のない</td><td data-label="肯定的な意味">良い、すばらしい</td><td data-label="変化の時期と根拠">口頭は 1890 年代からと伝えられる。印刷は 1928 年。</td><td data-label="区分">肯定的な意味の存在は確立した事実。時期は未確定の仮説（伝聞）</td><td data-label="出典"><sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup><sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><td data-label="語（言語）">wicked （英語）</td><td data-label="否定的な意味">邪悪な</td><td data-label="肯定的な意味">すばらしい、とても</td><td data-label="変化の時期と根拠">1920 年までに確認される称賛の例。</td><td data-label="区分">未確定の仮説（各意味の資料が 1 件ずつ）</td><td data-label="出典"><sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup><sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup></td></tr>
+<tr><td data-label="語（言語）">sick （英語）</td><td data-label="否定的な意味">病気の</td><td data-label="肯定的な意味">きわめて優れている</td><td data-label="変化の時期と根拠">時期は未確認。</td><td data-label="区分">未確定の仮説（資料が 1 件）</td><td data-label="出典"><sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup></td></tr>
+<tr><td data-label="語（言語）">terrific （英語）</td><td data-label="否定的な意味">恐怖を引き起こす</td><td data-label="肯定的な意味">優れた、非常な</td><td data-label="変化の時期と根拠">1809 年までに程度の意味、 1888 年までに称賛の意味。</td><td data-label="区分">未確定の仮説（資料が 1 件）</td><td data-label="出典"><sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup></td></tr>
+<tr><td data-label="語（言語）">酷（中国語。 kù）</td><td data-label="否定的な意味">酒味が濃い、残酷だ</td><td data-label="肯定的な意味">流行している、新しい</td><td data-label="変化の時期と根拠">時期は未確認。 cool の音訳説は二次資料の紹介のみ。</td><td data-label="区分">未確定の仮説</td><td data-label="出典"><sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup><sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup></td></tr>
+</tbody>
+</table>
+
+<h2 id="sec4"><span class="gtag">4</span> 考察</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 変化の型</h3>
+<p>以下の型は、先行研究の分類ではなく、筆者が整理のために付けたものである。型は、確認できた例を並べ直したものにすぎず、個々の語がたどった経路を示すものではない。</p>
+<p>第一に、これは変化の経路ではないが、辞書の例に両方の意味が並ぶ型がある。「すごい」と「すばらしい」は、辞書が挙げる例の範囲では、古い時期の例に否定的な意味と肯定的な意味の両方がある。 <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup><sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> したがって、「否定から肯定へ」の転換は、辞書の例の範囲では、一方向の置き換えとは確認できない。</p>
+<p>第二に、程度の大きさを表す意味と、称賛の意味の両方を持つ型がある。「すごい」の副詞的な用法と、 terrific の「非常な」の意味がこれに当たる。 terrific では、程度の意味の例（ 1809 年まで）が、称賛の意味の例（ 1888 年まで）より先にある。 <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup><sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> 『デジタル大辞泉』は、「すごい」と「ひどい」が、はなはだしいの意味では相通じて用いられると述べる。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 筆者は、恐ろしさや危険の程度が大きいことを表す語が、望ましい方向の程度にも使われるようになった可能性があると推測する。これは筆者の推論であり、資料で裏付けていない。</p>
+<p>第三に、特定の集団での用例が、一般の用例より早く確認される型がある。「やばい」の音楽家の用法がこれに当たる。 bad も特定の集団に由来するとされるが、一般に広まった時期は確認していない。 <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup><sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup></p>
+<p>第四に、仮に音訳説が正しければ、外国語の借用が加わった型として整理できる。酷は、中国語に古くから「酒味が濃い」「極めて」の意味があり、そこへ cool の音訳が重なった可能性がある。ただし、音訳説は未確定である。 <sup id="fnref-14-4"><a href="#ref-14">[14]</a></sup><sup id="fnref-16-3"><a href="#ref-16">[16]</a></sup></p>
+<p>第五に、意味が段階的に移ったとみられる型がある。「かわいい」では、辞書の初出例が「きまりがわるい」「かわいそうだ」「愛らしい」の順に並び、語誌は、「愛らしい」の意味が中世後半に派生したと述べる。 <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup> 最初の二つの意味の間の移行は、初出例の順から筆者が推測したものである。</p>
+<h3 id="sec4-2"><span class="ntag">4.2</span> 先行研究の説明について</h3>
+<p>本稿は、意味変化の仕組みについての先行研究を、取得できなかった。そのため、「先行研究はこの変化をこう説明している」とは書けない。上の型の整理と、強意語に関する推測は、投機的な理論の区分にとどまる。</p>
+<p>筆者として、語の良し悪しは判断しない。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 結論</h2>
+<p>検証した事例は、次のように整理できる。「やばい」の肯定的な用法は、 1990 年代より早く、音楽家の間に 1973 年の例がある。一般に話題になったのは 21 世紀である。「すごい」と「すばらしい」は、辞書の例の範囲では、古い時期の例に両方の意味がある。大正時代に優勢になったという点は、本稿では検証できなかった。英語の bad 、 wicked 、 terrific 、 sick には、肯定的な用法が辞書にある。中国語の酷は、字義が複数あり、 cool の音訳説は未確定である。</p>
+<p>確認できた例は、一つの型には収まらなかった。ただし、この型の整理は筆者による投機的なものであり、確認できた例は少数である。割合や傾向を述べることはできない。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> 限界</h2>
+<p>本稿には、次の限界がある。第一に、資料が辞書と一般向けの解説に偏っており、コーパスの用例数による検証をしていない。第二に、初出の年は、現在知られている最古の例にすぎない。第三に、酷の音訳説は、二次資料の抜粋でしか確認していない。第四に、 sick の俗語義の時期を、確認できなかった。第五に、先行研究による理論的な説明を、取得できなかった。第六に、『精選版 日本国語大辞典』の「凄い」の語誌は、一部しか読めていない。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> 飯間浩明「ヤバい」『考える人』（連載「分け入っても分け入っても日本語」）、新潮社、 2016 年 8 月 23 日。 <a href="https://kangaeruhito.jp/article/3569">考える人の記事</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> 「凄い」『精選版 日本国語大辞典』小学館（コトバンク経由、 2026 年 12 月 18 日閲覧）。 <a href="https://kotobank.jp/word/%E5%87%84%E3%81%84-541501">コトバンクの項目</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> 「凄い」『デジタル大辞泉』小学館（コトバンク経由、 2026 年 12 月 18 日閲覧）。 <a href="https://kotobank.jp/word/%E5%87%84%E3%81%84-541501">コトバンクの項目</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> 「素晴しい」『精選版 日本国語大辞典』小学館（コトバンク経由、 2026 年 12 月 18 日閲覧）。 <a href="https://kotobank.jp/word/%E7%B4%A0%E6%99%B4%E3%81%97%E3%81%84-543000">コトバンクの項目</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> 「素晴しい」『デジタル大辞泉』小学館（コトバンク経由、 2026 年 12 月 18 日閲覧）。 <a href="https://kotobank.jp/word/%E7%B4%A0%E6%99%B4%E3%81%97%E3%81%84-543000">コトバンクの項目</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> 「可愛い」『精選版 日本国語大辞典』小学館（コトバンク経由、 2026 年 12 月 18 日閲覧）。 <a href="https://kotobank.jp/word/%E5%8F%AF%E6%84%9B%E3%81%84-468533">コトバンクの項目</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> <sup><a href="#fnref-7-3">c</a></sup> <sup><a href="#fnref-7-4">d</a></sup> "bad," <em>Online Etymology Dictionary</em>, 2026 年 12 月 18 日閲覧。 <a href="https://www.etymonline.com/word/bad">語源辞典の項目</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> "bad," <em>Merriam-Webster Dictionary</em>, 2026 年 12 月 18 日閲覧。 <a href="https://www.merriam-webster.com/dictionary/bad">辞典の項目</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> "wicked," <em>Online Etymology Dictionary</em>, 2026 年 12 月 18 日閲覧。 <a href="https://www.etymonline.com/word/wicked">語源辞典の項目</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> "wicked," <em>Merriam-Webster Dictionary</em>, 2026 年 12 月 18 日閲覧。 <a href="https://www.merriam-webster.com/dictionary/wicked">辞典の項目</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> <sup><a href="#fnref-11-3">c</a></sup> "terrific," <em>Online Etymology Dictionary</em>, 2026 年 12 月 18 日閲覧。 <a href="https://www.etymonline.com/word/terrific">語源辞典の項目</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> "sick," <em>Merriam-Webster Dictionary</em>, 2026 年 12 月 18 日閲覧。 <a href="https://www.merriam-webster.com/dictionary/sick">辞典の項目</a></li>
+<li id="ref-13">^ <sup><a href="#fnref-13-1">a</a></sup> <sup><a href="#fnref-13-2">b</a></sup> "cool," <em>Online Etymology Dictionary</em>, 2026 年 12 月 18 日閲覧。 <a href="https://www.etymonline.com/word/cool">語源辞典の項目</a></li>
+<li id="ref-14">^ <sup><a href="#fnref-14-1">a</a></sup> <sup><a href="#fnref-14-2">b</a></sup> <sup><a href="#fnref-14-3">c</a></sup> <sup><a href="#fnref-14-4">d</a></sup> 「酷」汉典（ zdic.net ）、 2026 年 12 月 18 日閲覧。 <a href="https://www.zdic.net/hans/%E9%85%B7">汉典の項目</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> 「酷」『デジタル大辞泉』小学館（コトバンク経由、 2026 年 12 月 18 日閲覧）。 <a href="https://kotobank.jp/word/%E9%85%B7-499039">コトバンクの項目</a></li>
+<li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> <sup><a href="#fnref-16-3">c</a></sup> 陈婧虹「 2006-2013 年汉语新词语研究」（宋金兰「说“酷”」（ 2001 ）を紹介した箇所）。検索結果の抜粋のみ確認した。原典は未確認。</li>
+<li id="ref-17">^ <sup><a href="#fnref-17-1">a</a></sup> <sup><a href="#fnref-17-2">b</a></sup> 曾九江「江西广播电视大学学报」掲載論文（ 2018 ）。検索結果の抜粋のみ確認した。書誌の詳細と原典は未確認。</li>
+</ol>
+<p class="endnote">本稿は、辞書と一般向けの解説による検証であり、言語学の査読論文ではない。出典の閲覧日は、いずれも 2026 年 12 月 18 日である。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
