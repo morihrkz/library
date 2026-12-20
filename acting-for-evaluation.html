@@ -234,6 +234,38 @@
     h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
     .box, .lede, table { box-shadow: none; }
   }
+
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)。
+     書き方は、このリポジトリの既存の記事が文書ごとに持っていた規則と同じ。 f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名。
+     下の「足した分」は、既存の規則にない部品(淡色・注記・必須の地、薄い線、破線、補助の文字) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: var(--accent-ink); }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: var(--accent-ink); }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* 足した分 */
+  svg .f-muted { fill: var(--muted); }
+  svg .f-soft { fill: var(--accent-soft); }
+  svg .f-note { fill: var(--note-bg); }
+  svg .f-must { fill: var(--must-bg); }
+  svg .s-thin { stroke-width: 1; }
+  svg .s-dash { stroke-dasharray: 6 4; }
 </style>
 </head>
 <body>
@@ -331,55 +363,55 @@
 <h2 id="sec2"><span class="gtag">2</span>三項構造</h2>
 <h3 id="sec2-1"><span class="ntag">2.1</span>物差し・行為者・宛先</h3>
 <p>評価は、評価者 E が自らの目的に基づいて作った物差し M を、行為者 A に適用することで成り立つ。 A は、 M に合わせて行動し、その帰結は、 A 自身と、第三者を含む宛先 T に及ぶ。以上の三項が、モデルの骨格である。図 1 に、構造と、二つの帰還路を示す。</p>
-<figure style="margin:1.2em 0">
-<svg viewBox="0 0 560 410" role="img" aria-label="評価者の目的から物差しが作られ、物差しが行為者に評価を与え、行為者の行動の帰結が宛先に及ぶ。行為者の適応は物差しを歪め、宛先の利益は物差しの妥当性を測る。" style="display:block;width:100%;height:auto">
+<figure>
+<svg viewBox="0 0 560 410" role="img" aria-label="評価者の目的から物差しが作られ、物差しが行為者に評価を与え、行為者の行動の帰結が宛先に及ぶ。行為者の適応は物差しを歪め、宛先の利益は物差しの妥当性を測る。">
 <defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-accent" d="M0,0 L10,5 L0,10 z"/></marker>
 </defs>
-<rect x="10" y="10" width="140" height="38" rx="10" style="fill:var(--box);stroke:var(--line);stroke-width:1.5"/>
-<text x="80" y="35" text-anchor="middle" font-size="15" style="fill:var(--text)">評価者 E</text>
-<line x1="80" y1="48" x2="80" y2="68" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah)"/>
-<text x="90" y="63" font-size="13" style="fill:var(--muted)">目的</text>
+<rect class="f-gray s-rule" x="10" y="10" width="140" height="38" rx="10"/>
+<text x="80" y="35" text-anchor="middle" font-size="15">評価者 E</text>
+<line class="s-accent" x1="80" y1="48" x2="80" y2="68" marker-end="url(#ah)"/>
+<text class="f-muted" x="90" y="63" font-size="13">目的</text>
 
-<rect x="10" y="70" width="140" height="190" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="80" y="96" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--accent)">物差し M</text>
-<text x="22" y="128" font-size="15" style="fill:var(--text)">目的から作る</text>
-<text x="22" y="152" font-size="15" style="fill:var(--text)">多次元の価値を</text>
-<text x="22" y="174" font-size="15" style="fill:var(--text)">少数の次元に写す</text>
-<text x="22" y="198" font-size="15" style="fill:var(--text)">過去の評価から</text>
-<text x="22" y="220" font-size="15" style="fill:var(--text)">形を得る</text>
+<rect class="f-bg s-rule" x="10" y="70" width="140" height="190" rx="10"/>
+<text class="f-accent" x="80" y="96" text-anchor="middle" font-size="17" font-weight="700">物差し M</text>
+<text x="22" y="128" font-size="15">目的から作る</text>
+<text x="22" y="152" font-size="15">多次元の価値を</text>
+<text x="22" y="174" font-size="15">少数の次元に写す</text>
+<text x="22" y="198" font-size="15">過去の評価から</text>
+<text x="22" y="220" font-size="15">形を得る</text>
 
-<rect x="210" y="70" width="140" height="190" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="280" y="96" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--accent)">行為者 A</text>
-<rect x="224" y="112" width="112" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
-<text x="280" y="138" text-anchor="middle" font-size="15" style="fill:var(--text)">核 K</text>
-<rect x="224" y="162" width="112" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
-<text x="280" y="188" text-anchor="middle" font-size="15" style="fill:var(--text)">自己価値 S</text>
-<text x="280" y="232" text-anchor="middle" font-size="14" style="fill:var(--muted)">適応は技術か、</text>
-<text x="280" y="252" text-anchor="middle" font-size="14" style="fill:var(--muted)">置換か</text>
+<rect class="f-bg s-rule" x="210" y="70" width="140" height="190" rx="10"/>
+<text class="f-accent" x="280" y="96" text-anchor="middle" font-size="17" font-weight="700">行為者 A</text>
+<rect class="f-soft s-rule s-thin" x="224" y="112" width="112" height="40" rx="8"/>
+<text x="280" y="138" text-anchor="middle" font-size="15">核 K</text>
+<rect class="f-soft s-rule s-thin" x="224" y="162" width="112" height="40" rx="8"/>
+<text x="280" y="188" text-anchor="middle" font-size="15">自己価値 S</text>
+<text class="f-muted" x="280" y="232" text-anchor="middle" font-size="14">適応は技術か、</text>
+<text class="f-muted" x="280" y="252" text-anchor="middle" font-size="14">置換か</text>
 
-<rect x="410" y="70" width="140" height="190" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="480" y="96" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--accent)">宛先 T</text>
-<rect x="424" y="112" width="112" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
-<text x="480" y="138" text-anchor="middle" font-size="15" style="fill:var(--text)">本人</text>
-<rect x="424" y="162" width="112" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
-<text x="480" y="188" text-anchor="middle" font-size="15" style="fill:var(--text)">第三者</text>
-<text x="480" y="232" text-anchor="middle" font-size="14" style="fill:var(--muted)">帰結が及ぶ</text>
+<rect class="f-bg s-rule" x="410" y="70" width="140" height="190" rx="10"/>
+<text class="f-accent" x="480" y="96" text-anchor="middle" font-size="17" font-weight="700">宛先 T</text>
+<rect class="f-soft s-rule s-thin" x="424" y="112" width="112" height="40" rx="8"/>
+<text x="480" y="138" text-anchor="middle" font-size="15">本人</text>
+<rect class="f-soft s-rule s-thin" x="424" y="162" width="112" height="40" rx="8"/>
+<text x="480" y="188" text-anchor="middle" font-size="15">第三者</text>
+<text class="f-muted" x="480" y="232" text-anchor="middle" font-size="14">帰結が及ぶ</text>
 
-<line x1="150" y1="160" x2="208" y2="160" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#ah)"/>
-<text x="180" y="146" text-anchor="middle" font-size="13" style="fill:var(--muted)">評価</text>
-<circle cx="180" cy="182" r="13" style="fill:var(--note-bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="180" y="188" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">B</text>
-<line x1="350" y1="160" x2="408" y2="160" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#ah)"/>
-<text x="380" y="146" text-anchor="middle" font-size="13" style="fill:var(--muted)">行動</text>
+<line class="s-accent" x1="150" y1="160" x2="208" y2="160" marker-end="url(#ah)"/>
+<text class="f-muted" x="180" y="146" text-anchor="middle" font-size="13">評価</text>
+<circle class="f-note s-rule" cx="180" cy="182" r="13"/>
+<text x="180" y="188" text-anchor="middle" font-size="15" font-weight="700">B</text>
+<line class="s-accent" x1="350" y1="160" x2="408" y2="160" marker-end="url(#ah)"/>
+<text class="f-muted" x="380" y="146" text-anchor="middle" font-size="13">行動</text>
 
-<path d="M280,260 V300 H80 V262" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah)"/>
-<text x="180" y="320" text-anchor="middle" font-size="15" style="fill:var(--text)">指標への適応が物差しを歪める</text>
-<path d="M480,260 V350 H40 V262" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah)"/>
-<text x="260" y="372" text-anchor="middle" font-size="15" style="fill:var(--text)">宛先の利益が物差しの妥当性を測る</text>
-<text x="10" y="402" font-size="14" style="fill:var(--muted)">B : 拘束度（帰結の重さ × 離脱の難しさ）</text>
+<path class="nf s-accent s-dash" d="M280,260 V300 H80 V262" marker-end="url(#ah)"/>
+<text x="180" y="320" text-anchor="middle" font-size="15">指標への適応が物差しを歪める</text>
+<path class="nf s-accent s-dash" d="M480,260 V350 H40 V262" marker-end="url(#ah)"/>
+<text x="260" y="372" text-anchor="middle" font-size="15">宛先の利益が物差しの妥当性を測る</text>
+<text class="f-muted" x="10" y="402" font-size="14">B : 拘束度（帰結の重さ × 離脱の難しさ）</text>
 </svg>
-<figcaption style="margin-top:.4em;color:var(--muted);font-size:.9em">図 1 : 三項構造と二つの帰還路</figcaption>
+<figcaption>図 1 　三項構造と二つの帰還路</figcaption>
 </figure>
 <p>この構造から、三つの変数が定まる。物差しの整合 V は、 M が E の目的と、 T に含まれる第三者の利益を、どれだけ代理できているかを表す。核の独立 K は、 A の活動の理由が、評価から独立して保たれているかを表す。自己価値の随伴 S は、評価の結果に A の自己価値がどれだけ左右されるかを表す。これらに加えて、 M から A への評価の強さを調整する変数として、拘束度 B を置く。 B は、評価の帰結の重さと、評価の場から離れることの難しさの積として、概念的に定義する。</p>
 
@@ -412,56 +444,56 @@
 <h2 id="sec4"><span class="gtag">4</span>時間の次元――適応から置換へ</h2>
 <h3 id="sec4-1"><span class="ntag">4.1</span>四つの段階</h3>
 <p>評価への適応は、一時点の状態ではなく、時間とともに進む過程である。本稿は、その過程を、四つの段階として整理する。図 2 に示す。</p>
-<figure style="margin:1.2em 0">
-<svg viewBox="0 0 560 360" role="img" aria-label="技術的適応、反復と習慣化、置換、随伴の四段階が右へ進む。拘束度が高いほど進みやすい。技術的適応からは内在化へ分岐し、置換と随伴からは距離の調整で戻る道がある。" style="display:block;width:100%;height:auto">
+<figure>
+<svg viewBox="0 0 560 360" role="img" aria-label="技術的適応、反復と習慣化、置換、随伴の四段階が右へ進む。拘束度が高いほど進みやすい。技術的適応からは内在化へ分岐し、置換と随伴からは距離の調整で戻る道がある。">
 <defs>
-<marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+<marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-accent" d="M0,0 L10,5 L0,10 z"/></marker>
 </defs>
-<line x1="20" y1="40" x2="540" y2="40" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#ah2)"/>
-<text x="280" y="26" text-anchor="middle" font-size="15" style="fill:var(--text)">拘束度 B が高いほど進みやすい（仮説）</text>
+<line class="s-accent" x1="20" y1="40" x2="540" y2="40" marker-end="url(#ah2)"/>
+<text x="280" y="26" text-anchor="middle" font-size="15">拘束度 B が高いほど進みやすい（仮説）</text>
 
-<rect x="10" y="70" width="118" height="130" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="69" y="96" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--accent)">技術的適応</text>
-<text x="69" y="126" text-anchor="middle" font-size="14" style="fill:var(--text)">基準を知り、</text>
-<text x="69" y="148" text-anchor="middle" font-size="14" style="fill:var(--text)">技術として</text>
-<text x="69" y="170" text-anchor="middle" font-size="14" style="fill:var(--text)">習得する</text>
+<rect class="f-bg s-rule" x="10" y="70" width="118" height="130" rx="10"/>
+<text class="f-accent" x="69" y="96" text-anchor="middle" font-size="16" font-weight="700">技術的適応</text>
+<text x="69" y="126" text-anchor="middle" font-size="14">基準を知り、</text>
+<text x="69" y="148" text-anchor="middle" font-size="14">技術として</text>
+<text x="69" y="170" text-anchor="middle" font-size="14">習得する</text>
 
-<rect x="154" y="70" width="118" height="130" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="213" y="96" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--accent)">反復と習慣化</text>
-<text x="213" y="126" text-anchor="middle" font-size="14" style="fill:var(--text)">結果の確認が</text>
-<text x="213" y="148" text-anchor="middle" font-size="14" style="fill:var(--text)">反復され、期待が</text>
-<text x="213" y="170" text-anchor="middle" font-size="14" style="fill:var(--text)">先に立つ</text>
+<rect class="f-bg s-rule" x="154" y="70" width="118" height="130" rx="10"/>
+<text class="f-accent" x="213" y="96" text-anchor="middle" font-size="16" font-weight="700">反復と習慣化</text>
+<text x="213" y="126" text-anchor="middle" font-size="14">結果の確認が</text>
+<text x="213" y="148" text-anchor="middle" font-size="14">反復され、期待が</text>
+<text x="213" y="170" text-anchor="middle" font-size="14">先に立つ</text>
 
-<rect x="298" y="70" width="118" height="130" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="357" y="96" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--accent)">置換</text>
-<text x="357" y="126" text-anchor="middle" font-size="14" style="fill:var(--text)">評価の獲得が</text>
-<text x="357" y="148" text-anchor="middle" font-size="14" style="fill:var(--text)">活動の理由に</text>
-<text x="357" y="170" text-anchor="middle" font-size="14" style="fill:var(--text)">取って代わる</text>
+<rect class="f-bg s-rule" x="298" y="70" width="118" height="130" rx="10"/>
+<text class="f-accent" x="357" y="96" text-anchor="middle" font-size="16" font-weight="700">置換</text>
+<text x="357" y="126" text-anchor="middle" font-size="14">評価の獲得が</text>
+<text x="357" y="148" text-anchor="middle" font-size="14">活動の理由に</text>
+<text x="357" y="170" text-anchor="middle" font-size="14">取って代わる</text>
 
-<rect x="442" y="70" width="108" height="130" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="496" y="96" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--accent)">随伴</text>
-<text x="496" y="126" text-anchor="middle" font-size="14" style="fill:var(--text)">結果が自己の</text>
-<text x="496" y="148" text-anchor="middle" font-size="14" style="fill:var(--text)">価値を左右</text>
-<text x="496" y="170" text-anchor="middle" font-size="14" style="fill:var(--text)">する</text>
+<rect class="f-bg s-rule" x="442" y="70" width="108" height="130" rx="10"/>
+<text class="f-accent" x="496" y="96" text-anchor="middle" font-size="16" font-weight="700">随伴</text>
+<text x="496" y="126" text-anchor="middle" font-size="14">結果が自己の</text>
+<text x="496" y="148" text-anchor="middle" font-size="14">価値を左右</text>
+<text x="496" y="170" text-anchor="middle" font-size="14">する</text>
 
-<line x1="128" y1="135" x2="152" y2="135" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah2)"/>
-<line x1="272" y1="135" x2="296" y2="135" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah2)"/>
-<line x1="416" y1="135" x2="440" y2="135" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah2)"/>
+<line class="s-accent" x1="128" y1="135" x2="152" y2="135" marker-end="url(#ah2)"/>
+<line class="s-accent" x1="272" y1="135" x2="296" y2="135" marker-end="url(#ah2)"/>
+<line class="s-accent" x1="416" y1="135" x2="440" y2="135" marker-end="url(#ah2)"/>
 
-<rect x="10" y="256" width="250" height="84" rx="10" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.5"/>
-<text x="135" y="282" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--accent)">内在化（核の拡張）</text>
-<text x="135" y="306" text-anchor="middle" font-size="14" style="fill:var(--text)">適応を自分の価値として</text>
-<text x="135" y="326" text-anchor="middle" font-size="14" style="fill:var(--text)">受け入れ、核を広げる</text>
-<path d="M69,200 V256" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah2)"/>
+<rect class="f-soft s-rule" x="10" y="256" width="250" height="84" rx="10"/>
+<text class="f-accent" x="135" y="282" text-anchor="middle" font-size="15" font-weight="700">内在化（核の拡張）</text>
+<text x="135" y="306" text-anchor="middle" font-size="14">適応を自分の価値として</text>
+<text x="135" y="326" text-anchor="middle" font-size="14">受け入れ、核を広げる</text>
+<path class="nf s-accent s-dash" d="M69,200 V256" marker-end="url(#ah2)"/>
 
-<rect x="300" y="256" width="250" height="84" rx="10" style="fill:var(--note-bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="425" y="282" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">距離の調整</text>
-<text x="425" y="306" text-anchor="middle" font-size="14" style="fill:var(--text)">評価の及ばない活動の併存、</text>
-<text x="425" y="326" text-anchor="middle" font-size="14" style="fill:var(--text)">一時的な離脱、物差しの補完</text>
-<path d="M357,200 V256" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah2)"/>
-<path d="M496,200 V228 H410 V256" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah2)"/>
+<rect class="f-note s-rule" x="300" y="256" width="250" height="84" rx="10"/>
+<text x="425" y="282" text-anchor="middle" font-size="15" font-weight="700">距離の調整</text>
+<text x="425" y="306" text-anchor="middle" font-size="14">評価の及ばない活動の併存、</text>
+<text x="425" y="326" text-anchor="middle" font-size="14">一時的な離脱、物差しの補完</text>
+<path class="nf s-accent s-dash" d="M357,200 V256" marker-end="url(#ah2)"/>
+<path class="nf s-accent s-dash" d="M496,200 V228 H410 V256" marker-end="url(#ah2)"/>
 </svg>
-<figcaption style="margin-top:.4em;color:var(--muted);font-size:.9em">図 2 : 適応の四段階と、二つの出口</figcaption>
+<figcaption>図 2 　適応の四段階と、二つの出口</figcaption>
 </figure>
 <p>第一段階の技術的適応では、評価の基準を知り、それを技術として身につける。核は保たれており、評価をやめれば、技術だけが手元に残る。第二段階では、評価の結果の確認が反復される。評価が不規則にしか得られない場合、結果が得られるかどうかという予測の誤差が学習を駆動するため、結果への期待が行動に先立つようになると考えられる。神経科学の研究は、ドーパミン神経細胞の活動が、将来の報酬の予測の誤差を表すことを示しており <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 、この知見は、評価への期待が反復される仕組みを考える手がかりになる。ただし、これは動物を対象とした知見であり、人間の評価への欲求に直接当てはまるとは限らない。</p>
 <p>第三段階の置換では、評価の獲得が、活動の理由に取って代わる。マートン（ Merton ）が、組織の目的を達成するための手段である規則への遵守が、それ自体の目的になる過程を、目標の置換として論じたことは、この段階の組織版に当たる <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。マッキンタイアのいう、外的善が優位に立つことによる実践の腐敗とも対応する <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 。第四段階の随伴では、評価の結果が、行為者の自己価値を左右するようになる。クロッカーとウルフ（ Crocker and Wolfe ）は、人が自己価値を特定の領域での成否に賭ける程度に個人差があり、その領域での成否に応じて自尊感情が大きく変動すると論じた <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。</p>
@@ -485,58 +517,58 @@
 <p>T5 を説明する。第一層は、他者に対する正当性であり、義務の水準に属する。宛先に第三者が含まれる場合、物差しの整合 V が問われる。 V が破れ、物差しに忠実であるほど第三者の利益を損なうなら、動機がどれほど純粋でも、行為は是認されない。これは、 1.1 節の行為と結果の水準に対応する。</p>
 <p>第二層は、行為者自身の善であり、善の水準に属する。核の独立 K と、自己価値の非随伴 S が問われる。これらが欠けても、他者に対する不正が生じるわけではなく、行為者自身の活動と福利が損なわれるおそれが生じる。したがって、第二層の欠如は、評価を得るための行動を禁じる理由ではなく、評価との距離を調整する理由になる。これは、 1.1 節の動機の水準に対応する。</p>
 <p>この二層の区別によって、「純粋さ」規範の誤りが整理される。この規範は、動機の水準、すなわち第二層だけを問題にし、しかも、その欠如を、行為の禁止にまで拡大している。一方で、第一層は、動機が純粋であるかにかかわらず、独立に成り立つ条件である。図 3 に、判定の流れを示す。</p>
-<figure style="margin:1.2em 0">
-<svg viewBox="0 0 560 420" role="img" aria-label="宛先に第三者がいるかを問い、いるなら物差しが目的と第三者の利益を代理できているかを問い、できていなければ是認されない。次に核が残るか、結果を自己価値から切り離せるかを問い、いずれかが欠ければ条件つき是認で距離の調整を要する。すべて満たせば是認されうる。" style="display:block;width:100%;height:auto">
+<figure>
+<svg viewBox="0 0 560 420" role="img" aria-label="宛先に第三者がいるかを問い、いるなら物差しが目的と第三者の利益を代理できているかを問い、できていなければ是認されない。次に核が残るか、結果を自己価値から切り離せるかを問い、いずれかが欠ければ条件つき是認で距離の調整を要する。すべて満たせば是認されうる。">
 <defs>
-<marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+<marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-accent" d="M0,0 L10,5 L0,10 z"/></marker>
 </defs>
-<rect x="50" y="8" width="280" height="34" rx="17" style="fill:var(--box);stroke:var(--line);stroke-width:1.5"/>
-<text x="190" y="31" text-anchor="middle" font-size="15" style="fill:var(--text)">評価を得るための行動</text>
-<line x1="190" y1="42" x2="190" y2="66" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+<rect class="f-gray s-rule" x="50" y="8" width="280" height="34" rx="17"/>
+<text x="190" y="31" text-anchor="middle" font-size="15">評価を得るための行動</text>
+<line class="s-accent" x1="190" y1="42" x2="190" y2="66" marker-end="url(#ah3)"/>
 
-<rect x="50" y="66" width="280" height="44" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="190" y="93" text-anchor="middle" font-size="15" style="fill:var(--text)">宛先に第三者が含まれるか</text>
-<line x1="190" y1="110" x2="190" y2="130" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
-<text x="200" y="125" font-size="13" style="fill:var(--muted)">はい</text>
-<path d="M50,88 H24 V246 H48" fill="none" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
-<text x="6" y="82" font-size="13" style="fill:var(--muted)">いいえ</text>
+<rect class="f-bg s-rule" x="50" y="66" width="280" height="44" rx="10"/>
+<text x="190" y="93" text-anchor="middle" font-size="15">宛先に第三者が含まれるか</text>
+<line class="s-accent" x1="190" y1="110" x2="190" y2="130" marker-end="url(#ah3)"/>
+<text class="f-muted" x="200" y="125" font-size="13">はい</text>
+<path class="nf s-accent" d="M50,88 H24 V246 H48" marker-end="url(#ah3)"/>
+<text class="f-muted" x="6" y="82" font-size="13">いいえ</text>
 
-<rect x="50" y="130" width="280" height="60" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="190" y="156" text-anchor="middle" font-size="15" style="fill:var(--text)">物差しは目的と第三者の利益を</text>
-<text x="190" y="177" text-anchor="middle" font-size="15" style="fill:var(--text)">代理できているか（ V ）</text>
-<line x1="330" y1="160" x2="378" y2="160" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
-<text x="354" y="152" text-anchor="middle" font-size="13" style="fill:var(--muted)">いいえ</text>
-<line x1="190" y1="190" x2="190" y2="216" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
-<text x="200" y="208" font-size="13" style="fill:var(--muted)">はい</text>
+<rect class="f-bg s-rule" x="50" y="130" width="280" height="60" rx="10"/>
+<text x="190" y="156" text-anchor="middle" font-size="15">物差しは目的と第三者の利益を</text>
+<text x="190" y="177" text-anchor="middle" font-size="15">代理できているか（ V ）</text>
+<line class="s-accent" x1="330" y1="160" x2="378" y2="160" marker-end="url(#ah3)"/>
+<text class="f-muted" x="354" y="152" text-anchor="middle" font-size="13">いいえ</text>
+<line class="s-accent" x1="190" y1="190" x2="190" y2="216" marker-end="url(#ah3)"/>
+<text class="f-muted" x="200" y="208" font-size="13">はい</text>
 
-<rect x="380" y="130" width="170" height="60" rx="10" style="fill:var(--must-bg);stroke:var(--must);stroke-width:1.5"/>
-<text x="465" y="156" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">是認されない</text>
-<text x="465" y="177" text-anchor="middle" font-size="14" style="fill:var(--text)">（第一層の欠如）</text>
+<rect class="f-must s-red" x="380" y="130" width="170" height="60" rx="10"/>
+<text x="465" y="156" text-anchor="middle" font-size="15" font-weight="700">是認されない</text>
+<text x="465" y="177" text-anchor="middle" font-size="14">（第一層の欠如）</text>
 
-<rect x="50" y="218" width="280" height="56" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="190" y="242" text-anchor="middle" font-size="15" style="fill:var(--text)">評価を失っても続けたい</text>
-<text x="190" y="263" text-anchor="middle" font-size="15" style="fill:var(--text)">理由（核 K ）が残るか</text>
-<line x1="190" y1="274" x2="190" y2="298" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
-<text x="200" y="291" font-size="13" style="fill:var(--muted)">はい</text>
+<rect class="f-bg s-rule" x="50" y="218" width="280" height="56" rx="10"/>
+<text x="190" y="242" text-anchor="middle" font-size="15">評価を失っても続けたい</text>
+<text x="190" y="263" text-anchor="middle" font-size="15">理由（核 K ）が残るか</text>
+<line class="s-accent" x1="190" y1="274" x2="190" y2="298" marker-end="url(#ah3)"/>
+<text class="f-muted" x="200" y="291" font-size="13">はい</text>
 
-<rect x="50" y="298" width="280" height="44" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="190" y="325" text-anchor="middle" font-size="15" style="fill:var(--text)">結果を自己価値から切り離せるか（ S ）</text>
-<line x1="190" y1="342" x2="190" y2="372" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
-<text x="200" y="362" font-size="13" style="fill:var(--muted)">はい</text>
+<rect class="f-bg s-rule" x="50" y="298" width="280" height="44" rx="10"/>
+<text x="190" y="325" text-anchor="middle" font-size="15">結果を自己価値から切り離せるか（ S ）</text>
+<line class="s-accent" x1="190" y1="342" x2="190" y2="372" marker-end="url(#ah3)"/>
+<text class="f-muted" x="200" y="362" font-size="13">はい</text>
 
-<rect x="50" y="372" width="280" height="38" rx="19" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.5"/>
-<text x="190" y="396" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--accent)">是認されうる</text>
+<rect class="f-soft s-rule" x="50" y="372" width="280" height="38" rx="19"/>
+<text class="f-accent" x="190" y="396" text-anchor="middle" font-size="15" font-weight="700">是認されうる</text>
 
-<rect x="380" y="236" width="170" height="104" rx="10" style="fill:var(--note-bg);stroke:var(--line);stroke-width:1.5"/>
-<text x="465" y="264" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">条件つき是認</text>
-<text x="465" y="290" text-anchor="middle" font-size="14" style="fill:var(--text)">核と自己価値の点検、</text>
-<text x="465" y="312" text-anchor="middle" font-size="14" style="fill:var(--text)">距離の調整を要する</text>
-<line x1="330" y1="246" x2="378" y2="246" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
-<text x="354" y="238" text-anchor="middle" font-size="13" style="fill:var(--muted)">いいえ</text>
-<line x1="330" y1="322" x2="378" y2="322" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
-<text x="354" y="314" text-anchor="middle" font-size="13" style="fill:var(--muted)">いいえ</text>
+<rect class="f-note s-rule" x="380" y="236" width="170" height="104" rx="10"/>
+<text x="465" y="264" text-anchor="middle" font-size="15" font-weight="700">条件つき是認</text>
+<text x="465" y="290" text-anchor="middle" font-size="14">核と自己価値の点検、</text>
+<text x="465" y="312" text-anchor="middle" font-size="14">距離の調整を要する</text>
+<line class="s-accent" x1="330" y1="246" x2="378" y2="246" marker-end="url(#ah3)"/>
+<text class="f-muted" x="354" y="238" text-anchor="middle" font-size="13">いいえ</text>
+<line class="s-accent" x1="330" y1="322" x2="378" y2="322" marker-end="url(#ah3)"/>
+<text class="f-muted" x="354" y="314" text-anchor="middle" font-size="13">いいえ</text>
 </svg>
-<figcaption style="margin-top:.4em;color:var(--muted);font-size:.9em">図 3 : 是認の二層条件の判定の流れ</figcaption>
+<figcaption>図 3 　是認の二層条件の判定の流れ</figcaption>
 </figure>
 
 <h3 id="sec5-3"><span class="ntag">5.3</span>点検の問いと兆候</h3>
