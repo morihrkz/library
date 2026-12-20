@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>評価を得るための行動の統合理論――三項構造・拘束度・置換過程による標準モデルの試み</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾(枠・角丸・影・罫線・見出し行の色)は、 table.data と table.cards にだけ付ける。
+     table.list などの装飾のない表は、打ち消しを書かずに済む。 :where() は、特異度を上げないために使う(幅 640px 以下の table.cards の規則が、これを上書きできるように) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
+  th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  table:where(.data, .cards) { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  table:where(.data, .cards) thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  table:where(.data, .cards) thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  table:where(.data, .cards) caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  table:where(.data, .cards) :is(th, td) { border-bottom: 1px solid var(--line); }
+  table:where(.data, .cards) tr:last-child > :is(td, th) { border-bottom: 0; }
+  table:where(.data, .cards) th { background: var(--box); font-weight: 700; }
+  table:where(.data, .cards) :is(td + td, th + th, th + td) { border-left: 1px solid var(--line); }
+  table:where(.data, .cards) tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字を大きくする(.92rem → 1.125rem 。18px)。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
+  table.list { font-size: 1.125rem; }
+  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
+  table.list td:first-child { width: 1%; white-space: nowrap; }
+
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">動機づけ心理学・規範倫理学・評価論</p>
+<h1>評価を得るための行動の統合理論<br>――三項構造・拘束度・置換過程による標準モデルの試み</h1>
+<p class="subtitle">An Integrated Theory of Evaluation-Seeking Conduct: A Standard Model of Triadic Structure, Binding, and Displacement</p>
+<div class="lede">
+<p>他者から評価を得るために行動することは、是認されるのか。この問いに対する先行研究は、承認の哲学、内発的動機づけの心理学、指標の歪みを論じる社会科学の三つの流れに分かれており、それぞれが評価の一つの側面だけを扱ってきた。承認論は評価を受ける人の自己を、動機づけ研究は行為者の内側を、指標論は物差しの歪みを論じる。</p>
+<p>本稿は、この三つの流れを、物差し、行為者、宛先の三項構造に統合する。そこに、帰結の重さと離脱の難しさを表す拘束度と、評価への適応が評価の獲得そのものへ置き換わる時間の過程を加えて、評価を得るための行動の標準モデルを提示する。是認の条件は二層に分かれる。他者に対する正当性は物差しの整合で決まり、行為者自身の善は核の独立と自己価値の非随伴で決まる。趣味、学生、職業という五つの素材は、このモデルの変数が取る、異なる値として再構成される。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong>本稿は文献に基づく理論的考察であり、新たな調査や実験は行っていない。五つの素材は、検討のために筆者が構成した架空の人物と状況であり、論拠ではなく、論点を取り出すための例示として用いる。モデルの命題のうち、拘束度、置換、随伴に関するものは、先行研究と整合的な仮説であり、実証的に検証されたものではない。出典は、 2026 年 12 月 20 日の時点で、書誌情報を Crossref で、内容を要旨や本文の公開版で確かめた。確かめられなかったものは、第 8 章に挙げる。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">問題と素材</a>
+<ol>
+<li><a href="#sec1-1">問いの定式化</a></li>
+<li><a href="#sec1-2">五つの素材</a></li>
+<li><a href="#sec1-3">三つの流れと、その限界</a></li>
+</ol>
+</li>
+<li><a href="#sec2">三項構造</a>
+<ol>
+<li><a href="#sec2-1">物差し・行為者・宛先</a></li>
+<li><a href="#sec2-2">物差しの三つの性質</a></li>
+<li><a href="#sec2-3">物差しは目的の代理である</a></li>
+<li><a href="#sec2-4">行為者の内側と、宛先</a></li>
+</ol>
+</li>
+<li><a href="#sec3">評価の三つの働きと拘束度</a>
+<ol>
+<li><a href="#sec3-1">情報・統制・地位</a></li>
+<li><a href="#sec3-2">拘束度</a></li>
+</ol>
+</li>
+<li><a href="#sec4">時間の次元――適応から置換へ</a>
+<ol>
+<li><a href="#sec4-1">四つの段階</a></li>
+<li><a href="#sec4-2">可逆性と二つの出口</a></li>
+</ol>
+</li>
+<li><a href="#sec5">標準モデルの定式化</a>
+<ol>
+<li><a href="#sec5-1">五つの命題</a></li>
+<li><a href="#sec5-2">是認の二層条件</a></li>
+<li><a href="#sec5-3">点検の問いと兆候</a></li>
+</ol>
+</li>
+<li><a href="#sec6">五つの素材の再構成</a>
+<ol>
+<li><a href="#sec6-1">変数の値としての素材</a></li>
+<li><a href="#sec6-2">拘束度が調整の手段を決める</a></li>
+<li><a href="#sec6-3">評価する側の責任</a></li>
+</ol>
+</li>
+<li><a href="#sec7">検証可能な予測</a></li>
+<li><a href="#sec8">結論と限界</a>
+<ol>
+<li><a href="#sec8-1">結論</a></li>
+<li><a href="#sec8-2">限界と出典の確認状況</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span>問題と素材</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span>問いの定式化</h3>
+<p>本稿が扱うのは、評価志向的行動、すなわち、他者による評価を、行動の理由の少なくとも一部とする行動である。評価を唯一の理由とする行動だけでなく、活動そのものの楽しみと並んで、評価への期待が動機に含まれる場合も、ここに含める。問いは、この行動が規範的に是認されるか否かである。</p>
+<p>この問いには、三つの水準がある。第一は行為の水準であり、規則や他者に対する義務に反しないかを問う。第二は動機の水準であり、評価を求める動機が行為者にとってどのような質のものかを問う。第三は結果の水準であり、行為が本人と他者に何をもたらすかを問う。「評価を目当てにするのは不純だ」という素朴な見方は、第二の水準だけを取り上げている。本稿は、三つの水準を分けたうえで、それぞれがモデルのどの変数に対応するかを示す。</p>
+
+<h3 id="sec1-2"><span class="ntag">1.2</span>五つの素材</h3>
+<p>検討の素材として、評価との関わり方が異なる五つの場面を用いる。表 1 に、その概要を示す。</p>
+<table class="cards">
+<caption>表 1 : 五つの素材の概要</caption>
+<thead><tr><th>素材</th><th>場面</th><th>評価が決めるもの</th><th>影響を受ける者</th></tr></thead>
+<tbody>
+<tr><td data-label="素材">趣味例</td><td data-label="場面">俳句の新聞投稿や、写真の専門誌への応募。外部の選者が選考し、採用はまれである</td><td data-label="評価が決めるもの">掲載や入選</td><td data-label="影響を受ける者">本人のみ</td></tr>
+<tr><td data-label="素材">数学例</td><td data-label="場面">数学が好きな生徒が、学習塾の試験で点を取れない。試験は、限られた時間で最短の解法を選ぶ力を測る</td><td data-label="評価が決めるもの">得点</td><td data-label="影響を受ける者">本人と、指導者・保護者</td></tr>
+<tr><td data-label="素材">ピアノ例</td><td data-label="場面">好きな弾き方では、小学生向けのコンクールで入賞に届かない。講師は、過去の上位入賞例に沿った弾き方を指導する</td><td data-label="評価が決めるもの">入賞</td><td data-label="影響を受ける者">本人と、指導者・保護者</td></tr>
+<tr><td data-label="素材">受験例</td><td data-label="場面">油彩が好きな受験生が、合格するための絵画表現を、自分の絵と無関係だと感じている</td><td data-label="評価が決めるもの">合格</td><td data-label="影響を受ける者">本人と、指導者・保護者</td></tr>
+<tr><td data-label="素材">職業例</td><td data-label="場面">大手生命保険会社の子会社の社長（ 59 歳）。入社から約 35 年、人事考課を通じて昇進し、その報酬が家族の生活を支えている</td><td data-label="評価が決めるもの">昇進と報酬</td><td data-label="影響を受ける者">本人、家族、部下、顧客</td></tr>
+</tbody>
+</table>
+<p>五つの素材は、いずれも筆者が構成した架空の人物と状況であり、実在の人物・企業・施設とは関係がない。職業例は保険販売の実態についての主張を含まない。以下の章は、素材ごとにではなく、主題ごとに構成し、必要な箇所で素材の断片を引く。素材を一度すべて分解し、変数の値として組み立て直すのが、本稿の方法である。</p>
+
+<h3 id="sec1-3"><span class="ntag">1.3</span>三つの流れと、その限界</h3>
+<p>第一の流れは、承認の理論である。マズロー（ Maslow ）は、尊重の欲求を二つに分けた。一つは、強さ、達成、自信、独立への欲求であり、もう一つは、他者からの尊重や評判、承認への欲求である <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。ヘーゲル（ Hegel ）は、自己意識が相互の承認を通じてはじめて成立すると論じた <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。ホネット（ Honneth ）はそれを受けて、人が愛のなかで自己信頼を、法の領域で自己尊重を、業績への承認を通じて自己評価を得ると整理した <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup><sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。この流れは、評価を受ける人の自己に焦点を当てるが、評価の物差しの質や、評価に合わせた行動の帰結は主題にしない。</p>
+<p>第二の流れは、動機づけの心理学である。外的な報酬が内発的動機づけを損なうかをめぐって、半世紀を超える研究が続いてきた。デシら（ Deci et al. ）の 128 件の実験のメタ分析は、有形の報酬と予期された報酬が、自由選択場面での内発的動機づけを有意に弱めることを示した <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。これに対して、アイゼンバーガーとキャメロン（ Eisenberger and Cameron ）は、悪影響は限られた、避けられる条件のもとでしか生じないと論じた <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。デシらは、悪影響は小さいと結論した先行のメタ分析に重大な欠陥があったとして、有形の報酬には実質的な弱化効果があると再論している <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。セラソリら（ Cerasoli et al. ）は、この論争に関する 9 件のメタ分析を踏まえ、 183 の標本の 40 年分の研究を統合した。内発的動機づけはインセンティブの有無にかかわらず成果を予測し、インセンティブが成果に直結する場合には、その予測力が弱まった <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。この流れは、行為者の内側に焦点を当てるが、評価する側の物差しの妥当性や、第三者への影響は主題にしない。</p>
+<p>第三の流れは、指標の歪みを論じる社会科学である。キャンベル（ Campbell ）は、量的な社会指標が意思決定に使われるほど、その指標は歪みの圧力にさらされ、指標が見張るはずの社会的過程そのものを歪めると論じた <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。ニコルズとバーリナー（ Nichols and Berliner ）は、結果に利害が懸かる試験について、同様の歪みを論じた <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。この流れは、物差しの側に焦点を当てるが、行為者がその物差しをどう受け止めるかは主題にしない。</p>
+<p>三つの流れは、評価という一つの現象の、物差し、行為者、帰結という異なる部分を扱っている。したがって、評価を得るための行動の是非を決めるには、三つを一つの構造の中に置き、変数の間の関係を明らかにする必要がある。次章が、その構造を示す。</p>
+
+<h2 id="sec2"><span class="gtag">2</span>三項構造</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>物差し・行為者・宛先</h3>
+<p>評価は、評価者 E が自らの目的に基づいて作った物差し M を、行為者 A に適用することで成り立つ。 A は、 M に合わせて行動し、その帰結は、 A 自身と、第三者を含む宛先 T に及ぶ。以上の三項が、モデルの骨格である。図 1 に、構造と、二つの帰還路を示す。</p>
+<figure style="margin:1.2em 0">
+<svg viewBox="0 0 560 410" role="img" aria-label="評価者の目的から物差しが作られ、物差しが行為者に評価を与え、行為者の行動の帰結が宛先に及ぶ。行為者の適応は物差しを歪め、宛先の利益は物差しの妥当性を測る。" style="display:block;width:100%;height:auto">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+</defs>
+<rect x="10" y="10" width="140" height="38" rx="10" style="fill:var(--box);stroke:var(--line);stroke-width:1.5"/>
+<text x="80" y="35" text-anchor="middle" font-size="15" style="fill:var(--text)">評価者 E</text>
+<line x1="80" y1="48" x2="80" y2="68" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah)"/>
+<text x="90" y="63" font-size="13" style="fill:var(--muted)">目的</text>
+
+<rect x="10" y="70" width="140" height="190" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="80" y="96" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--accent)">物差し M</text>
+<text x="22" y="128" font-size="15" style="fill:var(--text)">目的から作る</text>
+<text x="22" y="152" font-size="15" style="fill:var(--text)">多次元の価値を</text>
+<text x="22" y="174" font-size="15" style="fill:var(--text)">少数の次元に写す</text>
+<text x="22" y="198" font-size="15" style="fill:var(--text)">過去の評価から</text>
+<text x="22" y="220" font-size="15" style="fill:var(--text)">形を得る</text>
+
+<rect x="210" y="70" width="140" height="190" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="280" y="96" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--accent)">行為者 A</text>
+<rect x="224" y="112" width="112" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="280" y="138" text-anchor="middle" font-size="15" style="fill:var(--text)">核 K</text>
+<rect x="224" y="162" width="112" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="280" y="188" text-anchor="middle" font-size="15" style="fill:var(--text)">自己価値 S</text>
+<text x="280" y="232" text-anchor="middle" font-size="14" style="fill:var(--muted)">適応は技術か、</text>
+<text x="280" y="252" text-anchor="middle" font-size="14" style="fill:var(--muted)">置換か</text>
+
+<rect x="410" y="70" width="140" height="190" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="480" y="96" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--accent)">宛先 T</text>
+<rect x="424" y="112" width="112" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="480" y="138" text-anchor="middle" font-size="15" style="fill:var(--text)">本人</text>
+<rect x="424" y="162" width="112" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="480" y="188" text-anchor="middle" font-size="15" style="fill:var(--text)">第三者</text>
+<text x="480" y="232" text-anchor="middle" font-size="14" style="fill:var(--muted)">帰結が及ぶ</text>
+
+<line x1="150" y1="160" x2="208" y2="160" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#ah)"/>
+<text x="180" y="146" text-anchor="middle" font-size="13" style="fill:var(--muted)">評価</text>
+<circle cx="180" cy="182" r="13" style="fill:var(--note-bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="180" y="188" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">B</text>
+<line x1="350" y1="160" x2="408" y2="160" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#ah)"/>
+<text x="380" y="146" text-anchor="middle" font-size="13" style="fill:var(--muted)">行動</text>
+
+<path d="M280,260 V300 H80 V262" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah)"/>
+<text x="180" y="320" text-anchor="middle" font-size="15" style="fill:var(--text)">指標への適応が物差しを歪める</text>
+<path d="M480,260 V350 H40 V262" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah)"/>
+<text x="260" y="372" text-anchor="middle" font-size="15" style="fill:var(--text)">宛先の利益が物差しの妥当性を測る</text>
+<text x="10" y="402" font-size="14" style="fill:var(--muted)">B : 拘束度（帰結の重さ × 離脱の難しさ）</text>
+</svg>
+<figcaption style="margin-top:.4em;color:var(--muted);font-size:.9em">図 1 : 三項構造と二つの帰還路</figcaption>
+</figure>
+<p>この構造から、三つの変数が定まる。物差しの整合 V は、 M が E の目的と、 T に含まれる第三者の利益を、どれだけ代理できているかを表す。核の独立 K は、 A の活動の理由が、評価から独立して保たれているかを表す。自己価値の随伴 S は、評価の結果に A の自己価値がどれだけ左右されるかを表す。これらに加えて、 M から A への評価の強さを調整する変数として、拘束度 B を置く。 B は、評価の帰結の重さと、評価の場から離れることの難しさの積として、概念的に定義する。</p>
+
+<h3 id="sec2-2"><span class="ntag">2.2</span>物差しの三つの性質</h3>
+<p>物差しには、三つの性質がある。第一に、物差しは、評価者の目的から作られる。学習塾の試験は、限られた時間で正解に至る力を、コンクールは、審査員が合意できる良さを、人事考課は、組織が望む成果を測る。第二に、物差しは、多次元の価値を少数の次元に写す。高次元の点を低次元へ射影すれば、情報は必ず落ちる。数学例の生徒は、最短の解法を選ぶ力では低く評価されるが、別解を探す力では高く評価されるかもしれない。数学の力が変わったのではなく、物差しが測る箇所を変えたのである。写らないことは、価値がないことを意味しない。この生徒が数学の魅力と感じる抽象化の力は、むしろ落ちた次元の側にある。</p>
+<p>第三に、物差しは、しばしば過去の評価から作られる。ピアノ例の講師は、過去の上位入賞例を分析している。これは合理的な方法だが、基準は過去の審査員の好みを引き継ぎ、その基準に合わせた者が入賞すれば、次の基準も同じ方向へ強まる。評価が「良いもの」を見つけるというより、「評価されてきたもの」を再生産する循環が生じる。</p>
+
+<h3 id="sec2-3"><span class="ntag">2.3</span>物差しは目的の代理である</h3>
+<p>物差しは、多くの場合、目的の代理である。学力の代理としての得点、演奏の質の代理としての順位、顧客への価値提供の代理としての契約件数がそうである。代理が目的とよく一致するあいだは、評価に従うことは目的に従うことと同じになる。しかし、キャンベルが述べるように、指標が意思決定に使われるほど、指標は歪みの圧力にさらされる <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。試験については、試験項目そのものを教える対策が、学習を助けにくく、教える側にも悪影響を及ぼすと指摘されている <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。ただし、これは、過度な対策への批判であり、評価基準を知って備えること自体を退ける議論ではない。</p>
+<p>代理と目的の乖離は、宛先に第三者がいるとき、他者の利益の問題になる。職業例では、月の保険料が受給する年金額の 4 割を超える契約について、手続きの記録は整っており、意向確認書にも本人の署名があった。社内の物差しに照らせば、手続きは適正であり、担当者の成績は良い。しかし、その契約が顧客の利益にかなうかは、物差しの外にある。手続きへの適合と、実質的な適合は、別の問題である。</p>
+<div class="point"><p>評価は、価値そのものではなく、評価者の目的から作られた物差しによる写像である。物差しは、写らない部分を残し、過去の評価から形を得て、目的の代理として働くあいだだけ、評価に従うことと目的に従うことが一致する。</p></div>
+
+<h3 id="sec2-4"><span class="ntag">2.4</span>行為者の内側と、宛先</h3>
+<p>行為者の内側には、評価に合わせて身につける技術と、活動をする理由である核がある。技術は、道具として習得しても、核を損なわない。核を差し替えれば、活動の理由そのものが変わる。両者は、評価への適応をやめたあとに何が手元に残るかで見分けられる。技術なら残って使えるが、核を差し替えたなら、自分の表現が見つからない。</p>
+<p>この区別は、マッキンタイア（ MacIntyre ）の、実践に固有の内的善と、名声や地位といった外的善の区別と重なる。外的善もまた実際に善であるが、それが優位に立つと実践は腐敗する危険を帯びる <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。採用や入賞は、外的善の側面と、自作の水準を知る情報という、内的善の追求に資する側面を併せ持つ。この両義性の指摘は、筆者の解釈である。</p>
+<p>評価されることと、評価に値することは、同じではない。アリストテレス（ Aristotle ）は、名誉は与える側に依存するもので、善き生の目的とするには表面的だと述べた。そして、人が名誉を求めるのは、自分の善さを確かめるためであり、実践知のある人々から、徳に基づいて受けることを求めるのだと指摘した <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。承認の追求そのものは退けられておらず、問われているのは、誰からの、何に基づく評価かである。これは、物差しの質と、評価者の質の問題として、モデルに取り込まれる。趣味の価値にも、他者との関わりは含まれる。ステビンス（ Stebbins ）が論じた本格的な余暇活動は、特有の利益、独自の社会的世界、個人的・社会的な同一性をもつとされる <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。活動の理由を楽しみだけに限る見方は、趣味の実態に照らして強すぎる。</p>
+<p>宛先は、評価の帰結が及ぶ範囲を表す。趣味例では、帰結はほぼ本人にとどまる。数学例、ピアノ例、受験例では、本人に加えて、指導者や保護者に及ぶ。職業例では、家族、部下、顧客に及ぶ。第三者を含むか否かが、次の二層の条件の分かれ目になる。</p>
+
+<h2 id="sec3"><span class="gtag">3</span>評価の三つの働きと拘束度</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>情報・統制・地位</h3>
+<p>評価は、行為者に対して、三つの働きをもつ。第一は情報であり、自分の水準についての手がかりを与える。第二は統制であり、行為者の行動を、評価の得られる方向へ向ける。第三は地位であり、評判や名声という外的善を与える。</p>
+<p>自己決定理論は、前二者の区別を軸にしている。評価が、有能さについての情報として知覚されれば、有能感が支えられ、内発的動機づけは維持または高まる。行動を統制するものと知覚されれば、自律性が損なわれ、内発的動機づけは低下しうる <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。デシらのメタ分析でも、肯定的なフィードバックは、自由選択行動を高めた（ d = 0.33 ）一方、成果に応じた報酬は、これを弱めた（ d = -0.28 ） <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 。ただし、採用や入賞は、情報、統制、地位の混合物であり、既存の実験の区分から効果の向きを直接に予測することはできない。</p>
+<p>三つの働きのうち、どれが前面に出るかは、行為者が評価を自分にとってどう位置づけているかで変わる。ライアンとデシ（ Ryan and Deci ）は、外発的な動機づけが、自分の価値として受け入れられる過程、すなわち内在化を経て、より自律的な形に近づきうることを、近年の総説でも述べている <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。評価に合わせる行動を、自分の活動を広げる道具として受け入れるなら、評価は統制ではなく、情報として働く。</p>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span>拘束度</h3>
+<p>評価の働きの強さを決める変数が、拘束度 B である。 B は、帰結の重さと、離脱の難しさの積として定義する。趣味への投稿は、帰結が軽く、いつでもやめられるので、 B は低い。試験や入試は、帰結が進路にかかわる関門であり、 B は中程度である。職業は、生計と家族の生活がかかり、離れにくいので、 B は高い。</p>
+<p>B が高いほど、二つのことが起こると予想される。一つは、物差しが目的から離れやすくなることである。キャンベルの議論は、指標に結びつく帰結が大きいほど、歪みの圧力が強まることを述べている <sup id="fnref-9-3"><a href="#ref-9">[9]</a></sup> 。もう一つは、評価が統制として知覚されやすくなることである。この点について、セラソリらは、インセンティブが成果に直結する場合に、内発的動機づけの予測力が弱まることを報告している <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 。ただし、これは、統制としての知覚そのものを測った結果ではないので、整合的な傍証にとどまる。この二つを、本稿は、拘束度の命題として仮説の形で立てる。</p>
+<p>B は、行為者の側の条件によっても変わる。有形の報酬の悪影響は、大学生より子どもで大きい傾向がある <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 。したがって、同じ帰結の重さでも、子どもにとっては、実質の B がより高いと考えるのが自然である。</p>
+
+<h2 id="sec4"><span class="gtag">4</span>時間の次元――適応から置換へ</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>四つの段階</h3>
+<p>評価への適応は、一時点の状態ではなく、時間とともに進む過程である。本稿は、その過程を、四つの段階として整理する。図 2 に示す。</p>
+<figure style="margin:1.2em 0">
+<svg viewBox="0 0 560 360" role="img" aria-label="技術的適応、反復と習慣化、置換、随伴の四段階が右へ進む。拘束度が高いほど進みやすい。技術的適応からは内在化へ分岐し、置換と随伴からは距離の調整で戻る道がある。" style="display:block;width:100%;height:auto">
+<defs>
+<marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+</defs>
+<line x1="20" y1="40" x2="540" y2="40" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#ah2)"/>
+<text x="280" y="26" text-anchor="middle" font-size="15" style="fill:var(--text)">拘束度 B が高いほど進みやすい（仮説）</text>
+
+<rect x="10" y="70" width="118" height="130" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="69" y="96" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--accent)">技術的適応</text>
+<text x="69" y="126" text-anchor="middle" font-size="14" style="fill:var(--text)">基準を知り、</text>
+<text x="69" y="148" text-anchor="middle" font-size="14" style="fill:var(--text)">技術として</text>
+<text x="69" y="170" text-anchor="middle" font-size="14" style="fill:var(--text)">習得する</text>
+
+<rect x="154" y="70" width="118" height="130" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="213" y="96" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--accent)">反復と習慣化</text>
+<text x="213" y="126" text-anchor="middle" font-size="14" style="fill:var(--text)">結果の確認が</text>
+<text x="213" y="148" text-anchor="middle" font-size="14" style="fill:var(--text)">反復され、期待が</text>
+<text x="213" y="170" text-anchor="middle" font-size="14" style="fill:var(--text)">先に立つ</text>
+
+<rect x="298" y="70" width="118" height="130" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="357" y="96" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--accent)">置換</text>
+<text x="357" y="126" text-anchor="middle" font-size="14" style="fill:var(--text)">評価の獲得が</text>
+<text x="357" y="148" text-anchor="middle" font-size="14" style="fill:var(--text)">活動の理由に</text>
+<text x="357" y="170" text-anchor="middle" font-size="14" style="fill:var(--text)">取って代わる</text>
+
+<rect x="442" y="70" width="108" height="130" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="496" y="96" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--accent)">随伴</text>
+<text x="496" y="126" text-anchor="middle" font-size="14" style="fill:var(--text)">結果が自己の</text>
+<text x="496" y="148" text-anchor="middle" font-size="14" style="fill:var(--text)">価値を左右</text>
+<text x="496" y="170" text-anchor="middle" font-size="14" style="fill:var(--text)">する</text>
+
+<line x1="128" y1="135" x2="152" y2="135" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah2)"/>
+<line x1="272" y1="135" x2="296" y2="135" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah2)"/>
+<line x1="416" y1="135" x2="440" y2="135" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah2)"/>
+
+<rect x="10" y="256" width="250" height="84" rx="10" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.5"/>
+<text x="135" y="282" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--accent)">内在化（核の拡張）</text>
+<text x="135" y="306" text-anchor="middle" font-size="14" style="fill:var(--text)">適応を自分の価値として</text>
+<text x="135" y="326" text-anchor="middle" font-size="14" style="fill:var(--text)">受け入れ、核を広げる</text>
+<path d="M69,200 V256" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah2)"/>
+
+<rect x="300" y="256" width="250" height="84" rx="10" style="fill:var(--note-bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="425" y="282" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">距離の調整</text>
+<text x="425" y="306" text-anchor="middle" font-size="14" style="fill:var(--text)">評価の及ばない活動の併存、</text>
+<text x="425" y="326" text-anchor="middle" font-size="14" style="fill:var(--text)">一時的な離脱、物差しの補完</text>
+<path d="M357,200 V256" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah2)"/>
+<path d="M496,200 V228 H410 V256" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ah2)"/>
+</svg>
+<figcaption style="margin-top:.4em;color:var(--muted);font-size:.9em">図 2 : 適応の四段階と、二つの出口</figcaption>
+</figure>
+<p>第一段階の技術的適応では、評価の基準を知り、それを技術として身につける。核は保たれており、評価をやめれば、技術だけが手元に残る。第二段階では、評価の結果の確認が反復される。評価が不規則にしか得られない場合、結果が得られるかどうかという予測の誤差が学習を駆動するため、結果への期待が行動に先立つようになると考えられる。神経科学の研究は、ドーパミン神経細胞の活動が、将来の報酬の予測の誤差を表すことを示しており <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 、この知見は、評価への期待が反復される仕組みを考える手がかりになる。ただし、これは動物を対象とした知見であり、人間の評価への欲求に直接当てはまるとは限らない。</p>
+<p>第三段階の置換では、評価の獲得が、活動の理由に取って代わる。マートン（ Merton ）が、組織の目的を達成するための手段である規則への遵守が、それ自体の目的になる過程を、目標の置換として論じたことは、この段階の組織版に当たる <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。マッキンタイアのいう、外的善が優位に立つことによる実践の腐敗とも対応する <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 。第四段階の随伴では、評価の結果が、行為者の自己価値を左右するようになる。クロッカーとウルフ（ Crocker and Wolfe ）は、人が自己価値を特定の領域での成否に賭ける程度に個人差があり、その領域での成否に応じて自尊感情が大きく変動すると論じた <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。</p>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span>可逆性と二つの出口</h3>
+<p>四つの段階は、不可逆ではない。第一段階からは、内在化へ進む道がある。適応を、自分の活動を広げる道具として受け入れるなら、核は拡張し、評価は情報として働く <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup> 。第三段階や第四段階に進んだ場合は、距離の調整によって戻る道がある。評価の及ばない活動を併存させる、一時的に評価の場から離れる、物差しを補完する、といった手段である。これらの手段の効果は、本稿の推論であり、実証されたものではない。</p>
+<p>置換が進んだかどうかを、外から確かめることは難しい。職業例の人物は、評価のない場所でも同じ熱意で行動したかと自問して、否と答える。さらに、評価に適応し続けた人は、いつか自分の好みと基準の区別がつかなくなるのか、それとも適応の内側に手つかずの核が残るのかという問いは、外からは判別できず、本人の自己点検に委ねられる。この点は、モデルの限界として、第 8 章で再び扱う。</p>
+
+<h2 id="sec5"><span class="gtag">5</span>標準モデルの定式化</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>五つの命題</h3>
+<p>以上の議論を、五つの命題にまとめる。 T1 は理論的な前提、 T2 から T4 は先行研究と整合的な仮説、 T5 は規範的な主張である。</p>
+<table class="list">
+<tr><td>T1</td><td>写像。評価は、評価者の目的から作られた物差しによる写像であり、行為者の価値の全体を写さない。</td></tr>
+<tr><td>T2</td><td>拘束（仮説）。拘束度 B が高いほど、物差しは目的から離れやすく、評価は統制として知覚されやすい。</td></tr>
+<tr><td>T3</td><td>置換（仮説）。核が評価から独立していない場合、評価への適応は、反復によって、評価の獲得そのものを目的とする置換へ進みうる。</td></tr>
+<tr><td>T4</td><td>随伴（仮説）。自己価値が評価に随伴するほど、評価の結果は自己への脅威になり、核の維持が難しくなる。</td></tr>
+<tr><td>T5</td><td>二層（規範）。評価を得るための行動の是認条件は二層に分かれる。他者に対する正当性が第一層、行為者自身の善が第二層であり、第一層が優先する。</td></tr>
+</table>
+
+<h3 id="sec5-2"><span class="ntag">5.2</span>是認の二層条件</h3>
+<p>T5 を説明する。第一層は、他者に対する正当性であり、義務の水準に属する。宛先に第三者が含まれる場合、物差しの整合 V が問われる。 V が破れ、物差しに忠実であるほど第三者の利益を損なうなら、動機がどれほど純粋でも、行為は是認されない。これは、 1.1 節の行為と結果の水準に対応する。</p>
+<p>第二層は、行為者自身の善であり、善の水準に属する。核の独立 K と、自己価値の非随伴 S が問われる。これらが欠けても、他者に対する不正が生じるわけではなく、行為者自身の活動と福利が損なわれるおそれが生じる。したがって、第二層の欠如は、評価を得るための行動を禁じる理由ではなく、評価との距離を調整する理由になる。これは、 1.1 節の動機の水準に対応する。</p>
+<p>この二層の区別によって、「純粋さ」規範の誤りが整理される。この規範は、動機の水準、すなわち第二層だけを問題にし、しかも、その欠如を、行為の禁止にまで拡大している。一方で、第一層は、動機が純粋であるかにかかわらず、独立に成り立つ条件である。図 3 に、判定の流れを示す。</p>
+<figure style="margin:1.2em 0">
+<svg viewBox="0 0 560 420" role="img" aria-label="宛先に第三者がいるかを問い、いるなら物差しが目的と第三者の利益を代理できているかを問い、できていなければ是認されない。次に核が残るか、結果を自己価値から切り離せるかを問い、いずれかが欠ければ条件つき是認で距離の調整を要する。すべて満たせば是認されうる。" style="display:block;width:100%;height:auto">
+<defs>
+<marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+</defs>
+<rect x="50" y="8" width="280" height="34" rx="17" style="fill:var(--box);stroke:var(--line);stroke-width:1.5"/>
+<text x="190" y="31" text-anchor="middle" font-size="15" style="fill:var(--text)">評価を得るための行動</text>
+<line x1="190" y1="42" x2="190" y2="66" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+
+<rect x="50" y="66" width="280" height="44" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="190" y="93" text-anchor="middle" font-size="15" style="fill:var(--text)">宛先に第三者が含まれるか</text>
+<line x1="190" y1="110" x2="190" y2="130" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+<text x="200" y="125" font-size="13" style="fill:var(--muted)">はい</text>
+<path d="M50,88 H24 V246 H48" fill="none" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+<text x="6" y="82" font-size="13" style="fill:var(--muted)">いいえ</text>
+
+<rect x="50" y="130" width="280" height="60" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="190" y="156" text-anchor="middle" font-size="15" style="fill:var(--text)">物差しは目的と第三者の利益を</text>
+<text x="190" y="177" text-anchor="middle" font-size="15" style="fill:var(--text)">代理できているか（ V ）</text>
+<line x1="330" y1="160" x2="378" y2="160" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+<text x="354" y="152" text-anchor="middle" font-size="13" style="fill:var(--muted)">いいえ</text>
+<line x1="190" y1="190" x2="190" y2="216" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+<text x="200" y="208" font-size="13" style="fill:var(--muted)">はい</text>
+
+<rect x="380" y="130" width="170" height="60" rx="10" style="fill:var(--must-bg);stroke:var(--must);stroke-width:1.5"/>
+<text x="465" y="156" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">是認されない</text>
+<text x="465" y="177" text-anchor="middle" font-size="14" style="fill:var(--text)">（第一層の欠如）</text>
+
+<rect x="50" y="218" width="280" height="56" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="190" y="242" text-anchor="middle" font-size="15" style="fill:var(--text)">評価を失っても続けたい</text>
+<text x="190" y="263" text-anchor="middle" font-size="15" style="fill:var(--text)">理由（核 K ）が残るか</text>
+<line x1="190" y1="274" x2="190" y2="298" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+<text x="200" y="291" font-size="13" style="fill:var(--muted)">はい</text>
+
+<rect x="50" y="298" width="280" height="44" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="190" y="325" text-anchor="middle" font-size="15" style="fill:var(--text)">結果を自己価値から切り離せるか（ S ）</text>
+<line x1="190" y1="342" x2="190" y2="372" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+<text x="200" y="362" font-size="13" style="fill:var(--muted)">はい</text>
+
+<rect x="50" y="372" width="280" height="38" rx="19" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.5"/>
+<text x="190" y="396" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--accent)">是認されうる</text>
+
+<rect x="380" y="236" width="170" height="104" rx="10" style="fill:var(--note-bg);stroke:var(--line);stroke-width:1.5"/>
+<text x="465" y="264" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">条件つき是認</text>
+<text x="465" y="290" text-anchor="middle" font-size="14" style="fill:var(--text)">核と自己価値の点検、</text>
+<text x="465" y="312" text-anchor="middle" font-size="14" style="fill:var(--text)">距離の調整を要する</text>
+<line x1="330" y1="246" x2="378" y2="246" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+<text x="354" y="238" text-anchor="middle" font-size="13" style="fill:var(--muted)">いいえ</text>
+<line x1="330" y1="322" x2="378" y2="322" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ah3)"/>
+<text x="354" y="314" text-anchor="middle" font-size="13" style="fill:var(--muted)">いいえ</text>
+</svg>
+<figcaption style="margin-top:.4em;color:var(--muted);font-size:.9em">図 3 : 是認の二層条件の判定の流れ</figcaption>
+</figure>
+
+<h3 id="sec5-3"><span class="ntag">5.3</span>点検の問いと兆候</h3>
+<p>三つの条件は、行為者自身が点検できる問いに言い換えられる。表 2 に示す。いずれも、理論的な推論に基づく試案であり、妥当性が実証的に検証されたものではない。</p>
+<table class="cards">
+<caption>表 2 : 三つの条件の点検</caption>
+<thead><tr><th>条件</th><th>層</th><th>点検の問い</th><th>欠けたときの兆候</th></tr></thead>
+<tbody>
+<tr><td data-label="条件">V : 物差しの整合</td><td data-label="層">第一層（他者に対する正当性）</td><td data-label="点検の問い">評価が高まるとき、目的も実現されているか。第三者の利益を損なっていないか</td><td data-label="欠けたときの兆候">手続きや数字の達成が、目的の実現と取り違えられる</td></tr>
+<tr><td data-label="条件">K : 核の独立</td><td data-label="層">第二層（行為者自身の善）</td><td data-label="点検の問い">評価が得られなくなっても、続けたい理由が手元に残るか</td><td data-label="欠けたときの兆候">評価されやすい題材だけを選ぶ。評価されなければ、活動の意味を感じられない</td></tr>
+<tr><td data-label="条件">S : 自己価値の非随伴</td><td data-label="層">第二層（行為者自身の善）</td><td data-label="点検の問い">評価されなかったとき、結果と自分の価値を区別できるか</td><td data-label="欠けたときの兆候">低評価が自己否定として経験される。他者の評価を素直に喜べない</td></tr>
+</tbody>
+</table>
+<p>点検の問いのうち、評価がなくても同じ行動をしたかという反実仮想は、 K の点検には有効だが、 V の点検にはならない。 K の欠如は、行為が不当であることを意味しない。職業例の人物は、評価のない場所でも同じ熱意で行動したかという問いに否と答えるが、その行為は規則の内側にあり、結果として家族の生活と母親の介護を支えている。 K の欠如は、第二層の問題として扱い、行為の是非は、第一層の V で別に問う必要がある。</p>
+
+<h2 id="sec6"><span class="gtag">6</span>五つの素材の再構成</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span>変数の値としての素材</h3>
+<p>五つの素材を、モデルの変数に分解し、値として並べ直す。表 3 に示す。</p>
+<table class="cards">
+<caption>表 3 : 五つの素材の変数値</caption>
+<thead><tr><th>素材</th><th>拘束度 B</th><th>第三者</th><th>主に問われる条件</th><th>有効な調整</th></tr></thead>
+<tbody>
+<tr><td data-label="素材">趣味例</td><td data-label="拘束度 B">低い</td><td data-label="第三者">ほとんどない</td><td data-label="主に問われる条件">K 、 S</td><td data-label="有効な調整">誰にも見せない作品を持つ。一時的に投稿を休む</td></tr>
+<tr><td data-label="素材">数学例</td><td data-label="拘束度 B">中程度</td><td data-label="第三者">指導者・保護者に及ぶ</td><td data-label="主に問われる条件">関門か否か（ V の前提）</td><td data-label="有効な調整">試験中は探索を打ち切り、試験後に別解を楽しむ</td></tr>
+<tr><td data-label="素材">ピアノ例</td><td data-label="拘束度 B">中程度（子どもでは実質が高い）</td><td data-label="第三者">指導者・保護者に及ぶ</td><td data-label="主に問われる条件">K</td><td data-label="有効な調整">入賞用の弾き方と自分の弾き方を併せ持つ。本人の望みを、大人が先に確かめる</td></tr>
+<tr><td data-label="素材">受験例</td><td data-label="拘束度 B">中程度から高い</td><td data-label="第三者">指導者・保護者に及ぶ</td><td data-label="主に問われる条件">関門か否か、 K</td><td data-label="有効な調整">合格後に自分の表現を続ける足場になるかを見る。基準の異なる進路を調べる</td></tr>
+<tr><td data-label="素材">職業例</td><td data-label="拘束度 B">高い</td><td data-label="第三者">顧客・部下・家族に及ぶ</td><td data-label="主に問われる条件">V 、 K 、 S のすべて</td><td data-label="有効な調整">物差しの補完と見直し。評価の及ばない関わりを保つ</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec6-2"><span class="ntag">6.2</span>拘束度が調整の手段を決める</h3>
+<p>五つの素材を通じて見えるのは、 B が、有効な調整の手段の種類を決めることである。 B が低いとき、行為者は、活動から容易に離れられるので、距離の調整は個人の工夫で足りる。 B が中程度のとき、まず問われるのは、その評価が、自分の目的に至る関門か否かである。関門でないなら、評価に合わせる理由は弱い。関門であるなら、評価基準への適応は、技術の習得として是認されやすい。数学例で、解法をパターンとして整理することが、本人の好む抽象化と地続きであるように、適応が核と接続する場合もある。</p>
+<p>B が高いとき、離脱が難しいため、個人による調整だけでは足りない。職業例の人物は、評価のない場所でも同じ熱意で行動したかという問いに否と答え、また、入社の後輩に二代続けて先を越された事実を、誰にも口にしたことがない。口にすれば、何かがみっともなくなると感じるからである。これらは、 K の欠如と、自己価値が地位に随伴していること、すなわち S の欠如の兆候として読める。しかし、より重要なのは、 V が破れうる構造である。人物は、同期の課長が、高額の契約を勧めようとした部下を止め、課の目標を逃したとき、「お客様のためだと言うなら、数字で示せ」と問いただした。この問いは、物差しを目的そのものと取り違えている。物差しに忠実であるほど、目的から離れうるのである。</p>
+
+<h3 id="sec6-3"><span class="ntag">6.3</span>評価する側の責任</h3>
+<p>職業例は、三項構造の別の側面を示す。人物は、評価される行為者 A であると同時に、部下に対する物差し M を運用する評価者 E でもある。評価を得るための行動の是非を、評価される側にだけ問うのは、片手落ちである。物差しを設計し運用する側は、 V が保たれるよう、物差しを維持する責任を負う。</p>
+<p>T2 から、その方向が示唆される。 B が高いほど物差しが歪むなら、評価の帰結を軽くするか、指標を一つに絞らず、複数の観点から補うことが考えられる。たとえば、手続きへの適合と、実質的な適合を分けて測る。契約の件数とともに、顧客の側の評価を物差しに含める。これらは筆者の推論であり、効果は検証されていない。評価される側にできる調整と、評価する側にできる調整は、補い合うものである。</p>
+
+<h2 id="sec7"><span class="gtag">7</span>検証可能な予測</h2>
+<p>モデルが科学的な理論として意味をもつには、反証可能な予測を導けなければならない。 T2 から T4 から、次の予測が得られる。それぞれ、予測が外れた場合は、対応する命題を修正するか、棄却する。</p>
+<table class="list">
+<tr><td>H1</td><td>同じ課題でも、評価の帰結が重く、離脱が難しい条件では、評価を統制として知覚する程度が高く、課題後の自由選択での継続が低い（ T2 ）。外れた場合、拘束度は、内発的動機づけに作用しない。</td></tr>
+<tr><td>H2</td><td>評価の指標を一つに絞った組織は、複数の指標を併用した組織より、指標と目的の乖離（たとえば、顧客の事後評価との差）が大きい（ T2 ）。外れた場合、指標の複数化は、歪みの抑制にならない。</td></tr>
+<tr><td>H3</td><td>評価がなくなった後も続けたい理由を、事前に答えられる者は、評価がなくなった後の活動の継続率が高い（ T3 ）。外れた場合、核の自己報告は、置換の予防にならない。</td></tr>
+<tr><td>H4</td><td>評価の及ばない活動を併せ持つ者は、低評価の後の自尊感情の変動が小さい（ T4 ）。外れた場合、活動の併存は、随伴の緩和にならない。</td></tr>
+<tr><td>H5</td><td>評価の反復的な獲得は、活動の理由の自己報告を、内発的な理由から、評価の獲得へと、時間とともに移す（ T3 ）。外れた場合、置換は一般的な過程ではない。</td></tr>
+</table>
+<p>これらの予測のうち、 H1 の方向は、セラソリらの結果 <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup> と整合的であり、 H4 の方向は、クロッカーとウルフの議論 <sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup> と整合的である。ただし、いずれも、本稿の命題を直接に検証した研究ではない。 H3 と H5 は、縦断的な研究を要し、既存の知見だけでは、方向すら判断できない。</p>
+
+<h2 id="sec8"><span class="gtag">8</span>結論と限界</h2>
+<h3 id="sec8-1"><span class="ntag">8.1</span>結論</h3>
+<p>本稿は、趣味、学生、職業の五つの素材を、物差し、行為者、宛先の三項構造に分解し、拘束度と置換過程を加えて、評価を得るための行動の標準モデルとして組み立て直した。結論は四点に整理できる。</p>
+<table class="list">
+<tr><td>①</td><td>評価を得るために行動することは、動機が不純であるという理由だけでは退けられない。「純粋さ」規範は、動機の水準だけを問題にしており、行為と結果の水準を落としている。</td></tr>
+<tr><td>②</td><td>是認の条件は二層に分かれる。他者に対する正当性は、物差しの整合で決まり、行為者自身の善は、核の独立と自己価値の非随伴で決まる。第一層が優先する。</td></tr>
+<tr><td>③</td><td>評価への適応は、時間とともに、技術的適応から置換へ進みうる。進みやすさは、拘束度に左右されると予想される。進んだ場合でも、距離の調整で戻る道がある。</td></tr>
+<tr><td>④</td><td>評価が第三者の利益に関わる場面では、動機の点検だけでは足りず、物差しの妥当性が決定的になる。その維持は、評価する側の責任でもある。</td></tr>
+</table>
+<p>実践上の目安として、二つの問いが得られる。評価が得られなかったとき、なお続けたい理由が手元に残っているか。評価が高まるとき、その活動の目的も実現されているか。前者は第二層を、後者は第一層を点検する。</p>
+
+<h3 id="sec8-2"><span class="ntag">8.2</span>限界と出典の確認状況</h3>
+<p>本稿には、四つの限界がある。第一に、モデルは単純化であり、 T2 から T4 は、実証されていない仮説である。第二に、五つの素材は架空であり、モデルの妥当性の根拠にはならない。第三に、置換が進んだかどうかは、外から確かめにくく、本人の自己点検に頼らざるをえない。第四に、本稿の参照する実証研究は、主に欧米の実験室や教育場面での知見であり、文化や場面の違いは検討していない。</p>
+<div class="note"><p>出典の確認状況（ 2026 年 12 月 20 日）。書誌情報（著者・題・誌名・巻号・頁・年）は、雑誌論文の全件を Crossref で確かめた。内容は、情報源ごとに次のとおり確かめた。マズローは公開された本文、キャンベルの定式は引用された原文で確かめた。デシら（ 1999 ）、アイゼンバーガーとキャメロン、ライアンとデシ（ 2000 ）、セラソリらは PubMed の要旨で確かめた。デシら（ 2001 ）とシュルツらは Crossref に載る要旨で、ライアンとデシ（ 2020 ）は Semantic Scholar に載る要旨で確かめた。ヴォランテは ERIC の要旨、アリストテレスは公開された英訳で確かめた。承認論は Stanford Encyclopedia of Philosophy の最新の改訂（ 2026 年 7 月 27 日）、ステビンスは Serious Leisure Perspective のサイトで確かめた。</p><p>確かめられなかったものもある。ヘーゲルとホネットの原典の本文は、承認論の整理で代替した。マッキンタイア、マートン、クロッカーとウルフは、本文を確かめておらず、書誌情報のみである。ニコルズとバーリナーは、他の文献一覧で存在を確かめただけである。図書目録のサイトが人間確認を求めたため、取得は打ち切った。ライアンとデシ（ 2000 ）の情報と統制の区別は、要旨に明示がなく、標準的な整理に基づく。</p></div>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1"><a href="#fnref-1-1">^</a> Maslow, A. H. (1943). A theory of human motivation. <em>Psychological Review</em>, 50(4), 370–396. <a href="https://doi.org/10.1037/h0054346">DOI</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Hegel, G. W. F. (1977). <em>Phenomenology of Spirit</em> (A. V. Miller, Trans.). Oxford University Press. （原著 1807 年）。第 4 章 A 節「自己意識の自立性と非自立性、支配と隷属」。</li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Honneth, A. (1995). <em>The Struggle for Recognition: The Moral Grammar of Social Conflicts</em> (J. Anderson, Trans.). Polity Press. （原著 1992 年）。</li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Iser, M. (2013). Recognition. <em>The Stanford Encyclopedia of Philosophy</em> （ 2026 年 7 月 27 日の改訂版）。 <a href="https://plato.stanford.edu/entries/recognition/">SEP</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> Deci, E. L., Koestner, R., &amp; Ryan, R. M. (1999). A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. <em>Psychological Bulletin</em>, 125(6), 627–668. <a href="https://doi.org/10.1037/0033-2909.125.6.627">DOI</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Eisenberger, R., &amp; Cameron, J. (1996). Detrimental effects of reward: Reality or myth? <em>American Psychologist</em>, 51(11), 1153–1166. <a href="https://doi.org/10.1037/0003-066X.51.11.1153">DOI</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Deci, E. L., Koestner, R., &amp; Ryan, R. M. (2001). Extrinsic rewards and intrinsic motivation in education: Reconsidered once again. <em>Review of Educational Research</em>, 71(1), 1–27. <a href="https://doi.org/10.3102/00346543071001001">DOI</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> Cerasoli, C. P., Nicklin, J. M., &amp; Ford, M. T. (2014). Intrinsic motivation and extrinsic incentives jointly predict performance: A 40-year meta-analysis. <em>Psychological Bulletin</em>, 140(4), 980–1008. <a href="https://doi.org/10.1037/a0035661">DOI</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> <sup><a href="#fnref-9-3">c</a></sup> Campbell, D. T. (1979). Assessing the impact of planned social change. <em>Evaluation and Program Planning</em>, 2(1), 67–90. <a href="https://doi.org/10.1016/0149-7189(79)90048-X">DOI</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> Nichols, S. L., &amp; Berliner, D. C. (2007). <em>Collateral damage: How high-stakes testing corrupts America's schools</em>. Harvard Education Press.</li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> Volante, L. (2004). Teaching to the test: What every educator and policy-maker should know. <em>Canadian Journal of Educational Administration and Policy</em>, (35). <a href="https://eric.ed.gov/?id=EJ848235">ERIC</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> MacIntyre, A. (1981). <em>After Virtue: A Study in Moral Theory</em>. University of Notre Dame Press. 第 14 章。</li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Aristotle. (n.d.). <em>Nicomachean Ethics</em> (W. D. Ross, Trans.). The Internet Classics Archive. 第 1 巻第 5 章。 <a href="https://classics.mit.edu/Aristotle/nicomachaen.1.i.html">Internet Classics Archive</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Stebbins, R. A. (n.d.). Basic concepts. <em>The Serious Leisure Perspective</em>. <a href="https://www.seriousleisure.net/concepts.html">SLP</a> （著者は 2026 年 5 月 4 日に逝去した。同サイトの告知による）。</li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Ryan, R. M., &amp; Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. <em>American Psychologist</em>, 55(1), 68–78. <a href="https://doi.org/10.1037/0003-066X.55.1.68">DOI</a></li>
+<li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> Ryan, R. M., &amp; Deci, E. L. (2020). Intrinsic and extrinsic motivation from a self-determination theory perspective: Definitions, theory, practices, and future directions. <em>Contemporary Educational Psychology</em>, 61, 101860. <a href="https://doi.org/10.1016/j.cedpsych.2020.101860">DOI</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Schultz, W., Dayan, P., &amp; Montague, P. R. (1997). A neural substrate of prediction and reward. <em>Science</em>, 275(5306), 1593–1599. <a href="https://doi.org/10.1126/science.275.5306.1593">DOI</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Merton, R. K. (1940). Bureaucratic structure and personality. <em>Social Forces</em>, 18(4), 560–568. <a href="https://doi.org/10.2307/2570634">DOI</a></li>
+<li id="ref-19">^ <sup><a href="#fnref-19-1">a</a></sup> <sup><a href="#fnref-19-2">b</a></sup> Crocker, J., &amp; Wolfe, C. T. (2001). Contingencies of self-worth. <em>Psychological Review</em>, 108(3), 593–623. <a href="https://doi.org/10.1037/0033-295X.108.3.593">DOI</a></li>
+</ol>
+<p class="endnote">※ 本稿は文献に基づく理論的考察であり、実証研究の知見と、哲学的な規範的主張、筆者の仮説を区別して述べている。素材はいずれも架空であり、特定の個人や組織の活動に対する助言や評価を断定するものではない。</p>
+</div>
+
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
