@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>社会主義と高水準の民主主義は両立しうるか――定義・指数・制度条件による検討</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  .lede > p { text-indent: 1em; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾(枠・角丸・影・罫線・見出し行の色)は、 table.data と table.cards にだけ付ける。
+     table.list などの装飾のない表は、打ち消しを書かずに済む。 :where() は、特異度を上げないために使う(幅 640px 以下の table.cards の規則が、これを上書きできるように) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
+  th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  table:where(.data, .cards) { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  table:where(.data, .cards) thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  table:where(.data, .cards) thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  table:where(.data, .cards) caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  table:where(.data, .cards) :is(th, td) { border-bottom: 1px solid var(--line); }
+  table:where(.data, .cards) tr:last-child > :is(td, th) { border-bottom: 0; }
+  table:where(.data, .cards) th { background: var(--box); font-weight: 700; }
+  table:where(.data, .cards) :is(td + td, th + th, th + td) { border-left: 1px solid var(--line); }
+  table:where(.data, .cards) tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字を大きくする(.92rem → 1.125rem 。18px)。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
+  table.list { font-size: 1.125rem; }
+  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
+  table.list td:first-child { width: 1%; white-space: nowrap; }
+
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)。
+     書き方は、このリポジトリの既存の記事が文書ごとに持っていた規則と同じ。 f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名。
+     下の「足した分」は、既存の規則にない部品(淡色・注記・必須の地、薄い線、破線、補助の文字) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: var(--accent-ink); }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: var(--accent-ink); }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* 足した分 */
+  svg .f-muted { fill: var(--muted); }
+  svg .f-soft { fill: var(--accent-soft); }
+  svg .f-note { fill: var(--note-bg); }
+  svg .f-must { fill: var(--must-bg); }
+  svg .s-thin { stroke-width: 1; }
+  svg .s-dash { stroke-dasharray: 6 4; }
+
+  /* 目次の番号とインデント : 章は記号の 1 、節は 1.1 、項は 1.1.1 。番号は自動連番が出す */
+  nav.toc > ol > li > ol a::before { content: counter(s) "." counter(t); flex: none; min-width: 2.4em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc > ol > li > ol > li { counter-reset: u; }
+  nav.toc > ol > li > ol > li > ol { padding-left: .4em; margin: .05em 0 .3em; font-size: .85rem; }
+  nav.toc > ol > li > ol > li > ol > li { counter-increment: u; margin: 0; }
+  nav.toc > ol > li > ol > li > ol a { padding: .18em .5em; color: var(--muted); }
+  nav.toc > ol > li > ol > li > ol a::before { content: counter(s) "." counter(t) "." counter(u); flex: none; min-width: 3.4em; font-size: .85em; text-align: right; }
+  nav.toc > ol > li > ol > li > ol a:hover, nav.toc > ol > li > ol > li > ol a.active { color: var(--accent); }
+  /* 番号を持たない章(前付など。 li.front)は、記号と番号を出さず、連番にも数えない */
+  nav.toc > ol > li.front { counter-increment: none; }
+  nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
+
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収まらないときは折り返す。
+     本文がずれないよう、帯が確保する高さは 3rem のままにし、増えた行は本文の上に重ねる。
+     上の負の余白は、 main の上の余白(56px 。幅 640px 以下は 40px)を打ち消して、帯を画面の上端に置くためのもの */
+  nav.crumb { position: sticky; top: 0; z-index: 20; height: 3rem; margin: -56px 0 1.6rem; }
+  nav.crumb ol { display: flex; flex-wrap: wrap; align-items: center; align-content: center; box-sizing: border-box; min-height: 3rem; margin: 0; padding: .35rem 0; list-style: none; line-height: 1.5; font-size: .85rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.crumb li { margin: 0; }
+  nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
+  nav.crumb a { text-decoration: none; }
+  nav.crumb a:hover { text-decoration: underline; }
+  nav.crumb li:last-child > * { font-weight: 700; }
+  /* 移動先が帯の下に隠れないようにする(帯の高さに合わせた値は breadcrumb.js が設定する。これは JS が動かないときの値) */
+  h2, h3, h4, .refs li, sup[id] { scroll-margin-top: 4rem; }
+  @media (max-width: 640px) { nav.crumb { margin-top: -40px; } }
+  @media print { nav.crumb { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<nav class="crumb" aria-label="パンくずリスト">
+<ol>
+<li><a href="index.html">ホーム</a></li>
+<li><a href="#">社会主義と民主主義</a></li>
+</ol>
+</nav>
+<p class="kicker">政治哲学・比較政治学ノート</p>
+<h1>社会主義と高水準の民主主義は両立しうるか<br>――定義・指数・制度条件による検討</h1>
+<p class="subtitle">Socialism and High Democracy Scores: An Analysis of Definitions, Measures, and Institutional Conditions</p>
+<div class="lede">
+<p>社会主義でありながら、高い民主主義指数を維持する国家は実現できるのか。本稿はこの問いを、論理学・政治学・心理学・哲学の知見を使って検討する。</p>
+<p>結論は次のとおりである。両立は論理的には排除されない。社会主義政党の政権や憲法上の宣言という意味なら、先例もある。しかし生産手段の社会化を経済の中心に据え、高い指数を長く保った国は、本稿の検討した範囲では確認できなかった。実現を目指すには、政権が経済資源を裁量で使えない制度と、社会化の方針を次の選挙で覆せる余地が必要になる。そのため「社会主義であり続けること」は、民主主義の側からは保証できない。</p>
+</div>
+<div class="meta"><p><strong>【方法と限界】</strong>本稿は文献と公開資料による定性的な検討である。事例の事実関係の多くは、三次資料である Wikipedia 英語版に依拠した。学術論文は書誌情報の実在を確かめた。一部は抄録も確かめたが、本文は通読していない。書籍の主張は、一般に知られる要約による。事例は網羅的ではなく、指数の統計分析もしていない。制度条件の表は本稿の提案であり、実証されたものではない。</p></div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">はじめに</a></li>
+<li><a href="#sec2">問いの組み立て</a>
+<ol>
+<li><a href="#sec2-1">社会主義の三水準</a></li>
+<li><a href="#sec2-2">高い指数を「維持する」とは</a></li>
+<li><a href="#sec2-3">四つの命題を区別する</a></li>
+</ol>
+</li>
+<li><a href="#sec3">指数は何を測るか</a>
+<ol>
+<li><a href="#sec3-1">尺度に組み込まれた所有の権利</a></li>
+<li><a href="#sec3-2">現在の指数が示すこと</a></li>
+</ol>
+</li>
+<li><a href="#sec4">政治学の理論と事例</a>
+<ol>
+<li><a href="#sec4-1">理論の対立</a></li>
+<li><a href="#sec4-2">事例の検討</a></li>
+</ol>
+</li>
+<li><a href="#sec5">権威主義へ傾く仕組み</a>
+<ol>
+<li><a href="#sec5-1">競争の土俵</a></li>
+<li><a href="#sec5-2">敗者が従う条件</a></li>
+</ol>
+</li>
+<li><a href="#sec6">心理学から見た危険</a>
+<ol>
+<li><a href="#sec6-1">道徳的確信と手続き</a></li>
+<li><a href="#sec6-2">自陣営の違反への寛容</a></li>
+<li><a href="#sec6-3">失う側の重み</a></li>
+</ol>
+</li>
+<li><a href="#sec7">哲学から見た両立の条件</a>
+<ol>
+<li><a href="#sec7-1">正義の構想としての自由な社会主義</a></li>
+<li><a href="#sec7-2">覆せることと、維持すること</a></li>
+</ol>
+</li>
+<li><a href="#sec8">結論と制度条件</a>
+<ol>
+<li><a href="#sec8-1">危険と対策</a></li>
+<li><a href="#sec8-2">問いへの答え</a></li>
+</ol>
+</li>
+<li><a href="#sec9">日本の政党への含意</a></li>
+<li><a href="#sec10">おわりに</a></li>
+</ol>
+</nav>
+<h2 id="sec1"><span class="gtag">1</span> はじめに</h2>
+<p>20 世紀に社会主義国を名乗った国の代表は、ソビエト連邦、中華人民共和国、東欧諸国である。これらはいずれも、一つの党が権力を独占した。そのため、社会主義は権威主義と切り離せないという理解が広い。</p>
+<p>他方、選挙と議会を通じて社会主義を目指すと公言する政党もある。その約束は実現できるのか。ここで問うのは、民主的に政権を「取れるか」だけではない。社会主義の仕組みを持ちながら、高い水準の民主主義を「維持できるか」である。</p>
+<p>この問いは、言葉の範囲と証拠の扱いを決めなければ答えられない。同じ事実を見て「実例がある」とも「一つもない」とも言えてしまうからである。そこで本稿は、まず問いを組み立て直す。次に指数と事例を調べ、権威主義へ傾く仕組みを政治学と心理学から検討する。最後に、何を守れば両立と呼べるかを哲学の議論で確かめる。</p>
+<h2 id="sec2"><span class="gtag">2</span> 問いの組み立て</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span> 社会主義の三水準</h3>
+<p>本稿は社会主義を、表 1 の三水準に区別する。水準が上がるほど、社会の仕組みの変更は深くなる。</p>
+<table class="cards">
+<caption>表 1 : 本稿における社会主義の三水準</caption>
+<thead><tr><th>水準</th><th>内容</th><th>代表的な形</th></tr></thead>
+<tbody>
+<tr><td data-label="水準">I 　政権の理念</td><td data-label="内容">社会主義を掲げる政党が政権を担う。経済の基本は市場と私有のまま。</td><td data-label="代表的な形">社会民主主義政権、議会内の共産党政権</td></tr>
+<tr><td data-label="水準">II 　憲法の宣言</td><td data-label="内容">憲法が社会主義を国の性格や目標として掲げる。経済の実態は問わない。</td><td data-label="代表的な形">前文や基本原則の文言</td></tr>
+<tr><td data-label="水準">III 　経済の社会化</td><td data-label="内容">主要な生産手段の公有や協同所有が、経済の中心を占める。</td><td data-label="代表的な形">国有企業と集団農場を基軸とする経済、労働者所有の経済</td></tr>
+</tbody>
+</table>
+<p>日常の議論で社会主義国と呼ばれるのは、多くの場合、水準 III である。水準 I の成功例を示しても、水準 III で民主主義を保てる証拠にはならない。</p>
+<h3 id="sec2-2"><span class="ntag">2.2</span> 高い指数を「維持する」とは</h3>
+<p>民主主義の指数には、測り方の異なる複数のものがある。 Economist Intelligence Unit （ EIU ）の指数は、 10 点満点で 8 を超える国を「完全な民主主義」に分類する <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。 Freedom House は政治的権利と市民的自由を採点し、「自由」「部分的に自由」「不自由」に分ける <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。 V-Dem は、民主主義を選挙や自由などの構成要素に分けて測る <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。</p>
+<p>本稿では「高い指数」を、 EIU なら 8 以上に相当する水準とする。「維持する」は、政権交代の可能性が保たれたまま、複数回の選挙を経てその水準にとどまることを指す。選挙を一度開いただけでは、条件を満たさない。</p>
+<h3 id="sec2-3"><span class="ntag">2.3</span> 四つの命題を区別する</h3>
+<p>「両立できるか」という問いには、性質の違う命題が混ざっている。表 2 に分けて示す。</p>
+<table class="cards">
+<caption>表 2 : 区別すべき四つの命題と、それを決める証拠</caption>
+<thead><tr><th>命題</th><th>主張の中身</th><th>支持・反駁に必要なもの</th></tr></thead>
+<tbody>
+<tr><td data-label="命題">可能性</td><td data-label="主張の中身">両立する社会を矛盾なく記述できる</td><td data-label="支持・反駁に必要なもの">定義の点検。反駁には矛盾の指摘が要る</td></tr>
+<tr><td data-label="命題">実例</td><td data-label="主張の中身">両立した国が実際にあった</td><td data-label="支持・反駁に必要なもの">一例あれば支持される</td></tr>
+<tr><td data-label="命題">安定性</td><td data-label="主張の中身">両立が長く続きやすい</td><td data-label="支持・反駁に必要なもの">多数の事例の比較と、因果の仕組みの説明</td></tr>
+<tr><td data-label="命題">必然的な非両立</td><td data-label="主張の中身">社会主義は必ず権威主義になる</td><td data-label="支持・反駁に必要なもの">反例が一つあれば反駁される。事例の多さだけでは証明されない</td></tr>
+</tbody>
+</table>
+<p>この区別をすると、よくある二つの誤りが避けられる。一つは「ソ連型は権威主義だった。だから社会主義は必ず権威主義になる」という推論である。過去の事例の共通点は、必然性の証明にはならない。もう一つは「必ずそうなるとは言えない。だから実現できる」という推論である。矛盾がないことは、実際に到達して続けられることを意味しない。</p>
+<p>定義の操作にも注意が要る。一党支配を社会主義の定義に含めれば、両立は定義により不可能になる。逆に、権威主義化した国をすべて「本当の社会主義ではなかった」と除けば、反例はなくなる。前者は、評価を言葉の定義に忍び込ませる「説得的定義」に近い <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。後者は、反例が出るたびに範囲を狭める「真のスコットランド人はそんなことをしない」という型の論法である <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。本稿は、結果を見る前に水準を定め、途中で変えない。</p>
+<p>事例が少ないことも推論を制約する。深い社会化を選挙で目指した国はわずかである。少数事例の比較から強い因果関係を引き出すことには、方法論上の批判がある <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。「もしクーデタがなければ」のような反事実の推論は、事例研究では避けられない。ただし、その想定の根拠を示して吟味する必要がある <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。</p>
+<h2 id="sec3"><span class="gtag">3</span> 指数は何を測るか</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 尺度に組み込まれた所有の権利</h3>
+<p>両立を問う前に、尺度の中身を見る必要がある。 Freedom House の評価項目の一つ（ G2 ）は、財産を所有し私企業を起こす権利が、国家や他の主体に不当に妨げられないかを問う <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。 V-Dem の「法の下の平等と個人の自由」の指数にも、安定した財産権が含まれる <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。</p>
+<p>つまり、私企業の設立を広く禁じる形の社会主義は、これらの尺度では点を失う。指数は経済体制に対して、完全に中立ではない。</p>
+<p>ただし、その重みは大きくない。 Freedom House は 25 の指標を各 0 点から 4 点で採点し、合計は 100 点になる <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 。 G2 が仮に 0 点でも、直接の減点は 4 点である。高い指数との衝突は、この項目だけでは決まらない。大きく響くのは、言論、結社、選挙、法の支配の項目が連動して下がる場合である。なお G2 は、恣意的な収用を受けず、収用には十分な補償があるかも問う。社会化の手続きが法と補償に基づくかは、点数に関わる。</p>
+<h3 id="sec3-2"><span class="ntag">3.2</span> 現在の指数が示すこと</h3>
+<p>図 1 は、体制や憲法で社会主義を掲げる国の指数を並べたものである。比較のため、公有部門の大きい市場経済であるノルウェーと、社会民主主義の政権が長かったスウェーデンも置いた。</p>
+<figure>
+<svg viewBox="0 0 560 434" role="img" aria-label="憲法や体制で社会主義を掲げる国のうち、指数8以上はポルトガルだけで、一党支配の国はいずれも3未満である">
+<line class="s-red s-dash nf" x1="438" y1="28" x2="438" y2="418"/>
+<text class="f-red" x="438" y="20" text-anchor="middle" font-size="15">8.00 （完全な民主主義）</text>
+<text class="f-ink" x="142" y="57" text-anchor="end" font-size="16">ノルウェー</text>
+<rect class="f-muted" x="150" y="42" width="353.2" height="20" rx="3"/>
+<text class="f-ink" x="509.2" y="57" font-size="15">9.81</text>
+<text class="f-ink" x="142" y="91" text-anchor="end" font-size="16">スウェーデン</text>
+<rect class="f-muted" x="150" y="76" width="336.6" height="20" rx="3"/>
+<text class="f-ink" x="492.6" y="91" font-size="15">9.35</text>
+<text class="f-ink" x="142" y="125" text-anchor="end" font-size="16">ポルトガル</text>
+<rect class="f-accent" x="150" y="110" width="298.1" height="20" rx="3"/>
+<text class="f-ink" x="454.1" y="125" font-size="15">8.28</text>
+<text class="f-ink" x="142" y="159" text-anchor="end" font-size="16">インド</text>
+<rect class="f-accent" x="150" y="144" width="250.6" height="20" rx="3"/>
+<text class="f-ink" x="406.6" y="159" font-size="15">6.96</text>
+<text class="f-ink" x="142" y="193" text-anchor="end" font-size="16">スリランカ</text>
+<rect class="f-accent" x="150" y="178" width="236.5" height="20" rx="3"/>
+<text class="f-ink" x="392.5" y="193" font-size="15">6.57</text>
+<text class="f-ink" x="142" y="227" text-anchor="end" font-size="16">ネパール</text>
+<rect class="f-accent" x="150" y="212" width="144.4" height="20" rx="3"/>
+<text class="f-ink" x="300.4" y="227" font-size="15">4.01</text>
+<text class="f-ink" x="142" y="261" text-anchor="end" font-size="16">ベトナム</text>
+<rect class="f-accent" x="150" y="246" width="94.3" height="20" rx="3"/>
+<text class="f-ink" x="250.3" y="261" font-size="15">2.62</text>
+<text class="f-ink" x="142" y="295" text-anchor="end" font-size="16">キューバ</text>
+<rect class="f-accent" x="150" y="280" width="92.9" height="20" rx="3"/>
+<text class="f-ink" x="248.9" y="295" font-size="15">2.58</text>
+<text class="f-ink" x="142" y="329" text-anchor="end" font-size="16">中国</text>
+<rect class="f-accent" x="150" y="314" width="80.6" height="20" rx="3"/>
+<text class="f-ink" x="236.6" y="329" font-size="15">2.24</text>
+<text class="f-ink" x="142" y="363" text-anchor="end" font-size="16">ラオス</text>
+<rect class="f-accent" x="150" y="348" width="61.6" height="20" rx="3"/>
+<text class="f-ink" x="217.6" y="363" font-size="15">1.71</text>
+<text class="f-ink" x="142" y="397" text-anchor="end" font-size="16">北朝鮮</text>
+<rect class="f-accent" x="150" y="382" width="38.9" height="20" rx="3"/>
+<text class="f-ink" x="194.9" y="397" font-size="15">1.08</text>
+</svg>
+<figcaption>図 1 　 EIU 民主主義指数（ 2025 年版、 10 点満点）。灰色の 2 か国は、比較のために置いた市場経済の国</figcaption>
+</figure>
+<p>一党支配の下で社会主義を掲げる中国・ベトナム・ラオス・キューバ・北朝鮮は、いずれも 3 未満である <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。一方、憲法に社会主義を掲げる国には幅がある。ポルトガルは 8.28 、インドは 6.96 、スリランカは 6.57 、ネパールは 4.01 である。文言だけでは、水準は決まらない。</p>
+<p>ノルウェーは 9.81 で首位にある <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。同国は 69 社を国が直接所有し、その従業員は 33 万 6 千人を超える <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。大きな公有と最高水準の指数は、同じ国で併存している。もっとも、同国の経済は私有が原則であり <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 、水準 III の例ではない。</p>
+<p>この図から、社会主義が指数を下げると結論することもできない。一党支配の国々は、所得、革命や戦争の経験、冷戦の経緯なども違う。並べた数値は現状の記述であって、因果の証明ではない。</p>
+<h2 id="sec4"><span class="gtag">4</span> 政治学の理論と事例</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 理論の対立</h3>
+<p>レーニンは議会制民主主義を資本家階級の支配の一形態とみなし、プロレタリアート独裁を主張した <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。カウツキーは、民主主義を欠いた社会主義はありえないと批判した <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。</p>
+<p>両立を疑う議論は、反対の立場からも出た。ハイエクは、中央で経済を計画するには目標を一つに定める必要があり、権力は強制へ向かうと論じた <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。リンドブロムは、民主的な政治体制はいずれも市場経済を伴ってきたと指摘した <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。ダールも、市場資本主義は民主主義に有利に働く一方、生む不平等によって民主主義を損なうと論じた <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。コルナイは、党の権力独占と国家所有が社会主義体制の中核で結びつくと分析した <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。</p>
+<p>これに対してシュンペーターは、民主主義を指導者が票を競って決定権を得る方法と定義し、条件がそろえば社会主義と両立しうるとした <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。</p>
+<p>ここでも論理の区別が役に立つ。「民主主義の国には市場経済があった」は、市場が民主主義の必要条件らしいという観察である。市場があれば民主主義になる、という意味ではない。また市場経済と私的所有は同じではない。公有企業や協同組合が市場で競う構想は、この観察だけでは退けられない。</p>
+<h3 id="sec4-2"><span class="ntag">4.2</span> 事例の検討</h3>
+<p>社会主義政党が選挙で政権を得て、手続きに従って退いた例はある。サンマリノでは共産党と社会党の連立が 1945 年から 1957 年まで政権を担い <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 、議会の多数を失った後の憲政危機を経て交代した <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。インドのケーララ州では 1957 年に共産党政権が成立し <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 、 1959 年に中央政府に罷免された <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。その後は政権交代を重ね、 2026 年の選挙でも共産党主導の政権が敗れた <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。キプロスでは左派政党 AKEL の指導者が 2008 年から 2013 年まで大統領を務め <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 、次の選挙では中道右派が勝った <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。</p>
+<p>英国の労働党政権は 1945 年から経済の約 2 割を国有化し <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 、その後の選挙で野党に回った。スウェーデンでは、企業の利潤の一部で株式を取得する労働者基金が 1982 年に始まった。所有を労働側へ徐々に移す構想である。大規模な反対運動を招き、 1991 年の保守勢力の勝利の後に廃止された。社会民主労働党が政権に戻っても、復活しなかった <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。</p>
+<p>憲法に社会主義を掲げた例もある。ポルトガルの 1976 年憲法は社会主義社会への道を開くことを掲げ、のちに改正を重ねた <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。インドは非常事態下の 1976 年に前文へ「社会主義」を加えた <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。ネパールの憲法は「社会主義志向」の国と定めている <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。</p>
+<p>一党制の政党が競争を受け入れた例もある。モンゴルの人民革命党は複数政党選挙に移行し、 1996 年の選挙で政権を失った <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 。モルドバの共産党も、 2009 年の再選挙で議会の過半数を失った <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。</p>
+<p>他方、途中で断たれた試みと、競争が失われた例がある。チリのアジェンデは 1970 年の大統領選挙で 36.6% の相対多数を得て <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 、主要産業の国有化を進めた。政府と議会の対立が深まり、 1973 年の軍事クーデタで政権は倒された <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 。チェコスロバキアの共産党は 1946 年の自由な選挙で 38% を得たが、 1948 年に権力を独占した <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> 。ニカラグアのサンディニスタは 1990 年の敗北で政権を引き渡した <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> 。しかし復帰後、 2021 年の選挙を前に有力な対立候補らを拘束した <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup> 。</p>
+<table class="cards">
+<caption>表 3 : 主な事例と判定</caption>
+<thead><tr><th>事例</th><th>水準</th><th>競争と交代</th><th>留保</th></tr></thead>
+<tbody>
+<tr><td data-label="事例">サンマリノ（ 1945–57 年）</td><td data-label="水準">I</td><td data-label="競争と交代">交代した</td><td data-label="留保">憲政危機を伴う</td></tr>
+<tr><td data-label="事例">インドのケーララ州</td><td data-label="水準">I</td><td data-label="競争と交代">交代を反復</td><td data-label="留保">主権国家ではない</td></tr>
+<tr><td data-label="事例">キプロス（ 2008–13 年）</td><td data-label="水準">I</td><td data-label="競争と交代">交代した</td><td data-label="留保">1 期のみ</td></tr>
+<tr><td data-label="事例">英国（ 1945–51 年）</td><td data-label="水準">I （部分的な国有化）</td><td data-label="競争と交代">交代した</td><td data-label="留保">市場経済が基本</td></tr>
+<tr><td data-label="事例">スウェーデンの労働者基金（ 1982–91 年）</td><td data-label="水準">III への部分的な一歩</td><td data-label="競争と交代">交代で廃止された</td><td data-label="留保">経済全体は社会化していない</td></tr>
+<tr><td data-label="事例">ポルトガル・インド・ネパール</td><td data-label="水準">II</td><td data-label="競争と交代">交代がある</td><td data-label="留保">指数は 8.28 から 4.01 まで開く</td></tr>
+<tr><td data-label="事例">モンゴル（ 1990–96 年）</td><td data-label="水準">III から移行</td><td data-label="競争と交代">交代した</td><td data-label="留保">経済は市場化へ向かった</td></tr>
+<tr><td data-label="事例">チリ（ 1970–73 年）</td><td data-label="水準">III を志向</td><td data-label="競争と交代">クーデタで中断</td><td data-label="留保">結末は検証できない</td></tr>
+<tr><td data-label="事例">ソ連型の諸国</td><td data-label="水準">III</td><td data-label="競争と交代">ない</td><td data-label="留保">一党支配</td></tr>
+</tbody>
+</table>
+<p>表 3 の限りで、交代の実績があるのは、私有と市場を基本とする経済が多い。社会化を経済の中心に据えたまま、競争的な選挙を長く続けた例は見当たらない。</p>
+<h2 id="sec5"><span class="gtag">5</span> 権威主義へ傾く仕組み</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span> 競争の土俵</h3>
+<p>実例の有無より重要なのは、何が競争を壊すかである。レヴィツキーとウェイは、不正や弾圧だけでなく、国家の制度・資源・報道への接近の偏りが民主的な競争を損なうと指摘した <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup> 。</p>
+<p>この偏りと公有の関係を示すのが、メキシコの研究である。グリーンによれば、長期支配政党は公的な資源を支持者への利益配分に使い、露骨な不正に頼らずに選挙を有利にした。支配を支える経済的な基盤が崩れると、競争の条件は公正に近づいた <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 。メキシコの与党は社会主義政党として扱われる事例ではない。それでも、国家が握る資源は、掲げる思想にかかわらず政権の武器になりうる。</p>
+<p>報道の所有も同じである。 97 か国を調べた研究では、政府による報道機関の所有は、政治的自由などを損なうという仮説と整合した <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> 。石油輸出と権威主義の関連を示し、国家の収入が税に頼らないことを経路の一つに挙げた研究もある <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup> 。ただしこの「資源の呪い」には、長期のデータで再検討して否定する反論がある <sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> 。</p>
+<p>ここから言えるのは、公有が直ちに権威主義を生むということではない。危険なのは、政権が経済資源を裁量で使えることである。ノルウェーの例は、公有が大きくても、経営の規律と政治の競争が保たれうることを示す <sup id="fnref-9-3"><a href="#ref-9">[9]</a></sup><sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 。</p>
+<h3 id="sec5-2"><span class="ntag">5.2</span> 敗者が従う条件</h3>
+<p>民主主義は、敗れた側が結果を受け入れて次を待つかぎり続く。プシェヴォスキは、この自己維持を均衡の問題として分析した <sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup> 。アセモグルとロビンソンは、民主主義が定着するのは、支配層に体制を覆す強い誘因がないときだとする。不平等の水準や経済の構造が、その条件に関わる <sup id="fnref-42-1"><a href="#ref-42">[42]</a></sup> 。</p>
+<p>大規模な社会化は、所有者にとって選挙で失うものを大きくする。この理論に従えば、急で広範な移行ほど、敗者の側から民主主義が壊される危険が高まる。社会主義の政権が専制化する場合だけでなく、反対派が体制を倒す場合も、両立の失敗である。チリはその可能性を考える材料になる。ただし、これ一例で因果は確定できない。</p>
+<p>社会主義の側にも制約がある。プシェヴォスキは、選挙で競う社会主義政党は労働者だけでは多数を得にくく、支持を広げるほど目標が薄まると分析した。投資を資本に頼るかぎり、急な改革も控えがちになる <sup id="fnref-43-1"><a href="#ref-43">[43]</a></sup> 。穏やかに進めれば民主主義は守りやすいが、社会主義には到達しにくい。これが選挙による道の板挟みである。</p>
+<h2 id="sec6"><span class="gtag">6</span> 心理学から見た危険</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span> 道徳的確信と手続き</h3>
+<p>平等や搾取の廃止は、支持者にとって道徳上の目標になりやすい。スキトカらの研究では、人が道徳的な確信を持つ問題では、事前の手続きの公正さの判断より、確信の強さが判断をよく予測した <sup id="fnref-44-1"><a href="#ref-44">[44]</a></sup> 。別の研究では、道徳的確信が強いほど、意見の違う相手を受け入れにくかった。意見の割れる集団では、解決の手続きを作ることも難しくなった <sup id="fnref-45-1"><a href="#ref-45">[45]</a></sup> 。</p>
+<h3 id="sec6-2"><span class="ntag">6.2</span> 自陣営の違反への寛容</h3>
+<p>グレアムとスヴォリックは、米国の有権者を対象にした実験などから、候補者の非民主的な行為より党派や政策を優先する人が多いことを示した。民主主義の原則を投票で優先する人は少数で、分極化が進むほどその傾向は弱まった <sup id="fnref-46-1"><a href="#ref-46">[46]</a></sup> 。</p>
+<h3 id="sec6-3"><span class="ntag">6.3</span> 失う側の重み</h3>
+<p>人は同じ大きさの利得より損失を重く受け止める傾向がある <sup id="fnref-47-1"><a href="#ref-47">[47]</a></sup> 。これを社会化に当てはめると、所有を失う側の抵抗は、得る側の支持より強くなると予想できる。これは本稿の推測であり、体制移行を対象にした検証ではない。</p>
+<p>以上の研究は、社会主義者に固有の欠点を示すものではない。反社会主義の側も、道徳的確信や党派心から違反を許しうる。また主な対象は米国の人々であり、他の社会への一般化には限界がある。制度の設計は、指導者や支持者の善意を前提にしてはならない、というのがここでの含意である。</p>
+<h2 id="sec7"><span class="gtag">7</span> 哲学から見た両立の条件</h2>
+<h3 id="sec7-1"><span class="ntag">7.1</span> 正義の構想としての自由な社会主義</h3>
+<p>ロールズは、自分の正義の原理を満たしうる体制として、財産所有の民主主義と、自由な（民主的な）社会主義を挙げた。指令経済を伴う国家社会主義は、基本的な自由を侵すとして退けた <sup id="fnref-48-1"><a href="#ref-48">[48]</a></sup> 。</p>
+<p>この議論は、基本的自由と政治的競争を備えた社会主義が、規範として整合的に構想できることを示す。ただし、そうした体制が到達できて安定するかまでは示さない。表 2 でいえば、可能性の支持であり、安定性の証明ではない。</p>
+<h3 id="sec7-2"><span class="ntag">7.2</span> 覆せることと、維持すること</h3>
+<p>ポパーは、流血なしに支配者を取り除ける制度を民主主義の要とみた <sup id="fnref-49-1"><a href="#ref-49">[49]</a></sup> 。この観点を政策に広げれば、重要な決定は後から覆せなければならない。</p>
+<p>ここに中心的な難問がある。社会化の中核を憲法で固定し、政権交代でも変えられなくすれば、社会主義は維持しやすい。しかし、有権者が決められる範囲は狭まる。固定しなければ、社会主義は多数が支持し続けるかぎりでしか続かない。スウェーデンの労働者基金は、民主的に作られ、民主的に廃止された <sup id="fnref-25-2"><a href="#ref-25">[25]</a></sup> 。</p>
+<p>基本的人権の保障のように、民主主義にも固定する事柄はある。したがって、どんな固定も非民主的だとは言えない。しかし固定する範囲を経済政策へ広げるほど、選挙の意味は小さくなる。</p>
+<p>ここから、問いの形を改める必要が出てくる。「社会主義であり、かつ民主的である国」は作りうる。しかし「民主的であれば、社会主義であり続ける国」は保証できない。社会主義は、制度で一度実現して終わるものではなく、選挙のたびに支持を得直す方針になる。</p>
+<h2 id="sec8"><span class="gtag">8</span> 結論と制度条件</h2>
+<h3 id="sec8-1"><span class="ntag">8.1</span> 危険と対策</h3>
+<p>ここまでの検討から、両立を崩す危険は次の四つにまとめられる。</p>
+<table class="list">
+<tr><td>①</td><td><strong>資源の偏り。</strong>現職が企業・雇用・融資・広告を裁量で配れるほど、野党は不利になる。</td></tr>
+<tr><td>②</td><td><strong>情報の支配。</strong>報道機関が政府の所有下に置かれると、有権者が政権を評価する材料が狭まる。</td></tr>
+<tr><td>③</td><td><strong>敗北の重さ。</strong>選挙で失うものが大きいほど、敗れた側が結果に従わない誘因が強まる。</td></tr>
+<tr><td>④</td><td><strong>規範の後回し。</strong>目的を道徳的に確信するほど、手続きの違反が許されやすくなる。</td></tr>
+</table>
+<p>危険に対応する制度条件を、表 4 に示す。これは理論と事例から導いた提案である。満たせば成功する、という保証ではない。</p>
+<table class="cards">
+<caption>表 4 : 両立のための制度条件（本稿の提案）</caption>
+<thead><tr><th>条件</th><th>対応する危険</th><th>確かめる問い</th></tr></thead>
+<tbody>
+<tr><td data-label="条件">所有の分散（協同所有、自治体所有、基金など）</td><td data-label="対応する危険">資源の偏り</td><td data-label="確かめる問い">雇用主と政府が同一でない職場が、どれだけあるか</td></tr>
+<tr><td data-label="条件">公有企業の独立した経営</td><td data-label="対応する危険">資源の偏り</td><td data-label="確かめる問い">政権が人事や融資先を直接決められるか</td></tr>
+<tr><td data-label="条件">報道・司法・選挙管理の独立</td><td data-label="対応する危険">情報の支配</td><td data-label="確かめる問い">政府を批判した側が不利益を受けないか</td></tr>
+<tr><td data-label="条件">漸進的な移行と、補償を伴う手続き</td><td data-label="対応する危険">敗北の重さ</td><td data-label="確かめる問い">一度の選挙の敗北で、生活の基盤を失う人がいるか</td></tr>
+<tr><td data-label="条件">社会化を元に戻せる設計</td><td data-label="対応する危険">敗北の重さ</td><td data-label="確かめる問い">次の政権が、通常の立法で変更できるか</td></tr>
+<tr><td data-label="条件">手続きの規則を事前に固定し、党内の異論を保障する</td><td data-label="対応する危険">規範の後回し</td><td data-label="確かめる問い">自陣営の違反を、支持者が批判できるか</td></tr>
+</tbody>
+</table>
+<p>これらの条件には代償がある。所有を分散し、独立した経営を保ち、元に戻せる設計にすれば、政府が経済を一つの計画で動かす力は弱まる。民主主義を守りやすい社会主義は、中央指令型の社会主義とは違う形になる。</p>
+<h3 id="sec8-2"><span class="ntag">8.2</span> 問いへの答え</h3>
+<p>「社会主義」と「実現」の意味を分けると、答えは表 5 のようになる。</p>
+<table class="cards">
+<caption>表 5 : 問いの意味ごとの答え</caption>
+<thead><tr><th>問いの意味</th><th>本稿の答え</th></tr></thead>
+<tbody>
+<tr><td data-label="問いの意味">社会主義政党の政権（水準 I ）と高い指数</td><td data-label="本稿の答え">実現できる。先例がある</td></tr>
+<tr><td data-label="問いの意味">社会主義の憲法上の宣言（水準 II ）と高い指数</td><td data-label="本稿の答え">実現できる。ポルトガルが一例。ただし文言は指数を保証しない</td></tr>
+<tr><td data-label="問いの意味">大きな公有をもつ市場経済と高い指数</td><td data-label="本稿の答え">実現できる。ノルウェーが一例。ただし通常は社会主義国と呼ばない</td></tr>
+<tr><td data-label="問いの意味">経済の社会化（水準 III ）と高い指数の持続</td><td data-label="本稿の答え">論理的には排除されない。持続した実例は確認できず、安定性は未証明</td></tr>
+<tr><td data-label="問いの意味">社会主義が必ず続くことを保証した民主主義</td><td data-label="本稿の答え">制度では保証できない。有権者の選択に依存する</td></tr>
+</tbody>
+</table>
+<div class="point"><p>社会主義と高水準の民主主義の両立は、不可能だと証明されてもいないし、実現できると実証されてもいない。可能性があるのは、経済の力を政権に集中させず、敗れれば退き、社会化の方針を覆される危険を引き受ける社会主義である。</p></div>
+<p>この答えは、次のような証拠が現れれば改める。水準 III の経済を持つ国が、複数回の政権交代を経て指数 8 以上を保てば、安定性の判断は肯定へ動く。条件を備えた移行がくり返し専制化するなら、否定へ動く。</p>
+<h2 id="sec9"><span class="gtag">9</span> 日本の政党への含意</h2>
+<p>日本共産党の綱領は、主要な生産手段の社会化を掲げる。同時に、議会制民主主義、反対党を含む複数政党制、政権交代制を「当然堅持する」と明記する。社会化の形は多様でありうるとし、市場経済を通じて社会主義に進むとする。旧ソ連の「官僚専制の体制」は誤りとして退ける <sup id="fnref-50-1"><a href="#ref-50">[50]</a></sup> 。表 1 では水準 III を目標とする立場である。</p>
+<p>綱領は、発達した資本主義国からの社会主義的変革を「新しい世界史的な課題」と述べる <sup id="fnref-50-2"><a href="#ref-50">[50]</a></sup> 。本稿が持続例を確認できなかったことと、整合する自己認識である。約束の実効性は文言だけでは測れず、表 4 の問いで具体化する必要がある。党内で異論や指導部の交代がどう扱われるかも、判断材料になる。本稿はその当否を検討していない。</p>
+<p>社会民主党の宣言が掲げるのは社会民主主義である <sup id="fnref-51-1"><a href="#ref-51">[51]</a></sup> 。生産手段の社会化を目標とする文書ではないため、本稿では水準 I に位置づける。</p>
+<h2 id="sec10"><span class="gtag">10</span> おわりに</h2>
+<p>社会主義と民主主義の両立という問いは、定義を選ぶだけで答えを先取りできてしまう。本稿は水準と命題を分けることで、実例がある部分と、まだ証明のない部分を切り分けた。</p>
+<p>残る課題は三つある。第一に、指数の時系列を使った体系的な比較である。第二に、労働者所有や協同組合を基軸にする経済の検討である。第三に、体制移行期の短い併存を詳しく調べることである。</p>
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> Wikipedia, “The Economist Democracy Index”. <a href="https://en.wikipedia.org/wiki/The_Economist_Democracy_Index">記事</a>（ Economist Intelligence Unit の指数。本稿は 2025 年版の値を引く）。</li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> Freedom House, “Freedom in the World Research Methodology”. <a href="https://freedomhouse.org/reports/freedom-world/freedom-world-research-methodology">公式サイト</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Lindberg, S. I., Coppedge, M., Gerring, J. and Teorell, J. (2014). V-Dem: A new way to measure democracy. <em>Journal of Democracy</em>, 25(3), 159–169. <a href="https://doi.org/10.1353/jod.2014.0040">DOI</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Stevenson, C. L. (1938). Persuasive definitions. <em>Mind</em>, 47(187), 331–350. <a href="https://doi.org/10.1093/mind/xlvii.187.331">DOI</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Flew, A. (1975). <em>Thinking about Thinking</em>. Fontana.</li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Lieberson, S. (1991). Small N’s and big conclusions. <em>Social Forces</em>, 70(2), 307–320. <a href="https://doi.org/10.2307/2580241">DOI</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Fearon, J. D. (1991). Counterfactuals and hypothesis testing in political science. <em>World Politics</em>, 43(2), 169–195. <a href="https://doi.org/10.2307/2010470">DOI</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> World Bank Data360, “Equality before the law and individual liberty index” (V-Dem, v2xcl_rol). <a href="https://data360.worldbank.org/en/indicator/VDEM_CORE_V2XCL_ROL">指標の説明</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> <sup><a href="#fnref-9-3">c</a></sup> U.S. Department of State, “2025 Investment Climate Statements: Norway”, Section 7. <a href="https://www.state.gov/reports/2025-investment-climate-statements/norway">公式サイト</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> レーニン（ 1918 ）『プロレタリア革命と背教者カウツキー』。</li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> カウツキー（ 1918 ）『プロレタリアートの独裁』。</li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Hayek, F. A. (1944). <em>The Road to Serfdom</em>. Routledge.</li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Lindblom, C. E. (1977). <em>Politics and Markets</em>. Basic Books.</li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Dahl, R. A. (1998). <em>On Democracy</em>. Yale University Press.</li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Kornai, J. (1992). <em>The Socialist System</em>. Princeton University Press. <a href="https://doi.org/10.1515/9780691228020">DOI</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> Schumpeter, J. A. (1942). <em>Capitalism, Socialism and Democracy</em>. Harper &amp; Brothers.</li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Wikipedia, “Sammarinese Communist Party”. <a href="https://en.wikipedia.org/wiki/Sammarinese_Communist_Party">記事</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Wikipedia, “Fatti di Rovereta”. <a href="https://en.wikipedia.org/wiki/Fatti_di_Rovereta">記事</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> Wikipedia, “1957 Kerala Legislative Assembly election”. <a href="https://en.wikipedia.org/wiki/1957_Kerala_Legislative_Assembly_election">記事</a></li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> Wikipedia, “E. M. S. Namboodiripad”. <a href="https://en.wikipedia.org/wiki/E._M._S._Namboodiripad">記事</a></li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> Wikipedia, “2026 Kerala Legislative Assembly election”. <a href="https://en.wikipedia.org/wiki/2026_Kerala_Legislative_Assembly_election">記事</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> Wikipedia, “Demetris Christofias”. <a href="https://en.wikipedia.org/wiki/Demetris_Christofias">記事</a></li>
+<li id="ref-23"><a href="#fnref-23-1">^</a> Wikipedia, “2013 Cypriot presidential election”. <a href="https://en.wikipedia.org/wiki/2013_Cypriot_presidential_election">記事</a></li>
+<li id="ref-24"><a href="#fnref-24-1">^</a> Wikipedia, “Attlee ministry”. <a href="https://en.wikipedia.org/wiki/Attlee_ministry">記事</a></li>
+<li id="ref-25">^ <sup><a href="#fnref-25-1">a</a></sup> <sup><a href="#fnref-25-2">b</a></sup> Wikipedia, “Employee funds”. <a href="https://en.wikipedia.org/wiki/Employee_funds">記事</a></li>
+<li id="ref-26"><a href="#fnref-26-1">^</a> Wikipedia, “Constitution of Portugal”. <a href="https://en.wikipedia.org/wiki/Constitution_of_Portugal">記事</a></li>
+<li id="ref-27"><a href="#fnref-27-1">^</a> Wikipedia, “Preamble to the Constitution of India”. <a href="https://en.wikipedia.org/wiki/Preamble_to_the_Constitution_of_India">記事</a></li>
+<li id="ref-28"><a href="#fnref-28-1">^</a> Wikipedia, “Constitution of Nepal”. <a href="https://en.wikipedia.org/wiki/Constitution_of_Nepal">記事</a></li>
+<li id="ref-29"><a href="#fnref-29-1">^</a> Wikipedia, “1996 Mongolian legislative election”. <a href="https://en.wikipedia.org/wiki/1996_Mongolian_legislative_election">記事</a></li>
+<li id="ref-30"><a href="#fnref-30-1">^</a> Wikipedia, “July 2009 Moldovan parliamentary election”. <a href="https://en.wikipedia.org/wiki/July_2009_Moldovan_parliamentary_election">記事</a></li>
+<li id="ref-31"><a href="#fnref-31-1">^</a> Wikipedia, “Salvador Allende”. <a href="https://en.wikipedia.org/wiki/Salvador_Allende">記事</a></li>
+<li id="ref-32"><a href="#fnref-32-1">^</a> Wikipedia, “1973 Chilean coup d’état”. <a href="https://en.wikipedia.org/wiki/1973_Chilean_coup_d%27%C3%A9tat">記事</a></li>
+<li id="ref-33"><a href="#fnref-33-1">^</a> Wikipedia, “1948 Czechoslovak coup d’état”. <a href="https://en.wikipedia.org/wiki/1948_Czechoslovak_coup_d%27%C3%A9tat">記事</a></li>
+<li id="ref-34"><a href="#fnref-34-1">^</a> Wikipedia, “1990 Nicaraguan general election”. <a href="https://en.wikipedia.org/wiki/1990_Nicaraguan_general_election">記事</a></li>
+<li id="ref-35"><a href="#fnref-35-1">^</a> Wikipedia, “Daniel Ortega”. <a href="https://en.wikipedia.org/wiki/Daniel_Ortega">記事</a></li>
+<li id="ref-36"><a href="#fnref-36-1">^</a> Levitsky, S. and Way, L. A. (2010). Why democracy needs a level playing field. <em>Journal of Democracy</em>, 21(1), 57–68. <a href="https://doi.org/10.1353/jod.0.0148">DOI</a></li>
+<li id="ref-37"><a href="#fnref-37-1">^</a> Greene, K. F. (2007). <em>Why Dominant Parties Lose: Mexico’s Democratization in Comparative Perspective</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511509803">DOI</a></li>
+<li id="ref-38"><a href="#fnref-38-1">^</a> Djankov, S., McLiesh, C., Nenova, T. and Shleifer, A. (2003). Who owns the media? <em>The Journal of Law and Economics</em>, 46(2), 341–382. <a href="https://doi.org/10.1086/377116">DOI</a></li>
+<li id="ref-39"><a href="#fnref-39-1">^</a> Ross, M. L. (2001). Does oil hinder democracy? <em>World Politics</em>, 53(3), 325–361. <a href="https://doi.org/10.1353/wp.2001.0011">DOI</a></li>
+<li id="ref-40"><a href="#fnref-40-1">^</a> Haber, S. and Menaldo, V. (2011). Do natural resources fuel authoritarianism? A reappraisal of the resource curse. <em>American Political Science Review</em>, 105(1), 1–26. <a href="https://doi.org/10.1017/S0003055410000584">DOI</a></li>
+<li id="ref-41"><a href="#fnref-41-1">^</a> Przeworski, A. (2005). Democracy as an equilibrium. <em>Public Choice</em>, 123(3–4), 253–273. <a href="https://doi.org/10.1007/s11127-005-7163-4">DOI</a></li>
+<li id="ref-42"><a href="#fnref-42-1">^</a> Acemoglu, D. and Robinson, J. A. (2006). <em>Economic Origins of Dictatorship and Democracy</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511510809">DOI</a></li>
+<li id="ref-43"><a href="#fnref-43-1">^</a> Przeworski, A. (1985). <em>Capitalism and Social Democracy</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9781139171830">DOI</a></li>
+<li id="ref-44"><a href="#fnref-44-1">^</a> Skitka, L. J. and Mullen, E. (2002). Understanding judgments of fairness in a real-world political context: A test of the value protection model of justice reasoning. <em>Personality and Social Psychology Bulletin</em>, 28(10), 1419–1429. <a href="https://doi.org/10.1177/014616702236873">DOI</a></li>
+<li id="ref-45"><a href="#fnref-45-1">^</a> Skitka, L. J., Bauman, C. W. and Sargis, E. G. (2005). Moral conviction: Another contributor to attitude strength or something more? <em>Journal of Personality and Social Psychology</em>, 88(6), 895–917. <a href="https://doi.org/10.1037/0022-3514.88.6.895">DOI</a></li>
+<li id="ref-46"><a href="#fnref-46-1">^</a> Graham, M. H. and Svolik, M. W. (2020). Democracy in America? Partisanship, polarization, and the robustness of support for democracy in the United States. <em>American Political Science Review</em>, 114(2), 392–409. <a href="https://doi.org/10.1017/S0003055420000052">DOI</a></li>
+<li id="ref-47"><a href="#fnref-47-1">^</a> Kahneman, D. and Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica</em>, 47(2), 263–291. <a href="https://doi.org/10.2307/1914185">DOI</a></li>
+<li id="ref-48"><a href="#fnref-48-1">^</a> Rawls, J. (2001). <em>Justice as Fairness: A Restatement</em>. Harvard University Press, §§41–42.</li>
+<li id="ref-49"><a href="#fnref-49-1">^</a> Popper, K. R. (1945). <em>The Open Society and Its Enemies</em>. Routledge.</li>
+<li id="ref-50">^ <sup><a href="#fnref-50-1">a</a></sup> <sup><a href="#fnref-50-2">b</a></sup> 日本共産党「日本共産党綱領」（ 2020 年 1 月 18 日改定）。 <a href="https://www.jcp.or.jp/activity/kouryo/">党公式サイト</a></li>
+<li id="ref-51"><a href="#fnref-51-1">^</a> 社会民主党「社会民主党宣言」。 <a href="https://sdp.or.jp/declaration/">党公式サイト</a></li>
+</ol>
+<p class="endnote">Web 資料の閲覧日は、いずれも 2026 年 12 月 23 日。本稿は特定の政党の支持や反対を目的としない。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+(function () {
+  /* パンくずリスト : 読んでいる章・節・項を追う。先頭の固定の項目(ホーム・文書の題)の後ろに足す */
+  var doc = document;
+  var crumb = doc.querySelector('nav.crumb');
+  if (!crumb) return;
+  var list = crumb.querySelector('ol');
+  var fixedCount = list.children.length;
+  var heads = doc.querySelectorAll('main h2, main h3, main h4');
+  var shown = [], ticking = false;
+
+  function label(h) {
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll('sup').forEach(function (s) { s.remove(); });
+    var tag = copy.querySelector('.gtag, .ntag'), num = '';
+    if (tag) { num = tag.textContent + ' '; tag.remove(); }
+    return num + copy.textContent.trim();
+  }
+  /* 見出し・参考文献の項目・脚注の参照と、それぞれの位置で帯に出る見出しの並び */
+  var targets = doc.querySelectorAll('main h2, main h3, main h4, main .refs li, main sup[id]');
+  var margins = [], paths = [], width = 0;
+
+  function render(path) {
+    while (list.children.length > fixedCount) list.removeChild(list.lastChild);
+    path.forEach(function (h) {
+      var li = doc.createElement('li'), el = doc.createElement(h.id ? 'a' : 'span');
+      if (h.id) el.href = '#' + h.id;
+      el.textContent = label(h);
+      li.appendChild(el);
+      list.appendChild(li);
+    });
+  }
+  /* 帯の高さは読んでいる位置で変わるので、移動先ごとに測り、帯に隠れない余白にする。幅が変わったら測り直す */
+  function fit() {
+    if (!crumb.clientWidth || crumb.clientWidth === width) return;
+    width = crumb.clientWidth;
+    var stack = [], path = [], margin = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], isHead = /^H[234]$/.test(t.tagName);
+      if (isHead) {
+        var depth = Number(t.tagName.charAt(1)) - 2;
+        stack.length = depth;
+        stack[depth] = t;
+        path = stack.filter(Boolean);
+      }
+      if (isHead || !margin) {
+        render(path);
+        margin = Math.ceil(list.getBoundingClientRect().height) + 16;
+      }
+      paths[i] = isHead ? path : null;
+      margins[i] = margin;
+      t.style.scrollMarginTop = margin + 'px';
+    }
+    shown = null;
+  }
+  function update() {
+    ticking = false;
+    fit();
+    var next = [];
+    for (var i = 0; i < heads.length; i++) {
+      var k = headIndex[i];
+      if (heads[i].getBoundingClientRect().top > margins[k] + 8) break;
+      next = paths[k];
+    }
+    if (shown && next.length === shown.length && next.every(function (h, i) { return h === shown[i]; })) return;
+    shown = next;
+    render(next);
+  }
+  var headIndex = Array.prototype.map.call(heads, function (h) { return Array.prototype.indexOf.call(targets, h); });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  /* #id を指定して開いた場合は、余白を設定してから移動し直す(再読み込みや「戻る」では、元の位置を保つ) */
+  fit();
+  var nav = window.performance && performance.getEntriesByType('navigation')[0];
+  if (location.hash && (!nav || nav.type === 'navigate')) {
+    var target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }
+  onScroll();
+})();
+</script>
+</body>
+</html>
