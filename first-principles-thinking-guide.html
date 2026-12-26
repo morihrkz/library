@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#00205b">
-<title>第一原理思考――あらゆる問題を解くための使い方</title>
+<title>第一原理思考――前提の点検と再構成の手順</title>
 <style>
 
   /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
@@ -20,6 +20,10 @@
     --line: #6b7480;     /* 罫線 */
     --box: #e9edf2;      /* 面 */
     --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
     /* 上の色から作る値 */
     --accent-ink: #fff;
     --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
@@ -36,19 +40,25 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
   /* 冒頭部 */
-  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: 1rem; letter-spacing: .22em; color: var(--muted); }
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
   h1 {
     font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
     background: linear-gradient(100deg, var(--text) 30%, var(--accent));
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; color: transparent;
   }
-  .subtitle { color: var(--muted); font-size: 1rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
   .lede {
     margin: 1.4em 0; padding: 1px 1.4em;
     background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
     border-radius: 14px; box-shadow: var(--shadow);
   }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
 
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
@@ -77,10 +87,17 @@
     border: 1px solid var(--line);
     scroll-margin-top: 20px;
   }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
   p { margin: .3em 0; }
   main > p:not([class]) { text-indent: 1em; }
   main > p:not([class]) + p:not([class]) { margin-top: 0; }
   main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  .lede > p { text-indent: 1em; }
   ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
   li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
@@ -90,29 +107,72 @@
   code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
   pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
   pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
 
-  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾のない表(table.list)は、打ち消しを書かずに済む */
+  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾(枠・角丸・影・罫線・見出し行の色)は、 table.data と table.cards にだけ付ける。
+     table.list などの装飾のない表は、打ち消しを書かずに済む。 :where() は、特異度を上げないために使う(幅 640px 以下の table.cards の規則が、これを上書きできるように) */
   table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
   th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  table:where(.data, .cards) { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  table:where(.data, .cards) thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  table:where(.data, .cards) thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  table:where(.data, .cards) caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  table:where(.data, .cards) :is(th, td) { border-bottom: 1px solid var(--line); }
+  table:where(.data, .cards) tr:last-child > :is(td, th) { border-bottom: 0; }
+  table:where(.data, .cards) th { background: var(--box); font-weight: 700; }
+  table:where(.data, .cards) :is(td + td, th + th, th + td) { border-left: 1px solid var(--line); }
+  table:where(.data, .cards) tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
   /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
   nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
-  .toc-title { font-weight: 700; font-size: 1rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
-  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: 1rem; line-height: 1.55; }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
   nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
   nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
   nav.toc > ol > li:first-child { margin-top: 0; }
   nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
   nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
   nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
-  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: 1rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
   nav.toc > ol > li > a::before {
     content: counter(s); flex: none; display: inline-grid; place-items: center;
     width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
     font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
   }
-  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
-  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
-  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+  @media (hover: hover) { nav.toc a:hover { background: var(--accent-soft); color: var(--accent); } }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
 
   /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
   #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
@@ -141,243 +201,407 @@
   /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
   table.list td:first-child { width: 1%; white-space: nowrap; }
 
-  /* 狭い画面(幅 640px 以下) */
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
     body { font-size: 16px; }
     main { padding: 40px 14px 100px; }
     nav.toc > ol { columns: 1; }
-    .fab { right: 8px; width: 34px; height: 34px; font-size: 1rem; background: rgba(255,255,255,.88); }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
     #top-btn { bottom: 10px; }
     #top-btn.show { opacity: .8; }
     .lede { padding: 1px 1em; }
     h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
     h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
   }
   @media print {
     body { background: #fff; color: #000; }
     main { padding: 0; max-width: none; }
     nav.toc, .fab, #progress { display: none !important; }
     h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
-    .lede, table { box-shadow: none; }
+    .box, .lede, table { box-shadow: none; }
   }
 
   /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)。
-     書き方は、このリポジトリの既存の記事が文書ごとに持っていた規則と同じ。
-     下の「足した分」は、既存の規則にない部品(淡色の地、薄い線、破線) */
+     書き方は、このリポジトリの既存の記事が文書ごとに持っていた規則と同じ。 f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名。
+     下の「足した分」は、既存の規則にない部品(淡色・注記・必須の地、薄い線、破線、補助の文字) */
   figure { margin: 1.2rem 0; }
   /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
   figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: var(--accent-ink); }
   svg .nf { fill: none; }
   svg .f-ink { fill: var(--text); }
-  svg .f-accent { fill: var(--accent); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
   svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: var(--accent-ink); }
   svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
   svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
   /* 足した分 */
+  svg .f-muted { fill: var(--muted); }
   svg .f-soft { fill: var(--accent-soft); }
+  svg .f-note { fill: var(--note-bg); }
+  svg .f-must { fill: var(--must-bg); }
   svg .s-thin { stroke-width: 1; }
   svg .s-dash { stroke-dasharray: 6 4; }
+
+  /* 目次の番号とインデント : 章は記号の 1 、節は 1.1 、項は 1.1.1 。番号は自動連番が出す */
+  nav.toc > ol > li > ol a::before { content: counter(s) "." counter(t); flex: none; min-width: 2.4em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc > ol > li > ol > li { counter-reset: u; }
+  nav.toc > ol > li > ol > li > ol { padding-left: .4em; margin: .05em 0 .3em; font-size: .85rem; }
+  nav.toc > ol > li > ol > li > ol > li { counter-increment: u; margin: 0; }
+  nav.toc > ol > li > ol > li > ol a { padding: .18em .5em; color: var(--muted); }
+  nav.toc > ol > li > ol > li > ol a::before { content: counter(s) "." counter(t) "." counter(u); flex: none; min-width: 3.4em; font-size: .85em; text-align: right; }
+  @media (hover: hover) { nav.toc > ol > li > ol > li > ol a:hover { color: var(--accent); } }
+  /* 番号を持たない章(前付など。 li.front)は、記号と番号を出さず、連番にも数えない */
+  nav.toc > ol > li.front { counter-increment: none; }
+  nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
+
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収まらないときは折り返す。
+     本文がずれないよう、帯が確保する高さは 3rem のままにし、増えた行は本文の上に重ねる。
+     上の負の余白は、 main の上の余白(56px 。幅 640px 以下は 40px)を打ち消して、帯を画面の上端に置くためのもの */
+  nav.crumb { position: sticky; top: 0; z-index: 20; height: 3rem; margin: -56px 0 1.6rem; }
+  nav.crumb ol { display: flex; flex-wrap: wrap; align-items: center; align-content: center; box-sizing: border-box; min-height: 3rem; margin: 0; padding: .35rem 0; list-style: none; line-height: 1.5; font-size: .85rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.crumb li { margin: 0; }
+  nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
+  nav.crumb a { text-decoration: none; }
+  nav.crumb a:hover { text-decoration: underline; }
+  nav.crumb li:last-child > * { font-weight: 700; }
+  /* 移動先が帯の下に隠れないようにする(帯の高さに合わせた値は breadcrumb.js が設定する。これは JS が動かないときの値) */
+  h2, h3, h4, .refs li, sup[id] { scroll-margin-top: 4rem; }
+  @media (max-width: 640px) { nav.crumb { margin-top: -40px; } }
+  @media print { nav.crumb { display: none; } }
 </style>
 </head>
 <body>
 <main>
+<nav class="crumb" aria-label="パンくずリスト">
+<ol>
+<li><a href="index.html">ホーム</a></li>
+<li><a href="#">第一原理思考</a></li>
+</ol>
+</nav>
 <p class="kicker">思考法・意思決定</p>
-<h1>第一原理思考<br>――あらゆる問題を解くための使い方</h1>
-<p class="subtitle">A Practical Guide to First-Principles Thinking</p>
+<h1>第一原理思考<br>――前提の点検と再構成の手順</h1>
+<p class="subtitle">A Practical Guide to First-Principles Reasoning: Auditing Assumptions and Rebuilding from Facts</p>
 <div class="lede">
-<p>多くの人は、まねをすることで問題を解決する。同じ問題に対して他の人がどう対処したかを見て、だいたい同じことをする。日常的な問題の多くでは、このやり方はうまくいき、時間も大きく節約できる。</p>
-<p>しかし、問題が難しいとき、新しいとき、行き詰まっているときには、うまくいかなくなる。誰かの答えをそのまま使うと、その答えの土台になっている前提まで、間違ったものを含めて丸ごと受け継いでしまう。第一原理思考とは、問題を「確かに真実だと分かっている少数の事実」まで分解し、そこから答えを組み立て直す習慣のことである。</p>
+<p>第一原理思考とは、借りてきた答えの前提を点検し、確かめの取れた事実から答えを組み立て直す手順である。手順は四つに整理できる。目標・前提・制約・原因に分解する。事実だけを使って組み直す。説明と小さな実験で確かめる。そして、この手間をかける価値がある問題かどうかを見きわめる。</p>
+<p>本稿は、この順に方法を説明する。先に断っておくと、第一原理思考は万能ではない。他人の実績をまねるほうが正確な場面もある。その境目も扱う。</p>
 </div>
 
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
 <ol>
-<li><a href="#sec1">模倣と推論</a></li>
-<li><a href="#sec2">第一原理とは何か</a></li>
-<li><a href="#sec3">事実と思い込み</a></li>
-<li><a href="#sec4">なぜを繰り返して底にたどり着く</a></li>
-<li><a href="#sec5">分解して考える</a></li>
-<li><a href="#sec6">本当の目標を見つける</a></li>
-<li><a href="#sec7">本当の制約と受け継いだ制約</a></li>
-<li><a href="#sec8">最小の形と比べる</a></li>
-<li><a href="#sec9">ゼロから組み立て直す</a></li>
-<li><a href="#sec10">やさしく説明する</a></li>
-<li><a href="#sec11">信じる前に試す</a></li>
-<li><a href="#sec12">使わないほうがいいとき</a></li>
-<li><a href="#sec13">実例：運動する時間がない</a></li>
-<li><a href="#sec14">実例：本当はいらなかった講座</a></li>
-<li><a href="#sec15">なぜ居心地が悪いのか</a></li>
-<li><a href="#sec16">どんな問題も 1 ページで分解する方法</a></li>
-<li><a href="#sec17">思い込みを壊す五つの質問</a></li>
+<li><a href="#sec1">借りた答えには前提がついてくる</a></li>
+<li><a href="#sec2">どこまで掘れば「底」なのか</a>
+<ol>
+<li><a href="#sec2-1">哲学が「始まり」と呼んだもの</a></li>
+<li><a href="#sec2-2">実務上の底は目的が決める</a></li>
+</ol>
+</li>
+<li><a href="#sec3">四つの対象を分解する</a>
+<ol>
+<li><a href="#sec3-1">目標を手段から切り離す</a></li>
+<li><a href="#sec3-2">事実と思い込みを仕分ける</a></li>
+<li><a href="#sec3-3">制約の出どころを確かめる</a></li>
+<li><a href="#sec3-4">原因をさかのぼる</a></li>
+</ol>
+</li>
+<li><a href="#sec4">事実から組み直す</a>
+<ol>
+<li><a href="#sec4-1">最小の形を描く</a></li>
+<li><a href="#sec4-2">ロケットの値段を分解した例</a></li>
+</ol>
+</li>
+<li><a href="#sec5">組み直した答えを疑う</a>
+<ol>
+<li><a href="#sec5-1">やさしく説明してみる</a></li>
+<li><a href="#sec5-2">小さく試す</a></li>
+</ol>
+</li>
+<li><a href="#sec6">1 枚の紙で通して使う</a>
+<ol>
+<li><a href="#sec6-1">書き出しの手順</a></li>
+<li><a href="#sec6-2">例 : 運動する時間がない</a></li>
+<li><a href="#sec6-3">例 : 資格がないと転職できない</a></li>
+</ol>
+</li>
+<li><a href="#sec7">使いどころと限界</a>
+<ol>
+<li><a href="#sec7-1">手間に見合う問題</a></li>
+<li><a href="#sec7-2">他人の実績が勝る場面</a></li>
+<li><a href="#sec7-3">基本的な問いの気まずさ</a></li>
+</ol>
+</li>
 </ol>
 </nav>
 
-<h2 id="sec1"><span class="gtag">1</span> 模倣と推論</h2>
-<p>意思決定にたどり着く方法は二つある。一つ目は模倣である。うまくいったように見えるので、他の人がしたことを自分もする方法だ。これは<strong>類推</strong>による推論と呼ばれる。二つ目は、自分の状況にある事実から出発し、そこから答えを導く方法である。これが<strong>第一原理</strong>から考えるということだ。</p>
+<h2 id="sec1"><span class="gtag">1</span> 借りた答えには前提がついてくる</h2>
+<p>こんな小話がよく語られる。ある人はハムを焼く前に、必ず両端を切り落としていた。理由を聞かれると、母がそうしていたからだと答えた。母に尋ねても答えは同じだった。最後に祖母が笑って言う。昔のオーブンの天板が小さく、丸ごとでは入らなかったのだ、と。</p>
+<p>実話として確かめられる話ではない。それでも、借りた答えの性質はよく表れている。受け継がれたのは切るという手順だけで、天板が小さいという理由は途中で落ちた。天板が大きくなっても、手順は残る。</p>
+<p>他人の解き方をまねる考え方は、類推による推論と呼ばれる。これに対して、自分の状況にある事実から答えを導くのが、第一原理からの推論である。起業家のイーロン・マスクは 2012 年の取材で、物理学は類推ではなく第一原理から考えることを教える、という趣旨を語っている <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。図 1 に二つの道筋を示す。</p>
 <figure>
-<svg viewBox="0 0 560 260" role="img" aria-label="問題から答えへ向かう道は、他の人をまねる破線の近道と、事実から組み立てる推論の曲線の二つがある">
-<text class="f-ink" x="60" y="34" text-anchor="middle" font-size="22">問題</text>
-<text class="f-ink" x="500" y="34" text-anchor="middle" font-size="22">答え</text>
-<circle class="f-bg s-ink" cx="60" cy="60" r="7"/>
-<circle class="f-bg s-ink" cx="500" cy="60" r="7"/>
-<line class="nf s-ink s-dash s-thin" x1="80" y1="60" x2="476" y2="60"/>
-<polygon class="f-ink" points="488,60 474,53 474,67"/>
-<text class="f-ink" x="280" y="44" text-anchor="middle" font-size="22">模倣</text>
-<path class="nf s-accent" d="M60 72 C 60 200, 500 200, 500 90"/>
-<polygon class="f-accent" points="500,76 493,92 507,92"/>
-<text class="f-accent" x="280" y="150" text-anchor="middle" font-size="22" font-weight="700">推論</text>
-<rect class="f-soft s-rule" x="40" y="206" width="480" height="38" rx="6"/>
-<text class="f-ink" x="280" y="232" text-anchor="middle" font-size="22" font-weight="700">事実</text>
+<svg viewBox="0 0 560 270" role="img" aria-label="類推は他人の答えを前提ごと持ってくる。第一原理思考は事実まで下りてから答えを組み立てる">
+<rect class="f-bg s-rule" x="12" y="20" width="150" height="52" rx="10"/>
+<text class="f-ink" x="87" y="53" text-anchor="middle" font-size="19">問題</text>
+<rect class="f-bg s-rule" x="398" y="20" width="150" height="52" rx="10"/>
+<text class="f-ink" x="473" y="53" text-anchor="middle" font-size="19">答え</text>
+<line class="nf s-ink s-dash" x1="166" y1="46" x2="384" y2="46"/>
+<polygon class="f-ink" points="396,46 382,39 382,53"/>
+<text class="f-ink" x="280" y="32" text-anchor="middle" font-size="18">類推 : 他人の答えを借りる</text>
+<text class="f-muted" x="280" y="72" text-anchor="middle" font-size="17">前提もついてくる</text>
+<path class="nf s-accent" d="M87 74 C 87 160, 110 224, 168 224"/>
+<polygon class="f-accent" points="180,224 166,217 166,231"/>
+<rect class="f-soft s-accent" x="182" y="198" width="196" height="52" rx="10"/>
+<text class="f-accent" x="280" y="231" text-anchor="middle" font-size="19" font-weight="700">確かめた事実</text>
+<path class="nf s-accent" d="M380 224 C 440 224, 473 160, 473 88"/>
+<polygon class="f-accent" points="473,75 466,90 480,90"/>
+<text class="f-accent" x="112" y="150" font-size="18">分解する</text>
+<text class="f-accent" x="448" y="150" text-anchor="end" font-size="18">組み立てる</text>
 </svg>
-<figcaption>図 1 　模倣と推論</figcaption>
+<figcaption>図 1 　類推と第一原理思考の道筋</figcaption>
 </figure>
-<p>図 1 に示すように、答えへの道は二つある。たとえば、両親も兄も会計士だからという理由で、進路を決める人を考えてみよう。その選択は、家族にとってうまくいったので安全に感じられる。だが、その人に本当に合っているのか、何が得意なのか、何を楽しめるのかは、誰も確かめていない。その選択は、考えた結果ではなく、まねした結果である。模倣は速く、たいていは問題ない。けれども、その理由を見えなくしてしまうため、それが自分にも当てはまるのかを判断できなくなる。</p>
-<p>「みんながそうしているから」という理由で自分も何かをしていると気づいたら、立ち止まって、その理由が自分にも本当に当てはまるかを確かめる。</p>
+<p>類推そのものは悪くない。日常の問題の大半では、まねるほうが速くて安全である。困るのは、難しい問題や新しい問題に行き当たったときだ。借りた答えがどの前提に乗っているのかを知らなければ、それが自分に当てはまるかを判定できない。では、前提をたどる作業は、どこで止めればよいのだろうか。</p>
 
-<h2 id="sec2"><span class="gtag">2</span> 第一原理とは何か</h2>
-<p>第一原理とは、これ以上分解できない事実のことである。これは、物事がふつうに行われているやり方や、誰かの意見に依存するものではない。二千年以上も前、アリストテレスは、第一原理を「何かが知られうるようになる、最初の基盤」として述べた。</p>
-<p>あなたが持つあらゆる信念は、その下に別の信念が支えている。それぞれが何に基づいているのかを問い続けていけば、やがてこれ以上は問えない、単に事実であるとしか言えないところにたどり着く。それがあなたにとっての第一原理である。その上にあるものはすべて、たとえ長いあいだ同じように行われてきたことであっても、見直す余地がある。</p>
-<p>問題について、自分が信じていることはすべて問い直してよい。ただし、最も下にある事実だけは例外とする。</p>
+<h2 id="sec2"><span class="gtag">2</span> どこまで掘れば「底」なのか</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span> 哲学が「始まり」と呼んだもの</h3>
+<p>「第一原理」の背景には、ギリシア語の「アルケー」（始まり、原理）がある。アリストテレスは『形而上学』でこの語の意味を列挙し、その一つに「ある事物が最初に知られうる出発点」を挙げた <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。例に引かれているのは、論証の出発点となる仮定である。知識には、そこから先を支える足場が要るという考えだ。</p>
+<p>17 世紀のデカルトは、この足場を手に入れる作法を述べた。『方法序説』の第一の規則は、明らかに真だと知らないものを真として受け入れないことである。第二の規則は、難問をできるだけ多くの部分に分けることだ <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。疑うことと分けること。現在の第一原理思考の骨組みは、この二つに重なる。</p>
 
-<h2 id="sec3"><span class="gtag">3</span> 事実と思い込み</h2>
-<p>多くの人が「知っている」と思っていることの大半は、事実ではなく、思い込みである。思い込みとは、確かめもせずに信じていることだ。内側では、思い込みは事実とまったく同じように感じられるため、見分けるのがとても難しい。</p>
-<p>たとえば、「自分は数学が苦手だ」と言う人がいる。その人は、その思い込みがどこから来たのかをたどると、 12 歳のときに一度テストで落第したことと、それを当時の先生に指摘された経験に行き着く。それ以降、数学のテストを受けたことは一度もない。つまり、「数学が苦手だ」というのは、子どものころの一度の結果という事実の上に築かれた思い込みであり、なぜか、その人にとっては当たり前のものになってしまっていたのだ。そして、その思い込みのせいで、自分で選べるはずの進路や仕事の多くを、静かにあきらめてきた。</p>
-<p>問題について、自分が信じていることをすべて書き出す。次に、それぞれの信念について、「事実」か「思い込み」かを記す。ただし、自分で確かめたものだけを事実として数える。</p>
+<h3 id="sec2-2"><span class="ntag">2.2</span> 実務上の底は目的が決める</h3>
+<p>ただし、仕事や生活の問題で、哲学の意味での究極の原理まで下りる必要はない。通勤の遅刻を考えるのに、時間とは何かを問う人はいない。本稿では、次の二つを満たすところを底とみなす。一つは、自分で確かめたか、信頼できる根拠で裏づけられていること。もう一つは、それ以上分けても判断が変わらないことである。これは筆者の整理であって、定説ではない。</p>
+<p>この意味の底は、目的によって深さが変わる。昼食の予算を立てるなら、店の価格表が底になる。飲食店を開くなら、価格は底ではない。材料費、家賃、人件費まで分ける必要がある。分解の相手は一つではないので、次章では対象を四つに分ける。</p>
 
-<h2 id="sec4"><span class="gtag">4</span> なぜを繰り返して底にたどり着く</h2>
-<p>問題の本質を素早く掘り下げる最も簡単な方法は、「なぜそうなるのか」を問い、その答えに対してさらに「なぜ」を問い、これを繰り返すことである。トヨタはこの方法を自社の工場で標準的に用い、「なぜ」を五回ほど繰り返せば、たいてい本当の原因にたどり着けるとして、これを「なぜを五回」というやり方で知られるようにした。</p>
-<figure>
-<svg viewBox="0 0 560 330" role="img" aria-label="仕事に遅刻する、家を出るのが遅い、鍵を探す、鍵の置き場所が決まっていない、の順に、なぜを問いながら原因をさかのぼる">
-<rect class="f-bg s-ink" x="130" y="8" width="300" height="44" rx="10"/>
-<text class="f-ink" x="280" y="37" text-anchor="middle" font-size="22">仕事に遅刻する</text>
-<line class="nf s-ink" x1="280" y1="52" x2="280" y2="78"/>
-<polygon class="f-ink" points="280,88 273,76 287,76"/>
-<text class="f-ink" x="300" y="76" font-size="22">なぜ？</text>
-<rect class="f-bg s-ink" x="130" y="90" width="300" height="44" rx="10"/>
-<text class="f-ink" x="280" y="119" text-anchor="middle" font-size="22">家を出るのが遅い</text>
-<line class="nf s-ink" x1="280" y1="134" x2="280" y2="160"/>
-<polygon class="f-ink" points="280,170 273,158 287,158"/>
-<text class="f-ink" x="300" y="158" font-size="22">なぜ？</text>
-<rect class="f-bg s-ink" x="130" y="172" width="300" height="44" rx="10"/>
-<text class="f-ink" x="280" y="201" text-anchor="middle" font-size="22">鍵を探す</text>
-<line class="nf s-ink" x1="280" y1="216" x2="280" y2="242"/>
-<polygon class="f-ink" points="280,252 273,240 287,240"/>
-<text class="f-ink" x="300" y="240" font-size="22">なぜ？</text>
-<rect class="f-soft s-accent" x="100" y="254" width="360" height="44" rx="10"/>
-<text class="f-accent" x="280" y="283" text-anchor="middle" font-size="22" font-weight="700">鍵の置き場所が決まっていない</text>
-</svg>
-<figcaption>図 2 　「なぜ？」を繰り返して原因をたどる</figcaption>
-</figure>
-<p>図 2 のように、ほとんど毎朝のように仕事に遅刻してしまう人を想像してみてほしい。なぜ遅刻するのだろうか？家を出るのが、予定より 10 分遅くなるからだ。では、なぜ家を出るのが遅くなるのだろうか？鍵や財布、社員証を探すのに、その 10 分を使ってしまうからだ。なぜ、それらを探すことになるのだろうか？それらが、毎晩ちがう場所に置かれてしまうからだ。本当の原因は、夜更かしや、だらしない性格ではない。鍵の置き場所が決まっていないことが原因であり、玄関の前にボウルを置くだけで、それは解決できる。</p>
-<p>問題が繰り返し起こるときは、その問題がなぜ起こるのかを問い、さらに自分の答えがなぜそうなるのかを問う。直接変えられることにたどり着いたら、そこで問いをやめる。</p>
+<h2 id="sec3"><span class="gtag">3</span> 四つの対象を分解する</h2>
+<p>問題の中には、性質の違うものが混ざっている。望んでいること、信じていること、縛られていること、起きていることの四つである。混ぜたまま考えると、問い方を誤る。順に、目標、前提、制約、原因として扱う。</p>
 
-<h2 id="sec5"><span class="gtag">5</span> 分解して考える</h2>
-<p>大きな問題は、ひとつのかたまりのままで考えると、なかなか手がつけられない。しかし、それをいくつかの小さな問題に分解すると、その一部はずっと考えやすくなる。</p>
-<p>2000 年代の初め、イーロン・マスクは火星にロケットを送ろうと考え、市場で既製品のロケットを買うと数千万ドルもかかることに気づいた。そこで彼は、ロケットは実際には何からできているのかを考えた。アルミニウム、チタン、鋼、炭素繊維、そして燃料である。そして、それらの材料を市場でいくらで買えるかを調べた。すると、答えは完成したロケットの販売価格の、およそ 2% だった。残りの価格は、材料そのものではなく、ロケットがこれまでどのように作られ、販売されてきたかに由来していたのだ。</p>
-<p>問題をいくつかの部分に分け、それぞれを個別に見て考える。多くの場合、最もコストがかかっている部分は、自分が最初に想像した部分とは別の場所にある。</p>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 目標を手段から切り離す</h3>
+<p>「人が欲しいのはドリルではなく穴だ」という言い回しがある。経営学者セオドア・レビットの言葉として広まったが、それより古い。調査サイト Quote Investigator によれば、早い例は 1942 年の米国の新聞広告に見つかる <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。</p>
+<p>言い回しの教えは単純である。手段を目標と取り違えると、選択肢が手段の中に閉じる。ドリルが目標なら、比べるのは機種と価格だけになる。壁に棚を付けることが目標なら、借りる、接着式の金具を使う、床置きの棚にする、という道が現れる。</p>
+<p>実践の方法は、解決策の名前を使わずに目標を一文で書くことだ。「アプリを作りたい」は手段を含んでいる。「問い合わせへの返事を当日中に届けたい」なら含んでいない。</p>
 
-<h2 id="sec6"><span class="gtag">6</span> 本当の目標を見つける</h2>
-<p>人は、手に入ると思っていたものと、実際に望んでいるものをごちゃ混ぜにして考えてしまうことがよくある。両者が混ざってしまうと、最初に思いついたような解決策ばかりを探すようになる。</p>
-<p>マーケティングには、こんな古い言い回しがある。人はドリルが欲しいのではなく、壁に穴を開けたいのだ、と。ドリルは、穴を開けるための一つの手段にすぎない。ドリルが欲しいと思っている人は、午後の時間をかけてさまざまなドリルを比較検討するだろう。</p>
-<p>穴を開けたいと考えている人が、接着剤付きのフックを使うか、近所の人からドリルを借りるかもしれない。そのとき、あなたが本当にしようとしているのは何かを問い直すことで、最初の発想では見えていなかった選択肢が開けてくる。</p>
-<p>解決策を探し始める前に、まず自分が本当に成し遂げたいことを、解決策には触れずに書き出してみる。</p>
-
-<h2 id="sec7"><span class="gtag">7</span> 本当の制約と受け継いだ制約</h2>
-<p>制約には、事実に基づくものと、習慣に基づくものがある。ある制約は、かつて誰かが理由があって設けたもので、もはやその理由が成り立たなくなっていても、誰も疑問を持たずに今も続いている、ということがよくある。</p>
-<p>ハムをオーブンに入れる前に、いつも両端を切り落としていた女性の話がある。娘がその理由をたずねると、母親も自分の母親も、ずっとそうしてきたからだと答えた。そこで、祖母に聞いてみると、祖母は笑いながら教えてくれた。昔使っていたオーブンの天板がハム全体には小さすぎたので、入るように端を切っていたのだと。こうして、 3 世代にわたって、一つの小さな天板のためのルールが受け継がれていたのだ。</p>
-<p>「これは昔からそうなっているから」という説明をされたときは、まず「誰が、なぜ最初にそう決めたのか」をたずねてみる。その理由がもはや当てはまらないなら、ルールもまた当てはまらないかもしれない。</p>
-
-<h2 id="sec8"><span class="gtag">8</span> 最小の形と比べる</h2>
-<p>役に立つ考え方の一つは、いま持っているものをゼロから作り直したとしたら、どのような、できるだけシンプルで安く、そして速い形になるかを考えてみることである。最小の形との差を見てみると、現在のやり方が、本当に必要だからではなく、単なる習慣として続いているだけの部分が、どれだけあるかが分かる。</p>
-<p>たとえば、毎週金曜日の午後に、 10 ページの週次報告書を書いている人のことを想像してみてほしい。報告書は何のためのものかをたずねると、上司がそれに含まれる三つの数字を見て、翌週の計画を立てているのだと分かる。最小の形は、その三つの数字だけなのだ。……版は三つの数字で、まとめるのに 20 分かかる。もう一方は、誰も読まない 3 時間の資料になる。</p>
-<p>時間やお金がたくさんかかることでも、その仕事に必要な、もっとも小さな姿まで分解してみる。そして、どうしてそれ以上のことをしているのかを問う。</p>
-
-<h2 id="sec9"><span class="gtag">9</span> ゼロから組み立て直す</h2>
-<p>問題を分解するのは、仕事の半分にすぎない。後の半分は、これまでと同じやり方をそのまままねするのではなく、集めた事実を使って、あらためて新しいやり方で組み立て直すことである。</p>
-<p>たとえば、ロケットの材料費はとても安いことに気づいたあと、イーロン・マスクはロケットをもっと安く買おうとはしなかった。彼は、原材料を自ら調達し、部品のほとんどを自社で作る会社、スペース X を立ち上げた。その後の数年で、同社は自らのロケットを打ち上げ、再び飛ばすことに成功する。これは、それまでのロケットメーカーが一度もやっていなかったことで、打ち上げ費用は他社のわずかな額にまで下がった。材料がずっと安かったことに変わりはない。変わったのは、ロケットを買うのではなく、作ることを選んだという点だ。既存のやり方でロケットを作るのではなく、ゼロから作り直したのである。</p>
-<p>事実がそろったら、他の人がやった順番をあとからなぞるのではなく、その事実だけを使って、自分なりの答えを設計してみる。</p>
-
-<h2 id="sec10"><span class="gtag">10</span> やさしく説明する</h2>
-<p>物事をやさしい言葉で説明できないときは、まだ十分に分かっていない可能性が高い。むずかしい言葉や専門用語は、理解が止まっている場所を隠してしまうことがよくある。</p>
-<p>物理学者のリチャード・ファインマンは、かつて学部 1 年生向けに、物理のむずかしいテーマで講義をするよう頼まれた。ところが数日後、彼は戻ってきて「うまく説明できない」と言った。内容を十分にかみ砕いて伝えられず、学生たちのレベルにまで落とし込めなかったのだ。つまり、まだ誰も本当に理解していなかったということである。ファインマンにとって、物事をやさしく説明できるかどうかは、本当に理解しているかを確かめる試金石だったのだ。</p>
-<p>その問題について何も知らない人に向けて、声に出してやさしく説明してみる。どこかでつまずいたり、もっと格好いい言葉を使いたくなったりしたら、まだ本当に理解できていない部分があるということだ。</p>
-
-<h2 id="sec11"><span class="gtag">11</span> 信じる前に試す</h2>
-<p>第一原理から導いた答えは、その土台となる事実が正しい限りでのみ、よい答えになる。もしその「事実」のどれかが思い込みだと分かったなら、その上に組み立てたものはすべて間違ってしまう。だからこそ、推論が正しかったかどうかを、注意深く確かめることが大切である。</p>
-<figure>
-<svg viewBox="0 0 540 240" role="img" aria-label="計画を小さく試し、うまくいけば本格実行へ、失敗したらやめる">
-<rect class="f-bg s-ink" x="10" y="98" width="100" height="44" rx="10"/>
-<text class="f-ink" x="60" y="127" text-anchor="middle" font-size="22">計画</text>
-<line class="nf s-ink" x1="110" y1="120" x2="156" y2="120"/>
-<polygon class="f-ink" points="168,120 154,113 154,127"/>
-<rect class="f-bg s-ink" x="170" y="98" width="130" height="44" rx="10"/>
-<text class="f-ink" x="235" y="127" text-anchor="middle" font-size="22">小さく試す</text>
-<line class="nf s-ink" x1="300" y1="108" x2="368" y2="58"/>
-<polygon class="f-ink" points="378,50 362,52 370,64"/>
-<text class="f-ink" x="290" y="76" text-anchor="end" font-size="22">うまくいく</text>
-<rect class="f-bg s-ink" x="380" y="26" width="140" height="44" rx="10"/>
-<text class="f-ink" x="450" y="55" text-anchor="middle" font-size="22">本格実行</text>
-<line class="nf s-accent" x1="300" y1="132" x2="368" y2="182"/>
-<polygon class="f-accent" points="378,190 362,188 370,176"/>
-<text class="f-accent" x="290" y="176" text-anchor="end" font-size="22">失敗</text>
-<rect class="f-soft s-accent" x="380" y="170" width="140" height="44" rx="10"/>
-<text class="f-accent" x="450" y="199" text-anchor="middle" font-size="22" font-weight="700">やめる</text>
-</svg>
-<figcaption>図 3 　小さく試してから進める</figcaption>
-</figure>
-<p>図 3 の流れで考えてみよう。たとえば、家でケーキを作って売れば生計を立てられると考えている人がいるとする。計算は慎重で、見込みも持っているが、そのすべては一つの信念の上に成り立っている。つまり、近所の人たちが 1 個 30 ドルで買ってくれるという信念だ。仕事を辞める前に、まず週末のマーケットで何度か、実際に売ってみることができる。もしまったく売れなければ、失うのは数回の週末と少しの収入だけだ。</p>
-<p>新しい計画の土台となる、最も重要な一つの信念を見つけ、それを本格的に実行する前に、小さく、手間をかけずに試してみる。</p>
-
-<h2 id="sec12"><span class="gtag">12</span> 使わないほうがいいとき</h2>
-<p>第一原理思考は、時間がかかり、手間も多い方法である。あらゆる決定でこれを行うのは現実的ではないし、日々の何気ないことにまねをするだけでも、たいていはうまくいく。たとえば、卵のゆで方について、根本から考え直す必要はない。</p>
-<p>手間をかける価値があるのは、次の三つの状況である。行き詰まっていて、いつものやり方では進めなくなったとき、取り消しが難しく影響の大きい決定をするとき、そして、周りの誰もが同じことをしているのに、その理由をはっきり説明できないときだ。こうした場合にかけた時間は、あとで何倍にもなって返ってくる。</p>
-<p>日々の小さな決定には、まずまねるという選択をとる。そして、行き詰まっているときや、リスクが大きいとき、あるいは多くのものが懸かっているときに、第一原理思考を使って深く考える。</p>
-
-<h2 id="sec13"><span class="gtag">13</span> 実例：運動する時間がない</h2>
-<p>マークは運動をしたいのだが、長時間働いており、時間がないと言う。彼の中では、運動をするとは、ジムに通い、そこまで車で行き、 1 回 1 時間のトレーニングを、週に 4 回行うことだ。それをこなせないため、結局何もしないでいる。</p>
-<p>計画を分解してみると、三つの思い込みに支えられていることが分かる。ジムが必要であること、 1 回に 1 時間が必要であること、そして週に 4 回が必要であることだ。実際のところ、その土台となる事実はずっと単純である。筋肉は……人は、少しずつ強くなる抵抗に向き合って働いているときによりたくましくなり、しばらく懸命に取り組んだときに心肺機能も向上する。どちらの事実も、ジムに通うことを求めてはいない。</p>
-<p>これらの事実から組み直したマークの案は、自宅で 1 回 20 分、週 3 回、そして最後の 1 回は少しだけ負荷を上げるというものだ。すでに持っている時間の中に収まり、しかも効果が期待できる。</p>
-
-<h2 id="sec14"><span class="gtag">14</span> 実例：本当はいらなかった講座</h2>
-<p>サラはカスタマーサービスの仕事をしており、マーケティングの分野に移りたいと考えている。まずはマーケティングの資格を取る必要があると思い、それには 4 万ドルの費用と 2 年の期間がかかり、長いあいだ貯めてきたお金を使うことになる。</p>
-<p>そこでサラは、マーケティングの求人情報を 30 件ほど読み、こうした職種で採用した人に話を聞いた。多くの求人に資格の記載はあったが、採用した人たちに実際に何を重視したかを尋ねると、そろって「顧客を呼び込めることの証明」だと答えた。資格は、そのことを示す一つの方法にすぎない。重要なのは資格そのものではないのだ。</p>
-<p>そこでサラは、地元の小さな店のために無料で小規模なマーケティングキャンペーンを行い、その結果を測定し、得られた成果を面接で示すことにした。費用は数か月の夜の時間だけで、 2 年と 4 万ドルをかけるよりもはるかに現実的だ。</p>
-
-<h2 id="sec15"><span class="gtag">15</span> なぜ居心地が悪いのか</h2>
-<p>誰もが当然と受け入れていることについて基本的な質問をすると、最初は物分かりが悪い人のように見えてしまう。会議で「なぜ私たちはこのやり方をしているの？」と尋ねると、当たり前のことを見落としているのではないかと、素朴に思われてしまうことがある。</p>
-<p>ここで多くの人は、立ち止まってしまう。質問そのものが間違っているからではなく、質問の見た目によってそう感じてしまうのだ。多くの場合、周りの人たちも答えを知らない。ただ、それまでのやり方を何となく踏襲しているだけで、まるでハムのある家庭のようなものだ。この気まずさは、多くの場合、本質的な問いに近づいているサインでもある。</p>
-<p>長いあいだ、誰も確認していないことをたずねてみよう。</p>
-<p>基本的な質問をするときは、少し気まずく感じてもかまわない。遠慮せずにたずねてみて、どれくらいの頻度で誰も答えを確認していないかに気づく。</p>
-
-<h2 id="sec16"><span class="gtag">16</span> どんな問題も 1 ページで分解する方法</h2>
-<p>問題は、頭の中で考えるよりも、紙の上で分解するほうが簡単である。紙に書き出せば、すべての思い込みを一度に見渡せるからだ。</p>
+<h3 id="sec3-2"><span class="ntag">3.2</span> 事実と思い込みを仕分ける</h3>
+<p>思い込みは、本人の内側では事実と同じ顔をしている。「自分は数学が苦手だ」という人を考える。たどってみると、根拠は 12 歳のときの 1 回のテストと、そのときの教師の一言だけかもしれない。事実は「当時その点を取った」ことであり、「苦手だ」は後から載せた解釈である。</p>
+<p>仕分けには、次の五つの問いが使える。</p>
 <table class="list">
-<tr><td>1</td><td>ページの一番上に、問題を 1 文で書く。</td></tr>
-<tr><td>2</td><td>その下に、問題について自分が考えていること（思い込み）を、 1 行に一つずつ書き出す。</td></tr>
-<tr><td>3</td><td>自分で確認していない思い込みを、すべて取り消し線で消す。</td></tr>
-<tr><td>4</td><td>残ったものに丸をつける。これが事実だ。</td></tr>
-<tr><td>5</td><td>丸をつけた事実だけを使って、問題を解く方法を三つ、異なるやり方で書き出す。</td></tr>
+<tr><td>①</td><td>どうしてそれが本当だと分かるのか。「みんなが言う」は根拠にならない。</td></tr>
+<tr><td>②</td><td>その考えはどこから来たのか。人、出来事、習慣のどれが起点かをたどる。</td></tr>
+<tr><td>③</td><td>それを信じると誰が得をするのか。得をする相手がいるなら、根拠を別の筋で確かめる。</td></tr>
+<tr><td>④</td><td>何が観察されたら、間違いだと認めるのか。答えがなければ、まだ検証できる形になっていない。</td></tr>
+<tr><td>⑤</td><td>逆が本当だとしたら、何が見えるはずか。</td></tr>
 </table>
+<p>⑤には実験の裏づけがある。ロードらは 1984 年の研究で、反対の可能性を考えるように促すと、判断の偏りが小さくなることを示した。「公平に判断せよ」と指示するより効果が大きかった <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。公平であろうとする心がけより、逆を具体的に考える作業のほうが役に立つといえる。</p>
 
-<h2 id="sec17"><span class="gtag">17</span> 思い込みを壊す五つの質問</h2>
-<p>あることが事実なのか、それとも思い込みなのか分からないときは、次の五つの質問が多くの場合、判断の助けになる。</p>
+<h3 id="sec3-3"><span class="ntag">3.3</span> 制約の出どころを確かめる</h3>
+<p>「できない」の理由には、種類がある。自然法則や物理的な条件は、交渉できない。法令や契約は、変えるのに手続きが要る。慣習は、理由が消えていれば、合意だけで変えられる。図 2 はこの仕分けを示す。</p>
+<figure>
+<svg viewBox="0 0 560 300" role="img" aria-label="制約は、自然の条件なら前提として受け入れ、法令や契約なら手続きで扱い、慣習なら理由を調べてから判断する">
+<rect class="f-bg s-ink" x="150" y="8" width="260" height="46" rx="10"/>
+<text class="f-ink" x="280" y="38" text-anchor="middle" font-size="19">その制約の出どころは？</text>
+<path class="nf s-ink" d="M280 54 V 84 M 94 84 H 466 M 94 84 V 110 M 280 84 V 110 M 466 84 V 110"/>
+<rect class="f-gray s-rule" x="12" y="112" width="164" height="50" rx="10"/>
+<text class="f-ink" x="94" y="143" text-anchor="middle" font-size="18">自然の条件</text>
+<rect class="f-gray s-rule" x="198" y="112" width="164" height="50" rx="10"/>
+<text class="f-ink" x="280" y="143" text-anchor="middle" font-size="18">法令・契約</text>
+<rect class="f-soft s-accent" x="384" y="112" width="164" height="50" rx="10"/>
+<text class="f-accent" x="466" y="143" text-anchor="middle" font-size="18" font-weight="700">慣習</text>
+<path class="nf s-ink" d="M94 162 V 196 M 280 162 V 196 M 466 162 V 196"/>
+<text class="f-ink" x="94" y="224" text-anchor="middle" font-size="18">前提にする</text>
+<text class="f-ink" x="280" y="224" text-anchor="middle" font-size="18">守りつつ</text>
+<text class="f-ink" x="280" y="248" text-anchor="middle" font-size="18">改正を求める</text>
+<text class="f-accent" x="466" y="224" text-anchor="middle" font-size="18" font-weight="700">理由を調べて</text>
+<text class="f-accent" x="466" y="248" text-anchor="middle" font-size="18" font-weight="700">から決める</text>
+</svg>
+<figcaption>図 2 　制約の出どころによる扱いの違い</figcaption>
+</figure>
+<p>慣習を扱うときには、順序が肝心である。作家チェスタトンは 1929 年の著作で、道を塞ぐ柵の話をした。用途が分からないから撤去しようと言う改革者には、まず用途を理解して戻ってこい、と答えるべきだという <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。理由が分からないことは、理由がないことを意味しない。</p>
+<p>ハムの小話は、この順序を踏んでいる。祖母に尋ねて天板という理由を知ったからこそ、切らなくてよいと判断できる。理由を調べずにやめていたら、それは別の思い込みに乗り換えただけである。</p>
+
+<h3 id="sec3-4"><span class="ntag">3.4</span> 原因をさかのぼる</h3>
+<p>繰り返し起こる問題には、「なぜ」を重ねる方法が知られている。トヨタ生産方式の大野耐一は、問題が起きるたびに「なぜ」を 5 回問うことを説いた <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。毎朝の遅刻なら、図 3 の実線のようにたどれる。</p>
+<figure>
+<svg viewBox="0 0 560 330" role="img" aria-label="遅刻の原因は、探し物と鍵の置き場所へたどれるが、就寝の遅さや電車の遅れという別の枝もありうる">
+<rect class="f-bg s-ink" x="30" y="8" width="280" height="46" rx="10"/>
+<text class="f-ink" x="170" y="38" text-anchor="middle" font-size="19">仕事に遅刻する</text>
+<line class="nf s-ink" x1="170" y1="54" x2="170" y2="88"/>
+<polygon class="f-ink" points="170,100 163,86 177,86"/>
+<rect class="f-bg s-ink" x="30" y="102" width="280" height="46" rx="10"/>
+<text class="f-ink" x="170" y="132" text-anchor="middle" font-size="19">家を出るのが遅い</text>
+<line class="nf s-ink" x1="170" y1="148" x2="170" y2="182"/>
+<polygon class="f-ink" points="170,194 163,180 177,180"/>
+<rect class="f-bg s-ink" x="30" y="196" width="280" height="46" rx="10"/>
+<text class="f-ink" x="170" y="226" text-anchor="middle" font-size="19">鍵や社員証を探す</text>
+<line class="nf s-ink" x1="170" y1="242" x2="170" y2="272"/>
+<polygon class="f-ink" points="170,284 163,270 177,270"/>
+<rect class="f-soft s-accent" x="30" y="286" width="280" height="40" rx="10"/>
+<text class="f-accent" x="170" y="313" text-anchor="middle" font-size="19" font-weight="700">置き場所が決まっていない</text>
+<path class="nf s-rule s-dash" d="M310 31 H 370 V 76 M 310 125 H 370 V 170"/>
+<rect class="f-bg s-rule s-dash" x="340" y="78" width="200" height="42" rx="10"/>
+<text class="f-muted" x="440" y="106" text-anchor="middle" font-size="18">電車が遅れる</text>
+<rect class="f-bg s-rule s-dash" x="340" y="172" width="200" height="42" rx="10"/>
+<text class="f-muted" x="440" y="200" text-anchor="middle" font-size="18">起きるのが遅い</text>
+</svg>
+<figcaption>図 3 　「なぜ」の連鎖と、見落としやすい別の枝</figcaption>
+</figure>
+<p>この例なら、玄関に鍵の定位置を作れば済む。しかし、この方法には批判がある。医療安全の研究者カードは 2017 年の論考で、一本の因果の筋と単一の根本原因を強いる点を問題にした。事故が単一の原因から起きることはまれだという指摘である <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 。</p>
+<p>対策は、各段で「ほかに原因はないか」と横にも問うことだ。図 3 の破線がそれに当たる。どの枝が実際に効いているかは、記録を取れば分かる。 1 週間の出発時刻と遅れた理由を書き留めるだけでよい。「なぜ」の答えもまた、確かめるまでは思い込みである。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 事実から組み直す</h2>
+<p>分解は作業の半分にすぎない。分けただけでは、何も変わらない。残った事実を材料にして、今のやり方を参照せずに答えを設計する。</p>
+
+<h3 id="sec4-1"><span class="ntag">4.1</span> 最小の形を描く</h3>
+<p>出発点として役立つのは、「目標を満たす最も小さな形は何か」という問いである。毎週金曜に 10 ページの報告書を 3 時間かけて書いている人を考える。上司に使い道を尋ねると、来週の計画を立てるために三つの数字を見ているだけだと分かった。最小の形は、その三つの数字を送ることである。</p>
+<p>現状と最小の形との差は、すべてが無駄とは限らない。監査の記録や、後任への引き継ぎに使われている部分があるかもしれない。差の一つ一つに、 3.3 の問いを当てる。理由が確かめられたものは戻し、確かめられないものは期限を決めて省いてみる。</p>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> ロケットの値段を分解した例</h3>
+<p>組み直しの例としてよく引かれるのが、スペース X である。マスクは前述の取材で、ロケットは何でできているかから考えたと語った。挙げたのは、航空宇宙向けのアルミニウム合金と、チタン、銅、炭素繊維である。これらの市場価格を調べると、材料費はロケットの一般的な価格の約 2% だったという <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。図 4 はこの比を示す。</p>
+<figure>
+<svg viewBox="0 0 560 170" role="img" aria-label="マスクの説明では、ロケットの価格のうち原材料費は約2パーセントで、残りの98パーセントはそれ以外が占める">
+<text class="f-ink" x="12" y="30" font-size="19">ロケットの一般的な価格を 100 とすると</text>
+<rect class="f-gray s-rule" x="12" y="48" width="536" height="50" rx="4"/>
+<rect class="f-accent" x="12" y="48" width="11" height="50"/>
+<line class="nf s-accent" x1="17" y1="98" x2="17" y2="128"/>
+<text class="f-accent" x="12" y="152" font-size="18" font-weight="700">原材料 約 2</text>
+<text class="f-ink" x="290" y="80" text-anchor="middle" font-size="18">製造・組織・調達など 約 98</text>
+</svg>
+<figcaption>図 4 　マスクが語ったロケットの価格と原材料費の比</figcaption>
+</figure>
+<p>この 2% は当人の説明であり、第三者が監査した数字ではない。残りの 98% がすべて無駄という意味でもない。設計、加工、試験には費用がかかる。分解が示したのは、価格の大部分が物理的な必然ではなく、作り方の側にあるという見込みだった。</p>
+<p>2002 年に設立されたスペース X は、その作り方を変えにかかった。 2015 年 12 月に第 1 段の着陸に成功し、 2017 年 3 月には回収した第 1 段を再び飛ばした <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。 2026 年 12 月 25 日更新の Wikipedia の一覧では、第 1 段の回収は 700 回の試行のうち 687 回成功し、 1 基の最多使用は 37 回に達している <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。</p>
+<p>費用の面では、 NASA の研究者ジョーンズが 2018 年にまとめた比較がある。地球低軌道へ 1kg を運ぶ費用は、スペースシャトルが約 54,500 ドル、ファルコン 9 の公表価格では約 2,720 ドルだった <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。打ち上げ 1 回の公表価格は、比較時の 6,200 万ドルから、 2026 年には 7,400 万ドルになっている <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。</p>
+<p>成功のすべてを思考法に帰すことはできない。同じ論文は、民間の打ち上げ開発を NASA が支援したことにも触れている <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 。資金、顧客、技術者、度重なる失敗に耐える体力が要った。第一原理思考が与えたのは問いの立て方であって、答えの実現は別の仕事である。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 組み直した答えを疑う</h2>
+<p>事実から導いた答えは、土台の事実が正しい限りでしか正しくない。しかも、組み立てた本人には正しく見える。確かめる方法は二つある。言葉で点検することと、現実で点検することである。</p>
+
+<h3 id="sec5-1"><span class="ntag">5.1</span> やさしく説明してみる</h3>
+<p>人は、自分の理解の深さを高く見積もる。ローゼンブリットとカイルは 2002 年の研究で、人が複雑な現象を実際よりはるかに精密に理解していると感じることを示し、これを「説明深度の錯覚」と呼んだ <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。この錯覚は、事実や手順の知識より、仕組みの説明で強く現れる。</p>
+<p>物理学者ファインマンにも、よく知られた逸話がある。同僚のグッドスタインが、ある量子統計の性質がなぜ成り立つのか説明してほしいと頼んだ。ファインマンは 1 年生向けの講義にすると請け合った。数日後、そこまでかみ砕けなかったと認め、本当には分かっていないということだと述べた <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。</p>
+<p>そこで、組み直した案を、事情を知らない人に向けて声に出して説明してみる。言葉に詰まる箇所や、専門用語で済ませたくなる箇所がある。そこが、まだ分解できていない場所だと考えられる。</p>
+
+<h3 id="sec5-2"><span class="ntag">5.2</span> 小さく試す</h3>
+<p>説明が通っても、現実が従うとは限らない。自宅で焼いた菓子を売って暮らしたい人がいるとする。計画は「近所の人が 1 個 3,000 円で買う」という前提に乗っている。仕事を辞める前に、週末の市で何回か売れば、この前提は確かめられる。図 5 はその流れである。</p>
+<figure>
+<svg viewBox="0 0 560 280" role="img" aria-label="最も重要な前提を選び、何が起きたら誤りとするかを決めて小さく試す。支持されれば次へ進み、否定されれば分解に戻るかやめる">
+<rect class="f-bg s-ink" x="12" y="12" width="160" height="62" rx="10"/>
+<text class="f-ink" x="92" y="39" text-anchor="middle" font-size="18">要の前提を</text>
+<text class="f-ink" x="92" y="62" text-anchor="middle" font-size="18">一つ選ぶ</text>
+<line class="nf s-ink" x1="172" y1="43" x2="188" y2="43"/>
+<polygon class="f-ink" points="200,43 186,36 186,50"/>
+<rect class="f-bg s-ink" x="202" y="12" width="160" height="62" rx="10"/>
+<text class="f-ink" x="282" y="39" text-anchor="middle" font-size="18">誤りとする</text>
+<text class="f-ink" x="282" y="62" text-anchor="middle" font-size="18">基準を決める</text>
+<line class="nf s-ink" x1="362" y1="43" x2="386" y2="43"/>
+<polygon class="f-ink" points="398,43 384,36 384,50"/>
+<rect class="f-soft s-accent" x="400" y="12" width="148" height="62" rx="10"/>
+<text class="f-accent" x="474" y="50" text-anchor="middle" font-size="19" font-weight="700">小さく試す</text>
+<path class="nf s-ink" d="M474 74 V 120 H 280 V 162 M 474 120 V 162"/>
+<polygon class="f-ink" points="280,174 273,160 287,160"/>
+<polygon class="f-ink" points="474,174 467,160 481,160"/>
+<text class="f-ink" x="270" y="152" text-anchor="end" font-size="17">支持された</text>
+<text class="f-ink" x="462" y="152" text-anchor="end" font-size="17">否定された</text>
+<rect class="f-bg s-ink" x="200" y="176" width="160" height="62" rx="10"/>
+<text class="f-ink" x="280" y="213" text-anchor="middle" font-size="18">次の段階へ</text>
+<rect class="f-bg s-ink" x="394" y="176" width="160" height="62" rx="10"/>
+<text class="f-ink" x="474" y="203" text-anchor="middle" font-size="18">分解に戻るか</text>
+<text class="f-ink" x="474" y="226" text-anchor="middle" font-size="18">やめる</text>
+</svg>
+<figcaption>図 5 　前提を小さく試す流れ</figcaption>
+</figure>
+<p>大事なのは、試す前に基準を決めることだ。「 3 回の市で合計 30 個」のように数で書いておく。後から決めると、どんな結果も「手応えあり」と読めてしまう。</p>
+<p>この姿勢の効果は、起業の場面で実験されている。カムッフォらは、イタリアの起業初期の 116 社を無作為に二群に分けた。一方には、仮説を立てて厳密に検証する方法を教えた。その群は成績がよく、別の構想への転換も起こりやすかった。初期段階の脱落は増えなかった <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。</p>
+<p>2024 年には、同じ研究グループを含むチームが、 759 社を対象とする 4 件の無作為化試験で追試した。方法を学んだ群では、構想を打ち切る例が増えた。大きな方向転換は、まったくしない場合や繰り返す場合より、少数回にとどまる傾向があった <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。試すことの価値には、成功を早めるだけでなく、見込みのない案から早く降りることも含まれる。</p>
+<p>ただし、これらが検証したのは起業における仮説検証の訓練である。第一原理思考の全体を確かめた実験ではない。</p>
+
+<h2 id="sec6"><span class="gtag">6</span>1 枚の紙で通して使う</h2>
+<h3 id="sec6-1"><span class="ntag">6.1</span> 書き出しの手順</h3>
+<p>ここまでの作業は、 1 枚の紙にまとめられる。頭の中では、前提は一度に一つしか見えない。書けば並べて比べられる。</p>
 <table class="list">
-<tr><td>①</td><td><strong>これは本当だと、どうして分かるのか？</strong><br>「みんながそう言っているから」というような答えなら、それは思い込みだ。</td></tr>
-<tr><td>②</td><td><strong>この思い込みは、どこから来たのか？</strong><br>多くの思い込みは、ある特定の人や出来事、あるいは昔からの習慣がきっかけで生まれる。</td></tr>
-<tr><td>③</td><td><strong>それを信じると、誰が得をするのか？</strong><br>他の誰かの利益になるような思い込みは、改めて見直す価値がある。</td></tr>
-<tr><td>④</td><td><strong>それは、どんな点で間違っていると証明できるか？</strong><br>間違っていると考えられる点が思い浮かばないなら、まだ十分に確認できていないのかもしれない。</td></tr>
-<tr><td>⑤</td><td><strong>もしそれが本当でなかったら、どうするか？</strong><br>多くの場合、この質問は、自分が見落としていた選択肢に気づかせてくれる。</td></tr>
+<tr><td>1</td><td>解決策の名前を使わずに、目標を一文で書く。</td></tr>
+<tr><td>2</td><td>目標を妨げていると思うことを、 1 行に一つずつ書き出す。</td></tr>
+<tr><td>3</td><td>各行に「事実」「思い込み」「未確認」の印を付け、根拠を添える。</td></tr>
+<tr><td>4</td><td>事実だけを使って、異なる解き方を三つ書く。</td></tr>
+<tr><td>5</td><td>一つを選び、要の前提と、誤りとする基準を書いて試す。</td></tr>
 </table>
-<p>大きな判断を下す前に、必ずこの五つの質問を通して、その思い込みが本当に正しいかどうかを確かめる。</p>
+<p>原案の思い込みは、消さずに残すほうがよい。後で事実だと分かることもある。以下の二つの例は、手順を示すための架空のものである。</p>
+
+<h3 id="sec6-2"><span class="ntag">6.2</span> 例 : 運動する時間がない</h3>
+<p>長時間働く会社員が、運動をしたいが時間がないと言う。本人の考える運動は、車でジムに通い、 1 回 1 時間を週 4 回こなすことである。できないので、何もしていない。</p>
+<p>目標は「健康を保つために体を動かす」である。「ジムが要る」「 1 回 1 時間が要る」「週 4 回が要る」の 3 行は、どれも根拠を確かめていない。そこで公的な目安を引く。厚生労働省の 2023 年の指針は、成人に、息が弾み汗をかく程度の運動を週 60 分以上、筋力トレーニングを週 2 〜 3 日勧めている。歩行などを含む身体活動の目安は 1 日 60 分以上である <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。どれもジム通いを条件にしていない。</p>
+<p>組み直した案は、自宅で 1 回 20 分を週 3 回行い、そのうち 2 回に筋力トレーニングを入れるというものだ。週の運動は 60 分になる。ただし、世界保健機関の 2020 年の指針はより多く、中強度の有酸素運動なら週 150 〜 300 分と、週 2 日以上の筋力強化を勧める <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。したがって 60 分は到達点ではなく、始められる出発点である。通勤の歩行を足して、少しずつ増やせばよい。持病や体の不安がある人は、始める前に医療者に相談する必要がある。</p>
+
+<h3 id="sec6-3"><span class="ntag">6.3</span> 例 : 資格がないと転職できない</h3>
+<p>接客の仕事からマーケティング職へ移りたい人がいる。まず資格が要ると考え、 2 年の期間と 400 万円の学費を見込んでいる。</p>
+<p>目標は「マーケティング職に採用される」であり、資格の取得ではない。「資格が必須だ」は未確認の行に入る。そこで求人を 30 件読み、採用の担当者に何を重視したかを尋ねる。仮に、多くの求人が資格に触れていても、担当者が見るのは顧客を集めた実績だと分かったとする。</p>
+<p>組み直した案は、近所の小さな店の集客を引き受け、結果を数字で記録して面接に持っていくことである。費用は数か月の夜の時間で済む。反対の結果もありうる。必須要件として資格を掲げる職場ばかりなら、資格は事実上の制約であり、学ぶ案が残る。分解の目的は、高い道を避けることではなく、どちらの道が要るのかを確かめることにある。</p>
+
+<h2 id="sec7"><span class="gtag">7</span> 使いどころと限界</h2>
+<h3 id="sec7-1"><span class="ntag">7.1</span> 手間に見合う問題</h3>
+<p>この方法には時間がかかる。卵のゆで方を根本から考え直す必要はない。筆者は、手間をかける価値がある目安を三つと考える。いつものやり方で行き詰まっているとき。取り消しが難しく、影響の大きい決定をするとき。周囲が同じことをしているのに、理由を誰も説明できないときである。</p>
+<p>どれにも当たらなければ、まねるほうがよい。考える力は限られている。それを注ぐ先を選ぶことも、手順の一部である。</p>
+
+<h3 id="sec7-2"><span class="ntag">7.2</span> 他人の実績が勝る場面</h3>
+<p>自分の事情の事実だけから積み上げると、楽観に傾くことがある。工期や費用の見積もりが典型である。個々の工程を丁寧に積み上げても、想定しなかった遅れは表に入らない。</p>
+<p>フリウビヤは 2006 年の論文で、事業の予測が不正確になる原因に楽観の偏りと戦略的な虚偽表示を挙げた。対策として示したのは、似た事業の実績の分布を基準に予測する「参照クラス予測」である <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。これは、良質な類推の使い方といえる。</p>
+<p>したがって、二つの考え方は対立させるより併用するのがよい。仕組みは第一原理で分解し、見積もりは他者の実績で点検する。自分の積み上げが似た事例より大幅に安く速いなら、その差を説明する事実があるかを問う。</p>
+
+<h3 id="sec7-3"><span class="ntag">7.3</span> 基本的な問いの気まずさ</h3>
+<p>会議で「なぜこのやり方なのか」と尋ねるのは、気まずい。当たり前のことを知らない人に見えるからだ。だが、周囲も答えを知らない場合がある。ハムの小話で、母が祖母の理由を知らなかったのと同じである。</p>
+<p>問い方には工夫の余地がある。「やめるべきでは」と切り出せば、守りの返事を招く。「最初は何を防ぐためだったのか」と聞けば、相手は経緯を教える側になる。これはチェスタトンの柵の順序にもかなう。</p>
+<p>ただし、どの事実を底とするかの判断は残る。分解が深すぎれば時間を失い、浅すぎれば借りた答えに戻る。その加減は手順書では決められず、試した結果を見て直していくほかない。</p>
+<p>次に行き詰まったら、紙を 1 枚出して、目標を解決策の名前抜きで書くところから始めるとよい。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Anderson, C. (2012). “Elon Musk’s Mission to Mars.” <em>Wired</em> の対談記事。 <a href="https://www.wired.com/2012/10/ff-elon-musk-qa/">Wired の記事</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Aristotle. <em>Metaphysics</em>, Book V, Part 1 （ W. D. Ross 訳）。 <a href="https://classics.mit.edu/Aristotle/metaphysics.5.v.html">The Internet Classics Archive</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Descartes, R. (1637). <em>Discourse on the Method</em>, Part II （ J. Veitch 英訳）。 <a href="https://www.gutenberg.org/ebooks/59">Project Gutenberg</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Quote Investigator (2019). “Quote Origin: No One Wants a Drill. What They Want Is the Hole.” <a href="https://quoteinvestigator.com/2019/03/23/drill/">調査記事</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Lord, C. G., Lepper, M. R., &amp; Preston, E. (1984). “Considering the Opposite: A Corrective Strategy for Social Judgment.” <em>Journal of Personality and Social Psychology</em>, 47(6), 1231–1243. <a href="https://pubmed.ncbi.nlm.nih.gov/6527215/">PubMed</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Chesterton, G. K. (1929). “The Drift from Domesticity.” <em>The Thing</em> 所収。引用箇所は次のページで確認した。 <a href="https://en.wikipedia.org/wiki/Wikipedia:Chesterton%27s_fence">Wikipedia の解説ページ</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> Card, A. J. (2017). “The Problem with ‘5 Whys’.” <em>BMJ Quality &amp; Safety</em>, 26(8), 671–677. 大野耐一の説明は同論文の引用による。 <a href="https://qualitysafety.bmj.com/content/26/8/671">論文</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> Wikipedia. “SpaceX reusable launch system development program.” 2026 年 12 月 26 日閲覧。 <a href="https://en.wikipedia.org/wiki/SpaceX_reusable_launch_system_development_program">項目</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Wikipedia. “List of Falcon 9 first-stage boosters.” 2026 年 12 月 25 日更新版。 <a href="https://en.wikipedia.org/wiki/List_of_Falcon_9_first-stage_boosters">一覧</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> Jones, H. W. (2018). “The Recent Large Reduction in Space Launch Cost.” 48th International Conference on Environmental Systems. <a href="https://ntrs.nasa.gov/citations/20200001093">NASA の文献データベース</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> Wikipedia. “Falcon 9.” 2026 年 12 月 26 日閲覧。 <a href="https://en.wikipedia.org/wiki/Falcon_9">項目</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Rozenblit, L., &amp; Keil, F. (2002). “The Misunderstood Limits of Folk Science: An Illusion of Explanatory Depth.” <em>Cognitive Science</em>, 26(5), 521–562. <a href="https://pubmed.ncbi.nlm.nih.gov/21442007/">PubMed</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Goodstein, D. L. (1989). “Richard P. Feynman, Teacher.” <em>Physics Today</em>, 42(2), 70–75. 該当箇所は次のページの引用で確認した。 <a href="https://en.wikiquote.org/wiki/Richard_Feynman">Wikiquote</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Camuffo, A., Cordova, A., Gambardella, A., &amp; Spina, C. (2020). “A Scientific Approach to Entrepreneurial Decision Making: Evidence from a Randomized Control Trial.” <em>Management Science</em>, 66(2), 564–586. <a href="https://doi.org/10.1287/mnsc.2018.3249">論文</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Camuffo, A., Gambardella, A., Messinese, D., Novelli, E., Paolucci, E., &amp; Spina, C. (2024). “A Scientific Approach to Entrepreneurial Decision-Making: Large-Scale Replication and Extension.” <em>Strategic Management Journal</em>, 45(6), 1209–1237. <a href="https://doi.org/10.1002/smj.3580">論文</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> 厚生労働省（ 2023 年）。 <em>健康づくりのための身体活動・運動ガイド 2023</em> 。 <a href="https://www.mhlw.go.jp/content/001194020.pdf">指針の PDF</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> World Health Organization (2020). <em>WHO Guidelines on Physical Activity and Sedentary Behaviour</em>, Recommendations. <a href="https://www.ncbi.nlm.nih.gov/books/NBK566046/">NCBI Bookshelf</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Flyvbjerg, B. (2006). “From Nobel Prize to Project Management: Getting Risks Right.” <em>Project Management Journal</em>, 37(3), 5–15. <a href="https://arxiv.org/abs/1302.3642">arXiv 版</a></li>
+</ol>
+</div>
 </main>
 <script>
 (function () {
   var doc = document, root = doc.documentElement;
   var toc = doc.querySelector('nav.toc');
 
-  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  /* ---------- 目次の現在位置追従(固定した目次の中でのスクロールのみ。強調はしない。折りたたまない) ---------- */
   var links = {};
   if (toc) {
     toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
@@ -386,7 +610,6 @@
   function setActive(id) {
     if (current === id || !links[id]) return;
     current = id;
-    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
     var a = links[id];
     if (getComputedStyle(toc).position === 'fixed') {
       var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
@@ -397,7 +620,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
     }, { rootMargin: '-10% 0px -80% 0px' });
-    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+    doc.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
   }
 
   /* ---------- 進捗バー・先頭へ戻る ---------- */
@@ -424,6 +647,90 @@
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+(function () {
+  /* パンくずリスト : 読んでいる章・節・項を追う。先頭の固定の項目(ホーム・文書の題)の後ろに足す */
+  var doc = document;
+  var crumb = doc.querySelector('nav.crumb');
+  if (!crumb) return;
+  var list = crumb.querySelector('ol');
+  var fixedCount = list.children.length;
+  var heads = doc.querySelectorAll('main h2, main h3, main h4');
+  var shown = [], ticking = false;
+
+  function label(h) {
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll('sup').forEach(function (s) { s.remove(); });
+    var tag = copy.querySelector('.gtag, .ntag'), num = '';
+    if (tag) { num = tag.textContent + ' '; tag.remove(); }
+    return num + copy.textContent.trim();
+  }
+  /* 見出し・参考文献の項目・脚注の参照と、それぞれの位置で帯に出る見出しの並び */
+  var targets = doc.querySelectorAll('main h2, main h3, main h4, main .refs li, main sup[id]');
+  var margins = [], paths = [], width = 0;
+
+  function render(path) {
+    while (list.children.length > fixedCount) list.removeChild(list.lastChild);
+    path.forEach(function (h) {
+      var li = doc.createElement('li'), el = doc.createElement(h.id ? 'a' : 'span');
+      if (h.id) el.href = '#' + h.id;
+      el.textContent = label(h);
+      li.appendChild(el);
+      list.appendChild(li);
+    });
+  }
+  /* 帯の高さは読んでいる位置で変わるので、移動先ごとに測り、帯に隠れない余白にする。幅が変わったら測り直す */
+  function fit() {
+    if (!crumb.clientWidth || crumb.clientWidth === width) return;
+    width = crumb.clientWidth;
+    var stack = [], path = [], margin = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], isHead = /^H[234]$/.test(t.tagName);
+      if (isHead) {
+        var depth = Number(t.tagName.charAt(1)) - 2;
+        stack.length = depth;
+        stack[depth] = t;
+        path = stack.filter(Boolean);
+      }
+      if (isHead || !margin) {
+        render(path);
+        margin = Math.ceil(list.getBoundingClientRect().height) + 16;
+      }
+      paths[i] = isHead ? path : null;
+      margins[i] = margin;
+      t.style.scrollMarginTop = margin + 'px';
+    }
+    shown = null;
+  }
+  function update() {
+    ticking = false;
+    fit();
+    var next = [];
+    for (var i = 0; i < heads.length; i++) {
+      var k = headIndex[i];
+      if (heads[i].getBoundingClientRect().top > margins[k] + 8) break;
+      next = paths[k];
+    }
+    if (shown && next.length === shown.length && next.every(function (h, i) { return h === shown[i]; })) return;
+    shown = next;
+    render(next);
+  }
+  var headIndex = Array.prototype.map.call(heads, function (h) { return Array.prototype.indexOf.call(targets, h); });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  /* #id を指定して開いた場合は、余白を設定してから移動し直す(再読み込みや「戻る」では、元の位置を保つ) */
+  fit();
+  var nav = window.performance && performance.getEntriesByType('navigation')[0];
+  if (location.hash && (!nav || nav.type === 'navigate')) {
+    var target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }
   onScroll();
 })();
 </script>
