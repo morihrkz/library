@@ -94,9 +94,6 @@
   /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾のない表(table.list)は、打ち消しを書かずに済む */
   table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
   th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  /* 囲み : box = 補足 */
-  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
-  .box strong { color: var(--accent); }
   /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
   nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
   .toc-title { font-weight: 700; font-size: 1rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
@@ -155,14 +152,13 @@
     .lede { padding: 1px 1em; }
     h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
     h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
-    .box { padding: 14px; }
   }
   @media print {
     body { background: #fff; color: #000; }
     main { padding: 0; max-width: none; }
     nav.toc, .fab, #progress { display: none !important; }
     h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
-    .box, .lede, table { box-shadow: none; }
+    .lede, table { box-shadow: none; }
   }
 
   /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)。
