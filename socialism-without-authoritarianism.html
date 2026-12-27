@@ -197,10 +197,12 @@
     nav.toc::-webkit-scrollbar { width: 6px; }
     nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
   }
-  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字を大きくする(.92rem → 1.125rem 。18px)。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
-  table.list { font-size: 1.125rem; }
-  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
-  table.list td:first-child { width: 1%; white-space: nowrap; }
+  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字は、親の要素と同じ大きさにする(table の .92rem を打ち消し、本文にそろえる)。行の高さと上下の間隔も、本文にそろえる。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
+  table.list { font-size: inherit; line-height: inherit; margin: .3em 0; }
+  table.list td { padding-top: 0; padding-bottom: 0; }
+  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする。記号と文の間は .25em だけ空ける */
+  table.list td:first-child { width: 1%; white-space: nowrap; padding-right: .25em; }
+  table.list td + td { padding-left: 0; }
 
   /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
