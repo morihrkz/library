@@ -1,12 +1,11 @@
 # library リポジトリの作業指示
 
-「余白の書庫」（ GitHub Pages で公開する静的サイト）のリポジトリである。構成は、ポータルの `index.html` 1 枚、記事の `*.html` 、 `README.md` 、 `future-article-themes.md` （次に書く記事の計画）。 ビルド工程と外部ライブラリは使わない。 JavaScript は、 `index.html` の本文検索（後述）にだけ使い、記事には使わない。
+「余白の書庫」（ GitHub Pages で公開する静的サイト）のリポジトリである。構成は、ポータルの `index.html` 1 枚、記事の `*.html` 、 `README.md` 、 `future-article-themes.md` （次に書く記事の計画）。 ビルド工程と外部ライブラリは使わない。 JavaScript は、 `index.html` の本文検索（後述）と、記事に `html-article-style` が入れるスクリプト（目次の追従・進捗バー・パンくずリストなど）にだけ使う。
 
 ## HTML 記事の意匠
 記事には、常にスキル `html-article-style` （ `~/.claude/skills/html-article-style/SKILL.md` ）を使う。 HTML 記事の新規作成、 Markdown → HTML 変換、既存記事の意匠の修正・検証のどれも同じである。
 
 - 記事の意匠の正はこのスキルである。配色・寸法・マークアップ・仕上げの検査は、すべてスキル側に書かれている。この `CLAUDE.md` にコピーしない。
-- 既存の記事は、すべて `html-article-style` に移行済みである(2026 年 12 月 16 日)。
 - スキルを適用するのは記事だけで、 `index.html` は含まない。 `index.html` は別の意匠で、仕様は後述の「 index.html の構造」にある。
   - 例 : スキルは内側のラッパーを作らないが、 `index.html` は `.wrap` を使う。記事用の検査（ `font-family` やラッパーの検出など）を `index.html` にそのまま当てて、誤検出を直さない。
 
