@@ -37,6 +37,7 @@ python -m http.server 8000
 ├── index.html                # テーマ別ポータル
 ├── README.md                 # プロジェクトの案内
 ├── CLAUDE.md                 # 作業指示（記事の意匠は Claude Code のスキルを正とする）
+├── index-spec.md             # index.html の仕様
 ├── future-article-themes.md  # 現状の整理と、次に書く記事のテーマ候補
 ├── public_URL.txt            # 公開 URL とリポジトリ URL（Git 管理外）
 └── *.html                    # 各記事（ index.html を除き 85 本）
